@@ -38,6 +38,13 @@ aside{width:400px;min-width:400px;display:flex;flex-direction:column;border-righ
 .bdhd .car{transition:transform .15s;margin-left:auto}#steps.closed .car{transform:rotate(-90deg);margin-left:6px}
 .bdlist{display:flex;flex-direction:column;gap:3px;padding-left:10px;border-left:2px solid #2f81f7;margin-left:6px}
 #steps.closed .bdlist{display:none}
+#steps button.sub{margin-left:26px;padding:2px 8px;font-size:12px;background:#0f2a4f;border-style:dashed}
+#steps button.sub.on{border-color:#79b8ff;border-style:solid;color:#fff}
+.sedd{margin:8px 0;border:1px solid #2f81f7;border-radius:6px;background:#0b1a30;padding:0 10px 8px}
+.sedd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:7px 0;font-weight:600;color:#dbe9ff}
+.sedd>summary::-webkit-details-marker{display:none}
+.sedd #seSum{font-weight:400;font-size:11px;color:#9cc4ff}.sedd .car{margin-left:auto;transition:transform .15s}
+.sedd:not([open]) .car{transform:rotate(-90deg)}
 .ok{color:var(--ok)} .wn{color:var(--wn)} .er{color:var(--er)}
 #panel{flex:1;overflow:auto;padding:10px 14px 16px}
 .step{display:none} .step.cur{display:block}
@@ -129,6 +136,18 @@ canvas.dw{width:100%;height:100%;display:block}
     <label>Curve radius at bends (m)<input id="alR" type="number" value="400" min="0"></label>
     <label>Design speed (km/h)<input id="vSpd" type="number" value="80"></label>
   </div>
+  <details id="seBox" class="sedd" open>
+   <summary>⤵ Superelevation <span id="seSum"></span><span class="car">▾</span></summary>
+   <div class="g">
+    <label>Superelevation<select id="seMode"><option value="aashto">AASHTO – from radius &amp; speed</option><option value="fixed">Fixed rate on all curves</option><option value="none">None – normal crown</option></select></label>
+    <label data-show="seMode:aashto"><span>Maximum rate e<sub>max</sub></span><select id="seMax"><option value="4">4 % (urban)</option><option value="6" selected>6 %</option><option value="8">8 % (rural)</option><option value="10">10 %</option><option value="12">12 %</option></select></label>
+    <label data-show="seMode:fixed">Superelevation rate (%)<input id="seVal" type="number" value="6" step="0.1"></label>
+    <label data-show="seMode:aashto,fixed">Runoff on tangent (%)<input id="seTan" type="number" value="67" min="0" max="100"></label>
+    <label data-show="seMode:aashto,fixed">Max relative gradient (%)<input id="seRel" type="number" step="0.01" placeholder="auto"></label>
+   </div>
+   <p class="d" style="margin:6px 0 0">Deck rotates about the centreline. Normal crossfall comes from Step 4 (Deck).</p>
+   <table class="sc" id="seT"></table>
+  </details>
   <h3>Vertical profile</h3>
   <div class="g">
     <label class="full" id="vSrcL" style="display:none">Profile source<select id="vSrc"><option value="road">Road design profile (imported from terrain app)</option><option value="param">Levels below</option></select></label>
@@ -403,13 +422,15 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
 const nav=$('steps');
 nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div>';
 const bdList=$('bdList');
-STEPS.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>go(i);bdList.appendChild(b)});
+STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>go(i);bdList.appendChild(b);
+ if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
+  s.onclick=()=>{go(0);const d=$('seBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s)}});
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
  cur=clamp(i,0,8);
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('cur',+s.dataset.s===cur));
- [...bdList.children].forEach((b,j)=>b.classList.toggle('cur',j===cur));
+ bdList.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));$('seNav').classList.toggle('on',cur===0);
  $('bdCur').textContent=`${cur} · ${STEPS[cur]}`;
  $('bBack').disabled=cur===0;$('bNext').disabled=cur===8;
  $('bNext').textContent=cur===6?'Summary ▶':cur===7?'Export ▶':'Next ▶';
@@ -472,12 +493,13 @@ function buildGeom(R){
   const T=Math.min(R*td,0.45*l1,0.45*l2),r=T/td,sg=Math.sign(d);rMin=Math.min(rMin,r);
   const tc=[b[0]-T*Math.cos(h1),b[1]-T*Math.sin(h1)];
   const cx=tc[0]-sg*r*Math.sin(h1),cy=tc[1]+sg*r*Math.cos(h1),a0=Math.atan2(tc[1]-cy,tc[0]-cx);
-  const nA=Math.max(2,Math.ceil(r*Math.abs(d)/0.5));arcs.push({cx,cy,r,a0,d});
+  const nA=Math.max(2,Math.ceil(r*Math.abs(d)/0.5));arcs.push({cx,cy,r,a0,d,i0:pts.length,i1:pts.length+nA});
   for(let k=0;k<=nA;k++){const t=a0+d*k/nA;pts.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}
  }
  pts.push(P[P.length-1]);
  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  const L=cum[cum.length-1];if(L<10)return null;
+ for(const a of arcs){a.s0=cum[a.i0];a.s1=cum[a.i1]}
  const n=Math.max(2,Math.round(L)),ds=L/n,X=new Float64Array(n+1),Y=new Float64Array(n+1),H=new Float64Array(n+1);
  let j=0;
  for(let i=0;i<=n;i++){const s=i*ds;while(j<cum.length-2&&cum[j+1]<s)j++;const t=clamp((s-cum[j])/((cum[j+1]-cum[j])||1),0,1);
@@ -723,10 +745,34 @@ function barrierCheck(D){
  if(D.sw>0)add('Pedestrian protection on sidewalk',D.ped?'fence fitted':'add a pedestrian fence',D.ped?0.5:1.5);
  return{ck,rec};
 }
-function alignChecks(SS,SP){
+// ───────────────────────── superelevation (AASHTO Green Book method 5, rotation about centreline) ─────────────────────────
+const fMax=V=>Math.max(0.1,0.188-0.0007*V);
+function seCalc(D){
+ const mode=str('seMode'),V=num('vSpd'),cf=D.cf,emax=num('seMax')/100,fm=fMax(V),tan=clamp(num('seTan'),0,100)/100;
+ const rel=(num('seRel')>0?num('seRel'):Math.max(0.3,0.84-0.0042*V))/100,Rmin=V*V/(127*(emax+fm));
+ const curves=(AL&&AL.arcs||[]).filter(a=>isFinite(a.s0)).map(a=>{
+  const r=a.r,low=a.d>0?'L':'R';let e=0;
+  if(mode==='aashto')e=r<=Rmin?emax:Math.ceil(emax*(2*Rmin/r-(Rmin/r)**2)*1000)/1000;
+  else if(mode==='fixed')e=Math.max(0,num('seVal')/100);
+  if(e<cf)e=0;                                   // below normal crossfall: keep normal crown
+  const Lr=e?(D.Wr/2)*e/rel:0,Lt=e?Lr*cf/e:0,full0=a.s0+(1-tan)*Lr,full1=a.s1-(1-tan)*Lr,b0=full0-Lr-Lt,b1=full1+Lr+Lt;
+  const eP=e||-cf,Rreq=V*V/(127*(eP+fm));
+  return{r,low,e,Lr,Lt,s0:a.s0,s1:a.s1,full0,full1,b0,b1,eReq:Math.max(0,V*V/(127*r)-fm),Rreq};
+ });
+ const sl=s=>{let best=null,bt=0;
+  for(const c of curves){if(!c.e)continue;const t=clamp(Math.min((s-c.b0)/(c.full0-c.b0),(c.b1-s)/(c.b1-c.full1)),0,1);if(t>bt){bt=t;best=c}}
+  if(!best)return{L:cf,R:cf,e:0,t:0};
+  const out=cf-(cf+best.e)*bt,inn=Math.max(cf,-out);
+  return best.low==='R'?{L:out,R:inn,e:best.e,t:bt,low:'R'}:{L:inn,R:out,e:best.e,t:bt,low:'L'};
+ };
+ return{mode,V,emax,Rmin,rel,curves,sl,z:(s,y)=>{const q=sl(s);return-(y<0?q.L:q.R)*Math.abs(y)}};
+}
+const xz=(s,y)=>RS&&RS.SE?RS.SE.z(s,y):-(RS?RS.D.cf:0.025)*Math.abs(y);
+function alignChecks(SS,SP,SE){
  const ck=[],add=(n,d,u)=>ck.push({s:0,n,d,u}),V=num('vSpd'),L=AL.L;
- const Rmin=V*V/(127*(0.06+Math.max(0.1,0.188-0.0007*V)));
- if(isFinite(AL.rMin))add('Minimum curve radius',`${fx(AL.rMin,0)} ≥ ${fx(Rmin,0)} m (V ${V})`,Rmin/AL.rMin);
+ const gov=SE.curves.reduce((a,c)=>!a||c.Rreq/c.r>a.Rreq/a.r?c:a,null);
+ if(gov)add('Curve radius for superelevation provided',`R ${fx(gov.r,0)} ≥ ${fx(gov.Rreq,0)} m (${gov.e?'e '+fx(gov.e*100,1)+' %':'normal crown'}, V ${V})`,gov.Rreq/gov.r);
+ for(const c of SE.curves)if(c.e&&c.full1<c.full0)add('Curve length for full superelevation',`R ${fx(c.r,0)}: ${fx(c.s1-c.s0,0)} m < ${fx(2*(1-num('seTan')/100)*c.Lr,0)} m runoff on curve`,1.1);
  let gm=0,cl=Infinity,sc=0;const n=SP.st.length-1,ca=n>2?SP.st[1]:L*0.25,cb=n>2?SP.st[n-1]:L*0.75;
  for(let s=0;s<=L;s+=1){gm=Math.max(gm,Math.abs(gradeAt(s)));if(s>=ca&&s<=cb){const c=zd(s)-SS.G.hT-gz(s);if(c<cl){cl=c;sc=s}}}
  add('Maximum grade',`${fx(gm*100)} ≤ 6.00 %`,gm/0.06);
@@ -869,9 +915,9 @@ let RS=null,selS=-1;
 function compute(){
  if(!AL)return null;
  const D=deckGeo(),SP=spanList(),P=ssParams(),SS=ssDesign(P,D,SP),G=SS.G;
- const DK=deckDesign(D,G),BC=barrierCheck(D),AC=alignChecks(SS,SP),sups=supports(D,SS,SP),Q=quantities(D,SS,SP,sups);
+ const DK=deckDesign(D,G),BC=barrierCheck(D),SE=seCalc(D),AC=alignChecks(SS,SP,SE),sups=supports(D,SS,SP),Q=quantities(D,SS,SP,sups);
  const ck=[...AC.ck,...sups.flatMap(s=>s.ck),...SS.ck,...DK.ck,...BC.ck];
- return{D,SP,P,SS,G,DK,BC,AC,sups,Q,ck};
+ return{D,SP,P,SS,G,DK,BC,SE,AC,sups,Q,ck};
 }
 // ───────────────────────── tables & info panels ─────────────────────────
 const uCls=u=>u<=1?'ok':'er';
@@ -884,9 +930,17 @@ function renderUI(){
  for(let i=0;i<8;i++){const e=$('st'+i);if(!e)continue;
   if(!RS){e.textContent=i===0?'✗':'';e.className='st er';continue}
   const f=i===6?0:RS.ck.filter(c=>(i===7||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
- if(!RS){['fdInfo','ssInfo','dkInfo','brInfo','ldInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');
-  ['sch1','sch2','qtyT','ldT1','ldT2'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
+ if(!RS){['fdInfo','ssInfo','dkInfo','brInfo','ldInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');$('seSum').textContent='';$('seNavS').textContent='';
+  ['sch1','sch2','qtyT','ldT1','ldT2','seT'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
  const{G,SS,D,DK,BC,sups,Q,SP}=RS;
+ {const E=RS.SE,md={aashto:`AASHTO, e<sub>max</sub> ${fx(E.emax*100,0)} %`,fixed:`fixed ${fx(num('seVal'),1)} %`,none:'none (normal crown)'}[E.mode],ems=E.curves.map(c=>c.e);
+  $('seSum').innerHTML=E.curves.length?`· ${E.mode==='none'?'normal crown':'max '+fx(Math.max(...ems)*100,1)+' %'}`:'· no curves';
+  $('seNavS').textContent=E.curves.length&&E.mode!=='none'?fx(Math.max(...ems)*100,1)+'%':'NC';
+  $('seT').innerHTML=E.curves.length?`<tr><td colspan="7" style="text-align:left;color:var(--mu)">${md} · V ${E.V} km/h · R<sub>min</sub> ${fx(E.Rmin,0)} m · relative gradient ${fx(E.rel*100,2)} %</td></tr>`+
+   '<tr><th>Curve</th><th>R (m)</th><th>Low</th><th>e %</th><th>L<sub>t</sub></th><th>L<sub>r</sub></th><th>Full e (Ch)</th></tr>'+
+   E.curves.map((c,i)=>`<tr><td>C${i+1}<br><small>${fx(c.s0,0)}–${fx(c.s1,0)}</small></td><td>${fx(c.r,0)}</td><td>${c.low==='R'?'Right':'Left'}</td><td class="${c.Rreq>c.r?'er':''}">${c.e?fx(c.e*100,1):'NC'}</td><td>${c.e?fx(c.Lt,0):'—'}</td><td>${c.e?fx(c.Lr,0):'—'}</td><td>${c.e?(c.full1>=c.full0?fx(c.full0,0)+'–'+fx(c.full1,0):'not reached'):'—'}</td></tr>`).join('')+
+   '<tr><td colspan="7" style="text-align:left;color:var(--mu)">L<sub>t</sub> tangent runout, L<sub>r</sub> superelevation runoff (m).</td></tr>'
+   :'<tr><td style="color:var(--mu)">Straight alignment – normal crown throughout. Add a bend with a curve radius to superelevate.</td></tr>';}
  {const ld=D.ld,L=SS.L,mdl={hl93:'AASHTO HL-93',hl93s:'HL-93 × 1.25',custom:'HL-93 × '+fx(ld.trk)}[str('ldMod')];
   $('ldInfo').innerHTML=`${mdl} · ${D.NL} design lane(s), MPF ${fx(D.MPF)} · IM ${fx(ld.IM*100,0)} % · DF ${fx(SS.DF,3)} lanes/girder · governing span ${fx(L,1)} m${SP.cont?' (continuous, ×0.8)':''}.<br>Strength I = ${fx(ld.gDC)}·DC + ${fx(ld.gDW)}·DW + ${fx(ld.gLL)}·(LL+IM+BR) · Strength III = ${fx(ld.gDC)}·DC + ${fx(ld.gDW)}·DW + ${fx(ld.gWS)}·WS`;
   const Mln=SS.kM*ld.lane*L*L/8,Mtr=SS.kM*(1+ld.IM)*SS.Mtr,row=(a,b,c)=>`<tr><td style="text-align:left">${a}</td><td>${b}</td><td>${c}</td></tr>`;
@@ -1015,16 +1069,17 @@ $('cvE').addEventListener('click',e=>{
 $('secAt').onchange=()=>{selS=+$('secAt').value;draw2D();hl3D()};
 $('elVx').onchange=()=>draw2D();
 
-function secParts(D,G){   // superstructure section parts, y = offset (+ right), z relative to deck crown
- const W=D.W,cf=D.cf,zt=y=>-cf*Math.abs(y),parts=[];
- const slab=[[-W/2,zt(W/2)],[0,0],[W/2,zt(W/2)],[W/2,zt(W/2)-D.ts],[0,-D.ts],[-W/2,zt(W/2)-D.ts]];
+function secParts(D,G,sl){   // superstructure section parts, y = offset (+ right), z relative to deck crown; sl = side slopes {L,R}
+ sl=sl||{L:D.cf,R:D.cf};
+ const W=D.W,zt=y=>-(y<0?sl.L:sl.R)*Math.abs(y),parts=[];
+ const slab=[[-W/2,zt(-W/2)],[0,0],[W/2,zt(W/2)],[W/2,zt(W/2)-D.ts],[0,-D.ts],[-W/2,zt(-W/2)-D.ts]];
  parts.push({k:4,pts:slab,fill:'#b8bcc2'});
  for(const yc of G.ys){const zb=zt(yc)-D.ts-G.haunch-G.h;
   for(const p of G.polys)parts.push({k:3,pts:p.pts.map(([y,z])=>[yc+y,zb+z]),fill:p.f<0?'#0b0f14':(G.steel?C_STL:'#7d8590')});
   if(G.haunch>0){const hw=G.t==='stBox'?null:G.tf/2;
    if(hw)parts.push({k:3,pts:rect(yc-hw,zb+G.h,yc+hw,zb+G.h+G.haunch),fill:'#8b949e'});
    else for(const s of[-1,1]){const c=yc+s*G.P.tbW/2,h=G.P.tbBf/2;parts.push({k:3,pts:rect(c-h,zb+G.h,c+h,zb+G.h+G.haunch),fill:'#8b949e'})}}}
- for(const s of[-1,1]){const e=s*W/2,z0=zt(W/2);
+ for(const s of[-1,1]){const e=s*W/2,z0=zt(e);
   parts.push({k:5,pts:D.br.p.map(([y,z])=>[e-s*y,z0+z]),fill:'#d0d7de'});
   D.br.sp.forEach(q=>parts.push({k:5,pts:q.map(([y,z])=>[e-s*y,z0+z]),fill:C_STL}));
   if(D.sw>0){const a=e-s*D.br.w,b=a-s*D.sw;parts.push({k:4,pts:[[a,zt(a)],[b,zt(b)],[b,zt(b)+0.25],[a,zt(a)+0.25]],fill:'#a8adb3'})}}
@@ -1033,12 +1088,12 @@ function secParts(D,G){   // superstructure section parts, y = offset (+ right),
 function drawSec(){
  const cv=$('cvS'),{g,W,H}=cvPrep(cv);
  if(!RS){msg(g,W,H,'Cross section appears once an alignment exists.');$('secCap').textContent='Cross section';return}
- const{D,G,sups}=RS,sp=selS>=0?sups[selS]:null,s=sp?sp.s:AL.L/2,zc=zd(s),parts=secParts(D,G),ml=46,mb=30,mt=26,mr=10;
+ const{D,G,sups,SE}=RS,sp=selS>=0?sups[selS]:null,s=sp?sp.s:AL.L/2,zc=zd(s),q=SE.sl(s),parts=secParts(D,G,q),ml=46,mb=30,mt=26,mr=10;
  $('secCap').textContent=sp?`Section at ${sp.name} – Ch ${fx(s,1)}`:'Typical deck cross section';
  const sub=[];
  if(sp){
   const zr=z=>z-zc;
-  for(const y of sp.brY){const zb=-D.cf*Math.abs(y)-D.ts-G.haunch-G.h;sub.push({k:2,pts:rect(y-0.25,zr(sp.zcap),y+0.25,zb),fill:'#d29922'})}
+  for(const y of sp.brY){const zb=xz(s,y)-D.ts-G.haunch-G.h;sub.push({k:2,pts:rect(y-0.25,zr(sp.zcap),y+0.25,zb),fill:'#d29922'})}
   if(sp.abut){const a=sp.abut,w=D.W/2;
    sub.push({k:2,pts:[[-w,zr(a.zft)],[w,zr(a.zft)],[w,zr(sp.zcap)],[-w,zr(sp.zcap)]],fill:C_CON});
    sub.push({k:2,pts:[[-w-0.5,zr(a.zft)],[-w,zr(a.zft)],[-w,0.2],[-w-0.5,0.2]],fill:'#6e7681'},{k:2,pts:[[w,zr(a.zft)],[w+0.5,zr(a.zft)],[w+0.5,0.2],[w,0.2]],fill:'#6e7681'});
@@ -1068,7 +1123,7 @@ function drawSec(){
  let y=-D.W/2;g.strokeStyle='#8b949e';g.lineWidth=1;g.font='10px system-ui';g.fillStyle='#8b949e';g.textAlign='center';g.textBaseline='bottom';
  for(const[nm,w]of segs){if(w<=0)continue;const a=M.X(y),b=M.X(y+w),yy=M.Y(zt);g.beginPath();g.moveTo(a,yy);g.lineTo(b,yy);g.moveTo(a,yy-3);g.lineTo(a,yy+3);g.moveTo(b,yy-3);g.lineTo(b,yy+3);g.stroke();
   if(b-a>26)g.fillText(fx(w),(a+b)/2,yy-1);y+=w}
- txt(g,M,0,zt+0.2,`Deck ${fx(D.W)} m · ${D.cf*100}% crossfall`,{dy:-12,c:'#8b949e',sz:10});
+ txt(g,M,0,zt+0.2,`Deck ${fx(D.W)} m · `+(q.e?`superelevation ${fx(Math.max(q.L,q.R)*100,1)} %, ${q.low==='R'?'right':'left'} side low${q.t<1?' (transition)':''}`:`${fx(D.cf*100,1)} % crossfall`),{dy:-12,c:'#8b949e',sz:10});
  if(sp)txt(g,M,y1-0.5,z1-0.3,`Deck level ${fx(zc,2)} m`,{al:'right',bl:'top',c:'#8b949e',sz:10});
 }
 function draw2D(){drawElev();drawSec()}
@@ -1135,9 +1190,9 @@ ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam)});
 let root=null,Z0=0;
 const W3=(x,y,z)=>new THREE.Vector3(x,z-Z0,-y);
 function mat(c,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:o.steel?0.45:0.85,metalness:o.steel?0.5:0,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:1});m.userData.base=c;return m}
-function sweep(pts,s0,s1,c,o){
+function sweep(pts,s0,s1,c,o,pf){
  const n=Math.max(2,Math.ceil((s1-s0)/2)),np=pts.length,pos=[],idx=[];
- for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n,z=zd(s);for(const[y,dz]of pts){const[x,yy]=off(s,y);const v=W3(x,yy,z+dz);pos.push(v.x,v.y,v.z)}}
+ for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n,z=zd(s),P=pf?pf(s):pts;for(const[y,dz]of P){const[x,yy]=off(s,y);const v=W3(x,yy,z+dz);pos.push(v.x,v.y,v.z)}}
  for(let i=0;i<n;i++)for(let j=0;j<np;j++){const a=i*np+j,b=i*np+(j+1)%np,c2=a+np,d=b+np;idx.push(a,b,d,a,d,c2)}
  const tri=THREE.ShapeUtils.triangulateShape(pts.map(p=>new THREE.Vector2(p[0],p[1])),[]);
  for(const t of tri){idx.push(t[0],t[2],t[1]);idx.push(n*np+t[0],n*np+t[1],n*np+t[2])}
@@ -1169,16 +1224,17 @@ function build3D(fit){
  const segs=SP.cont?[[0,AL.L]]:SP.sp.map((_,i)=>[SP.st[i]+(i?0.04:0),SP.st[i+1]-(i<SP.sp.length-1?0.04:0)]);
  const T=(m,cls,nm)=>{m.userData.cls=cls;m.userData.nm=nm;return m};
  const my=p=>sum(p.pts.map(q=>q[0]))/p.pts.length,side=p=>my(p)<0?'left':'right';
- for(const p of secParts(D,G)){
-  if(p.k===3){if(p.fill==='#0b0f14')continue;const y=my(p),j=G.ys.reduce((b,v,i)=>Math.abs(v-y)<Math.abs(G.ys[b]-y)?i:b,0),hn=p.fill==='#8b949e';
-   segs.forEach(([a,b],si)=>grp[3].add(T(sweep(p.pts,a,b,G.steel?0x5a7fa8:0x8d939a,{steel:G.steel}),'GIRDER',`${hn?'Haunch':'Girder'} G${j+1}${segs.length>1?' span '+(si+1):''}`)))}
+ const pc=new Map(),pAt=(s,k)=>{const key=s.toFixed(2);if(!pc.has(key))pc.set(key,secParts(D,G,RS.SE.sl(s)));return pc.get(key)[k].pts};
+ secParts(D,G).forEach((p,pi)=>{const pf=s=>pAt(s,pi);
+  if(p.k===3){if(p.fill==='#0b0f14')return;const y=my(p),j=G.ys.reduce((b,v,i)=>Math.abs(v-y)<Math.abs(G.ys[b]-y)?i:b,0),hn=p.fill==='#8b949e';
+   segs.forEach(([a,b],si)=>grp[3].add(T(sweep(p.pts,a,b,G.steel?0x5a7fa8:0x8d939a,{steel:G.steel},pf),'GIRDER',`${hn?'Haunch':'Girder'} G${j+1}${segs.length>1?' span '+(si+1):''}`)))}
   else{const rail=p.fill===C_STL,cls=p.k===4?(p.fill==='#a8adb3'?'SIDEWALK':'DECK'):rail?'RAIL':'BARRIER';
-   grp[p.k].add(T(sweep(p.pts,0,AL.L,p.k===4?0xb8bcc2:rail?0x5a7fa8:0xd0d7de,{steel:rail}),cls,cls==='DECK'?'Deck slab':cls==='SIDEWALK'?'Sidewalk '+side(p):(rail?'Steel rail ':'Barrier ')+side(p)))}
- }
+   grp[p.k].add(T(sweep(p.pts,0,AL.L,p.k===4?0xb8bcc2:rail?0x5a7fa8:0xd0d7de,{steel:rail},pf),cls,cls==='DECK'?'Deck slab':cls==='SIDEWALK'?'Sidewalk '+side(p):(rail?'Steel rail ':'Barrier ')+side(p)))}
+ });
  // supports
  sups.forEach((sp,i)=>{
   const F=sp.F,tag=(m,cls,nm)=>{m.userData.sup=i;return T(m,cls,`${sp.name} ${nm}`)},s=sp.s;
-  sp.brY.forEach((y,k)=>{const zb=sp.zd-D.cf*Math.abs(y)-D.ts-G.haunch-G.h;grp[2].add(tag(boxAt(s,y,0.5,0.5,sp.zcap,zb,0xd29922),'BEARING','bearing '+(k+1)))});
+  sp.brY.forEach((y,k)=>{const zb=sp.zd+xz(s,y)-D.ts-G.haunch-G.h;grp[2].add(tag(boxAt(s,y,0.5,0.5,sp.zcap,zb,0xd29922),'BEARING','bearing '+(k+1)))});
   let zt;
   if(sp.abut){const a=sp.abut,sg=a.sg;zt=a.zft;
    grp[2].add(tag(boxAt(s,0,a.ts,D.W,a.zft,sp.zcap,0x9aa0a6),'ABUTMENT','abutment stem'));
@@ -1424,7 +1480,7 @@ function stdText(){
  const{D,G,SP,SS,sups}=RS,nd=clamp(Math.round(num('xDiv'))||10,2,40),ns=SP.sp.length,f3=v=>{const s=(Math.round(v*1000)/1000).toString();return s==='-0'?'0':s};
  const J=[],JM=new Map(),node=(s,y,z)=>{const[x,yy]=off(s,y),X=f3(x),Y=f3(z),Z=f3(-yy),k=X+' '+Y+' '+Z;let n=JM.get(k);if(!n){n=J.length+1;JM.set(k,n);J.push(`${n} ${k}`)}return n};
  const MB=[],mem=(a,b,g,x={})=>{if(a===b)return 0;const m={id:MB.length+1,a,b,g,...x};MB.push(m);return m.id};
- const zc=(s,y)=>zd(s)-D.cf*Math.abs(y)-G.hT+G.c.zc,zb=(s,y)=>zd(s)-D.cf*Math.abs(y)-G.hT;
+ const zc=(s,y)=>zd(s)+xz(s,y)-G.hT+G.c.zc,zb=(s,y)=>zd(s)+xz(s,y)-G.hT;
  const S=[];for(let i=0;i<ns;i++)for(let k=0;k<nd;k++)S.push(SP.st[i]+SP.sp[i]*k/nd);S.push(SP.st[ns]);
  const supK=new Map(sups.map(sp=>[SP.st.indexOf(sp.s)*nd,sp]));
  const GL=G.ys.map(y=>S.map(s=>node(s,y,zc(s,y)))),gird=[],rS=[],rE=[];
