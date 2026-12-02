@@ -291,9 +291,9 @@ button.geob:hover{background:#13915f}
   <table class="ck" id="ck1"></table>
   <details id="geoBox" class="sedd">
     <summary>🪨 3D Geology model <span id="geoSum" style="font-weight:400;font-size:11px;color:#9cc4ff"></span><span class="car">▾</span></summary>
-    <p class="d">Borehole logs + lithology units → a 3D ground model of the corridor, limited to <b>±10 m</b> of the alignment centreline. The model, the elevation, the drawings and (optionally) the pile capacities rebuild instantly whenever a borehole or unit is edited.</p>
+    <p class="d">Borehole logs + lithology units → a 3D ground model of the corridor. There is <b>no offset limit</b> – the corridor widens automatically to include every borehole. The model, the elevation, the drawings and (optionally) the pile capacities rebuild instantly whenever a borehole or unit is edited.</p>
     <div class="g">
-      <label>Corridor half-width (m, ≤ 10)<input id="geoHw" type="number" value="10" min="1" max="10" step="0.5"></label>
+      <label title="Minimum half-width – widened automatically to the farthest borehole">Corridor half-width (m, min)<input id="geoHw" type="number" value="10" min="1" step="0.5"></label>
       <label>IDW power<input id="geoPow" type="number" value="2" min="1" max="6" step="0.5"></label>
       <label>Model base below deepest hole (m)<input id="geoBase" type="number" value="3" min="0" step="0.5"></label>
     </div>
@@ -304,12 +304,12 @@ button.geob:hover{background:#13915f}
     <h3>Boreholes <small style="color:var(--mu);font-weight:400">· log = unit code + base depth (m), e.g. <code>TS 1.2; CL 6; RS 14; RL 30</code></small></h3>
     <table class="geot" id="geoBT"></table>
     <div class="geobar">
-      <button id="geoAddB">＋ Borehole</button><button id="geoPick" title="Click on the map – rejected if more than 10 m from the alignment">📍 Add on map</button>
+      <button id="geoAddB">＋ Borehole</button><button id="geoPick" title="Click on the map to add a borehole at any offset">📍 Add on map</button>
       <button id="geoEx">Load example</button><button id="geoCsvB">CSV import…</button><button id="geoCsvX">⬇ CSV</button><button id="geoClr">Clear</button>
     </div>
     <div id="geoCsvP" hidden>
       <textarea id="geoCsv" rows="6" placeholder="BH,chainage,offset,ground,from,to,code&#10;BH-01,0,-3,,0,1.2,TS&#10;BH-01,0,-3,,1.2,6,CL&#10;… or BH,lat,lon,ground,from,to,code (ground blank = terrain)"></textarea>
-      <div class="geobar"><button id="geoCsvGo">Import</button><small style="color:var(--mu)">Boreholes further than 10 m from the alignment are rejected.</small></div>
+      <div class="geobar"><button id="geoCsvGo">Import</button><small style="color:var(--mu)">Boreholes at any offset are accepted; the corridor widens to fit.</small></div>
     </div>
     <div id="geoMsg" class="msg"></div>
     <div id="geoLS"></div>
@@ -573,7 +573,7 @@ button.geob:hover{background:#13915f}
     <span class="tg"><label title="Cut the geology block at this offset from the centreline">Cut offset<input type="range" id="m3Oc" min="-10" max="10" step="0.5" value="10"></label><span class="gl" id="m3OcL">10.0 m</span></span>
     <span class="tg"><label><input type="checkbox" id="m3SB" checked>Boreholes</label><label><input type="checkbox" id="m3SL" checked>Labels</label><label><input type="checkbox" id="m3SR" checked>Bridge</label></span>
     <span class="tg"><button data-m3v="iso">Iso</button><button data-m3v="top">Plan</button><button data-m3v="side">Side</button><button id="m3Png">⬇ PNG</button></span>
-  </div><div class="vwb" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><label id="v3geo" title="Show the 3D geology model (boreholes and strata within the ±10 m corridor) in this view"><input type="checkbox" id="geo3On" checked> 🪨 Geology</label><div id="rbTip"></div></div></div>
+  </div><div class="vwb" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><label id="v3geo" title="Show the 3D geology model (boreholes and strata of the corridor) in this view"><input type="checkbox" id="geo3On" checked> 🪨 Geology</label><div id="rbTip"></div></div></div>
   <div class="vw" data-v="el"><div class="vwh"><b>📈 Elevation</b></div><div class="vwb"><canvas id="cvE" class="dw"></canvas><div class="cap">Elevation (unfolded along chainage) – click a support to section it</div>
     <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div></div>
   <div class="vw" data-v="sec"><div class="vwh"><b>✂ Cross section</b></div><div class="vwb"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
@@ -626,7 +626,7 @@ button.geob:hover{background:#13915f}
   <div id="geoWrap"><div id="geoLeg"></div></div>
   <div class="dwtb">
     <span style="color:#9cc4ff;font-size:12px">Quick add borehole:</span>
-    <label>ID<input class="q" id="geoQi" placeholder="auto"></label><label>Ch<input class="q" id="geoQs" type="number" step="1"></label><label>Offset<input class="q" id="geoQo" type="number" step="0.5" value="0" min="-10" max="10"></label>
+    <label>ID<input class="q" id="geoQi" placeholder="auto"></label><label>Ch<input class="q" id="geoQs" type="number" step="1"></label><label>Offset<input class="q" id="geoQo" type="number" step="0.5" value="0"></label>
     <label>Log<input class="ql" id="geoQl" placeholder="TS 1; CL 5; RS 12; RL 25"></label><button id="geoQa" class="dwy">＋ Add &amp; update model</button>
     <span class="gl" id="geoHint" style="min-width:0;flex:1"></span>
   </div>
@@ -2540,7 +2540,7 @@ const GEO_DEF_LITH=()=>[
 function geoNorm(j){const o=j.opt||{};return{
  lith:(j.lith&&j.lith.length?j.lith:GEO_DEF_LITH()).map(u=>({c:String(u.c||'U').trim()||'U',n:String(u.n||u.c||''),col:/^#[0-9a-f]{6}$/i.test(u.col)?u.col:'#888888',g:+u.g||18,N:+u.N||0,fs:+u.fs||0,qb:+u.qb||0})),
  bh:(j.bh||[]).map(b=>({id:String(b.id||'BH'),s:+b.s||0,o:+b.o||0,z:b.z==null||b.z===''||!isFinite(+b.z)?null:+b.z,lay:(b.lay||[]).map(l=>({l:String(l.l),b:+l.b})).filter(l=>isFinite(l.b)&&l.b>0)})),
- opt:{hw:clamp(+o.hw||10,1,10),pow:clamp(+o.pow||2,0.5,6),base:o.base!=null&&isFinite(+o.base)?Math.max(0,+o.base):3}}}
+ opt:{hw:clamp(+o.hw||10,1,5000),pow:clamp(+o.pow||2,0.5,6),base:o.base!=null&&isFinite(+o.base)?Math.max(0,+o.base):3}}}
 var GEO=geoNorm({lith:GEO_DEF_LITH()}),GEOC=null,GM=null,geoVer=1,geoPickOn=false,GEO_AUTO=false;
 try{const j=JSON.parse(localStorage.getItem('pbGEO')||'null');if(j&&j.lith)GEO=geoNorm(j)}catch(_){}
 function geoStore(){try{localStorage.setItem('pbGEO',JSON.stringify(GEO))}catch(_){}}
@@ -2556,13 +2556,11 @@ function geoProj(x,y){let bi=0,bd=Infinity;for(let i=0;i<=AL.n;i++){const d=(AL.
 function geoPrep(){
  if(!AL)return null;
  if(GM&&GM.ver===geoVer&&GM.AL===AL&&GM.TER===TER)return GM;
- const U=GEO.lith,n=U.length,hw=clamp(GEO.opt.hw,1,10),idx=new Map(U.map((u,i)=>[u.c.toUpperCase(),i])),bhs=[];
+ const U=GEO.lith,n=U.length,hw=Math.max(clamp(GEO.opt.hw,1,5000),...GEO.bh.filter(b=>isFinite(b.o)).map(b=>Math.ceil(Math.abs(b.o)+1))),idx=new Map(U.map((u,i)=>[u.c.toUpperCase(),i])),bhs=[];
  for(const b of GEO.bh){
   const q={b,ok:true,why:''},th=new Array(n).fill(0),bad=[];let top=0,km=-1;
   for(const l of[...b.lay].sort((x,y)=>x.b-y.b)){const k=idx.get(l.l.toUpperCase()),t=Math.max(0,l.b-top);top=Math.max(top,l.b);if(k==null)bad.push(l.l);else{th[k]+=t;km=Math.max(km,k)}}
-  if(Math.abs(b.o)>10){q.ok=false;q.why=`offset ${fx(Math.abs(b.o),1)} m > 10 m from the alignment – rejected`}
-  else if(Math.abs(b.o)>hw+1e-9){q.ok=false;q.why=`outside the ±${fx(hw,1)} m model corridor`}
-  else if(b.s<-GE||b.s>AL.L+GE){q.ok=false;q.why='chainage beyond the alignment ends'}
+  if(b.s<-GE||b.s>AL.L+GE){q.ok=false;q.why='chainage beyond the alignment ends'}
   else if(!b.lay.length){q.ok=false;q.why='empty log'}
   else if(bad.length){q.ok=false;q.why='unknown unit code: '+bad.join(', ')}
   q.th=th;q.km=km;q.D=top;q.tgz=tg(b.s,b.o);q.zg=b.z!=null?b.z:q.tgz;bhs.push(q)}
@@ -2601,16 +2599,16 @@ function geoTables(){
  geoRowStat()}
 function geoRowStat(){const M=geoPrep(),st=M?M.bhs:[];
  GEO.bh.forEach((b,i)=>{const r=document.querySelector(`#geoBT tr[data-b="${i}"]`),w=document.querySelector(`#geoBT tr[data-w="${i}"] td`);if(!r)return;const q=st[i];
-  const bad=q?!q.ok:Math.abs(b.o)>10,why=q?q.why:(Math.abs(b.o)>10?'offset > 10 m from the alignment – rejected':'');r.classList.toggle('out',bad);r.querySelector('.sv').innerHTML=geoStrip(b);
+  const bad=q?!q.ok:false,why=q?q.why:'';r.classList.toggle('out',bad);r.querySelector('.sv').innerHTML=geoStrip(b);
   w.textContent=bad?'⚠ '+why:'';w.parentElement.style.display=bad?'':'none'})}
 function geoPanel(){
  if(GEO_AUTO&&AL&&TER){GEO_AUTO=false;if(!GEO.bh.length){geoExample();return}}
- const M=geoPrep(),nv=M?M.V.length:GEO.bh.filter(b=>Math.abs(b.o)<=10).length,nx=GEO.bh.length-nv;
+ const M=geoPrep(),nv=M?M.V.length:GEO.bh.length,nx=GEO.bh.length-nv;
  $('geoSum').textContent=`· ${nv} borehole${nv===1?'':'s'} · ${GEO.lith.length} units${nx?` · ${nx} rejected`:''}`;
  $('geoNavS').textContent=nv?nv+' BH':'';
  geoRowStat();
- $('geoMsg').innerHTML=!AL?'Define the alignment first (Step 0).':!nv?'No valid boreholes inside the ±10 m corridor yet.':
-  `Model: ${nv} boreholes, corridor ±${fx(M.hw,1)} m, base at ${fx(M.zb,1)} m. `+(nx?`<span style="color:#f85149">${nx} borehole(s) excluded – see the red rows.</span>`:'All boreholes are within 10 m of the alignment.');
+ $('geoMsg').innerHTML=!AL?'Define the alignment first (Step 0).':!nv?'No valid boreholes yet.':
+  `Model: ${nv} boreholes, corridor ±${fx(M.hw,1)} m, base at ${fx(M.zb,1)} m. `+(nx?`<span style="color:#f85149">${nx} borehole(s) excluded – see the red rows.</span>`:'All boreholes are used in the model.');
  $('geoLS').innerHTML=geoLSsvg(M);
  const T=$('geoST');
  if(!RS||!M||!M.V.length){T.innerHTML='';return}
@@ -2657,14 +2655,14 @@ function geoMap(){geoLayer.clearLayers();if(!AL||!O)return;const M=geoPrep();if(
 function geoNextId(){let m=0;for(const b of GEO.bh){const k=parseInt(String(b.id).replace(/\D+/g,''),10);if(k>m)m=k}return'BH-'+String(m+1).padStart(2,'0')}
 function geoNearLog(s,o){const M=geoPrep();if(M&&M.V.length){let best=M.V[0];for(const q of M.V)if(Math.hypot(q.b.s-s,q.b.o-o)<Math.hypot(best.b.s-s,best.b.o-o))best=q;return best.b.lay.map(l=>({...l}))}
  const U=GEO.lith;let d=0;return U.map((u,i)=>({l:u.c,b:(d+=i===U.length-1?10:3)}))}
-function geoAddBH(s,o,lay,id){if(Math.abs(o)>10){status(`Rejected: the borehole is ${fx(Math.abs(o),1)} m from the alignment – it must be within 10 m.`,'er');return false}
+function geoAddBH(s,o,lay,id){
  const b={id:id||geoNextId(),s:+s.toFixed(1),o:+o.toFixed(1),z:null,lay:lay&&lay.length?lay:geoNearLog(s,o)};GEO.bh.push(b);GEO.bh.sort((a,b)=>a.s-b.s);geoChanged(true);
  status(`${b.id} added at Ch ${fx(b.s,1)} m, offset ${fx(b.o,1)} m – the 3D model has been updated.`,'ok');return true}
 function geoPickAt(ll){if(!AL)return;const[x,y]=toXY(ll.lat,ll.lng),p=geoProj(x,y);
  if(p.s<-GE/2||p.s>AL.L+GE/2){status('Rejected: the point is beyond the ends of the alignment.','er');return}
  geoAddBH(p.s,p.o)}
 function geoSetPick(on){geoPickOn=on;$('geoPick').classList.toggle('on',on);$('geoPick').textContent=on?'✓ Done adding':'📍 Add on map';$('map').classList.toggle('draw',on||drawMode);geoMap();
- if(on)status('Click on the map within the green ±10 m corridor to add boreholes.','ok')}
+ if(on)status('Click anywhere on the map to add boreholes – the corridor widens to include them.','ok')}
 map.on('click',e=>{if(geoPickOn&&!drawMode)geoPickAt(e.latlng)});
 function geoExample(){if(!AL){status('Load or draw an alignment first (Step 0).','er');return}
  GEO.lith=GEO_DEF_LITH();const L=AL.L,nb=clamp(Math.round(L/28)+1,6,12);GEO.bh=[];
@@ -2673,20 +2671,20 @@ function geoExample(){if(!AL){status('Load or draw an alignment first (Step 0).'
   const lens=u>0.28&&u<0.74,sd=lens?+(rs+1.2+2.8*Math.sin((u-0.28)/0.46*Math.PI)).toFixed(1):rs,D=+(sd+7+5*Math.abs(Math.sin(k*0.9))).toFixed(1);
   const lay=[{l:'TS',b:ts},{l:'CL',b:cl},{l:'RS',b:rs}];if(lens)lay.push({l:'SD',b:sd});lay.push({l:'RL',b:D});
   GEO.bh.push({id:'BH-'+String(k+1).padStart(2,'0'),s,o,z:null,lay})}
- geoChanged(true);status(`Example geology: ${nb} boreholes and ${GEO.lith.length} lithology units within ±10 m of the alignment.`,'ok')}
+ geoChanged(true);status(`Example geology: ${nb} boreholes and ${GEO.lith.length} lithology units along the alignment.`,'ok')}
 function geoCsvImport(t){
  const rows=t.trim().split(/\r?\n/).map(r=>r.split(/[,;\t]/).map(c=>c.trim())).filter(r=>r.length>=7);
  if(!rows.length){status('CSV: expected 7 columns – BH,chainage,offset,ground,from,to,code.','er');return}
  let ll=false;if(!isFinite(parseFloat(rows[0][1]))){ll=rows[0].some(h=>/lat/i.test(h));rows.shift()}
  const B=new Map();let rej=new Set();
  for(const r of rows){let s=+r[1],o=+r[2];if(ll){if(!AL){status('CSV with lat/lon needs an alignment first.','er');return}const p=geoProj(...toXY(+r[1],+r[2]));s=p.s;o=p.o}
-  if(!isFinite(s)||!isFinite(o))continue;if(Math.abs(o)>10){rej.add(r[0]);continue}
+  if(!isFinite(s)||!isFinite(o))continue;
   if(!B.has(r[0]))B.set(r[0],{id:r[0],s:+s.toFixed(2),o:+o.toFixed(2),z:r[3]===''||!isFinite(+r[3])?null:+r[3],lay:[]});
   const code=r[6];if(+r[5]>0)B.get(r[0]).lay.push({l:code,b:+r[5]});
   if(!GEO.lith.some(u=>u.c.toUpperCase()===code.toUpperCase()))GEO.lith.splice(Math.max(0,GEO.lith.length-1),0,{c:code,n:code,col:'#'+((Math.random()*0xffffff)|0).toString(16).padStart(6,'0'),g:18,N:10,fs:50,qb:1500})}
  for(const b of B.values()){b.lay.sort((a,c)=>a.b-c.b);const i=GEO.bh.findIndex(x=>x.id===b.id);if(i>=0)GEO.bh[i]=b;else GEO.bh.push(b)}
  GEO.bh.sort((a,b)=>a.s-b.s);geoChanged(true);
- status(`CSV: ${B.size} borehole(s) imported${rej.size?`, ${rej.size} rejected (more than 10 m from the alignment: ${[...rej].join(', ')})`:''}.`,rej.size?'er':'ok')}
+ status(`CSV: ${B.size} borehole(s) imported.`,'ok')}
 function geoCsvOut(){const r=['BH,chainage,offset,ground,from,to,code'];for(const b of GEO.bh){let t=0;for(const l of[...b.lay].sort((a,c)=>a.b-c.b)){r.push([b.id,b.s,b.o,b.z==null?'':b.z,t,l.b,l.l].join(','));t=l.b}}
  dl('boreholes.csv',r.join('\n'),'text/csv')}
 // panel events
@@ -2698,7 +2696,7 @@ $('geoLT').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
 $('geoAddU').onclick=()=>{let k=1;while(GEO.lith.some(u=>u.c==='U'+k))k++;GEO.lith.push({c:'U'+k,n:'New unit',col:'#'+((Math.random()*0xffffff)|0).toString(16).padStart(6,'0'),g:19,N:20,fs:60,qb:2000});geoChanged(true)};
 $('geoBT').addEventListener('input',e=>{const r=e.target.closest('tr[data-b]');if(!r)return;const b=GEO.bh[+r.dataset.b],f=e.target.dataset.f,v=e.target.value;
  if(f==='log')b.lay=geoParseLog(v);else if(f==='z')b.z=v===''||!isFinite(+v)?null:+v;else if(f==='s'||f==='o'){if(v!==''&&isFinite(+v))b[f]=+v}else b[f]=v;
- if(f==='o'&&Math.abs(b.o)>10)status(`${b.id}: offset ${fx(Math.abs(b.o),1)} m is more than 10 m from the alignment – excluded from the model.`,'er');geoChanged(false)});
+ geoChanged(false)});
 $('geoBT').addEventListener('change',e=>{if(e.target.dataset.f==='s')GEO.bh.sort((a,b)=>a.s-b.s);geoTables()});
 $('geoBT').addEventListener('click',e=>{if(e.target.dataset.a!=='del')return;GEO.bh.splice(+e.target.closest('tr').dataset.b,1);geoChanged(true)});
 $('geoAddB').onclick=()=>{if(!AL){status('Define the alignment first (Step 0).','er');return}const ss=GEO.bh.map(b=>b.s).sort((a,b)=>a-b);let s=AL.L/2;
@@ -2708,7 +2706,7 @@ $('geoEx').onclick=geoExample;
 $('geoClr').onclick=()=>{if(GEO.bh.length&&!confirm('Delete all boreholes?'))return;GEO.bh=[];geoChanged(true)};
 $('geoCsvB').onclick=()=>{$('geoCsvP').hidden=!$('geoCsvP').hidden};$('geoCsvGo').onclick=()=>geoCsvImport($('geoCsv').value);$('geoCsvX').onclick=geoCsvOut;
 for(const[id,k]of[['geoHw','hw'],['geoPow','pow'],['geoBase','base']]){
- $(id).addEventListener('input',()=>{const v=+$(id).value;if(!isFinite(v)||$(id).value==='')return;GEO.opt[k]=k==='hw'?clamp(v,1,10):k==='pow'?clamp(v,0.5,6):Math.max(0,v);geoChanged(false)});
+ $(id).addEventListener('input',()=>{const v=+$(id).value;if(!isFinite(v)||$(id).value==='')return;GEO.opt[k]=k==='hw'?clamp(v,1,5000):k==='pow'?clamp(v,0.5,6):Math.max(0,v);geoChanged(false)});
  $(id).addEventListener('change',()=>{$(id).value=GEO.opt[k]})}
 $('geoOpen').onclick=()=>geoOpenApp();
 // ── 3D viewer ──
@@ -2730,7 +2728,7 @@ function geoDockSync(){if(!geoPanelOn())return;const m=$('vGeoMsg');
  if(!AL){m.style.display='flex';m.textContent='3D geology – define the alignment first (Step 0), then boreholes in Step 1 → Geology model.';return}
  m.style.display='none';if(!GV.ren){geoInit();GV.fit=true}geoMount();GV.dirty=true}
 function geoOpenApp(){if(!AL){status('Define the alignment first (Step 0).','er');return}$('geoApp').hidden=false;if(!GV.ren)geoInit();geoMount();GV.dirty=true;GV.fit=true;
- const hw=clamp(GEO.opt.hw,1,10);$('geoOc').min=-hw+0.5;$('geoOc').max=hw;if(GV.oc>hw)GV.oc=hw;$('geoOc').value=GV.oc;
+ {const M=geoPrep();if(M)geoOcSync('geoOc',GV,M.hw)}
  if($('geoQs').value==='')$('geoQs').value=fx(AL.L/2,0);status('3D geology viewer – edit or add boreholes and the model rebuilds live. Esc / Close to return.','ok')}
 function geoLabel(t){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=256;c.height=64;g.font='bold 34px system-ui';g.fillStyle='rgba(8,16,36,.75)';
  const w=Math.min(250,g.measureText(t).width+20);g.fillRect((256-w)/2,8,w,48);g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,33);
@@ -2752,14 +2750,15 @@ function m3View(v){if(!root||!AL)return;const b=new THREE.Box3().setFromObject(r
  cam.position.copy(c.clone().add(dir.normalize().multiplyScalar(D*(v==='iso'?0.85:1.05))));ctl.target.copy(c);cam.up.set(0,1,0);cam.far=Math.max(cam.far,D*20);cam.updateProjectionMatrix();ctl.update()}
 document.querySelectorAll('#v3Bar [data-m3v]').forEach(b=>b.onclick=()=>m3View(b.dataset.m3v));
 $('m3Png').onclick=()=>{ren.render(scene,cam);ren.domElement.toBlob(b=>dl('bridge-3d.png',b,'image/png'))};
+function geoOcSync(id,S,hw){const e=$(id),top=S.oc>=+e.max-1e-6;e.min=-hw+0.5;e.max=hw;e.step=hw>40?1:0.5;if(top||S.oc>hw)S.oc=hw;if(S.oc<-hw+0.5)S.oc=-hw+0.5;e.value=S.oc}
 function G3ON(){const c=document.getElementById('geo3On');return !!(c&&c.checked&&GM&&GM.V&&GM.V.length)}
 // geology strata + boreholes inside the main bridge 3D model (true scale)
 function geoMain(root){
  if(!$('geo3On').checked)return;const M=geoPrep();if(!M||!M.V.length)return;
  const g=new THREE.Group();g.userData.k=1;g.userData.geoG=true;root.add(g);
- const sA=-GE/2,sB=AL.L+GE/2,f0=Math.min(M3.c0,M3.c1-0.02),f1=Math.max(M3.c1,f0+0.02),c0=sA+(sB-sA)*f0,c1=sA+(sB-sA)*f1,hw=M.hw,n=M.n,oc=clamp(M3.oc,-hw+0.5,hw);
+ const sA=-GE/2,sB=AL.L+GE/2,f0=Math.min(M3.c0,M3.c1-0.02),f1=Math.max(M3.c1,f0+0.02),c0=sA+(sB-sA)*f0,c1=sA+(sB-sA)*f1,hw=M.hw,n=M.n;geoOcSync('m3Oc',M3,hw);const oc=clamp(M3.oc,-hw+0.5,hw);
  $('m3CL').textContent=`${fx(c0,0)}–${fx(c1,0)}`;$('m3OcL').textContent=`${fx(oc,1)} m`;
- const ns=clamp(Math.round((c1-c0)/3),24,240),no=clamp(Math.round(oc+hw),4,20);
+ const ns=clamp(Math.round((c1-c0)/3),24,240),no=clamp(Math.round(oc+hw),4,40);
  const SS=[...Array(ns+1)].map((_,i)=>c0+(c1-c0)*i/ns),OS=[...Array(no+1)].map((_,j)=>-hw+(oc+hw)*j/no);
  const C=SS.map(s=>OS.map(o=>{const z=geoCol(s,o,M).slice();z[0]-=0.06;return z})),P=SS.map(s=>OS.map(o=>off(s,o)));
  const V=(p,z)=>{const v=W3(p[0],p[1],z);return[v.x,v.y,v.z]};
@@ -2786,10 +2785,10 @@ function geoBuild3D(){
  const{scene}=GV;if(GV.grp){scene.remove(GV.grp);GV.grp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
  const grp=new THREE.Group();GV.grp=grp;scene.add(grp);
  const M=geoPrep();geoLegend(M);
- if(!M||!M.V.length){$('geoHint').textContent='No valid boreholes within ±10 m of the alignment – add some below or in Step 1 → Geology model.';return}
- const sA=-GE/2,sB=AL.L+GE/2,f0=Math.min(GV.c0,GV.c1-0.02),f1=Math.max(GV.c1,f0+0.02),c0=sA+(sB-sA)*f0,c1=sA+(sB-sA)*f1,hw=M.hw,oc=clamp(GV.oc,-hw+0.5,hw);
+ if(!M||!M.V.length){$('geoHint').textContent='No valid boreholes – add some below or in Step 1 → Geology model.';return}
+ const sA=-GE/2,sB=AL.L+GE/2,f0=Math.min(GV.c0,GV.c1-0.02),f1=Math.max(GV.c1,f0+0.02),c0=sA+(sB-sA)*f0,c1=sA+(sB-sA)*f1,hw=M.hw;geoOcSync('geoOc',GV,hw);const oc=clamp(GV.oc,-hw+0.5,hw);
  $('geoCL').textContent=`${fx(c0,0)}–${fx(c1,0)}`;$('geoOcL').textContent=`${fx(oc,1)} m`;$('geoVxL').textContent=GV.vx+'×';
- const ns=clamp(Math.round((c1-c0)/1.5),24,320),no=clamp(Math.round(oc+hw),4,24);
+ const ns=clamp(Math.round((c1-c0)/1.5),24,320),no=clamp(Math.round(oc+hw),4,48);
  const SS=[...Array(ns+1)].map((_,i)=>c0+(c1-c0)*i/ns),OS=[...Array(no+1)].map((_,j)=>-hw+(oc+hw)*j/no);
  const C=SS.map(s=>OS.map(o=>geoCol(s,o,M))),P=SS.map(s=>OS.map(o=>off(s,o)));
  const pm=at((c0+c1)/2),cx=pm.x,cy=pm.y,zc=M.zb,vx=GV.vx,xp=GV.xp,n=M.n;
