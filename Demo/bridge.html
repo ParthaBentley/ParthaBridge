@@ -134,6 +134,33 @@ canvas.dw{width:100%;height:100%;display:block}
 #dwTmp,#dwSelG,#dwBase{pointer-events:none}
 #dwTx{position:absolute;display:none;z-index:2;min-width:180px;min-height:32px;background:#fffbe6;color:#000;border:2px solid #8957e5;font-family:Arial,sans-serif;padding:2px 4px;line-height:1.2}
 #v3geo input{width:auto;margin:0}#v3geo{white-space:nowrap;flex-direction:row;width:auto;position:absolute;bottom:8px;right:8px;z-index:3;background:rgba(13,17,23,.85);border:1px solid #2ea043;color:#7ee787;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;display:flex;gap:5px;align-items:center}
+main#vMain{position:relative;gap:0}#bLay{white-space:nowrap}
+#vMain .vw{display:flex;flex-direction:column;z-index:0}
+.vwh{flex:none;height:24px;display:flex;align-items:center;gap:2px;padding:0 3px 0 8px;background:#161b22;border-bottom:1px solid var(--bd);font-size:11.5px;color:#c9d1d9;cursor:grab;user-select:none;touch-action:none}
+.vwh:active{cursor:grabbing}
+.vwh b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vwh button{padding:0 5px;height:19px;min-width:22px;font-size:12px;line-height:17px;border-radius:4px;background:transparent;border:1px solid transparent;color:#8b949e;cursor:pointer;margin:0}
+.vwh button:hover{background:#30363d;color:#fff;border-color:#484f58}
+.vwb{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden}
+.vwb>canvas.dw{position:absolute;left:0;top:0}
+#vMain .vw.max{position:absolute;inset:0;z-index:40}
+#vMain .vw.fl{position:fixed;z-index:2000;resize:both;box-shadow:0 12px 32px #000b;border:1px solid #388bfd;border-radius:6px;min-width:240px;min-height:170px}
+#vMain .vw.fl .vwh{background:#1c2b42}
+#vMain .vw.hid{display:none}
+#vMain .vw.drop{outline:3px solid #2ea043;outline-offset:-3px}
+#vMain .vw.dragging{opacity:.55}
+.vsp{position:absolute;z-index:45}
+.vsp:hover,.vsp.on{background:#388bfd99}
+.vsp.v{width:7px;cursor:col-resize;margin-left:-3px}
+.vsp.h{height:7px;cursor:row-resize;margin-top:-3px}
+#lyEmpty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mu);font-size:13px;text-align:center;padding:20px}
+#dockHint{position:fixed;z-index:3000;pointer-events:none;background:#2ea043;color:#fff;font-size:12px;padding:3px 8px;border-radius:5px;display:none;white-space:nowrap}
+#lyMenu{position:fixed;z-index:3100;background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:6px;box-shadow:0 8px 24px #000a;width:250px;font-size:12.5px}
+#lyMenu h4{margin:6px 6px 3px;font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+#lyMenu button{display:block;width:100%;text-align:left;margin:1px 0;padding:4px 8px;background:transparent;border:1px solid transparent;border-radius:5px;color:var(--tx);cursor:pointer}
+#lyMenu button:hover{background:#30363d}#lyMenu button.on{border-color:#388bfd;background:#1f6feb22}
+#lyMenu label{display:flex!important;flex-direction:row!important;text-align:left;width:auto;margin:0;font-size:12.5px;color:var(--tx);gap:6px;padding:3px 8px;align-items:center;cursor:pointer}#lyMenu label small{margin-left:auto;color:var(--mu)}
+#lyMenu input{width:auto;margin:0}#lyMenu p{margin:6px 8px 2px;color:var(--mu);font-size:11px;line-height:1.35}
 .dwhint{padding:4px 10px;font-size:11.5px;color:#c9d1d9;background:#161b22;border-top:1px solid var(--bd)}
 table.geot{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}
 table.geot th{color:var(--mu);font-weight:500;text-align:left;padding:2px 3px;border-bottom:1px solid var(--bd)}
@@ -176,6 +203,7 @@ button.geob:hover{background:#13915f}
   <button id="bCsv" title="Schedules, checks and quantities">CSV</button>
   <button id="bDxf" title="Elevation + cross-section drawing">DXF</button>
   <button id="bPng" title="Drawings as image">PNG</button>
+  <button id="bLay" title="Arrange the 4 viewers – dock, float, enlarge, hide">🪟 Layout</button>
 </header>
 <div id="app">
 <aside>
@@ -521,14 +549,17 @@ button.geob:hover{background:#13915f}
   </div>
   <div class="nav"><button id="bBack">◀ Back</button><span class="sp"></span><button id="bNext" class="pri">Next ▶</button></div>
 </aside>
-<main>
-  <div class="vw"><div id="map"></div><div class="cap">Plan</div></div>
-  <div class="vw" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><label id="v3geo" title="Show the 3D geology model (boreholes and strata within the ±10 m corridor) in this view"><input type="checkbox" id="geo3On" checked> 🪨 Geology</label><div id="rbTip"></div></div>
-  <div class="vw"><canvas id="cvE" class="dw"></canvas><div class="cap">Elevation (unfolded along chainage) – click a support to section it</div>
-    <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div>
-  <div class="vw"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
-    <div class="tools"><select id="secAt" title="Section location"></select></div></div>
+<main id="vMain">
+  <div class="vw" data-v="map"><div class="vwh"><b>🗺 Plan</b></div><div class="vwb"><div id="map"></div><div class="cap">Plan</div></div></div>
+  <div class="vw" data-v="3d"><div class="vwh"><b>🧊 3D model</b></div><div class="vwb" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><label id="v3geo" title="Show the 3D geology model (boreholes and strata within the ±10 m corridor) in this view"><input type="checkbox" id="geo3On" checked> 🪨 Geology</label><div id="rbTip"></div></div></div>
+  <div class="vw" data-v="el"><div class="vwh"><b>📈 Elevation</b></div><div class="vwb"><canvas id="cvE" class="dw"></canvas><div class="cap">Elevation (unfolded along chainage) – click a support to section it</div>
+    <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div></div>
+  <div class="vw" data-v="sec"><div class="vwh"><b>✂ Cross section</b></div><div class="vwb"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
+    <div class="tools"><select id="secAt" title="Section location"></select></div></div></div>
+  <div class="vsp v" id="lySv" title="Drag to resize · double-click to reset"></div><div class="vsp h" id="lySh" title="Drag to resize · double-click to reset"></div>
+  <div id="lyEmpty">All viewers are floating or hidden – use 🪟 Layout → Dock all.</div>
 </main>
+<div id="dockHint"></div>
 </div>
 
 <div id="dwApp" hidden>
@@ -2891,6 +2922,98 @@ const onIn=e=>{const id=e.target.id;if(!id||e.target.type==='file')return;
  recompute()};
 $('panel').addEventListener('input',onIn);$('panel').addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onIn(e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawMode)setDraw(false)});
+// ───────────────────────── viewer layout: dock / float / enlarge / resize ─────────────────────────
+const LY_ALL=['map','3d','el','sec'],LY_NM={map:'Plan','3d':'3D model',el:'Elevation',sec:'Cross section'};
+const LY_DEF=()=>({p:'grid',D:[...LY_ALL],F:{},H:[],cf:.5,rf:.5,M:null});
+let LY=(()=>{try{const j=JSON.parse(localStorage.getItem('pbLayout')||'null');if(j&&Array.isArray(j.D)){const all=[...j.D,...Object.keys(j.F||{}),...(j.H||[])];if(all.length===4&&LY_ALL.every(v=>all.includes(v)))return Object.assign(LY_DEF(),j)}}catch(_){}return LY_DEF()})();
+let lyD=null,lyZ=2000,lyT=0;
+const lyMain=$('vMain'),lyP=v=>lyMain.querySelector(`.vw[data-v="${v}"]`);
+function lySave(){try{localStorage.setItem('pbLayout',JSON.stringify(LY))}catch(_){}}
+function lyGrid(p,n){const cf=LY.cf,rf=LY.rf,L='abcd'.slice(0,n).split(''),eq=k=>Array(k).fill(1/k);
+ if(n<=1)return{c:[1],r:[1],A:['a']};
+ if(p==='cols')return{c:eq(n),r:[1],A:[L.join(' ')]};
+ if(p==='rows')return{c:[1],r:eq(n),A:L};
+ if(p==='left'){const Rr=L.slice(1);return{c:[cf,1-cf],r:Rr.length===2?[rf,1-rf]:eq(Rr.length),A:Rr.map(x=>'a '+x),vs:'all',hs:Rr.length===2?'right':null}}
+ if(p==='top'){const Rr=L.slice(1);return{c:Rr.length===2?[cf,1-cf]:eq(Rr.length),r:[rf,1-rf],A:[Rr.map(()=>'a').join(' '),Rr.join(' ')],hs:'all',vs:Rr.length===2?'bottom':null}}
+ if(n===2)return{c:[cf,1-cf],r:[1],A:['a b'],vs:'all'};
+ if(n===3)return{c:[cf,1-cf],r:[rf,1-rf],A:['a b','c c'],vs:'top',hs:'all'};
+ return{c:[cf,1-cf],r:[rf,1-rf],A:['a b','c d'],vs:'all',hs:'all'}}
+function lyClamp(v){const f=LY.F[v];if(!f)return;f.w=Math.min(f.w,innerWidth-10);f.h=Math.min(f.h,innerHeight-10);f.x=clamp(f.x,-f.w+140,innerWidth-140);f.y=clamp(f.y,0,innerHeight-40)}
+function lyApply(){
+ if(LY.M&&!LY.D.includes(LY.M))LY.M=null;
+ const G=lyGrid(LY.p,LY.D.length);
+ lyMain.style.gridTemplateColumns=G.c.map(f=>f+'fr').join(' ');lyMain.style.gridTemplateRows=G.r.map(f=>f+'fr').join(' ');
+ lyMain.style.gridTemplateAreas=LY.D.length?G.A.map(s=>`"${s}"`).join(' '):'none';
+ for(const v of LY_ALL){const e=lyP(v),i=LY.D.indexOf(v),f=LY.F[v];
+  e.classList.toggle('hid',LY.H.includes(v));e.classList.toggle('fl',!!f);e.classList.toggle('max',LY.M===v);
+  e.style.gridArea=i>=0&&LY.M!==v?'abcd'[i]:'';
+  if(f){lyClamp(v);Object.assign(e.style,{left:f.x+'px',top:f.y+'px',width:f.w+'px',height:f.h+'px'});if(!e.style.zIndex)e.style.zIndex=++lyZ}
+  else{e.style.left=e.style.top=e.style.width=e.style.height=e.style.zIndex=''}
+  const b=e.querySelector('[data-ly=fl]');b.textContent=f?'⊞':'⧉';b.title=f?'Dock back into the viewer grid':'Float as a movable, resizable window (or drag the title bar out of the grid)';
+  const m=e.querySelector('[data-ly=max]');m.textContent=LY.M===v?'🗗':'⤢';m.title=LY.M===v?'Restore (Esc)':'Enlarge to fill the viewer area (or double-click the title)'}
+ const sv=$('lySv'),sh=$('lySh'),on=!LY.M;
+ sv.style.display=on&&G.vs?'':'none';sh.style.display=on&&G.hs?'':'none';
+ if(G.vs){sv.style.left=LY.cf*100+'%';sv.style.top=G.vs==='bottom'?LY.rf*100+'%':'0';sv.style.bottom=G.vs==='top'?(1-LY.rf)*100+'%':'0'}
+ if(G.hs){sh.style.top=LY.rf*100+'%';sh.style.left=G.hs==='right'?LY.cf*100+'%':'0';sh.style.right='0'}
+ $('lyEmpty').style.display=LY.D.length?'none':'flex';
+ lySave();requestAnimationFrame(()=>{try{map.invalidateSize()}catch(_){}})}
+function lyMax(v){if(LY.F[v]){delete LY.F[v];LY.D.push(v)}LY.M=LY.M===v?null:v;lyApply()}
+function lyFloat(v,x,y){const e=lyP(v),r=e.getBoundingClientRect();LY.D=LY.D.filter(k=>k!==v);LY.H=LY.H.filter(k=>k!==v);if(LY.M===v)LY.M=null;
+ const w=clamp(r.width||560,380,760),h=clamp(r.height||400,280,540);
+ LY.F[v]={x:x!=null?x:(r.width?r.left+30:120),y:y!=null?y:(r.width?r.top+30:120),w,h};e.style.zIndex=++lyZ;lyApply();
+ status(`${LY_NM[v]} is floating – drag its title bar to move, the corner to resize, or onto a viewer centre to dock.`,'ok')}
+function lyDock(v,at){delete LY.F[v];LY.H=LY.H.filter(k=>k!==v);LY.D=LY.D.filter(k=>k!==v);LY.D.splice(at==null?LY.D.length:at,0,v);lyApply()}
+function lyHide(v){delete LY.F[v];LY.D=LY.D.filter(k=>k!==v);if(!LY.H.includes(v))LY.H.push(v);lyApply();status(`${LY_NM[v]} hidden – show it again from 🪟 Layout.`,'ok')}
+lyMain.querySelectorAll('.vw').forEach(e=>{const v=e.dataset.v,h=e.querySelector('.vwh');
+ h.insertAdjacentHTML('beforeend','<button data-ly="max">⤢</button><button data-ly="fl">⧉</button><button data-ly="hide" title="Hide this viewer">✕</button>');
+ h.addEventListener('click',ev=>{const a=ev.target.closest('[data-ly]');if(!a)return;const k=a.dataset.ly;if(k==='max')lyMax(v);else if(k==='fl')LY.F[v]?lyDock(v):lyFloat(v);else lyHide(v)});
+ h.addEventListener('dblclick',ev=>{if(!ev.target.closest('button'))lyMax(v)});
+ h.addEventListener('pointerdown',ev=>{if(ev.button!==0||ev.target.closest('button'))return;const r=e.getBoundingClientRect();
+  lyD={v,e,x0:ev.clientX,y0:ev.clientY,dx:ev.clientX-r.left,dy:ev.clientY-r.top,go:false,fl:!!LY.F[v],tgt:null,out:false};h.setPointerCapture(ev.pointerId);ev.preventDefault()});
+ e.addEventListener('pointerdown',()=>{if(LY.F[v])e.style.zIndex=++lyZ},true);
+ new ResizeObserver(()=>{const f=LY.F[v];if(!f||!e.classList.contains('fl'))return;const w=e.offsetWidth,hh=e.offsetHeight;
+  if(w&&hh&&(Math.abs(w-f.w)>2||Math.abs(hh-f.h)>2)){f.w=w;f.h=hh;clearTimeout(lyT);lyT=setTimeout(lySave,300)}}).observe(e)});
+document.addEventListener('pointermove',ev=>{const d=lyD;if(!d)return;
+ if(!d.go){if(Math.hypot(ev.clientX-d.x0,ev.clientY-d.y0)<6)return;d.go=true;if(!d.fl)d.e.classList.add('dragging')}
+ if(d.fl){const f=LY.F[d.v];f.x=ev.clientX-d.dx;f.y=Math.max(0,ev.clientY-d.dy);d.e.style.left=f.x+'px';d.e.style.top=f.y+'px'}
+ let t=null;for(const v of LY.D){if(v===d.v||(LY.M&&v!==LY.M))continue;const r=lyP(v).getBoundingClientRect();
+  if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){t={v,r};break}}
+ if(d.fl&&t){const cx=(t.r.left+t.r.right)/2,cy=(t.r.top+t.r.bottom)/2;if(Math.abs(ev.clientX-cx)>t.r.width*0.22||Math.abs(ev.clientY-cy)>t.r.height*0.22)t=null}
+ const mr=lyMain.getBoundingClientRect();d.out=!d.fl&&(ev.clientX<mr.left||ev.clientX>mr.right||ev.clientY<mr.top||ev.clientY>mr.bottom);
+ lyMain.querySelectorAll('.vw.drop').forEach(x=>x.classList.remove('drop'));d.tgt=t?t.v:null;if(t)lyP(t.v).classList.add('drop');
+ const H=$('dockHint'),msg=t?(d.fl?`⊞ Dock here (${LY_NM[t.v]} slot)`:`⇄ Swap with ${LY_NM[t.v]}`):d.out?'⧉ Release to float here':d.fl?'Drop on the centre of a viewer to dock':'Drag onto a viewer to swap, or outside to float';
+ H.style.display='block';H.textContent=msg;H.style.left=ev.clientX+14+'px';H.style.top=ev.clientY+16+'px'});
+document.addEventListener('pointerup',ev=>{const d=lyD;if(!d)return;lyD=null;d.e.classList.remove('dragging');$('dockHint').style.display='none';
+ lyMain.querySelectorAll('.vw.drop').forEach(x=>x.classList.remove('drop'));if(!d.go)return;
+ if(d.fl){if(d.tgt){lyDock(d.v,LY.D.indexOf(d.tgt));status(`${LY_NM[d.v]} docked.`,'ok')}else lyApply();return}
+ if(d.tgt){const a=LY.D.indexOf(d.v),b=LY.D.indexOf(d.tgt);[LY.D[a],LY.D[b]]=[LY.D[b],LY.D[a]];lyApply();status(`Swapped ${LY_NM[d.v]} and ${LY_NM[d.tgt]}.`,'ok')}
+ else if(d.out)lyFloat(d.v,ev.clientX-120,ev.clientY-12)});
+for(const[id,k]of[['lySv','cf'],['lySh','rf']]){const s=$(id);
+ s.addEventListener('pointerdown',ev=>{ev.preventDefault();s.setPointerCapture(ev.pointerId);s.classList.add('on');
+  const mv=e2=>{const r=lyMain.getBoundingClientRect();LY[k]=clamp(k==='cf'?(e2.clientX-r.left)/r.width:(e2.clientY-r.top)/r.height,0.12,0.88);lyApply()};
+  const up=()=>{s.classList.remove('on');s.removeEventListener('pointermove',mv);s.removeEventListener('pointerup',up)};
+  s.addEventListener('pointermove',mv);s.addEventListener('pointerup',up)});
+ s.addEventListener('dblclick',()=>{LY[k]=.5;lyApply()})}
+function lyMenu(){let m=$('lyMenu');if(m)m.remove();m=document.createElement('div');m.id='lyMenu';
+ const P=[['grid','▦ Grid 2 × 2'],['left','◧ Large left + stack'],['top','⬒ Large top + row'],['cols','▥ Side by side'],['rows','▤ Stacked']];
+ m.innerHTML=`<h4>Arrangement</h4>${P.map(([k,n])=>`<button data-p="${k}" class="${LY.p===k?'on':''}">${n}</button>`).join('')}
+  <h4>Viewers</h4>${LY_ALL.map(v=>`<label><input type="checkbox" data-v="${v}" ${LY.H.includes(v)?'':'checked'}>${LY_NM[v]}<small>${LY.F[v]?'floating':LY.H.includes(v)?'hidden':LY.M===v?'enlarged':'docked'}</small></label>`).join('')}
+  <h4>Windows</h4><button data-a="float">⧉ Float all</button><button data-a="dock">⊞ Dock all</button><button data-a="reset">↺ Reset layout</button>
+  <p>Drag a title bar onto another viewer to swap · drag it outside the grid to float · drag a floating window onto a viewer’s centre to dock · drag the splitters to resize · double-click a title to enlarge.</p>`;
+ const r=$('bLay').getBoundingClientRect();m.style.top=r.bottom+4+'px';m.style.right=Math.max(6,innerWidth-r.right)+'px';document.body.appendChild(m);
+ m.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p){LY.p=b.dataset.p;LY.M=null;lyApply()}
+  else if(b.dataset.a==='float')LY.D.slice().forEach((v,i)=>lyFloat(v,90+i*46,90+i*40));
+  else if(b.dataset.a==='dock'){Object.keys(LY.F).forEach(v=>lyDock(v));LY.H.slice().forEach(v=>lyDock(v))}
+  else if(b.dataset.a==='reset'){LY=LY_DEF();lyApply();status('Viewer layout reset.','ok')}
+  lyMenu()});
+ m.addEventListener('change',e=>{const v=e.target.dataset.v;if(!v)return;e.target.checked?lyDock(v):lyHide(v);lyMenu()})}
+$('bLay').addEventListener('click',e=>{e.stopPropagation();$('lyMenu')?$('lyMenu').remove():lyMenu()});
+document.addEventListener('click',()=>{const m=$('lyMenu');if(m)m.remove()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&LY.M&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))lyMax(LY.M)});
+addEventListener('resize',()=>{if(Object.keys(LY.F).length)lyApply()});
+new ResizeObserver(()=>{try{map.invalidateSize()}catch(_){}}).observe($('map'));
+lyApply();
 new ResizeObserver(()=>draw2D()).observe($('cvE'));new ResizeObserver(()=>draw2D()).observe($('cvS'));
 Object.assign(DEF,snapshot());
 syncCards();go(0);recompute();
