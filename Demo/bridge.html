@@ -147,6 +147,13 @@ main#vMain{position:relative;gap:0}#bLay{white-space:nowrap}
 #vMain .vw.fl{position:fixed;z-index:2000;resize:both;box-shadow:0 12px 32px #000b;border:1px solid #388bfd;border-radius:6px;min-width:240px;min-height:170px}
 #vMain .vw.fl .vwh{background:#1c2b42}
 #vMain .vw.hid{display:none}
+#vGeo{background:#0d1b3d}#vGeo>canvas{display:block}
+#vGeo #geoLeg{font-size:10.5px;padding:4px 7px;max-width:200px;max-height:calc(100% - 46px);overflow:auto;top:6px;left:6px}
+#vGeo #geoLeg label{display:flex!important;flex-direction:row!important;gap:4px;align-items:center;margin:1px 0;font-size:10.5px;line-height:1.25;width:auto;color:#dbe9ff}#vGeo #geoLeg input{width:12px;height:12px;margin:0}#vGeo #geoLeg i{width:10px;height:10px;flex:none}#vGeo #geoLeg b{font-size:10.5px}
+#vGeoMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#8b949e;font-size:12.5px;pointer-events:none}
+#vGeoT{position:absolute;right:6px;bottom:6px;display:flex;gap:3px;z-index:3}
+#vGeoT button{padding:2px 7px;font-size:11.5px;margin:0;background:#161b22cc;border:1px solid #30363d;color:#c9d1d9;border-radius:4px;cursor:pointer}
+#vGeoT button:hover{background:#30363d;color:#fff}
 #vMain .vw.drop{outline:3px solid #2ea043;outline-offset:-3px}
 #vMain .vw.dragging{opacity:.55}
 .vsp{position:absolute;z-index:45}
@@ -556,6 +563,8 @@ button.geob:hover{background:#13915f}
     <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div></div>
   <div class="vw" data-v="sec"><div class="vwh"><b>✂ Cross section</b></div><div class="vwb"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
     <div class="tools"><select id="secAt" title="Section location"></select></div></div></div>
+  <div class="vw" data-v="geo"><div class="vwh"><b>🪨 3D geology</b></div><div class="vwb" id="vGeo"><div id="vGeoMsg">3D geology – define the alignment and boreholes (Step 1 → Geology model).</div>
+    <div id="vGeoT"><button data-gv="iso" title="Isometric view">Iso</button><button data-gv="top" title="Plan view">Plan</button><button data-gv="side" title="Side view">Side</button><button id="vGeoEd" title="Open the full geology editor (boreholes, sliders, export)">✎ Edit</button></div></div></div>
   <div class="vsp v" id="lySv" title="Drag to resize · double-click to reset"></div><div class="vsp h" id="lySh" title="Drag to resize · double-click to reset"></div>
   <div id="lyEmpty">All viewers are floating or hidden – use 🪟 Layout → Dock all.</div>
 </main>
@@ -1466,7 +1475,7 @@ function cylAt(s,yc,d,z0,z1,c){
  const[x,y]=off(s,yc);m.position.copy(W3(x,y,(z0+z1)/2));m.userData.geo={t:'cyl',d,h:z1-z0};return m;
 }
 function disposeRoot(){if(!root)return;root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});scene.remove(root);root=null}
-function build3D(fit){
+function build3D(fit){queueMicrotask(()=>{try{geoDockSync()}catch(_){}});
  disposeRoot();if(!RS||!TER)return;
  const{D,G,SP,sups}=RS;root=new THREE.Group();const grp=[...Array(6)].map((_,k)=>{const g=new THREE.Group();g.userData.k=k;root.add(g);return g});
  Z0=Math.min(...TER.pz);
@@ -2689,15 +2698,22 @@ for(const[id,k]of[['geoHw','hw'],['geoPow','pow'],['geoBase','base']]){
 $('geoOpen').onclick=()=>geoOpenApp();
 // ── 3D viewer ──
 const GV={ren:null,dirty:true,fit:true,op:1,vx:2,xp:0,c0:0,c1:1,oc:10,sb:true,sl:true,sr:true,hide:new Set(),view:'iso'};
-function geoInit(){const W=$('geoWrap'),r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio||1);
- r.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%';W.appendChild(r.domElement);
+function geoInit(){const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio||1);
+ r.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%';
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x0d1b3d);
  const cm=new THREE.PerspectiveCamera(38,1,0.5,60000),ct=new OrbitControls(cm,r.domElement);ct.enableDamping=true;
  sc.add(new THREE.HemisphereLight(0xeef3ff,0x2a3a66,1.15));const d1=new THREE.DirectionalLight(0xffffff,1.4);d1.position.set(300,600,400);sc.add(d1);const d2=new THREE.DirectionalLight(0xbfd4ff,0.55);d2.position.set(-400,200,-300);sc.add(d2);
- const rs=()=>{const w=W.clientWidth,h=W.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};new ResizeObserver(rs).observe(W);
- r.setAnimationLoop(()=>{if($('geoApp').hidden)return;if(GV.dirty){GV.dirty=false;try{geoBuild3D()}catch(e){console.error(e)}}ct.update();r.render(sc,cm)});
- Object.assign(GV,{ren:r,scene:sc,cam:cm,ctl:ct,rs})}
-function geoOpenApp(){if(!AL){status('Define the alignment first (Step 0).','er');return}if(!GV.ren)geoInit();$('geoApp').hidden=false;GV.rs();GV.dirty=true;GV.fit=true;
+ const rs=()=>{const W=r.domElement.parentElement;if(!W)return;const w=W.clientWidth,h=W.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};
+ new ResizeObserver(rs).observe($('geoWrap'));new ResizeObserver(rs).observe($('vGeo'));
+ r.setAnimationLoop(()=>{if($('geoApp').hidden&&!geoPanelOn())return;if(GV.dirty){GV.dirty=false;try{geoBuild3D()}catch(e){console.error(e)}}ct.update();r.render(sc,cm)});
+ Object.assign(GV,{ren:r,scene:sc,cam:cm,ctl:ct,rs});geoMount()}
+function geoPanelOn(){const e=$('vGeo');return !!e&&e.clientWidth>0&&e.clientHeight>0}
+function geoMount(){if(!GV.ren)return;const W=$('geoApp').hidden?$('vGeo'):$('geoWrap'),c=GV.ren.domElement,lg=$('geoLeg');
+ if(c.parentElement!==W)W.appendChild(c);if(lg.parentElement!==W)W.appendChild(lg);GV.rs()}
+function geoDockSync(){if(!geoPanelOn())return;const m=$('vGeoMsg');
+ if(!AL){m.style.display='flex';m.textContent='3D geology – define the alignment first (Step 0), then boreholes in Step 1 → Geology model.';return}
+ m.style.display='none';if(!GV.ren){geoInit();GV.fit=true}geoMount();GV.dirty=true}
+function geoOpenApp(){if(!AL){status('Define the alignment first (Step 0).','er');return}$('geoApp').hidden=false;if(!GV.ren)geoInit();geoMount();GV.dirty=true;GV.fit=true;
  const hw=clamp(GEO.opt.hw,1,10);$('geoOc').min=-hw+0.5;$('geoOc').max=hw;if(GV.oc>hw)GV.oc=hw;$('geoOc').value=GV.oc;
  if($('geoQs').value==='')$('geoQs').value=fx(AL.L/2,0);status('3D geology viewer – edit or add boreholes and the model rebuilds live. Esc / Close to return.','ok')}
 function geoLabel(t){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=256;c.height=64;g.font='bold 34px system-ui';g.fillStyle='rgba(8,16,36,.75)';
@@ -2787,7 +2803,10 @@ document.querySelectorAll('#geoApp [data-gv]').forEach(b=>b.onclick=()=>geoView(
 for(const[id,k,f]of[['geoVx','vx',v=>+v],['geoXp','xp',v=>+v],['geoOp','op',v=>+v],['geoC0','c0',v=>v/1000],['geoC1','c1',v=>v/1000],['geoOc','oc',v=>+v]])$(id).addEventListener('input',()=>{GV[k]=f($(id).value);GV.dirty=true;if(k==='vx')GV.fit=true});
 for(const[id,k]of[['geoSB','sb'],['geoSL','sl'],['geoSR','sr']])$(id).addEventListener('change',()=>{GV[k]=$(id).checked;GV.dirty=true});
 $('geo3On').addEventListener('change',()=>{build3D(false);status($('geo3On').checked?'Geology shown in the 3D model (terrain made semi-transparent).':'Geology hidden in the 3D model.','ok')});
-$('geoClose').onclick=()=>{$('geoApp').hidden=true;status('Geology viewer closed.','ok')};
+$('geoClose').onclick=()=>{$('geoApp').hidden=true;geoMount();geoDockSync();status('Geology viewer closed.','ok')};
+document.querySelectorAll('#vGeoT [data-gv]').forEach(b=>b.onclick=()=>{if(!GV.ren)geoDockSync();geoView(b.dataset.gv)});
+$('vGeoEd').onclick=()=>geoOpenApp();
+new ResizeObserver(()=>{if(!GV.ren||!AL)geoDockSync()}).observe($('vGeo'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('geoApp').hidden&&!/INPUT|TEXTAREA/.test(e.target.tagName))$('geoClose').click()});
 $('geoPng').onclick=()=>{GV.ren.render(GV.scene,GV.cam);GV.ren.domElement.toBlob(b=>dl('geology-3d.png',b,'image/png'))};
 $('geoQa').onclick=()=>{const s=parseFloat($('geoQs').value),o=parseFloat($('geoQo').value)||0,lay=geoParseLog($('geoQl').value);
@@ -2923,38 +2942,39 @@ const onIn=e=>{const id=e.target.id;if(!id||e.target.type==='file')return;
 $('panel').addEventListener('input',onIn);$('panel').addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onIn(e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawMode)setDraw(false)});
 // ───────────────────────── viewer layout: dock / float / enlarge / resize ─────────────────────────
-const LY_ALL=['map','3d','el','sec'],LY_NM={map:'Plan','3d':'3D model',el:'Elevation',sec:'Cross section'};
+const LY_ALL=['map','3d','el','sec','geo'],LY_NM={map:'Plan','3d':'3D model',el:'Elevation',sec:'Cross section',geo:'3D geology'};
 const LY_DEF=()=>({p:'grid',D:[...LY_ALL],F:{},H:[],cf:.5,rf:.5,M:null});
-let LY=(()=>{try{const j=JSON.parse(localStorage.getItem('pbLayout')||'null');if(j&&Array.isArray(j.D)){const all=[...j.D,...Object.keys(j.F||{}),...(j.H||[])];if(all.length===4&&LY_ALL.every(v=>all.includes(v)))return Object.assign(LY_DEF(),j)}}catch(_){}return LY_DEF()})();
-let lyD=null,lyZ=2000,lyT=0;
+let LY=(()=>{try{const j=JSON.parse(localStorage.getItem('pbLayout')||'null');if(j&&Array.isArray(j.D)){const all=[...j.D,...Object.keys(j.F||{}),...(j.H||[])];if(!all.includes('geo')){j.D.push('geo');all.push('geo')}if(all.length===LY_ALL.length&&LY_ALL.every(v=>all.includes(v)))return Object.assign(LY_DEF(),j)}}catch(_){}return LY_DEF()})();
+let lyD=null,lyZ=2000,lyT=0,lyG=null;
 const lyMain=$('vMain'),lyP=v=>lyMain.querySelector(`.vw[data-v="${v}"]`);
 function lySave(){try{localStorage.setItem('pbLayout',JSON.stringify(LY))}catch(_){}}
-function lyGrid(p,n){const cf=LY.cf,rf=LY.rf,L='abcd'.slice(0,n).split(''),eq=k=>Array(k).fill(1/k);
+function lyGrid(p,n){const cf=LY.cf,rf=LY.rf,L='abcde'.slice(0,n).split(''),eq=k=>Array(k).fill(1/k);
  if(n<=1)return{c:[1],r:[1],A:['a']};
  if(p==='cols')return{c:eq(n),r:[1],A:[L.join(' ')]};
  if(p==='rows')return{c:[1],r:eq(n),A:L};
  if(p==='left'){const Rr=L.slice(1);return{c:[cf,1-cf],r:Rr.length===2?[rf,1-rf]:eq(Rr.length),A:Rr.map(x=>'a '+x),vs:'all',hs:Rr.length===2?'right':null}}
  if(p==='top'){const Rr=L.slice(1);return{c:Rr.length===2?[cf,1-cf]:eq(Rr.length),r:[rf,1-rf],A:[Rr.map(()=>'a').join(' '),Rr.join(' ')],hs:'all',vs:Rr.length===2?'bottom':null}}
  if(n===2)return{c:[cf,1-cf],r:[1],A:['a b'],vs:'all'};
+ if(n>=5)return{c:[cf*2/3,(1-cf)*2/3,1/3],r:[rf,1-rf],A:['a b e','c d e'],vs:'all',hs:'all',hr:'33.333%',k:2/3};
  if(n===3)return{c:[cf,1-cf],r:[rf,1-rf],A:['a b','c c'],vs:'top',hs:'all'};
  return{c:[cf,1-cf],r:[rf,1-rf],A:['a b','c d'],vs:'all',hs:'all'}}
 function lyClamp(v){const f=LY.F[v];if(!f)return;f.w=Math.min(f.w,innerWidth-10);f.h=Math.min(f.h,innerHeight-10);f.x=clamp(f.x,-f.w+140,innerWidth-140);f.y=clamp(f.y,0,innerHeight-40)}
 function lyApply(){
  if(LY.M&&!LY.D.includes(LY.M))LY.M=null;
- const G=lyGrid(LY.p,LY.D.length);
+ const G=lyGrid(LY.p,LY.D.length);lyG=G;
  lyMain.style.gridTemplateColumns=G.c.map(f=>f+'fr').join(' ');lyMain.style.gridTemplateRows=G.r.map(f=>f+'fr').join(' ');
  lyMain.style.gridTemplateAreas=LY.D.length?G.A.map(s=>`"${s}"`).join(' '):'none';
  for(const v of LY_ALL){const e=lyP(v),i=LY.D.indexOf(v),f=LY.F[v];
   e.classList.toggle('hid',LY.H.includes(v));e.classList.toggle('fl',!!f);e.classList.toggle('max',LY.M===v);
-  e.style.gridArea=i>=0&&LY.M!==v?'abcd'[i]:'';
+  e.style.gridArea=i>=0&&LY.M!==v?'abcde'[i]:'';
   if(f){lyClamp(v);Object.assign(e.style,{left:f.x+'px',top:f.y+'px',width:f.w+'px',height:f.h+'px'});if(!e.style.zIndex)e.style.zIndex=++lyZ}
   else{e.style.left=e.style.top=e.style.width=e.style.height=e.style.zIndex=''}
   const b=e.querySelector('[data-ly=fl]');b.textContent=f?'⊞':'⧉';b.title=f?'Dock back into the viewer grid':'Float as a movable, resizable window (or drag the title bar out of the grid)';
   const m=e.querySelector('[data-ly=max]');m.textContent=LY.M===v?'🗗':'⤢';m.title=LY.M===v?'Restore (Esc)':'Enlarge to fill the viewer area (or double-click the title)'}
  const sv=$('lySv'),sh=$('lySh'),on=!LY.M;
  sv.style.display=on&&G.vs?'':'none';sh.style.display=on&&G.hs?'':'none';
- if(G.vs){sv.style.left=LY.cf*100+'%';sv.style.top=G.vs==='bottom'?LY.rf*100+'%':'0';sv.style.bottom=G.vs==='top'?(1-LY.rf)*100+'%':'0'}
- if(G.hs){sh.style.top=LY.rf*100+'%';sh.style.left=G.hs==='right'?LY.cf*100+'%':'0';sh.style.right='0'}
+ if(G.vs){sv.style.left=LY.cf*(G.k||1)*100+'%';sv.style.top=G.vs==='bottom'?LY.rf*100+'%':'0';sv.style.bottom=G.vs==='top'?(1-LY.rf)*100+'%':'0'}
+ if(G.hs){sh.style.top=LY.rf*100+'%';sh.style.left=G.hs==='right'?LY.cf*100+'%':'0';sh.style.right=G.hr||'0'}
  $('lyEmpty').style.display=LY.D.length?'none':'flex';
  lySave();requestAnimationFrame(()=>{try{map.invalidateSize()}catch(_){}})}
 function lyMax(v){if(LY.F[v]){delete LY.F[v];LY.D.push(v)}LY.M=LY.M===v?null:v;lyApply()}
@@ -2990,12 +3010,12 @@ document.addEventListener('pointerup',ev=>{const d=lyD;if(!d)return;lyD=null;d.e
  else if(d.out)lyFloat(d.v,ev.clientX-120,ev.clientY-12)});
 for(const[id,k]of[['lySv','cf'],['lySh','rf']]){const s=$(id);
  s.addEventListener('pointerdown',ev=>{ev.preventDefault();s.setPointerCapture(ev.pointerId);s.classList.add('on');
-  const mv=e2=>{const r=lyMain.getBoundingClientRect();LY[k]=clamp(k==='cf'?(e2.clientX-r.left)/r.width:(e2.clientY-r.top)/r.height,0.12,0.88);lyApply()};
+  const mv=e2=>{const r=lyMain.getBoundingClientRect();LY[k]=clamp(k==='cf'?(e2.clientX-r.left)/r.width/((lyG&&lyG.k)||1):(e2.clientY-r.top)/r.height,0.12,0.88);lyApply()};
   const up=()=>{s.classList.remove('on');s.removeEventListener('pointermove',mv);s.removeEventListener('pointerup',up)};
   s.addEventListener('pointermove',mv);s.addEventListener('pointerup',up)});
  s.addEventListener('dblclick',()=>{LY[k]=.5;lyApply()})}
 function lyMenu(){let m=$('lyMenu');if(m)m.remove();m=document.createElement('div');m.id='lyMenu';
- const P=[['grid','▦ Grid 2 × 2'],['left','◧ Large left + stack'],['top','⬒ Large top + row'],['cols','▥ Side by side'],['rows','▤ Stacked']];
+ const P=[['grid','▦ Grid'],['left','◧ Large left + stack'],['top','⬒ Large top + row'],['cols','▥ Side by side'],['rows','▤ Stacked']];
  m.innerHTML=`<h4>Arrangement</h4>${P.map(([k,n])=>`<button data-p="${k}" class="${LY.p===k?'on':''}">${n}</button>`).join('')}
   <h4>Viewers</h4>${LY_ALL.map(v=>`<label><input type="checkbox" data-v="${v}" ${LY.H.includes(v)?'':'checked'}>${LY_NM[v]}<small>${LY.F[v]?'floating':LY.H.includes(v)?'hidden':LY.M===v?'enlarged':'docked'}</small></label>`).join('')}
   <h4>Windows</h4><button data-a="float">⧉ Float all</button><button data-a="dock">⊞ Dock all</button><button data-a="reset">↺ Reset layout</button>
