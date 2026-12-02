@@ -66,6 +66,11 @@ canvas.dw{width:100%;height:100%;display:block}
 .msg{padding:6px 8px;border-radius:6px;background:#1f2a37;margin-top:8px;font-size:12px}
 .note{color:var(--mu);font-size:11.5px;margin-top:10px}
 .xl{display:grid;gap:6px}
+.msrch{display:flex;align-items:center;background:#fff}
+.msrch a{font-size:15px;text-decoration:none}
+.msrch input{display:none;width:220px;border:0;border-radius:0;background:#fff;color:#111;padding:4px 8px;height:30px}
+.msrch.open input{display:block}
+.msrch span{font-size:11px;color:#b00;padding-right:6px;white-space:nowrap}
 .xl button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:7px 10px;background:#f2c94c;border-color:#d4a72c;color:#1b1f23;font-weight:600}
 .xl button:hover{background:#ffd95a;border-color:#f0b400}
 .xl button span{color:#4a3b00;font-size:11px;font-weight:400}
@@ -1453,6 +1458,23 @@ $('alGo').onclick=async()=>{
  try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
   if(r[0]){map.setView([+r[0].lat,+r[0].lon],16);status(r[0].display_name)}else status('Place not found.','wn')}catch(e){status('Search failed: '+e.message,'er')}};
 $('alQ').onkeydown=e=>{if(e.key==='Enter')$('alGo').click()};
+// map search control under the zoom buttons
+{const C=LF.Control.extend({options:{position:'topleft'},onAdd(){
+ const d=LF.DomUtil.create('div','leaflet-bar msrch');
+ d.innerHTML='<a href="#" title="Search location" role="button">🔍</a><input placeholder="Search place or “lat, lon”"><span></span>';
+ const[a,inp,res]=[d.querySelector('a'),d.querySelector('input'),d.querySelector('span')];
+ LF.DomEvent.disableClickPropagation(d);LF.DomEvent.disableScrollPropagation(d);
+ a.onclick=e=>{e.preventDefault();d.classList.toggle('open');if(d.classList.contains('open'))inp.focus()};
+ let pin=null;
+ const go=async()=>{const q=inp.value.trim();if(!q)return;const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)\s*$/);let ll,nm;
+  if(m){ll=[+m[1],+m[2]];nm=`${m[1]}, ${m[2]}`}
+  else{res.textContent='Searching…';try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
+   if(!r[0]){res.textContent='Not found';return}ll=[+r[0].lat,+r[0].lon];nm=r[0].display_name}catch(e){res.textContent='Search failed';return}}
+  res.textContent='';map.setView(ll,16);if(pin)map.removeLayer(pin);
+  pin=LF.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:'#f2c94c',fillOpacity:1}).addTo(map).bindTooltip(nm.split(',').slice(0,2).join(','),{permanent:true,direction:'right'});
+  status(nm)};
+ inp.onkeydown=e=>{if(e.key==='Enter')go();if(e.key==='Escape')d.classList.remove('open')};
+ return d}});new C().addTo(map)}
 $('vAuto').onclick=()=>{if(IMP)$('vSrc').value='param';setAutoLevels();recompute()};
 $('ssAuto').onclick=()=>{autoSize();recompute()};
 $('bBack').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);
