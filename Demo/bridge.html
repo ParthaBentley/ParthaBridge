@@ -42,6 +42,7 @@ aside{width:400px;min-width:400px;display:flex;flex-direction:column;border-righ
 #steps button.sub.on{border-color:#79b8ff;border-style:solid;color:#fff}
 .bbw{overflow-x:auto}#bbT td{vertical-align:middle}#bbT td:first-child{text-align:center;font-weight:600;color:#f2c94c}
 #bbT tr.bbg td{background:#1f2a37;text-align:left;white-space:normal;cursor:pointer;color:var(--tx);font-weight:400}#bbT tr.bbg:hover td{background:#26364a}
+#rbDt td{vertical-align:middle}#rbDt td:first-child{font-weight:600;color:#f2c94c}#rbDt small{color:var(--mu);font-size:10.5px}#rbDt svg{display:block}
 #bbT small{color:var(--mu);font-size:10.5px;white-space:normal;display:inline-block;max-width:120px}#bbT svg{display:block}
 #rbT tr[data-nm]{cursor:pointer}#rbT tr.sel td{background:#2b2410}
 #rbTip{position:absolute;z-index:600;pointer-events:none;background:#0d1117e6;border:1px solid #d29922;color:#f2c94c;font-size:11px;padding:2px 6px;border-radius:4px;display:none;white-space:nowrap}
@@ -341,19 +342,24 @@ canvas.dw{width:100%;height:100%;display:block}
     <div id="rbHd" class="msg"></div>
     <div class="g rbg" style="margin-top:8px">
       <label id="rbAL"><span id="rbAt">Main bars</span><span class="rbsz"><select id="rbAd" class="rbd" title="Bar size"></select><select id="rbAg" class="rbgr" title="Steel grade"></select></span></label><label id="rbAL2"><span id="rbAu">Number</span><input id="rbAn" type="number" min="1"></label>
+      <label id="rbAL3">↳ Bar ends / shape<select id="rbAh"><option value="S">Straight (code 00)</option><option value="L">L-bar – one end bent 90° (code 11)</option><option value="U">U-bar – both ends bent 90° (code 21)</option></select></label><label id="rbAL4">↳ Bend leg length (× d)<input id="rbAk" type="number" min="4" max="80" step="1"></label>
       <label id="rbBL"><span id="rbBt">Top bars</span><span class="rbsz"><select id="rbBd" class="rbd" title="Bar size"></select><select id="rbBg" class="rbgr" title="Steel grade"></select></span></label><label id="rbBL2"><span id="rbBu">Number</span><input id="rbBn" type="number" min="1"></label>
+      <label id="rbBL3">↳ Bar ends / shape<select id="rbBh"><option value="S">Straight (code 00)</option><option value="L">L-bar – one end bent 90° (code 11)</option><option value="U">U-bar – both ends bent 90° (code 21)</option></select></label><label id="rbBL4">↳ Bend leg length (× d)<input id="rbBk" type="number" min="4" max="80" step="1"></label>
       <label id="rbCL"><span id="rbCt">Links</span><span class="rbsz"><select id="rbCd" class="rbd" title="Bar size"></select><select id="rbCg" class="rbgr" title="Steel grade"></select></span></label><label id="rbCL2"><span id="rbCu">Spacing (mm)</span><input id="rbCs" type="number" min="50" step="25"></label>
+      <label id="rbCL3">↳ Stirrup / tie hooks<select id="rbCh"><option value="135">135° hooks (seismic)</option><option value="90">90° hooks</option></select></label><label id="rbCL4">↳ Legs per stirrup set<select id="rbCl"><option value="2">2 legs – single closed link</option><option value="4">4 legs – outer + inner link</option></select></label>
       <label>Cover (mm)<input id="rbCov" type="number" min="20" step="5"></label><span></span>
       <button id="rbAuto">↺ Auto design</button><button id="rbSim">Apply to all similar</button>
       <button id="rbDel" class="full">🗑 Remove this reinforcement</button>
     </div>
     <table class="ck" id="rbCk"></table>
+    <h3>Bar &amp; stirrup details</h3>
+    <div class="bbw"><table class="sc" id="rbDt"></table></div>
   </div>
   <h3>Bar schedule</h3>
   <div id="rbTot" class="msg">No reinforcement yet – touch an element in the 3D view.</div>
   <table class="sc" id="rbT"></table>
   <div class="xl" style="margin-top:8px"><button id="rbCsv"><b>Bar schedule (CSV)</b><span>Bar marks, diameters, numbers, lengths and mass per element</span></button></div>
-  <div class="note">Bar areas from the selected standard; fy from each bar's grade. Changing the standard moves every bar to the nearest size and adjusts count/spacing to keep the steel area. Checks: AASHTO LRFD minimum/maximum ρ, shrinkage &amp; temperature steel (5.10.6), deck design steel (Step 4), cap and footing flexure, minimum shear links and spacing limits. Laps, anchorage and bends are not detailed.</div>
+  <div class="note">Bar areas from the selected standard; fy from each bar's grade. Changing the standard moves every bar to the nearest size and adjusts count/spacing to keep the steel area. Checks: AASHTO LRFD minimum/maximum ρ, shrinkage &amp; temperature steel (5.10.6), deck design steel (Step 4), cap and footing flexure, minimum shear links and spacing limits. Bar ends: L-bars (BS 8666 code 11) and U-bars (code 21) add bent legs of the given length (default 12d) – e.g. column/wall starters into the footing, footing mats and pier-cap top bars. Stirrups/ties include two hooks (135°: max(6d, 75 mm) + 3d each; 90°: 6d or 12d for bars over 16 mm, + 3d each). 4-leg pier-cap stirrups add an inner closed link. Laps are handled in the Bar Bending Schedule.</div>
 </section>
 
 <section class="step" data-s="8">
@@ -377,7 +383,7 @@ canvas.dw{width:100%;height:100%;display:block}
     <button id="bbHtml"><b>Bar bending schedule report (HTML)</b><span>Stand-alone printable report</span></button>
     <button id="bbCsv"><b>Bar bending schedule (CSV)</b><span>For Excel or a rebar fabricator</span></button>
   </div>
-  <div class="note">Shape codes follow BS 8666 (00 straight, 11 L-bar, 21 U-bar, 51 closed link, 77 circular hoop, 99 special – see sketch). Dimensions are centre-line lengths; links include a 24d hook allowance; bend deductions are not applied. Bars longer than the stock length are lapped using the lap length given. Mass = 0.006165·d² kg/m × total length.</div>
+  <div class="note">Shape codes follow BS 8666 (00 straight, 11 L-bar, 21 U-bar, 51 closed link, 77 circular hoop, 99 special – see sketch). Dimensions are centre-line lengths; stirrups/ties include their hook allowance (135° or 90°, Step 7); bend deductions are not applied. Bars longer than the stock length are lapped using the lap length given. Mass = 0.006165·d² kg/m × total length.</div>
 </section>
 
 <section class="step" data-s="9">
@@ -1418,9 +1424,11 @@ function rbSec(e,c,P){
    loops.push({mk:'B1',ds:'top, transverse to axis',d:c.Bd,sp:c.Bn,cl:false,pts:[[-a,h-cv-dB/2],[a,h-cv-dB/2]]});
    dots.push({mk:'B2',ds:'top, along axis',d:c.Bd,pts:bySp(-a+dB,a-dB,c.Bn/1000).map(u=>[u,h-cv-dB*1.5])});su=g.lx;sv=g.h}
   else if(e.kind==='cap'){out=rectP(g.lx/2,g.h/2);axis='z';len=g.ly;const h=g.h/2,w=g.lx/2-cv-dC;
-   loops.push({mk:'C',ds:'stirrups',d:c.Cd,sp:c.Cs,cl:true,pts:rectP(g.lx/2-cv-dC/2,h-cv-dC/2)});
+   loops.push({mk:'C',ds:'stirrups – outer link',d:c.Cd,sp:c.Cs,cl:true,pts:rectP(g.lx/2-cv-dC/2,h-cv-dC/2)});
+   if((c.Cl||2)>=4){const wi=(g.lx/2-cv-dC/2)/3;loops.push({mk:'C2',ds:'stirrups – inner link',d:c.Cd,sp:c.Cs,cl:true,pts:[[-wi,-(h-cv-dC/2)],[wi,-(h-cv-dC/2)],[wi,h-cv-dC/2],[-wi,h-cv-dC/2]]})}
    dots.push({mk:'A',ds:'bottom',d:c.Ad,pts:spread(-w+dA/2,w-dA/2,Math.max(2,Math.round(c.An))).map(u=>[u,-h+cv+dC+dA/2])});
    dots.push({mk:'B',ds:'top',d:c.Bd,pts:spread(-w+dB/2,w-dB/2,Math.max(2,Math.round(c.Bn))).map(u=>[u,h-cv-dC-dB/2])});su=g.lx;sv=g.h}
+  for(const q of[...dots,...loops])q.hs=q.mk[0]==='B'?-1:1;
   return{out,dots,loops,axis,len,circ,su,sv};
  }
  P=P||swP(e,(g.s0+g.s1)/2);out=P;axis='s';len=g.s1-g.s0;
@@ -1446,13 +1454,21 @@ function rbSec(e,c,P){
   dots.push({mk:'A',ds:'bottom',d:c.Ad,pts:spread(rb[0]+cv+dC+dA/2,rb[1]-cv-dC-dA/2,Math.max(2,Math.round(c.An))).map(y=>[y,zb])});
   dots.push({mk:'B',ds:'top',d:c.Bd,pts:spread(rt[0]+cv+dC+dB/2,rt[1]-cv-dC-dB/2,Math.max(2,Math.round(c.Bn))).map(y=>[y,zt])});
  }
+ for(const q of[...dots,...loops])q.hs=q.mk[0]==='B'?-1:1;
  return{out,dots,loops,axis,len,su:y1-y0,sv:z1-z0};
 }
+const RBE={col:'A',colc:'A',wall:'A',mat:'AB',cap:'AB',gird:'AB',slab:'AB'};
+const rbEnds=(e,c,X)=>RBE[e.kind]&&RBE[e.kind].includes(X)?({L:1,U:2}[c[X+'h']]||0):0;
+const rbLeg=(c,X,d)=>(c[X+'k']||12)*d/1000;
+// hook allowance (m) for a closed link: 2 hooks, extension + bend
+function rbHook(d,h){return 2*((h==='90'?(d>16?12:6)*d:Math.max(6*d,75))+3*d)/1000}
 function rbCount(len,cv,sp){const L=Math.max(0,len-2*cv);return Math.floor(L/Math.max(sp,0.01)+1e-9)+1}
 function rbSched(e,c,S){
- const cv=c.cov/1000,rows=[];
- for(const d of S.dots)if(d.pts.length)rows.push({mk:d.mk,ds:d.ds,d:d.d,g:c[d.mk[0]+'g']||RBG,n:d.pts.length,l:Math.max(0.1,S.len-2*cv)});
- for(const l of S.loops)rows.push({mk:l.mk,ds:l.ds,d:l.d,g:c[l.mk[0]+'g']||RBG,n:rbCount(S.len,cv,l.sp/1000),l:plen(l.pts,l.cl)+(l.cl?24*l.d/1000:0)});
+ const cv=c.cov/1000,rows=[],et=hk=>hk===1?' – L-bar':hk===2?' – U-bar':'';
+ for(const d of S.dots)if(d.pts.length){const X=d.mk[0],hk=rbEnds(e,c,X),kl=hk?rbLeg(c,X,d.d):0,ls=Math.max(0.1,S.len-2*cv);
+  rows.push({mk:d.mk,ds:d.ds+et(hk),d:d.d,g:c[X+'g']||RBG,n:d.pts.length,l:ls+hk*kl,ls,hk,kl,hs:d.hs,lp:null})}
+ for(const l of S.loops){const X=l.mk[0],hk=l.cl?0:rbEnds(e,c,X),kl=hk?rbLeg(c,X,l.d):0,ha=l.cl?(X==='C'?rbHook(l.d,c.Ch||'135'):24*l.d/1000):0;
+  rows.push({mk:l.mk,ds:l.ds+(l.cl&&X==='C'?`, ${c.Ch||'135'}° hooks`:'')+et(hk),d:l.d,g:c[X+'g']||RBG,n:rbCount(S.len,cv,l.sp/1000),l:plen(l.pts,l.cl)+ha+hk*kl,hk,kl,hs:l.hs,lp:l})}
  rows.forEach(r=>r.kg=r.n*r.l*kgm(r.d));return rows;
 }
 // 3D cage as children of the element mesh
@@ -1462,15 +1478,21 @@ function rbCage(e){
  const cv=c.cov/1000,M=[],L=[],grp=new THREE.Group();grp.userData={rbCage:true,nm:e.nm};
  if(e.geo.t!=='sw'){
   const S=rbSec(e,c),h=S.len/2,V=S.axis==='y'?(u,v,w)=>[u,w,v]:(u,v,w)=>[u,v,w];
-  for(const d of S.dots)for(const[u,v]of d.pts)M.push(...V(u,v,-h+cv),...V(u,v,h-cv));
-  for(const l of S.loops){const n=rbCount(S.len,cv,l.sp/1000),span=S.len-2*cv,st=Math.ceil(n/400),o0=-span/2+(span-(n-1)*l.sp/1000)/2;
-   for(let k=0;k<n;k+=st){const w=n===1?0:o0+k*l.sp/1000,q=l.pts,m=l.cl?q.length:q.length-1;for(let i=0;i<m;i++){const a=q[i],b=q[(i+1)%q.length];L.push(...V(a[0],a[1],w),...V(b[0],b[1],w))}}}
+  for(const d of S.dots){const hk=rbEnds(e,c,d.mk[0]),kl=hk?rbLeg(c,d.mk[0],d.d):0;
+   for(const[u,v]of d.pts){M.push(...V(u,v,-h+cv),...V(u,v,h-cv));
+    if(hk){const r=Math.hypot(u,v)||1,lv=S.axis==='y'?[u/r*kl,v/r*kl]:[0,d.hs*kl];
+     M.push(...V(u,v,-h+cv),...V(u+lv[0],v+lv[1],-h+cv));if(hk===2)M.push(...V(u,v,h-cv),...V(u+lv[0],v+lv[1],h-cv))}}}
+  for(const l of S.loops){const n=rbCount(S.len,cv,l.sp/1000),span=S.len-2*cv,st=Math.ceil(n/400),o0=-span/2+(span-(n-1)*l.sp/1000)/2,hk=l.cl?0:rbEnds(e,c,l.mk[0]),kl=hk?rbLeg(c,l.mk[0],l.d)*l.hs:0;
+   for(let k=0;k<n;k+=st){const w=n===1?0:o0+k*l.sp/1000,q=l.pts,m=l.cl?q.length:q.length-1;for(let i=0;i<m;i++){const a=q[i],b=q[(i+1)%q.length];L.push(...V(a[0],a[1],w),...V(b[0],b[1],w))}
+    if(hk){const a=q[0],b=q.at(-1);L.push(...V(a[0],a[1],w),...V(a[0],a[1]+kl,w));if(hk===2)L.push(...V(b[0],b[1],w),...V(b[0],b[1]+kl,w))}}}
  }else{
   const{s0,s1}=e.geo,W=(s,y,dz)=>{const[x,yy]=off(s,y),v=W3(x,yy,zd(s)+dz);return[v.x,v.y,v.z]};
   const ns=Math.max(2,Math.ceil((s1-s0-2*cv)/2)),sm=[...Array(ns+1)].map((_,i)=>s0+cv+(s1-s0-2*cv)*i/ns),secs=sm.map(s=>rbSec(e,c,swP(e,s)));
-  secs[0].dots.forEach((d,di)=>{const n=Math.min(...secs.map(S=>S.dots[di].pts.length));for(let j=0;j<n;j++)for(let i=0;i<ns;i++){const a=secs[i].dots[di].pts[j],b=secs[i+1].dots[di].pts[j];M.push(...W(sm[i],a[0],a[1]),...W(sm[i+1],b[0],b[1]))}});
-  secs[0].loops.forEach((l0,li)=>{const sp=l0.sp/1000,n=rbCount(s1-s0,cv,sp),st=Math.ceil(n/1500),o0=s0+cv+((s1-s0-2*cv)-(n-1)*sp)/2;
-   for(let k=0;k<n;k+=st){const s=o0+k*sp,l=rbSec(e,c,swP(e,s)).loops[li],q=l.pts,m=l.cl?q.length:q.length-1;for(let i=0;i<m;i++){const a=q[i],b=q[(i+1)%q.length];L.push(...W(s,a[0],a[1]),...W(s,b[0],b[1]))}}});
+  secs[0].dots.forEach((d,di)=>{const n=Math.min(...secs.map(S=>S.dots[di].pts.length));for(let j=0;j<n;j++)for(let i=0;i<ns;i++){const a=secs[i].dots[di].pts[j],b=secs[i+1].dots[di].pts[j];M.push(...W(sm[i],a[0],a[1]),...W(sm[i+1],b[0],b[1]))}
+   const hk=rbEnds(e,c,d.mk[0]),kl=hk?rbLeg(c,d.mk[0],d.d)*d.hs:0;if(hk)for(let j=0;j<n;j++){const a=secs[0].dots[di].pts[j],b=secs[ns].dots[di].pts[j];M.push(...W(sm[0],a[0],a[1]),...W(sm[0],a[0],a[1]+kl));if(hk===2)M.push(...W(sm[ns],b[0],b[1]),...W(sm[ns],b[0],b[1]+kl))}});
+  secs[0].loops.forEach((l0,li)=>{const sp=l0.sp/1000,n=rbCount(s1-s0,cv,sp),st=Math.ceil(n/1500),o0=s0+cv+((s1-s0-2*cv)-(n-1)*sp)/2,hk=l0.cl?0:rbEnds(e,c,l0.mk[0]),kl=hk?rbLeg(c,l0.mk[0],l0.d)*l0.hs:0;
+   for(let k=0;k<n;k+=st){const s=o0+k*sp,l=rbSec(e,c,swP(e,s)).loops[li],q=l.pts,m=l.cl?q.length:q.length-1;for(let i=0;i<m;i++){const a=q[i],b=q[(i+1)%q.length];L.push(...W(s,a[0],a[1]),...W(s,b[0],b[1]))}
+    if(hk){const a=q[0],b=q.at(-1);L.push(...W(s,a[0],a[1]),...W(s,a[0],a[1]+kl));if(hk===2)L.push(...W(s,b[0],b[1]),...W(s,b[0],b[1]+kl))}}});
  }
  for(const[arr,main]of[[M,true],[L,false]]){if(!arr.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
   const ls=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:main?0xffe066:0xff9a8a}));ls.userData.main=main;ls.raycast=()=>{};grp.add(ls)}
@@ -1519,8 +1541,8 @@ function rbChecks(e,c,S){
   if(D.As){add('Top bars – cantilever flexure',`${S.dots.find(x=>x.mk==='B').pts.length} ${bl(c.Bd)} = ${fm(At)} ≥ ${fm(D.As*kB)} mm² (Mu ${fm(D.Mu)} kN·m)`,D.As*kB/At);
    add('Bottom bars ≥ 30 % of top steel',`${fm(Abt)} ≥ ${fm(0.3*D.As*kB)} mm²`,0.3*D.As*kB/Abt)}
   else if(e.kind==='cap'){const mn=0.0015*b*d;add('Bottom bars – minimum',`${fm(Abt)} ≥ ${fm(mn)} mm²`,mn/Abt)}
-  const Avs=2*a(c.Cd)/c.Cs,mn=0.083*Math.sqrt(D.fc||35)*b/FY*kC,smax=Math.min(600,0.8*0.9*d);
-  add('Minimum stirrups Av/s (5.7.2.5)',`${fx(Avs,2)} ≥ ${fx(mn,2)} mm²/mm`,mn/Avs);
+  const Avs=(e.kind==='cap'?(c.Cl||2):2)*a(c.Cd)/c.Cs,mn=0.083*Math.sqrt(D.fc||35)*b/FY*kC,smax=Math.min(600,0.8*0.9*d);
+  add(`Minimum stirrups Av/s, ${e.kind==='cap'?(c.Cl||2):2} legs (5.7.2.5)`,`${fx(Avs,2)} ≥ ${fx(mn,2)} mm²/mm`,mn/Avs);
   add('Stirrup spacing (5.7.2.6)',`${c.Cs} ≤ ${fx(smax,0)} mm`,c.Cs/smax);
   const n=S.dots.find(x=>x.mk==='B').pts.length,wb=(e.kind==='cap'?b:b)-2*(cv+c.Cd),clr=n>1?(wb-n*c.Bd)/(n-1):wb,cmin=Math.max(1.5*c.Bd,38);
   if(e.kind==='cap')add('Top bars fit in width',`clear ${fx(clr,0)} ≥ ${fx(cmin,0)} mm`,cmin/Math.max(clr,1));
@@ -1541,7 +1563,9 @@ function rbChecks(e,c,S){
 const fl25=v=>Math.max(75,Math.floor(v/25)*25);
 function rbAuto(e,prev){
  const g=e.geo,D=rbDemand(e),k=e.kind,gr=X=>prev&&prev[X+'g']&&BARS[RBS].g.some(x=>x[0]===prev[X+'g'])?prev[X+'g']:RBG;
- const c={Ad:nb(16),An:200,Bd:nb(16),Bn:200,Cd:nb(12),Cs:200,cov:50,Ag:gr('A'),Bg:gr('B'),Cg:gr('C')},kA=FY/fyOf(c.Ag),kB=FY/fyOf(c.Bg),kC=FY/fyOf(c.Cg);
+ const c={Ad:nb(16),An:200,Bd:nb(16),Bn:200,Cd:nb(12),Cs:200,cov:50,Ag:gr('A'),Bg:gr('B'),Cg:gr('C'),Ah:'S',Bh:'S',Ak:12,Bk:12,Ch:'135',Cl:2},kA=FY/fyOf(c.Ag),kB=FY/fyOf(c.Bg),kC=FY/fyOf(c.Cg);
+ if(k==='mat')c.Ah=c.Bh='U';else if(k==='cap'){c.Bh='U';c.Cl=g.lx>1.2?4:2}else if(k==='wall'||k==='col'||(k==='colc'&&e.cls!=='PILE'))c.Ah='L';
+ if(prev)for(const f of['Ah','Bh','Ak','Bk','Ch','Cl'])if(prev[f]!=null)c[f]=prev[f];
  const spFor=(As,ds,smax)=>{ds=[...new Set(ds.map(nb))];for(const d of ds){const s=fl25(Math.min(smax,Ab(d)/As));if(s>=100||d===ds.at(-1))return[d,s]}};
  if(k==='col'||k==='colc'){const pile=e.cls==='PILE',Ag=(k==='colc'?Math.PI*((g.t==='cyl'?g.d:Math.min(g.lx,g.ly))/2)**2:g.lx*g.ly)*1e6;
   const r=pile?0.01:Math.max(0.01,e.sup!=null&&RS.sups[e.sup].pier?RS.sups[e.sup].pier.rho:0.01)*1.02;c.Ad=nb(pile?25:32);let n=Math.ceil(r*Ag/Ab(c.Ad));
@@ -1553,7 +1577,7 @@ function rbAuto(e,prev){
  else if(k==='cap'){c.Bd=nb(32);c.Ad=nb(25);const w=g.lx*1000-2*(c.cov+16),As=(D.As||0)*kB;
   c.Bn=Math.max(4,Math.ceil(As/Ab(c.Bd)));c.An=Math.max(3,Math.ceil(Math.max(0.3*As,0.0015*g.lx*1000*(g.h*1000-c.cov-BARS[RBS].b[0][0]-c.Ad/2))/Ab(c.Ad)));
   const cl=Math.max(1.5*c.Bd,38),fit=Math.floor((w+cl)/(c.Bd+cl));if(c.Bn>fit)c.Bn=fit;
-  const b=g.lx*1000,mn=0.083*Math.sqrt(D.fc||35)*b/FY*kC;for(const d of[...new Set([16,20,25].map(nb))]){c.Cd=d;c.Cs=fl25(Math.min(2*Ab(d)/mn,0.8*0.9*(g.h*1000-100),300));if(c.Cs>=100)break}}
+  const b=g.lx*1000,mn=0.083*Math.sqrt(D.fc||35)*b/FY*kC;for(const d of[...new Set([16,20,25].map(nb))]){c.Cd=d;c.Cs=fl25(Math.min(c.Cl*Ab(d)/mn,0.8*0.9*(g.h*1000-100),300));if(c.Cs>=100)break}}
  else if(k==='gird'){c.Ad=c.Bd=nb(16);c.An=4;c.Bn=4;c.cov=40;c.Cd=nb(12);const S=rbSec(e,{...c,Cs:300}),w=sliceH(S.out,(Math.min(...S.out.map(p=>p[1]))+Math.max(...S.out.map(p=>p[1])))/2);
   const b=w?(w[1]-w[0])*1000:200,mn=0.083*Math.sqrt(D.fc||50)*b/FY*kC;c.Cs=fl25(Math.min(2*Ab(c.Cd)/mn,0.8*0.9*S.sv*1000,600))}
  else if(k==='slab'){c.cov=40;if(D.Ab){const P=swP(e,(g.s0+g.s1)/2),t=(Math.max(...P.map(p=>p[1]))-Math.min(...P.map(p=>p[1])))*1000,sm=Math.min(1.5*t,450);
@@ -1582,6 +1606,11 @@ function rbRender(){
   for(const X of['A','B','C']){const f=K[X],on=!!f;$('rb'+X+'L').style.display=$('rb'+X+'L2').style.display=on?'':'none';if(!on)continue;
    $('rb'+X+'t').textContent=f[0]+' – size / grade';$('rb'+X+'u').textContent=f[1]}
   $('rbCu').textContent=K.C?K.C[1]:'';
+  for(const X of['A','B']){const on=!!(RBE[e.kind]&&RBE[e.kind].includes(X));$('rb'+X+'L3').style.display=on?'':'none';$('rb'+X+'L4').style.display=on&&/[LU]/.test(c[X+'h']||'')?'':'none'}
+  $('rbCL3').style.display=['col','colc','cap','gird'].includes(e.kind)?'':'none';$('rbCL4').style.display=e.kind==='cap'?'':'none';
+  for(const[id,v]of[['rbAh',c.Ah||'S'],['rbBh',c.Bh||'S'],['rbAk',c.Ak||12],['rbBk',c.Bk||12],['rbCh',c.Ch||'135'],['rbCl',String(c.Cl||2)]])if(document.activeElement!==$(id))$(id).value=v;
+  $('rbDt').innerHTML='<tr><th>Mark</th><th>Shape</th><th>Bar</th><th>No.</th><th>Description · dimensions (mm)</th><th>Length each (mm)</th></tr>'+inf.sch.map(r=>{const sh=bbShape(r,inf.S);
+   return`<tr><td>${r.mk}</td><td>${bbSvg(sh,'#f2c94c')}<small>code ${sh.code}</small></td><td>${bl(r.d)}<br><small>${r.g}</small></td><td>${fm(r.n)}${r.lp?`<br><small>@ ${r.lp.sp} mm</small>`:''}</td><td style="text-align:left;white-space:normal">${r.ds}<br><small>${bbDims(sh.dims)}${r.hk?` · legs ${fm(r.kl*1000)}`:''}</small></td><td>${fm(Math.round(r.l*1000))}</td></tr>`}).join('');
   for(const[id,v]of[['rbAd',c.Ad],['rbAn',c.An],['rbBd',c.Bd],['rbBn',c.Bn],['rbCd',c.Cd],['rbCs',c.Cs],['rbCov',c.cov],['rbAg',c.Ag||RBG],['rbBg',c.Bg||RBG],['rbCg',c.Cg||RBG]])if(document.activeElement!==$(id))$(id).value=v;
   $('rbCk').innerHTML=ckRows(inf.ck)}
  const rows=[...EL.values()].filter(e=>RB.info&&RB.info.has(e.nm));
@@ -1598,7 +1627,7 @@ rbOpts();
 $('rbStd').onchange=()=>{const pv=RBS;RBS=$('rbStd').value;RBG=BARS[RBS].dg;rbOpts();const re=rbSnap(pv);for(const e of EL.values())rbCage(e);rbAfter();hl3D();drawSec();status(`Bar sizes switched to ${BARS[RBS].n} – bars moved to the nearest size with count/spacing adjusted to keep the steel area${re?`; ${re} element(s) re-designed to pass the checks`:''}.`,'ok')};
 $('rbGr').onchange=()=>{RBG=$('rbGr').value;status(`Default grade ${RBG} – used for new elements and ↺ Auto design.`)};
 $('rbEl').onchange=()=>rbSelect($('rbEl').value,true);
-$('rbEd').addEventListener('change',e=>{const id=e.target.id,el=EL.get(RB.sel);if(!el||!REB[el.nm]||!/^rb(Ad|An|Bd|Bn|Cd|Cs|Cov|Ag|Bg|Cg)$/.test(id))return;if(/g$/.test(id)){REB[el.nm][id.slice(2)]=e.target.value;rbAfter();drawSec();return}
+$('rbEd').addEventListener('change',e=>{const id=e.target.id,el=EL.get(RB.sel);if(!el||!REB[el.nm]||!/^rb(Ad|An|Bd|Bn|Cd|Cs|Cov|Ag|Bg|Cg|Ah|Bh|Ak|Bk|Ch|Cl)$/.test(id))return;if(/(g|h)$/.test(id)){REB[el.nm][id.slice(2)]=e.target.value;rbCage(el);rbAfter();hl3D();drawSec();return}
  const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;REB[el.nm][id==='rbCov'?'cov':id.slice(2)]=v;rbCage(el);rbAfter();hl3D();drawSec()});
 $('rbAuto').onclick=()=>{const e=EL.get(RB.sel);if(!e)return;REB[e.nm]=rbAuto(e,REB[e.nm]);rbCage(e);rbAfter();hl3D();drawSec()};
 $('rbDel').onclick=()=>{const e=EL.get(RB.sel);if(!e)return;delete REB[e.nm];rbCage(e);rbAfter();hl3D();drawSec();status(`Reinforcement removed from ${e.nm}.`)};
@@ -1618,7 +1647,10 @@ function bbSimp(p,cl){const q=p.map(x=>[x[0],x[1]]),ang=(a,b,c)=>{const u=[b[0]-
  for(let ch=true;ch&&q.length>2;){ch=false;const n=q.length;for(let i=cl?0:1;i<(cl?n:n-1);i++){const a=q[(i-1+n)%n],b=q[i],c=q[(i+1)%n];
   if(Math.hypot(b[0]-a[0],b[1]-a[1])<1e-4||ang(a,b,c)<0.06){q.splice(i,1);ch=true;break}}}return q}
 // shape code + dimensions (mm) of a schedule row, from the element section
-function bbShape(r,S){const mm=v=>Math.round(v*1000/5)*5,lp=S.loops.find(l=>l.mk===r.mk&&l.ds===r.ds);
+function bbShape(r,S){const mm=v=>Math.round(v*1000/5)*5,lp=r.lp!==undefined?r.lp:S.loops.find(l=>l.mk===r.mk&&l.ds===r.ds);
+ if(r.hk){const v=r.hs*r.kl;let q=lp?bbSimp(lp.pts,false):[[0,0],[r.ls,0]];const a=q[0],b=q[q.length-1];q=[[a[0],a[1]+v],...q];if(r.hk===2)q.push([b[0],b[1]+v]);
+  const dims={};for(let i=0;i<q.length-1;i++)dims[String.fromCharCode(65+i)]=mm(Math.hypot(q[i+1][0]-q[i][0],q[i+1][1]-q[i][1]));
+  return{code:q.length===3?'11':q.length===4?'21':'99',dims,p:q,cl:false}}
  if(!lp)return{code:'00',dims:{A:mm(r.l)},p:[[0,0],[r.l,0]],cl:false};
  const q=bbSimp(lp.pts,lp.cl),seg=[],m=lp.cl?q.length:q.length-1;for(let i=0;i<m;i++){const a=q[i],b=q[(i+1)%q.length];seg.push(Math.hypot(b[0]-a[0],b[1]-a[1]))}
  if(lp.cl&&q.length>=8){const cx=sum(q.map(p=>p[0]))/q.length,cz=sum(q.map(p=>p[1]))/q.length;return{code:'77',dims:{A:mm(2*sum(q.map(p=>Math.hypot(p[0]-cx,p[1]-cz)))/q.length)},p:q,cl:true,circ:true}}
@@ -1642,7 +1674,7 @@ function bbSvg(sh,col,W=66,H=34){
  for(let i=0;i<Math.min(n,ks.length);i++){const a=P[i],b=P[(i+1)%P.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let dx=mx-cx,dy=my-cy;if(n===1){dx=0;dy=-1}
   const L=Math.hypot(dx,dy)||1;s+=lab(clamp(mx+dx/L*6,4,W-4),clamp(my+dy/L*6,4,H-4),ks[i])}
  return s+'</svg>'}
-const bbDims=d=>Object.entries(d).map(([k,v])=>`${k} ${fm(v)}`).join(' · ');
+function bbDims(d){return Object.entries(d).map(([k,v])=>`${k} ${fm(v)}`).join(' · ')}
 function bbNames(a){if(a.length===1)return a[0];const sp=a.map(n=>{const k=n.indexOf(' ');return k<0?[n,'']:[n.slice(0,k),n.slice(k+1)]});
  const s=sp.every(x=>x[1]===sp[0][1])?`${sp.map(x=>x[0]).join(', ')} ${sp[0][1]}`:a.join(', ');return s.length>70&&a.length>3?`${a[0]}, ${a[1]} … ${a[a.length-1]}`:s}
 function bbRem(r,D){const x=Object.entries(r.sh.dims).filter(([k])=>k>'E');
@@ -1695,7 +1727,7 @@ td.m{text-align:left}.s{color:#555;font-size:9.5px}tr.st td{background:#f2f2f2;f
 <h2>Summary by bar size</h2><table style="width:60%"><tr><th>Size</th><th>Grade</th><th>kg/m</th><th>No. of bars</th><th>Total length (m)</th><th>Net mass (kg)</th><th>Mass incl. wastage (kg)</th></tr>${sz}
 <tr class="st"><td colspan="3">Total</td><td>${fm(D.nbar)}</td><td>${fx(sum(D.sz.map(z=>z.L)),1)}</td><td>${fx(D.kg,1)}</td><td>${fx(D.kgW,1)}</td></tr></table>
 <p><b>Total reinforcement: ${fx(D.kg/1000,3)} t net, ${fx(D.kgW/1000,3)} t including ${fx(D.w*100,1)} % wastage.</b></p>
-<p class="s">Shape codes to BS 8666 – 00 straight, 11 L-bar, 21 U-bar, 51 closed link, 77 circular hoop, 99 special (see sketch). Dimensions are centre-line; links include a 24d hook allowance; bend deductions are not applied. Preliminary schedule – check against the detailed drawings before fabrication.</p>
+<p class="s">Shape codes to BS 8666 – 00 straight, 11 L-bar, 21 U-bar, 51 closed link, 77 circular hoop, 99 special (see sketch). Dimensions are centre-line; stirrups/ties include their hook allowance (135° or 90°, Step 7); bend deductions are not applied. Preliminary schedule – check against the detailed drawings before fabrication.</p>
 <table class="sig" style="margin-top:12px"><tr><td>Prepared by:</td><td>Checked by:</td><td>Approved by:</td></tr></table></body></html>`}
 ['bbF','bbG','bbRnd'].forEach(i=>$(i).addEventListener('change',bbRender));['bbStk','bbLap','bbW'].forEach(i=>$(i).addEventListener('input',bbRender));
 $('bbT').addEventListener('click',e=>{const r=e.target.closest('tr.bbg');if(r){go(7);rbSelect(r.dataset.nm,false)}});
