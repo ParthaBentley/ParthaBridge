@@ -70,6 +70,7 @@ table.ck,table.sc{width:100%;border-collapse:collapse;margin-top:8px;font-size:1
 table.ck td,table.sc td,table.sc th{padding:3px 4px;border-bottom:1px solid #21262d}
 table.ck td:nth-child(n+2),table.sc td:nth-child(n+2),table.sc th:nth-child(n+2){text-align:right;white-space:nowrap}
 #rbCk td:nth-child(2){white-space:normal}
+.rbsz{display:flex;gap:4px}.rbsz select{min-width:0}.rbsz select:first-child{flex:1.2}.rbsz select:last-child{flex:1}
 table.sc th{color:var(--mu);font-weight:500;text-align:left}
 table.sc input{width:80px;padding:2px 4px;text-align:right}
 .nav{display:flex;gap:8px;padding:8px 14px;border-top:1px solid var(--bd)}
@@ -330,14 +331,15 @@ canvas.dw{width:100%;height:100%;display:block}
   <p class="d"><b>Touch (click) any concrete element in the 3D model</b> – deck, girder, barrier, pier cap, column, wall, footing or pile – to create its reinforcement. A cage is designed for the element's loads and drawn in 3D and in the section view; edit the bars below.</p>
   <div class="g">
     <label class="full">Element<select id="rbEl"></select></label>
+    <label>Bar size standard<select id="rbStd"></select></label><label>Default steel grade<select id="rbGr"></select></label>
     <button id="rbAll">⚡ Reinforce all elements</button><button id="rbNone">Remove all</button>
   </div>
   <div id="rbEd" style="display:none">
     <div id="rbHd" class="msg"></div>
     <div class="g rbg" style="margin-top:8px">
-      <label id="rbAL"><span id="rbAt">Main bars</span><select id="rbAd" class="rbd"></select></label><label id="rbAL2"><span id="rbAu">Number</span><input id="rbAn" type="number" min="1"></label>
-      <label id="rbBL"><span id="rbBt">Top bars</span><select id="rbBd" class="rbd"></select></label><label id="rbBL2"><span id="rbBu">Number</span><input id="rbBn" type="number" min="1"></label>
-      <label id="rbCL"><span id="rbCt">Links</span><select id="rbCd" class="rbd"></select></label><label id="rbCL2"><span id="rbCu">Spacing (mm)</span><input id="rbCs" type="number" min="50" step="25"></label>
+      <label id="rbAL"><span id="rbAt">Main bars</span><span class="rbsz"><select id="rbAd" class="rbd" title="Bar size"></select><select id="rbAg" class="rbgr" title="Steel grade"></select></span></label><label id="rbAL2"><span id="rbAu">Number</span><input id="rbAn" type="number" min="1"></label>
+      <label id="rbBL"><span id="rbBt">Top bars</span><span class="rbsz"><select id="rbBd" class="rbd" title="Bar size"></select><select id="rbBg" class="rbgr" title="Steel grade"></select></span></label><label id="rbBL2"><span id="rbBu">Number</span><input id="rbBn" type="number" min="1"></label>
+      <label id="rbCL"><span id="rbCt">Links</span><span class="rbsz"><select id="rbCd" class="rbd" title="Bar size"></select><select id="rbCg" class="rbgr" title="Steel grade"></select></span></label><label id="rbCL2"><span id="rbCu">Spacing (mm)</span><input id="rbCs" type="number" min="50" step="25"></label>
       <label>Cover (mm)<input id="rbCov" type="number" min="20" step="5"></label><span></span>
       <button id="rbAuto">↺ Auto design</button><button id="rbSim">Apply to all similar</button>
       <button id="rbDel" class="full">🗑 Remove this reinforcement</button>
@@ -348,7 +350,7 @@ canvas.dw{width:100%;height:100%;display:block}
   <div id="rbTot" class="msg">No reinforcement yet – touch an element in the 3D view.</div>
   <table class="sc" id="rbT"></table>
   <div class="xl" style="margin-top:8px"><button id="rbCsv"><b>Bar schedule (CSV)</b><span>Bar marks, diameters, numbers, lengths and mass per element</span></button></div>
-  <div class="note">fy 420 MPa. Checks: AASHTO LRFD minimum/maximum ρ, shrinkage &amp; temperature steel (5.10.6), deck design steel (Step 4), cap and footing flexure, minimum shear links and spacing limits. Laps, anchorage and bends are not detailed.</div>
+  <div class="note">Bar areas from the selected standard; fy from each bar's grade. Changing the standard moves every bar to the nearest size and adjusts count/spacing to keep the steel area. Checks: AASHTO LRFD minimum/maximum ρ, shrinkage &amp; temperature steel (5.10.6), deck design steel (Step 4), cap and footing flexure, minimum shear links and spacing limits. Laps, anchorage and bends are not detailed.</div>
 </section>
 
 <section class="step" data-s="8">
@@ -1305,6 +1307,33 @@ function hl3D(){
 // REB: user reinforcement keyed by element name; EL: reinforceable concrete elements of the current 3D model
 let REB={};const EL=new Map(),RB={sel:null,hov:null},FY=420;
 const DIAS=[10,12,16,20,25,32,40],Ab=d=>Math.PI*d*d/4,kgm=d=>0.006165*d*d;
+// bar size standards: [nominal diameter mm, label]; grades: [label, fy MPa]
+const BARS={
+ metric:{n:'Metric Ø (EN / ISO)',g:[['B420',420],['B500B',500],['B550',550]],dg:'B420',b:[[8,'Ø8'],[10,'Ø10'],[12,'Ø12'],[16,'Ø16'],[20,'Ø20'],[25,'Ø25'],[28,'Ø28'],[32,'Ø32'],[40,'Ø40'],[50,'Ø50']]},
+ us:{n:'US # (ASTM A615 / A706)',g:[['Gr 40',280],['Gr 60',420],['Gr 75',520],['Gr 80',550]],dg:'Gr 60',b:[[9.5,'#3'],[12.7,'#4'],[15.9,'#5'],[19.1,'#6'],[22.2,'#7'],[25.4,'#8'],[28.7,'#9'],[32.3,'#10'],[35.8,'#11'],[43,'#14'],[57.3,'#18']]},
+ ca:{n:'Canadian M (CSA G30.18)',g:[['400W',400],['500W',500]],dg:'400W',b:[[11.3,'10M'],[16,'15M'],[19.5,'20M'],[25.2,'25M'],[29.9,'30M'],[35.7,'35M'],[43.7,'45M'],[56.4,'55M']]},
+ is:{n:'Indian (IS 1786)',g:[['Fe415',415],['Fe500',500],['Fe500D',500],['Fe550',550]],dg:'Fe500',b:[[8,'8φ'],[10,'10φ'],[12,'12φ'],[16,'16φ'],[20,'20φ'],[25,'25φ'],[28,'28φ'],[32,'32φ'],[36,'36φ'],[40,'40φ']]},
+ uk:{n:'UK H (BS 4449)',g:[['B500B',500],['B500C',500]],dg:'B500B',b:[[8,'H8'],[10,'H10'],[12,'H12'],[16,'H16'],[20,'H20'],[25,'H25'],[32,'H32'],[40,'H40']]}};
+let RBS='metric',RBG='B420';
+const nb=d=>BARS[RBS].b.reduce((a,b)=>Math.abs(b[0]*b[0]-d*d)<Math.abs(a[0]*a[0]-d*d)?b:a)[0];
+const bl=d=>{const b=BARS[RBS].b.find(x=>Math.abs(x[0]-d)<0.05);return b?b[1]:'Ø'+d};
+const fyOf=g=>(BARS[RBS].g.find(x=>x[0]===g)||BARS[RBS].g.find(x=>x[0]===BARS[RBS].dg))[1];
+function rbOpts(){
+ $('rbStd').innerHTML=Object.entries(BARS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');$('rbStd').value=RBS;
+ const go=BARS[RBS].g.map(([n,f])=>`<option value="${n}">${n} (${f})</option>`).join('');
+ $('rbGr').innerHTML=go;$('rbGr').value=RBG;
+ document.querySelectorAll('.rbgr').forEach(s=>s.innerHTML=BARS[RBS].g.map(([n])=>`<option value="${n}">${n}</option>`).join(''));
+ document.querySelectorAll('.rbd').forEach(s=>s.innerHTML=BARS[RBS].b.map(([d,l])=>`<option value="${d}">${l}</option>`).join(''));
+}
+// snap all reinforcement to the current standard: nearest size, then count/spacing adjusted to keep the steel area;
+// grades map to the weakest grade with fy ≥ previous; any element still failing is re-designed automatically
+function rbSnap(prev){const G=BARS[RBS].g,gs=G.map(x=>x[0]),P=BARS[prev]&&BARS[prev].g;let re=0;
+ for(const[nm,c]of Object.entries(REB)){const e=EL.get(nm),K=e&&RBK[e.kind];
+  for(const X of['A','B','C']){const od=c[X+'d'],nd=nb(od),r=Ab(od)/Ab(nd),f=X==='C'?'Cs':X+'n';c[X+'d']=nd;
+   if(K&&K[X]&&r>1.001){if(/Spacing|Pitch/.test(K[X][1]))c[f]=Math.max(75,Math.floor(c[f]/r/25)*25);else{c[f]=Math.ceil(c[f]*r-1e-6);if(e.kind==='col'&&X==='A')c[f]+=c[f]%2}}
+   if(!gs.includes(c[X+'g'])){const pf=P&&(P.find(x=>x[0]===c[X+'g'])||[])[1];c[X+'g']=pf?(G.find(x=>x[1]>=pf)||G[G.length-1])[0]:RBG}}
+  if(prev&&e&&RS){try{if(rbChecks(e,c,rbSec(e,c)).some(k=>k.u>1)){REB[nm]=rbAuto(e,c);re++}}catch(_){}}}
+ return re}
 const RBK={
  col:{n:'Rectangular column',A:['Longitudinal bars','Number'],C:['Ties','Spacing (mm)']},
  colc:{n:'Circular column / pile',A:['Longitudinal bars','Number'],C:['Hoops / spiral','Pitch (mm)']},
@@ -1393,8 +1422,8 @@ function rbSec(e,c,P){
 function rbCount(len,cv,sp){const L=Math.max(0,len-2*cv);return Math.floor(L/Math.max(sp,0.01)+1e-9)+1}
 function rbSched(e,c,S){
  const cv=c.cov/1000,rows=[];
- for(const d of S.dots)if(d.pts.length)rows.push({mk:d.mk,ds:d.ds,d:d.d,n:d.pts.length,l:Math.max(0.1,S.len-2*cv)});
- for(const l of S.loops)rows.push({mk:l.mk,ds:l.ds,d:l.d,n:rbCount(S.len,cv,l.sp/1000),l:plen(l.pts,l.cl)+(l.cl?24*l.d/1000:0)});
+ for(const d of S.dots)if(d.pts.length)rows.push({mk:d.mk,ds:d.ds,d:d.d,g:c[d.mk[0]+'g']||RBG,n:d.pts.length,l:Math.max(0.1,S.len-2*cv)});
+ for(const l of S.loops)rows.push({mk:l.mk,ds:l.ds,d:l.d,g:c[l.mk[0]+'g']||RBG,n:rbCount(S.len,cv,l.sp/1000),l:plen(l.pts,l.cl)+(l.cl?24*l.d/1000:0)});
  rows.forEach(r=>r.kg=r.n*r.l*kgm(r.d));return rows;
 }
 // 3D cage as children of the element mesh
@@ -1434,74 +1463,77 @@ function rbDemand(e){
  return o;
 }
 function rbChecks(e,c,S){
- const g=e.geo,ck=[],add=(n,d,u)=>ck.push({n,d,u:isFinite(u)?u:9}),D=rbDemand(e),a=d=>Ab(d),cv=c.cov;
+ const g=e.geo,ck=[],add=(n,d,u)=>ck.push({n,d,u:isFinite(u)?u:9}),D=rbDemand(e),a=d=>Ab(d),cv=c.cov,kA=FY/fyOf(c.Ag),kB=FY/fyOf(c.Bg),kC=FY/fyOf(c.Cg);
  if(e.kind==='col'||e.kind==='colc'){
   const Ag=(e.kind==='colc'?Math.PI*S.circ*S.circ:g.lx*g.ly)*1e6,n=S.dots[0].pts.length,rho=n*a(c.Ad)/Ag,pile=e.cls==='PILE';
   const rmin=pile?0.008:Math.max(0.01,e.sup!=null&&RS.sups[e.sup].pier?RS.sups[e.sup].pier.rho:0.01);
-  add(`Longitudinal ρ ≥ ${pile?'0.8 % (piles)':'design ρ (Step 2)'}`,`${n} Ø${c.Ad} → ${fx(rho*100)} % ≥ ${fx(rmin*100)} %`,rmin/rho);
+  add(`Longitudinal ρ ≥ ${pile?'0.8 % (piles)':'design ρ (Step 2)'}`,`${n} ${bl(c.Ad)} → ${fx(rho*100)} % ≥ ${fx(rmin*100)} %`,rmin/rho);
   add('Longitudinal ρ ≤ 4 %',`${fx(rho*100)} %`,rho/0.04);
   const per=e.kind==='colc'?PI2*(S.circ*1000-cv-c.Cd-c.Ad/2)/n:2*((g.lx+g.ly)*1000-4*(cv+c.Cd)-4*c.Ad)/n,clr=per-c.Ad,cmin=Math.max(1.5*c.Ad,38);
   add('Clear bar spacing',`${fx(clr,0)} ≥ ${fx(cmin,0)} mm`,cmin/Math.max(clr,1));
   const smax=pile?150:Math.min(300,Math.min(...(e.kind==='colc'?[S.circ*2000]:[g.lx*1000,g.ly*1000])));
   add(`${e.kind==='colc'?'Hoop pitch':'Tie spacing'} (5.6.4.6)`,`${c.Cs} ≤ ${fx(smax,0)} mm`,c.Cs/smax);
-  add('Tie size for bar size',`Ø${c.Cd} ≥ Ø${c.Ad>=32?16:10}`,(c.Ad>=32?16:10)/c.Cd);
+  {const tr=nb(c.Ad>33?12.7:9.5);add('Tie size for bar size (5.10.4.3)',`${bl(c.Cd)} ≥ ${bl(tr)}`,tr/c.Cd)}
  }else if(e.kind==='wall'){
-  const t=Math.min(g.lx,g.ly)*1000,L=Math.max(g.lx,g.ly)*1000,Amin=rbAs514(L,t),Av=a(c.Ad)/c.An,Ah=a(c.Cd)/c.Cs,req=Math.max(Amin,D.As||0),smax=Math.min(3*t,450);
-  add(D.As?'Vertical bars – earth pressure flexure':'Vertical bars – shrinkage & temperature',`Ø${c.Ad}@${c.An} = ${fx(Av*1000,0)} ≥ ${fx(req*1000,0)} mm²/m`,req/Av);
-  add('Horizontal bars – shrinkage & temperature',`Ø${c.Cd}@${c.Cs} = ${fx(Ah*1000,0)} ≥ ${fx(Amin*1000,0)} mm²/m`,Amin/Ah);
+  const t=Math.min(g.lx,g.ly)*1000,L=Math.max(g.lx,g.ly)*1000,Amin=rbAs514(L,t),Av=a(c.Ad)/c.An,Ah=a(c.Cd)/c.Cs,req=Math.max(Amin,D.As||0)*kA,AminH=Amin*kC,smax=Math.min(3*t,450);
+  add(D.As?'Vertical bars – earth pressure flexure':'Vertical bars – shrinkage & temperature',`${bl(c.Ad)}@${c.An} = ${fx(Av*1000,0)} ≥ ${fx(req*1000,0)} mm²/m`,req/Av);
+  add('Horizontal bars – shrinkage & temperature',`${bl(c.Cd)}@${c.Cs} = ${fx(Ah*1000,0)} ≥ ${fx(AminH*1000,0)} mm²/m`,AminH/Ah);
   add('Bar spacing',`${Math.max(c.An,c.Cs)} ≤ ${fx(smax,0)} mm`,Math.max(c.An,c.Cs)/smax);
  }else if(e.kind==='mat'){
-  const Amin=rbAs514(g.lx*1000,g.h*1000),A1=a(c.Ad)/c.An,A2=a(c.Bd)/c.Bn,req=Math.max(Amin,D.As||0);
-  add('Bottom mat – flexure',`Ø${c.Ad}@${c.An} = ${fx(A1*1000,0)} ≥ ${fx(req*1000,0)} mm²/m${D.Mu?` (Mu ${fx(D.Mu,0)} kN·m/m)`:''}`,req/A1);
-  add('Top mat – shrinkage & temperature',`Ø${c.Bd}@${c.Bn} = ${fx(A2*1000,0)} ≥ ${fx(Amin*1000,0)} mm²/m`,Amin/A2);
+  const Amin=rbAs514(g.lx*1000,g.h*1000),A1=a(c.Ad)/c.An,A2=a(c.Bd)/c.Bn,req=Math.max(Amin,D.As||0)*kA,AmT=Amin*kB;
+  add('Bottom mat – flexure',`${bl(c.Ad)}@${c.An} = ${fx(A1*1000,0)} ≥ ${fx(req*1000,0)} mm²/m${D.Mu?` (Mu ${fx(D.Mu,0)} kN·m/m)`:''}`,req/A1);
+  add('Top mat – shrinkage & temperature',`${bl(c.Bd)}@${c.Bn} = ${fx(A2*1000,0)} ≥ ${fx(AmT*1000,0)} mm²/m`,AmT/A2);
   add('Bar spacing',`${Math.max(c.An,c.Bn)} ≤ 300 mm`,Math.max(c.An,c.Bn)/300);
  }else if(e.kind==='cap'||e.kind==='gird'){
   const b=(e.kind==='cap'?g.lx:(sliceH(S.out,(Math.min(...S.out.map(p=>p[1]))+Math.max(...S.out.map(p=>p[1])))/2)||[0,0.2]).reduce((x,y)=>y-x))*1000;
   const h=S.sv*1000,d=h-cv-c.Cd-c.Ad/2,At=S.dots.find(x=>x.mk==='B').pts.length*a(c.Bd),Abt=S.dots.find(x=>x.mk==='A').pts.length*a(c.Ad);
-  if(D.As){add('Top bars – cantilever flexure',`${S.dots.find(x=>x.mk==='B').pts.length} Ø${c.Bd} = ${fm(At)} ≥ ${fm(D.As)} mm² (Mu ${fm(D.Mu)} kN·m)`,D.As/At);
-   add('Bottom bars ≥ 30 % of top steel',`${fm(Abt)} ≥ ${fm(0.3*D.As)} mm²`,0.3*D.As/Abt)}
+  if(D.As){add('Top bars – cantilever flexure',`${S.dots.find(x=>x.mk==='B').pts.length} ${bl(c.Bd)} = ${fm(At)} ≥ ${fm(D.As*kB)} mm² (Mu ${fm(D.Mu)} kN·m)`,D.As*kB/At);
+   add('Bottom bars ≥ 30 % of top steel',`${fm(Abt)} ≥ ${fm(0.3*D.As*kB)} mm²`,0.3*D.As*kB/Abt)}
   else if(e.kind==='cap'){const mn=0.0015*b*d;add('Bottom bars – minimum',`${fm(Abt)} ≥ ${fm(mn)} mm²`,mn/Abt)}
-  const Avs=2*a(c.Cd)/c.Cs,mn=0.083*Math.sqrt(D.fc||35)*b/FY,smax=Math.min(600,0.8*0.9*d);
+  const Avs=2*a(c.Cd)/c.Cs,mn=0.083*Math.sqrt(D.fc||35)*b/FY*kC,smax=Math.min(600,0.8*0.9*d);
   add('Minimum stirrups Av/s (5.7.2.5)',`${fx(Avs,2)} ≥ ${fx(mn,2)} mm²/mm`,mn/Avs);
   add('Stirrup spacing (5.7.2.6)',`${c.Cs} ≤ ${fx(smax,0)} mm`,c.Cs/smax);
   const n=S.dots.find(x=>x.mk==='B').pts.length,wb=(e.kind==='cap'?b:b)-2*(cv+c.Cd),clr=n>1?(wb-n*c.Bd)/(n-1):wb,cmin=Math.max(1.5*c.Bd,38);
   if(e.kind==='cap')add('Top bars fit in width',`clear ${fx(clr,0)} ≥ ${fx(cmin,0)} mm`,cmin/Math.max(clr,1));
  }else if(e.kind==='slab'){
   const t=S.sv*1000,A1=a(c.Ad)/c.An,A2=a(c.Bd)/c.Bn,A3=a(c.Cd)/c.Cs,Amin=rbAs514(S.su*1000,t);
-  if(D.Ab){add('Transverse bottom – deck design (Step 4)',`Ø${c.Ad}@${c.An} = ${fx(A1*1000,0)} ≥ ${fx(D.Ab*1000,0)} mm²/m`,D.Ab/A1);
-   add('Transverse top incl. overhang',`Ø${c.Bd}@${c.Bn} = ${fx(A2*1000,0)} ≥ ${fx(D.At*1000,0)} mm²/m`,D.At/A2);
-   add('Longitudinal distribution (9.7.3.2)',`${fx(A3*1000,0)} ≥ ${fx(D.pct*100,0)} % × ${fx(A1*1000,0)} mm²/m`,D.pct*A1/A3)}
-  else add('Shrinkage & temperature',`${fx(Math.min(A1,A2,A3)*1000,0)} ≥ ${fx(Amin*1000,0)} mm²/m`,Amin/Math.min(A1,A2,A3));
+  if(D.Ab){add('Transverse bottom – deck design (Step 4)',`${bl(c.Ad)}@${c.An} = ${fx(A1*1000,0)} ≥ ${fx(D.Ab*kA*1000,0)} mm²/m`,D.Ab*kA/A1);
+   add('Transverse top incl. overhang',`${bl(c.Bd)}@${c.Bn} = ${fx(A2*1000,0)} ≥ ${fx(D.At*kB*1000,0)} mm²/m`,D.At*kB/A2);
+   add('Longitudinal distribution (9.7.3.2)',`${fx(A3*1000,0)} ≥ ${fx(D.pct*100,0)} % × ${fx(A1*1000,0)}${kC!==kA?` × ${fx(kC/kA,2)}`:''} mm²/m`,D.pct*A1*kC/kA/A3)}
+  else add('Shrinkage & temperature',`${fx(Math.min(A1,A2,A3)*1000,0)} ≥ ${fx(Amin*Math.max(kA,kB,kC)*1000,0)} mm²/m`,Amin*Math.max(kA,kB,kC)/Math.min(A1,A2,A3));
   const smax=Math.min(1.5*t,450);add('Bar spacing',`${Math.max(c.An,c.Bn,c.Cs)} ≤ ${fx(smax,0)} mm`,Math.max(c.An,c.Bn,c.Cs)/smax);
  }else if(e.kind==='bar'){
   const t=S.su*1000,Amin=rbAs514(1000,t),Av=a(c.Ad)/c.An,n=S.dots[0].pts.length;
-  add('Vertical links – shrinkage & temperature',`Ø${c.Ad}@${c.An} = ${fx(Av*1000,0)} ≥ ${fx(Amin*1000,0)} mm²/m`,Amin/Av);
+  add('Vertical links – shrinkage & temperature',`${bl(c.Ad)}@${c.An} = ${fx(Av*1000,0)} ≥ ${fx(Amin*kA*1000,0)} mm²/m`,Amin*kA/Av);
   add('Link spacing',`${c.An} ≤ 300 mm`,c.An/300);add('Longitudinal bars',`${n} ≥ 6`,6/n);
  }
  return ck;
 }
 const fl25=v=>Math.max(75,Math.floor(v/25)*25);
-function rbAuto(e){
- const g=e.geo,D=rbDemand(e),k=e.kind,c={Ad:16,An:200,Bd:16,Bn:200,Cd:12,Cs:200,cov:50};
- const spFor=(As,ds,smax)=>{for(const d of ds){const s=fl25(Math.min(smax,Ab(d)/As));if(s>=100||d===ds.at(-1))return[d,s]}};
+function rbAuto(e,prev){
+ const g=e.geo,D=rbDemand(e),k=e.kind,gr=X=>prev&&prev[X+'g']&&BARS[RBS].g.some(x=>x[0]===prev[X+'g'])?prev[X+'g']:RBG;
+ const c={Ad:nb(16),An:200,Bd:nb(16),Bn:200,Cd:nb(12),Cs:200,cov:50,Ag:gr('A'),Bg:gr('B'),Cg:gr('C')},kA=FY/fyOf(c.Ag),kB=FY/fyOf(c.Bg),kC=FY/fyOf(c.Cg);
+ const spFor=(As,ds,smax)=>{ds=[...new Set(ds.map(nb))];for(const d of ds){const s=fl25(Math.min(smax,Ab(d)/As));if(s>=100||d===ds.at(-1))return[d,s]}};
  if(k==='col'||k==='colc'){const pile=e.cls==='PILE',Ag=(k==='colc'?Math.PI*((g.t==='cyl'?g.d:Math.min(g.lx,g.ly))/2)**2:g.lx*g.ly)*1e6;
-  const r=pile?0.01:Math.max(0.01,e.sup!=null&&RS.sups[e.sup].pier?RS.sups[e.sup].pier.rho:0.01)*1.02;c.Ad=pile?25:32;let n=Math.ceil(r*Ag/Ab(c.Ad));
-  n=Math.max(k==='colc'?6:4,n);if(k==='col')n=n+(n%2);c.An=n;c.Cd=c.Ad>=32?16:12;c.cov=pile?75:50;
+  const r=pile?0.01:Math.max(0.01,e.sup!=null&&RS.sups[e.sup].pier?RS.sups[e.sup].pier.rho:0.01)*1.02;c.Ad=nb(pile?25:32);let n=Math.ceil(r*Ag/Ab(c.Ad));
+  n=Math.max(k==='colc'?6:4,n);if(k==='col')n=n+(n%2);c.An=n;c.Cd=nb(c.Ad>33?16:12);c.cov=pile?75:50;
   c.Cs=pile?150:fl25(Math.min(300,k==='colc'?(g.t==='cyl'?g.d:Math.min(g.lx,g.ly))*1000:Math.min(g.lx,g.ly)*1000))}
  else if(k==='wall'){const t=Math.min(g.lx,g.ly)*1000,L=Math.max(g.lx,g.ly)*1000,Am=rbAs514(L,t),smax=Math.min(3*t,450);
-  [c.Ad,c.An]=spFor(Math.max(Am,D.As||0),[16,20,25,32],smax);[c.Cd,c.Cs]=spFor(Am,[12,16,20],smax)}
- else if(k==='mat'){const Am=rbAs514(g.lx*1000,g.h*1000);c.cov=75;[c.Ad,c.An]=spFor(Math.max(Am,D.As||0),[20,25,32,40],300);[c.Bd,c.Bn]=spFor(Am,[16,20,25],300)}
- else if(k==='cap'){const w=g.lx*1000-2*(c.cov+16);c.Cd=16;c.Bd=32;c.Ad=25;
-  c.Bn=Math.max(4,Math.ceil((D.As||0)/Ab(32)));c.An=Math.max(3,Math.ceil(Math.max(0.3*(D.As||0),0.0015*g.lx*1000*(g.h*1000-100))/Ab(25)));
-  const fit=Math.floor((w+48)/(32+48));if(c.Bn>fit)c.Bn=fit;
-  const b=g.lx*1000,mn=0.083*Math.sqrt(D.fc||35)*b/FY;for(const d of[16,20,25]){c.Cd=d;c.Cs=fl25(Math.min(2*Ab(d)/mn,0.8*0.9*(g.h*1000-100),300));if(c.Cs>=100)break}}
- else if(k==='gird'){c.Ad=16;c.An=4;c.Bd=16;c.Bn=4;c.cov=40;const S=rbSec(e,{...c,Cd:12,Cs:300}),w=sliceH(S.out,(Math.min(...S.out.map(p=>p[1]))+Math.max(...S.out.map(p=>p[1])))/2);
-  const b=w?(w[1]-w[0])*1000:200,mn=0.083*Math.sqrt(D.fc||50)*b/FY;c.Cd=12;c.Cs=fl25(Math.min(2*Ab(12)/mn,0.8*0.9*S.sv*1000,600))}
- else if(k==='slab'){c.cov=40;if(D.Ab){c.Ad=16;c.An=fl25(Ab(16)/D.Ab);c.Bd=16;c.Bn=fl25(Ab(16)/D.At);const P=swP(e,(g.s0+g.s1)/2),t=(Math.max(...P.map(p=>p[1]))-Math.min(...P.map(p=>p[1])))*1000;
-   [c.Cd,c.Cs]=spFor(D.pct*Ab(16)/c.An,[12,16],Math.min(1.5*t,450))}else{c.Ad=c.Bd=c.Cd=12;c.An=c.Bn=c.Cs=300}}
- else if(k==='bar'){c.Ad=16;c.An=200;c.Bd=12;c.Bn=8}
+  [c.Ad,c.An]=spFor(Math.max(Am,D.As||0)*kA,[16,20,25,32],smax);[c.Cd,c.Cs]=spFor(Am*kC,[12,16,20],smax)}
+ else if(k==='mat'){const Am=rbAs514(g.lx*1000,g.h*1000);c.cov=75;[c.Ad,c.An]=spFor(Math.max(Am,D.As||0)*kA,[20,25,32,40],300);[c.Bd,c.Bn]=spFor(Am*kB,[16,20,25],300)}
+ else if(k==='cap'){c.Bd=nb(32);c.Ad=nb(25);const w=g.lx*1000-2*(c.cov+16),As=(D.As||0)*kB;
+  c.Bn=Math.max(4,Math.ceil(As/Ab(c.Bd)));c.An=Math.max(3,Math.ceil(Math.max(0.3*As,0.0015*g.lx*1000*(g.h*1000-c.cov-BARS[RBS].b[0][0]-c.Ad/2))/Ab(c.Ad)));
+  const cl=Math.max(1.5*c.Bd,38),fit=Math.floor((w+cl)/(c.Bd+cl));if(c.Bn>fit)c.Bn=fit;
+  const b=g.lx*1000,mn=0.083*Math.sqrt(D.fc||35)*b/FY*kC;for(const d of[...new Set([16,20,25].map(nb))]){c.Cd=d;c.Cs=fl25(Math.min(2*Ab(d)/mn,0.8*0.9*(g.h*1000-100),300));if(c.Cs>=100)break}}
+ else if(k==='gird'){c.Ad=c.Bd=nb(16);c.An=4;c.Bn=4;c.cov=40;c.Cd=nb(12);const S=rbSec(e,{...c,Cs:300}),w=sliceH(S.out,(Math.min(...S.out.map(p=>p[1]))+Math.max(...S.out.map(p=>p[1])))/2);
+  const b=w?(w[1]-w[0])*1000:200,mn=0.083*Math.sqrt(D.fc||50)*b/FY*kC;c.Cs=fl25(Math.min(2*Ab(c.Cd)/mn,0.8*0.9*S.sv*1000,600))}
+ else if(k==='slab'){c.cov=40;if(D.Ab){const P=swP(e,(g.s0+g.s1)/2),t=(Math.max(...P.map(p=>p[1]))-Math.min(...P.map(p=>p[1])))*1000,sm=Math.min(1.5*t,450);
+   [c.Ad,c.An]=spFor(D.Ab*kA,[16,20,25],sm);[c.Bd,c.Bn]=spFor(D.At*kB,[16,20,25],sm);
+   [c.Cd,c.Cs]=spFor(D.pct*Ab(c.Ad)/c.An*kC/kA,[12,16],sm)}else{c.Ad=c.Bd=c.Cd=nb(12);c.An=c.Bn=c.Cs=300}}
+ else if(k==='bar'){c.Ad=nb(16);c.Bd=nb(12);c.Bn=8;const Am=rbAs514(1000,S0w(e))*kA;c.An=fl25(Math.min(300,Ab(c.Ad)/Am))}
  return c;
 }
+function S0w(e){const P=swP(e,(e.geo.s0+e.geo.s1)/2),y=P.map(p=>p[0]);return(Math.max(...y)-Math.min(...y))*1000}
 function rbAfter(){
  if(!RS)return;
  RS.ck=RS.ck.filter(c=>c.s!==7);RB.info=new Map();let tot=0;
@@ -1519,25 +1551,27 @@ function rbRender(){
  if(c){const K=RBK[e.kind],g=e.geo,dim=g.t==='box'?`${fx(g.lx)} × ${fx(g.ly)} × ${fx(g.h)} m`:g.t==='cyl'?`Ø${fx(g.d)} × ${fx(g.h)} m`:`${fx(g.s1-g.s0,1)} m long`;
   $('rbHd').innerHTML=`<b>${e.nm}</b> · ${K.n} · ${dim}<br>Steel ${fm(inf.kg)} kg${g.t!=='sw'?` · ${fx(inf.kg/((g.t==='cyl'?Math.PI*g.d*g.d/4:g.lx*g.ly)*g.h),0)} kg/m³`:''}`;
   for(const X of['A','B','C']){const f=K[X],on=!!f;$('rb'+X+'L').style.display=$('rb'+X+'L2').style.display=on?'':'none';if(!on)continue;
-   $('rb'+X+'t').textContent=f[0]+' Ø (mm)';$('rb'+X+'u').textContent=f[1]}
+   $('rb'+X+'t').textContent=f[0]+' – size / grade';$('rb'+X+'u').textContent=f[1]}
   $('rbCu').textContent=K.C?K.C[1]:'';
-  for(const[id,v]of[['rbAd',c.Ad],['rbAn',c.An],['rbBd',c.Bd],['rbBn',c.Bn],['rbCd',c.Cd],['rbCs',c.Cs],['rbCov',c.cov]])if(document.activeElement!==$(id))$(id).value=v;
+  for(const[id,v]of[['rbAd',c.Ad],['rbAn',c.An],['rbBd',c.Bd],['rbBn',c.Bn],['rbCd',c.Cd],['rbCs',c.Cs],['rbCov',c.cov],['rbAg',c.Ag||RBG],['rbBg',c.Bg||RBG],['rbCg',c.Cg||RBG]])if(document.activeElement!==$(id))$(id).value=v;
   $('rbCk').innerHTML=ckRows(inf.ck)}
  const rows=[...EL.values()].filter(e=>RB.info&&RB.info.has(e.nm));
  $('rbTot').innerHTML=rows.length?`<b>${fx(RB.tot/1000,2)} t</b> of reinforcement in ${rows.length} of ${EL.size} elements${RS.Q.lines.find(l=>l.k==='rebar')?` · Summary estimate ${fx(RS.Q.lines.find(l=>l.k==='rebar').q,1)} t (all elements)`:''}`:'No reinforcement yet – touch an element in the 3D view, or press ⚡ Reinforce all.';
  $('rbT').innerHTML=rows.length?'<tr><th>Element</th><th>Bars</th><th>kg</th><th></th></tr>'+rows.map(e=>{const i=RB.info.get(e.nm),u=Math.max(...i.ck.map(x=>x.u),0);
-  return`<tr data-nm="${e.nm}" class="${e.nm===RB.sel?'sel':''}"><td style="text-align:left">${e.nm}</td><td style="text-align:left;white-space:normal">${i.sch.map(r=>`${r.mk}: ${r.n}Ø${r.d}`).join(' · ')}</td><td>${fm(i.kg)}</td><td class="${uCls(u)}">${u<=1?'✓':'✗'}</td></tr>`}).join(''):'';
+  return`<tr data-nm="${e.nm}" class="${e.nm===RB.sel?'sel':''}"><td style="text-align:left">${e.nm}</td><td style="text-align:left;white-space:normal">${i.sch.map(r=>`${r.mk}: ${r.n} ${bl(r.d)}`).join(' · ')}</td><td>${fm(i.kg)}</td><td class="${uCls(u)}">${u<=1?'✓':'✗'}</td></tr>`}).join(''):'';
 }
 function rbSelect(nm,create){
  const e=EL.get(nm);RB.sel=e?nm:null;
  if(e&&create&&!REB[nm]){REB[nm]=rbAuto(e);rbCage(e);status(`Reinforcement created for ${nm} – edit the bars in Step 7.`,'ok')}
  rbAfter();hl3D();drawSec();
 }
-DIAS.forEach(d=>document.querySelectorAll('.rbd').forEach(s=>s.insertAdjacentHTML('beforeend',`<option value="${d}">Ø${d}</option>`)));
+rbOpts();
+$('rbStd').onchange=()=>{const pv=RBS;RBS=$('rbStd').value;RBG=BARS[RBS].dg;rbOpts();const re=rbSnap(pv);for(const e of EL.values())rbCage(e);rbAfter();hl3D();drawSec();status(`Bar sizes switched to ${BARS[RBS].n} – bars moved to the nearest size with count/spacing adjusted to keep the steel area${re?`; ${re} element(s) re-designed to pass the checks`:''}.`,'ok')};
+$('rbGr').onchange=()=>{RBG=$('rbGr').value;status(`Default grade ${RBG} – used for new elements and ↺ Auto design.`)};
 $('rbEl').onchange=()=>rbSelect($('rbEl').value,true);
-$('rbEd').addEventListener('change',e=>{const id=e.target.id,el=EL.get(RB.sel);if(!el||!REB[el.nm]||!/^rb(Ad|An|Bd|Bn|Cd|Cs|Cov)$/.test(id))return;
+$('rbEd').addEventListener('change',e=>{const id=e.target.id,el=EL.get(RB.sel);if(!el||!REB[el.nm]||!/^rb(Ad|An|Bd|Bn|Cd|Cs|Cov|Ag|Bg|Cg)$/.test(id))return;if(/g$/.test(id)){REB[el.nm][id.slice(2)]=e.target.value;rbAfter();drawSec();return}
  const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;REB[el.nm][id==='rbCov'?'cov':id.slice(2)]=v;rbCage(el);rbAfter();hl3D();drawSec()});
-$('rbAuto').onclick=()=>{const e=EL.get(RB.sel);if(!e)return;REB[e.nm]=rbAuto(e);rbCage(e);rbAfter();hl3D();drawSec()};
+$('rbAuto').onclick=()=>{const e=EL.get(RB.sel);if(!e)return;REB[e.nm]=rbAuto(e,REB[e.nm]);rbCage(e);rbAfter();hl3D();drawSec()};
 $('rbDel').onclick=()=>{const e=EL.get(RB.sel);if(!e)return;delete REB[e.nm];rbCage(e);rbAfter();hl3D();drawSec();status(`Reinforcement removed from ${e.nm}.`)};
 $('rbSim').onclick=()=>{const e=EL.get(RB.sel);if(!e)return;let n=0;
  for(const o of EL.values())if(o!==e&&o.kind===e.kind&&o.cls===e.cls){REB[o.nm]={...REB[e.nm]};rbCage(o);n++}
@@ -1546,9 +1580,9 @@ $('rbAll').onclick=()=>{for(const e of EL.values())if(!REB[e.nm]){REB[e.nm]=rbAu
 $('rbNone').onclick=()=>{REB={};RB.sel=null;for(const e of EL.values())rbCage(e);rbAfter();hl3D();drawSec()};
 $('rbT').addEventListener('click',e=>{const r=e.target.closest('tr[data-nm]');if(r)rbSelect(r.dataset.nm,false)});
 $('rbCsv').onclick=()=>{if(!RB.info||!RB.info.size){status('No reinforcement to schedule yet.','wn');return}
- const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge bar schedule'],['Element','Type','Mark','Description','Dia (mm)','No.','Length each (m)','Total length (m)','Mass (kg)']];
- for(const[nm,i]of RB.info)for(const r of i.sch)rows.push([nm,RBK[EL.get(nm).kind].n,r.mk,r.ds,r.d,r.n,fx(r.l,2),fx(r.n*r.l,1),fx(r.kg,1)]);
- rows.push(['Total','','','','','','','',fx(RB.tot,0)]);dl('bridge-bar-schedule.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');status('Bar schedule exported.','ok')};
+ const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge bar schedule'],['Element','Type','Mark','Description','Bar','Grade','Dia (mm)','No.','Length each (m)','Total length (m)','Mass (kg)']];
+ for(const[nm,i]of RB.info)for(const r of i.sch)rows.push([nm,RBK[EL.get(nm).kind].n,r.mk,r.ds,bl(r.d),r.g,r.d,r.n,fx(r.l,2),fx(r.n*r.l,1),fx(r.kg,1)]);
+ rows.push(['Total','','','','','','','','','',fx(RB.tot,0)]);rows.splice(1,0,['Bar standard',BARS[RBS].n]);dl('bridge-bar-schedule.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');status('Bar schedule exported.','ok')};
 // touch / click picking in the 3D view
 {const rc=new THREE.Raycaster(),cv=ren.domElement;let p0=null,hq=0;
  const pick=ev=>{if(!root)return null;const r=cv.getBoundingClientRect();rc.setFromCamera(new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),cam);
@@ -1577,7 +1611,7 @@ function drawRebar(g,W,H){
  g.save();g.translate(X(u1)+14,(Y(v0)+Y(v1))/2);g.rotate(-Math.PI/2);g.fillText(`${fx(S.sv,2)} m`,0,0);g.restore();
  g.textAlign='left';g.font='bold 12px system-ui';g.fillStyle='#f2c94c';g.fillText(`${e.nm} – ${S.axis==='y'?'plan section':S.axis==='s'?'section at mid-length':'cross section'}`,10,26);
  g.font='11px system-ui';g.fillStyle='#e6edf3';
- i.sch.forEach((r,k)=>g.fillText(`${r.mk}  ${r.n} × Ø${r.d}  ${r.ds}${S.loops.some(l=>l.mk===r.mk)?' @ '+(S.loops.find(l=>l.mk===r.mk).sp)+' mm':''}`,10+(k%nc)*(W/2-10),42+Math.floor(k/nc)*14));
+ i.sch.forEach((r,k)=>g.fillText(`${r.mk}  ${r.n} × ${bl(r.d)} ${r.g}  ${r.ds}${S.loops.some(l=>l.mk===r.mk)?' @ '+(S.loops.find(l=>l.mk===r.mk).sp)+' mm':''}`,10+(k%nc)*(W/2-10),42+Math.floor(k/nc)*14));
  return true;
 }
 
@@ -1596,13 +1630,13 @@ const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[i
 function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
 function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
 const DEF={},DEFR={...RATES};
-$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB},null,1),'application/json');status('Project saved.','ok')};
+$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG},null,1),'application/json');status('Project saved.','ok')};
 $('bOpen').onclick=()=>$('fOpen').click();
 $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;
+ try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();
   $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
  catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
-$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};RB.sel=null;$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
+$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};RB.sel=null;RBS='metric';RBG='B420';rbOpts();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
