@@ -199,7 +199,7 @@ canvas.dw{width:100%;height:100%;display:block}
 
 <section class="step" data-s="3">
   <h2>Step 3 · Superstructure girder</h2>
-  <p class="d">Choose I or box girders in concrete or steel. Checked for HL-93 live load at the longest span.</p>
+  <p class="d">Choose I or box girders in concrete or steel. Checked for the live load set in Step 6 (default HL-93) at the longest span.</p>
   <input type="hidden" id="ssType" value="pcI">
   <div class="cards" data-for="ssType">
     <div class="card" data-v="pcI"><svg viewBox="0 0 60 40"><path d="M18 2h24v4l-9 4v16l9 5v7h-24v-7l9-5v-16l-9-4z" fill="#b8bcc2"/></svg><b>Concrete I-girder</b><span>Precast, pretensioned</span></div>
@@ -268,6 +268,41 @@ canvas.dw{width:100%;height:100%;display:block}
 </section>
 
 <section class="step" data-s="6">
+  <h2>Step 6 · Loading</h2>
+  <p class="d">Design loads and LRFD load factors (AASHTO LRFD defaults). They drive the girder, deck, pier and foundation checks and the STAAD.Pro load cases.</p>
+  <h3>Permanent loads</h3>
+  <div class="g">
+    <label>Wearing surface (mm)<input id="ldWsT" type="number" value="75" title="Linked to the Deck step"></label>
+    <label>Wearing surface density (kN/m³)<input id="ldGws" type="number" value="22.5" step="0.5"></label>
+  </div>
+  <h3>Vehicular live load</h3>
+  <div class="g">
+    <label>Live load model<select id="ldMod"><option value="hl93">AASHTO HL-93</option><option value="hl93s">HL-93 × 1.25 (heavy)</option><option value="custom">Custom scale</option></select></label>
+    <label data-show="ldMod:custom">Truck / tandem scale<input id="ldTrk" type="number" value="1.0" step="0.05"></label>
+    <label>Design lane load (kN/m)<input id="ldLane" type="number" value="9.3" step="0.1"></label>
+    <label>Dynamic allowance IM (%)<input id="ldIM" type="number" value="33"></label>
+    <label>Braking (% of truck)<input id="ldBrk" type="number" value="25"></label>
+  </div>
+  <h3>Wind</h3>
+  <div class="g">
+    <label>Wind pressure on superstructure (kPa)<input id="ldWs" type="number" value="2.4" step="0.1"></label>
+  </div>
+  <h3>Load factors</h3>
+  <div class="g">
+    <label><span>γ<sub>DC</sub></span><input id="gDC" type="number" value="1.25" step="0.05"></label>
+    <label><span>γ<sub>DW</sub></span><input id="gDW" type="number" value="1.5" step="0.05"></label>
+    <label><span>γ<sub>LL</sub> (incl. BR)</span><input id="gLL" type="number" value="1.75" step="0.05"></label>
+    <label><span>γ<sub>WS</sub> (Strength III)</span><input id="gWS" type="number" value="1.4" step="0.05"></label>
+    <button id="ldReset" class="full">Reset to AASHTO defaults</button>
+  </div>
+  <div id="ldInfo" class="msg"></div>
+  <h3>Loads per girder</h3>
+  <table class="sc" id="ldT1"></table>
+  <h3>Support reactions (unfactored)</h3>
+  <table class="sc" id="ldT2"></table>
+</section>
+
+<section class="step" data-s="7">
   <h2>Summary</h2>
   <p class="d">All checks, quantities and an indicative cost. Edit the unit rates to suit your market.</p>
   <table class="ck" id="ck6"></table>
@@ -276,7 +311,7 @@ canvas.dw{width:100%;height:100%;display:block}
   <div class="note">Preliminary design only: AASHTO LRFD-style simplified checks (HL-93, interior girder, positive moment, no shear/fatigue/seismic, linear P–M interaction). Verify with a full analysis before use.</div>
 </section>
 
-<section class="step" data-s="7">
+<section class="step" data-s="8">
   <h2>Export</h2>
   <p class="d">Take the bridge into CAD, BIM or structural analysis. Model coordinates are metres from the first PI (x east, y north, z = level).</p>
   <div class="g">
@@ -357,7 +392,7 @@ const BAR={
 const polyArea=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}return Math.abs(a)/2};
 for(const k in BAR){const b=BAR[k];b.A=polyArea(b.p);b.wt=b.A*25+b.st;}
 const TLMIN={3:0.685,4:0.81,5:1.07};
-const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Summary','Export'];
+const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Loading','Summary','Export'];
 
 // ───────────────────────── UI scaffolding ─────────────────────────
 $('pcSec').innerHTML=PCI.map((g,i)=>`<option value="${i}">${g.n} (${(g.d[0]*1000).toFixed(0)} mm)</option>`).join('');
@@ -372,13 +407,13 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<spa
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
- cur=clamp(i,0,7);
+ cur=clamp(i,0,8);
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('cur',+s.dataset.s===cur));
  [...bdList.children].forEach((b,j)=>b.classList.toggle('cur',j===cur));
  $('bdCur').textContent=`${cur} · ${STEPS[cur]}`;
- $('bBack').disabled=cur===0;$('bNext').disabled=cur===7;
- $('bNext').textContent=cur===5?'Summary ▶':cur===6?'Export ▶':'Next ▶';
- if(cur===7&&typeof xInfo==='function')xInfo();
+ $('bBack').disabled=cur===0;$('bNext').disabled=cur===8;
+ $('bNext').textContent=cur===6?'Summary ▶':cur===7?'Export ▶':'Next ▶';
+ if(cur===8&&typeof xInfo==='function')xInfo();
  if(typeof draw2D==='function')draw2D();
  if(typeof hl3D==='function')hl3D();
 }
@@ -489,7 +524,9 @@ function gradeAt(s){return(zd(s+0.5)-zd(s-0.5))}
 function deckGeo(){
  const n=Math.max(1,Math.round(num('dkN'))),lw=num('dkLW'),sh=num('dkSh'),sw=Math.max(0,num('dkSW')),br=BAR[str('brType')]||BAR.fs;
  const Wr=n*lw+2*sh,W=Wr+2*sw+2*br.w,NL=Math.max(1,Math.floor(Wr/3.6)),MPF=NL===1?1.2:NL===2?1:NL===3?0.85:0.65;
- return{n,lw,sh,sw,br,Wr,W,NL,MPF,ts:num('dkT'),fcd:num('dkFc'),cf:num('dkCf')/100,tws:num('dkWs')/1000,type:str('dkType'),ped:$('brPed').checked};
+ const md=str('ldMod'),ld={gws:num('ldGws'),trk:md==='hl93'?1:md==='hl93s'?1.25:Math.max(0,num('ldTrk')),lane:num('ldLane'),IM:num('ldIM')/100,
+  brk:num('ldBrk')/100,ws:num('ldWs'),gDC:num('gDC'),gDW:num('gDW'),gLL:num('gLL'),gWS:num('gWS')};
+ return{n,lw,sh,sw,br,Wr,W,NL,MPF,ld,ts:num('dkT'),fcd:num('dkFc'),cf:num('dkCf')/100,tws:num('dkWs')/1000,type:str('dkType'),ped:$('brPed').checked};
 }
 function spanList(){
  if(!AL)return{sp:[],st:[],scaled:false,cont:false};
@@ -580,9 +617,10 @@ function ssDesign(P,D,SP){
  const G=geomSS(P,D),L=Math.max(...SP.sp),cont=SP.cont,kM=cont?0.8:1,ng=G.ng,ck=[];
  const add=(n,d,u)=>ck.push({s:3,n,d,u});
  const DC1=G.wg+D.W*D.ts*25/ng+G.tf*G.haunch*25+(D.type==='sip'?0.7*D.W/ng:0);
- const DC2=(2*D.br.wt+2*D.sw*0.25*25+(D.ped?2*0.8:0))/ng,DW=D.Wr*D.tws*22.5/ng;
+ const ld=D.ld,IM1=1+ld.IM;
+ const DC2=(2*D.br.wt+2*D.sw*0.25*25+(D.ped?2*0.8:0))/ng,DW=D.Wr*D.tws*ld.gws/ng;
  const Mf=w=>kM*w*L*L/8,M1=Mf(DC1),M2=Mf(DC2),MW=Mf(DW);
- const Mtr=maxM(L),Mln=9.3*L*L/8,MLL1=kM*(1.33*Mtr+Mln);
+ const Mtr=maxM(L)*ld.trk,Mln=ld.lane*L*L/8,MLL1=kM*(IM1*Mtr+Mln);
  let DF;
  if((G.t==='pcI'||G.t==='stI')&&ng>1){
   const n=G.Eg/G.Ed,eg=(G.h+G.haunch+D.ts/2)-G.nc.zc,Kg=n*(G.nc.I+G.A*eg*eg)*1e12,Sm=Math.max(G.S,1.1)*1e3,Lm=L*1e3,tm=D.ts*1e3,kg=Math.pow(Kg/(Lm*tm**3),0.1);
@@ -590,7 +628,7 @@ function ssDesign(P,D,SP){
   DF=D.NL>1?Math.max(d1,d2):d1;
  }else DF=ng>1?0.05+0.85*D.NL/ng+0.425/D.NL:D.NL*D.MPF;
  DF=Math.max(DF,D.NL*D.MPF/ng);
- const MLL=DF*MLL1,Mu=1.25*(M1+M2)+1.5*MW+1.75*MLL;
+ const MLL=DF*MLL1,Mu=ld.gDC*(M1+M2)+ld.gDW*MW+ld.gLL*MLL;
  const lim=(G.steel?(cont?0.032:0.040):(cont?0.040:0.045))*L;
  add('Span / depth (AASHTO 2.5.2.6.3)',`${fx(G.hT)} m ≥ ${fx(lim)} m`,lim/G.hT);
  const r={G,L,cont,kM,DC1,DC2,DW,M1,M2,MW,Mtr,MLL,MLL1,DF,Mu,ck,nStr:0,strandKgM:0};
@@ -614,7 +652,7 @@ function ssDesign(P,D,SP){
   Object.assign(r,{nStr:n,Pe,ys,Mn,strandKgM:n*(integ?19:1)*1.102});
  }else{
   const nc=G.nc,c=G.c,c3=G.c3,Fy=P.Fy*1e3,Sb=nc.I/nc.zc,St=nc.I/(G.h-nc.zc),Sb3=c3.I/c3.zc,Sbn=c.I/c.zc;
-  const fbS=1.25*M1/Sb+(1.25*M2+1.5*MW)/Sb3+1.75*MLL/Sbn,fbV=M1/Sb+(M2+MW)/Sb3+1.3*MLL/Sbn,ftc=1.25*M1/St;
+  const fbS=ld.gDC*M1/Sb+(ld.gDC*M2+ld.gDW*MW)/Sb3+ld.gLL*MLL/Sbn,fbV=M1/Sb+(M2+MW)/Sb3+1.3*MLL/Sbn,ftc=ld.gDC*M1/St;
   add('Bottom flange, Strength I',`${fx(fbS/1e3,0)} ≤ ${fx(P.Fy,0)} MPa`,fbS/Fy);
   add('Bottom flange, Service II',`${fx(fbV/1e3,0)} ≤ ${fx(0.95*P.Fy,0)} MPa`,fbV/(0.95*Fy));
   add('Top flange during deck pour',`${fx(ftc/1e3,0)} ≤ ${fx(P.Fy,0)} MPa`,ftc/Fy);
@@ -622,7 +660,7 @@ function ssDesign(P,D,SP){
   add('Web slenderness D/tw',`${fx(Dw/tw,0)} ≤ 150`,Dw/tw/150);
   add('Top flange bf/2tf',`${fx(bt/2/tt,1)} ≤ 12`,bt/2/tt/12);
  }
- const Mdef=kM*Math.max(1.33*Mtr,0.25*1.33*Mtr+Mln)*D.NL*D.MPF/ng,dl=5*Mdef*L*L/(48*G.Eg*1e3*G.c.I);
+ const Mdef=kM*Math.max(IM1*Mtr,0.25*IM1*Mtr+Mln)*D.NL*D.MPF/ng,dl=5*Mdef*L*L/(48*G.Eg*1e3*G.c.I);
  add('Live-load deflection',`${fx(dl*1000,0)} ≤ ${fx(L/800*1000,0)} mm (L/800)`,dl/(L/800));
  r.defl=dl;r.ok=ck.every(c=>c.u<=1);
  return r;
@@ -665,10 +703,10 @@ function deckDesign(D,G){
  const ohMax=(G.t==='pcI'||G.t==='stI')?Math.min(1.8,0.5*S):4.0;
  add('Overhang, edge → outer web',`${fx(G.ohc)} ≤ ${fx(ohMax)} m`,G.ohc/ohMax);
  add('Overhang slab thickness',`${fx(ts*1000,0)} ≥ 200 mm`,0.2/ts);
- const wd=ts*25,ww=D.tws*22.5,d=ts-0.05;
- const MLL=0.8*(S+0.61)/9.74*72.5*1.33,Mu=(1.25*wd+1.5*ww)*S*S/10+1.75*MLL;
+ const ld=D.ld,IM1=1+ld.IM,Pw=72.5*ld.trk,wd=ts*25,ww=D.tws*ld.gws,d=ts-0.05;
+ const MLL=0.8*(S+0.61)/9.74*Pw*IM1,Mu=(ld.gDC*wd+ld.gDW*ww)*S*S/10+ld.gLL*MLL;
  const X=G.ohc-D.br.w-0.3,E=1.14+0.833*Math.max(0,X),ohc=Math.max(0,G.ohc);
- const MoS=1.25*(wd*ohc*ohc/2+D.br.wt*Math.max(0,ohc-D.br.w/2))+1.5*ww*Math.max(0,ohc-D.br.w)**2/2+(X>0?1.75*1.33*72.5*X/E:0);
+ const MoS=ld.gDC*(wd*ohc*ohc/2+D.br.wt*Math.max(0,ohc-D.br.w/2))+ld.gDW*ww*Math.max(0,ohc-D.br.w)**2/2+(X>0?ld.gLL*IM1*Pw*X/E:0);
  const FT={3:240,4:240,5:551}[D.br.tl],Lc={3:1.07,4:1.07,5:2.44}[D.br.tl];
  const MoX=FT*D.br.h/(Lc+2*D.br.h)+wd*ohc*ohc/2+D.br.wt*Math.max(0,ohc-D.br.w/2);
  const spc=As=>Math.min(300,Math.floor(201e-6/Math.max(As,1e-9)*1000/5)*5);
@@ -756,9 +794,9 @@ function supports(D,SS,SP){
  const cd=num('pcCd'),cw=num('pcCw'),fc=num('pcFc'),rho=num('pcRho')/100,hb=0.3,cov=num('fdCov'),fy=420;
  for(let i=0;i<=ns;i++){
   const s=SP.st[i],abut=i===0||i===ns,L1=i?SP.sp[i-1]:0,L2=i<ns?SP.sp[i]:0,kc=cont?(abut?0.8:1.1):1;
-  const RDC=wDC*(L1+L2)/2*kc,RDW=wDW*(L1+L2)/2*kc,RLL=(1.33*maxR(L1,L2)+9.3*(L1+L2)/2)*D.NL*D.MPF;
+  const ld=D.ld,RDC=wDC*(L1+L2)/2*kc,RDW=wDW*(L1+L2)/2*kc,RLL=((1+ld.IM)*maxR(L1,L2)*ld.trk+ld.lane*(L1+L2)/2)*D.NL*D.MPF;
   const zdk=zd(s),zs=zdk-G.hT,zcap=zs-hb,zg=gz(s),name=abut?(i?'A2':'A1'):'P'+i;
-  const BR=0.25*325*D.NL*D.MPF,WS=2.4*(G.hT+D.br.h)*(L1+L2)/2,Rf=(1.25*RDC+1.5*RDW+1.75*RLL)/nb;
+  const BR=ld.brk*325*ld.trk*D.NL*D.MPF,WS=ld.ws*(G.hT+D.br.h)*(L1+L2)/2,Rf=(ld.gDC*RDC+ld.gDW*RDW+ld.gLL*RLL)/nb;
   const sup={i,s,name,abut,L1,L2,RDC,RDW,RLL,zd:zdk,zs,zcap,zg,brY,BR,WS,ck:[]};
   const add=(st,n,d,u)=>sup.ck.push({s:st,n:`${name}: ${n}`,d,u});
   if(!abut){
@@ -770,7 +808,7 @@ function supports(D,SS,SP){
    const zcb=zcap-cd,zft=zg-cov,hc=zcb-zft,capBot=pt==='hammer'?Math.min(capL,Math.max(cols[0].ct+0.6,capL*0.45)):capL;
    const Acol=c=>c.circ?Math.PI*c.cl*c.cl/4:c.cl*c.ct,Vcap=(capL+capBot)/2*cw*cd,Vcol=sum(cols.map(Acol))*Math.max(0,hc),Pself=(Vcap+Vcol)*25;
    const c0=cols[0],ncol=cols.length,Ag=Acol(c0),As=rho*Ag,arm=Math.max(0,hc)+cd;
-   const Pu=(1.25*(RDC+Pself)+1.5*RDW+1.75*RLL)/ncol,Ml=1.75*BR*arm/ncol,Mt=1.4*WS*(arm+G.hT/2)/(pt==='multi'?2*ncol:ncol);
+   const Pu=(ld.gDC*(RDC+Pself)+ld.gDW*RDW+ld.gLL*RLL)/ncol,Ml=ld.gLL*BR*arm/ncol,Mt=ld.gWS*WS*(arm+G.hT/2)/(pt==='multi'?2*ncol:ncol);
    const hM=pt==='wall'?c0.cl:Math.min(c0.cl,c0.ct),Mu=pt==='wall'?Ml:Math.hypot(Ml,Mt);
    const phiPn=0.75*0.8*(0.85*fc*(Ag-As)+fy*As)*1e3,phiMn=0.9*As*fy*1e3*0.4*hM*(c0.circ?0.85:1);
    add(2,'Column P–M (linear interaction)',`Pu ${fm(Pu)} kN, Mu ${fm(Mu)} kN·m`,Pu/phiPn+Mu/phiMn);
@@ -843,12 +881,22 @@ function ckRows(list){
 }
 function renderUI(){
  for(let i=0;i<6;i++)$('ck'+i).innerHTML=RS?ckRows(RS.ck.filter(c=>c.s===i)):'';
- for(let i=0;i<7;i++){const e=$('st'+i);
+ for(let i=0;i<8;i++){const e=$('st'+i);if(!e)continue;
   if(!RS){e.textContent=i===0?'✗':'';e.className='st er';continue}
-  const f=RS.ck.filter(c=>(i===6||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
- if(!RS){['fdInfo','ssInfo','dkInfo','brInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');
-  ['sch1','sch2','qtyT'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
+  const f=i===6?0:RS.ck.filter(c=>(i===7||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
+ if(!RS){['fdInfo','ssInfo','dkInfo','brInfo','ldInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');
+  ['sch1','sch2','qtyT','ldT1','ldT2'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
  const{G,SS,D,DK,BC,sups,Q,SP}=RS;
+ {const ld=D.ld,L=SS.L,mdl={hl93:'AASHTO HL-93',hl93s:'HL-93 × 1.25',custom:'HL-93 × '+fx(ld.trk)}[str('ldMod')];
+  $('ldInfo').innerHTML=`${mdl} · ${D.NL} design lane(s), MPF ${fx(D.MPF)} · IM ${fx(ld.IM*100,0)} % · DF ${fx(SS.DF,3)} lanes/girder · governing span ${fx(L,1)} m${SP.cont?' (continuous, ×0.8)':''}.<br>Strength I = ${fx(ld.gDC)}·DC + ${fx(ld.gDW)}·DW + ${fx(ld.gLL)}·(LL+IM+BR) · Strength III = ${fx(ld.gDC)}·DC + ${fx(ld.gDW)}·DW + ${fx(ld.gWS)}·WS`;
+  const Mln=SS.kM*ld.lane*L*L/8,Mtr=SS.kM*(1+ld.IM)*SS.Mtr,row=(a,b,c)=>`<tr><td style="text-align:left">${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  $('ldT1').innerHTML='<tr><th>Load</th><th>w (kN/m)</th><th>M (kN·m)</th></tr>'+
+   row('DC1 girder + slab',fx(SS.DC1),fm(SS.M1))+row('DC2 barriers / sidewalk',fx(SS.DC2),fm(SS.M2))+row('DW wearing surface',fx(SS.DW),fm(SS.MW))+
+   row('Lane load (per lane)',fx(ld.lane),fm(Mln))+row(`Truck/tandem × (1+IM) (per lane)`,'—',fm(Mtr))+
+   row(`LL+IM × DF ${fx(SS.DF,3)}`,'—',fm(SS.MLL))+`<tr><td style="text-align:left"><b>Mu Strength I</b></td><td>—</td><td><b>${fm(SS.Mu)}</b></td></tr>`;
+  $('ldT2').innerHTML='<tr><th>Support</th><th>DC</th><th>DW</th><th>LL+IM</th><th>BR</th><th>WS</th></tr>'+sups.map(s=>
+   `<tr><td>${s.name}</td><td>${fm(s.RDC)}</td><td>${fm(s.RDW)}</td><td>${fm(s.RLL)}</td><td>${fm(s.BR)}</td><td>${fm(s.WS)}</td></tr>`).join('')+
+   '<tr><td colspan="6" style="color:var(--mu);text-align:left">kN, whole bridge width. BR = braking (longitudinal), WS = transverse wind.</td></tr>';}
  const fl=RS.ck.filter(c=>c.u>1);
  $('ck6').innerHTML=`<tr><td colspan="3"><b class="${fl.length?'er':'ok'}">${fl.length?fl.length+' check(s) fail':'All '+RS.ck.length+' checks pass'}</b></td></tr>`+
   (fl.length?ckRows(fl):'')+`<tr><td colspan="3" style="color:var(--mu);padding-top:8px">Bridge ${fx(AL.L,1)} m · ${SP.sp.length} span(s) ${SP.sp.map(v=>fx(v,1)).join(' + ')} · deck ${fx(D.W)} m · ${$('ssType').closest('section').querySelector('.card.sel b').textContent} · ${G.ng} × ${fx(G.hT)} m deep</td></tr>`;
@@ -1433,23 +1481,23 @@ function stdText(){
  P('SUPPORTS');if(fixed.length)P(...wrap(rng(fixed),'FIXED'));if(pinned.length)P(...wrap(rng(pinned),'PINNED'));
  if(rS.length||rE.length||relB.length){P('MEMBER RELEASE');if(relB.length)P(...wrap(rng(relB),'START MY MZ'));if(rS.length)P(...wrap(rng(rS),'START MZ'));if(rE.length)P(...wrap(rng(rE),'END MZ'))}
  const uni=(ids_,w,dir='GY')=>wrap(rng(ids_),`UNI ${dir} ${f3(w)}`);
- const f=D.NL*D.MPF/G.ng;
+ const f=D.NL*D.MPF/G.ng,ld=D.ld,f2=v=>(+v).toFixed(2);
  P('LOAD 1 LOADTYPE Dead TITLE DC1 - STRUCTURAL SELFWEIGHT','SELFWEIGHT Y -1','MEMBER LOAD',...uni(gi,-SS.DC1));
  P('LOAD 2 LOADTYPE Dead TITLE DC2 - BARRIERS AND SIDEWALKS','MEMBER LOAD',...uni(gi,-SS.DC2));
  P('LOAD 3 LOADTYPE Dead TITLE DW - WEARING SURFACE','MEMBER LOAD',...uni(gi,-Math.max(SS.DW,1e-3)));
  const li=SP.sp.indexOf(Math.max(...SP.sp)),mid=SP.st[li]+SP.sp[li]/2;
-  P('LOAD 4 LOADTYPE Live TITLE LL - HL-93 LANE + TRUCK IN LONGEST SPAN','MEMBER LOAD',...uni(gi,-9.3*f));
+  P(`LOAD 4 LOADTYPE Live TITLE LL - HL-93 X${f2(ld.trk)} LANE + TRUCK IM ${Math.round(ld.IM*100)}%`,'MEMBER LOAD',...uni(gi,-Math.max(ld.lane,1e-3)*f));
  for(const[dx,Pk]of[[-4.3,145],[0,145],[4.3,35]]){const sa=clamp(mid+dx,0,AL.L);
-  for(let j=0;j<G.ys.length;j++){const gm=gird.find(q=>q.j===j&&sa>=q.s0-1e-9&&sa<q.s1-1e-9)||gird.filter(q=>q.j===j).at(-1);P(`${gm.id} CON GY ${f3(-Pk*1.33*f)} ${f3(clamp(sa-gm.s0,0.01,gm.s1-gm.s0-0.01))}`)}}
+  for(let j=0;j<G.ys.length;j++){const gm=gird.find(q=>q.j===j&&sa>=q.s0-1e-9&&sa<q.s1-1e-9)||gird.filter(q=>q.j===j).at(-1);P(`${gm.id} CON GY ${f3(-Pk*ld.trk*(1+ld.IM)*f)} ${f3(clamp(sa-gm.s0,0.01,gm.s1-gm.s0-0.01))}`)}}
  const gn=[...new Set(GL.flat())],bk=sups[0].BR/gn.length;
  P('LOAD 5 LOADTYPE Live TITLE BR - BRAKING ALONG THE ALIGNMENT','JOINT LOAD');
  G.ys.forEach((y,j)=>S.forEach((s,k)=>{const h=at(s).h;P(`${GL[j][k]} FX ${f3(bk*Math.cos(h))} FZ ${f3(-bk*Math.sin(h))}`)}));
- const ww=2.4*(G.hT+D.br.h),ext=gird.filter(q=>q.j===0);
- P('LOAD 6 LOADTYPE Wind TITLE WS - TRANSVERSE WIND 2.4 KPA','MEMBER LOAD');
+ const ww=Math.max(ld.ws,1e-3)*(G.hT+D.br.h),ext=gird.filter(q=>q.j===0);
+ P(`LOAD 6 LOADTYPE Wind TITLE WS - TRANSVERSE WIND ${f2(ld.ws)} KPA`,'MEMBER LOAD');
  for(const q of ext){const h=at((q.s0+q.s1)/2).h;P(`${q.id} UNI GX ${f3(ww*Math.sin(h))}`,`${q.id} UNI GZ ${f3(ww*Math.cos(h))}`)}
- P('LOAD COMB 101 STRENGTH I','1 1.25 2 1.25 3 1.5 4 1.75 5 1.75',
+ P('LOAD COMB 101 STRENGTH I',`1 ${f2(ld.gDC)} 2 ${f2(ld.gDC)} 3 ${f2(ld.gDW)} 4 ${f2(ld.gLL)} 5 ${f2(ld.gLL)}`,
   'LOAD COMB 102 SERVICE I','1 1.0 2 1.0 3 1.0 4 1.0 5 1.0 6 0.3',
-  'LOAD COMB 103 STRENGTH III','1 1.25 2 1.25 3 1.5 6 1.0',
+  'LOAD COMB 103 STRENGTH III',`1 ${f2(ld.gDC)} 2 ${f2(ld.gDC)} 3 ${f2(ld.gDW)} 6 ${f2(ld.gWS)}`,
   'PERFORM ANALYSIS PRINT STATICS CHECK','FINISH');
  return{text:L.map(l=>l.length>79&&l[0]==='*'?l.slice(0,79):l).join('\r\n'),joints:J.length,members:MB.length};
 }
@@ -1465,7 +1513,7 @@ $('xDxf2').onclick=()=>$('bDxf').click();
 $('xIfc').onclick=xRun(()=>{const r=ifcText();dl(fnBase()+'.ifc',r.text,'application/x-step');return r},r=>`IFC 4.3 exported: ${r.elements} elements in IfcBridge (georeferenced).`);
 $('xDgn').onclick=xRun(dgnBytes,r=>`DGN V7 exported: ${fm(r.elements)} elements (${fx(r.bytes/1024,0)} kB).`);
 $('xStd').onclick=xRun(()=>{const r=stdText();dl(fnBase()+'.std',r.text,'text/plain');return r},r=>`STAAD.Pro model exported: ${r.joints} joints, ${r.members} members, 6 load cases + 3 combinations.`);
-['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===7)xInfo()}));
+['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===8)xInfo()}));
 
 // ───────────────────────── road import (from the terrain app) ─────────────────────────
 function curvR(A){let r=Infinity;const w=Math.max(2,Math.round(20/A.ds));
@@ -1489,6 +1537,11 @@ $('alDraw').onclick=()=>setDraw(!drawMode);
 $('alUndo').onclick=()=>{PIs.pop();onPIedit()};
 $('alClear').onclick=()=>{PIs=[];onPIedit()};
 $('alEx').onclick=()=>{IMP=null;$('vSrcL').style.display='none';PIs=[[56.87603,-5.43474],[56.87663,-5.43135],[56.87671,-5.42780]];$('alR').value=300;levelsAuto=true;setDraw(false);drawPIs();rebuild();status('Example: valley crossing – loading terrain…')};
+$('ldWsT').value=$('dkWs').value;
+$('ldWsT').addEventListener('input',()=>{$('dkWs').value=$('ldWsT').value},true);
+$('dkWs').addEventListener('input',()=>{$('ldWsT').value=$('dkWs').value},true);
+$('ldReset').onclick=()=>{Object.entries({ldGws:22.5,ldMod:'hl93',ldTrk:1,ldLane:9.3,ldIM:33,ldBrk:25,ldWs:2.4,gDC:1.25,gDW:1.5,gLL:1.75,gWS:1.4}).forEach(([k,v])=>$(k).value=v);
+ if(typeof applyShow==='function')applyShow();recompute();status('Loading reset to AASHTO LRFD defaults.')};
 $('alGo').onclick=async()=>{
  const q=str('alQ').trim();if(!q)return;const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
  if(m){map.setView([+m[1],+m[2]],16);return}
