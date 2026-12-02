@@ -597,7 +597,7 @@ $('exag').oninput = () => { if (mesh) mesh.scale.y = +$('exag').value; };
 /* ---------------- Exports ---------------- */
 function xy(p) { return $('crs').value === 'utm' ? [p.E, p.N] : [p.dx, p.dy]; }
 function fname(ext) { return `terrain_${R.lat0.toFixed(5)}_${R.lon0.toFixed(5)}_${R.size}m_${R.step}m${ext}`; }
-function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 0); setTimeout(() => URL.revokeObjectURL(a.href), 120000); }
 function tris(cb) { const n = R.n; for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; cb(a, b, d); cb(a, d, c); } }
 
 const exporters = {

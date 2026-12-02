@@ -66,6 +66,9 @@ canvas.dw{width:100%;height:100%;display:block}
 .msg{padding:6px 8px;border-radius:6px;background:#1f2a37;margin-top:8px;font-size:12px}
 .note{color:var(--mu);font-size:11.5px;margin-top:10px}
 .xl{display:grid;gap:6px}
+#xLinks{display:grid;gap:4px;margin-top:6px}
+.xlink{font-size:12px;background:#2b2410;border:1px solid #d4a72c;border-radius:4px;padding:4px 8px;color:#f2c94c}
+.xlink a{color:#f2c94c;font-weight:600}.xlink span{color:#b8a36a;font-size:11px}
 .msrch{display:flex;align-items:center;background:#fff}
 .msrch a{font-size:15px;text-decoration:none}
 .msrch input{display:none;width:220px;border:0;border-radius:0;background:#fff;color:#111;padding:4px 8px;height:30px}
@@ -287,6 +290,7 @@ canvas.dw{width:100%;height:100%;display:block}
     <button id="xStd"><b>STAAD.Pro (.std)</b><span>Grillage + bearings + piers, materials, DC/DW/LL/BR/WS loads and LRFD combinations</span></button>
   </div>
   <div id="xInfo" class="msg"></div>
+  <div id="xLinks"></div>
   <div class="note">STAAD model: composite girders at their centroid, transverse deck strips, rigid diaphragms at supports, bearings pinned to the cap, columns fixed at the footing top, abutment bearings pinned. Foundations are not modelled.</div>
 </section>
 
@@ -1143,7 +1147,16 @@ function hl3D(){
 }
 
 // ───────────────────────── exports ─────────────────────────
-function dl(name,data,type){const a=document.createElement('a');a.href=data instanceof Blob?URL.createObjectURL(data):URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function dl(name,data,type){
+ const blob=data instanceof Blob?data:new Blob([data],{type:type||'application/octet-stream'});
+ if(window.navigator.msSaveOrOpenBlob){navigator.msSaveOrOpenBlob(blob,name);return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';a.style.display='none';
+ document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),0);
+ // fallback link in case the browser blocked the automatic download
+ const box=$('xLinks');if(box){const old=[...box.querySelectorAll('a')].find(x=>x.download===name);if(old){URL.revokeObjectURL(old.href);old.parentElement.remove()}
+  const row=document.createElement('div');row.className='xlink';row.innerHTML=`⬇ <a href="${u}" download="${name}">${name}</a> <span>${(blob.size/1024).toFixed(1)} KB – click if the download didn't start</span>`;box.prepend(row)}
+ else setTimeout(()=>URL.revokeObjectURL(u),120000);
+}
 const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[id]')].filter(e=>e.type!=='file');
 function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
 function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
