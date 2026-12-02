@@ -1460,7 +1460,7 @@ $('alGo').onclick=async()=>{
 $('alQ').onkeydown=e=>{if(e.key==='Enter')$('alGo').click()};
 // map search control under the zoom buttons
 {const C=LF.Control.extend({options:{position:'topleft'},onAdd(){
- const d=LF.DomUtil.create('div','leaflet-bar msrch');
+ const d=LF.DomUtil.create('div','leaflet-bar msrch open');
  d.innerHTML='<a href="#" title="Search location" role="button">🔍</a><input placeholder="Search place or “lat, lon”"><span></span>';
  const[a,inp,res]=[d.querySelector('a'),d.querySelector('input'),d.querySelector('span')];
  LF.DomEvent.disableClickPropagation(d);LF.DomEvent.disableScrollPropagation(d);
