@@ -40,6 +40,9 @@ aside{width:400px;min-width:400px;display:flex;flex-direction:column;border-righ
 #steps.closed .bdlist{display:none}
 #steps button.sub{margin-left:26px;padding:2px 8px;font-size:12px;background:#0f2a4f;border-style:dashed}
 #steps button.sub.on{border-color:#79b8ff;border-style:solid;color:#fff}
+.bbw{overflow-x:auto}#bbT td{vertical-align:middle}#bbT td:first-child{text-align:center;font-weight:600;color:#f2c94c}
+#bbT tr.bbg td{background:#1f2a37;text-align:left;white-space:normal;cursor:pointer;color:var(--tx);font-weight:400}#bbT tr.bbg:hover td{background:#26364a}
+#bbT small{color:var(--mu);font-size:10.5px;white-space:normal;display:inline-block;max-width:120px}#bbT svg{display:block}
 #rbT tr[data-nm]{cursor:pointer}#rbT tr.sel td{background:#2b2410}
 #rbTip{position:absolute;z-index:600;pointer-events:none;background:#0d1117e6;border:1px solid #d29922;color:#f2c94c;font-size:11px;padding:2px 6px;border-radius:4px;display:none;white-space:nowrap}
 #v3d.pick canvas{cursor:crosshair}
@@ -354,6 +357,30 @@ canvas.dw{width:100%;height:100%;display:block}
 </section>
 
 <section class="step" data-s="8">
+  <h2>Step 8 · Bar Bending Schedule</h2>
+  <p class="d">Bar bending schedule generated from the Step 7 reinforcement: bar marks, shape codes with sketches, number of bars, cut lengths and weights. Click a member to edit its bars.</p>
+  <div class="g">
+    <label>Members<select id="bbF"></select></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="bbG" checked> Group identical members</label>
+    <label>Stock bar length (m)<input id="bbStk" type="number" value="12" min="6" max="18" step="0.5"></label>
+    <label>Lap length (× d)<input id="bbLap" type="number" value="40" min="20" max="80" step="5"></label>
+    <label>Wastage allowance (%)<input id="bbW" type="number" value="3" min="0" max="15" step="0.5"></label>
+    <label>Cut lengths rounded up to (mm)<select id="bbRnd"><option>5</option><option>10</option><option selected>25</option><option>50</option></select></label>
+  </div>
+  <div id="bbSum" class="msg">No reinforcement yet.</div>
+  <h3>Weight by bar size</h3>
+  <table class="sc" id="bbD"></table>
+  <h3>Schedule</h3>
+  <div class="bbw"><table class="sc" id="bbT"></table></div>
+  <div class="xl" style="margin-top:8px">
+    <button id="bbPrint"><b>🖨 Print / save as PDF</b><span>Full bar bending schedule with shapes, dimensions A–E, numbers and weights</span></button>
+    <button id="bbHtml"><b>Bar bending schedule report (HTML)</b><span>Stand-alone printable report</span></button>
+    <button id="bbCsv"><b>Bar bending schedule (CSV)</b><span>For Excel or a rebar fabricator</span></button>
+  </div>
+  <div class="note">Shape codes follow BS 8666 (00 straight, 11 L-bar, 21 U-bar, 51 closed link, 77 circular hoop, 99 special – see sketch). Dimensions are centre-line lengths; links include a 24d hook allowance; bend deductions are not applied. Bars longer than the stock length are lapped using the lap length given. Mass = 0.006165·d² kg/m × total length.</div>
+</section>
+
+<section class="step" data-s="9">
   <h2>Summary</h2>
   <p class="d">All checks, quantities and an indicative cost. Edit the unit rates to suit your market.</p>
   <table class="ck" id="ck6"></table>
@@ -362,7 +389,7 @@ canvas.dw{width:100%;height:100%;display:block}
   <div class="note">Preliminary design only: AASHTO LRFD-style simplified checks (HL-93, interior girder, positive moment, no shear/fatigue/seismic, linear P–M interaction). Verify with a full analysis before use.</div>
 </section>
 
-<section class="step" data-s="9">
+<section class="step" data-s="10">
   <h2>Export</h2>
   <p class="d">Take the bridge into CAD, BIM or structural analysis. Model coordinates are metres from the first PI (x east, y north, z = level).</p>
   <div class="g">
@@ -443,7 +470,7 @@ const BAR={
 const polyArea=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}return Math.abs(a)/2};
 for(const k in BAR){const b=BAR[k];b.A=polyArea(b.p);b.wt=b.A*25+b.st;}
 const TLMIN={3:0.685,4:0.81,5:1.07};
-const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Loading','Reinforcement','Summary','Export'];
+const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Loading','Reinforcement','Bar Bending Schedule','Summary','Export'];
 
 // ───────────────────────── UI scaffolding ─────────────────────────
 $('pcSec').innerHTML=PCI.map((g,i)=>`<option value="${i}">${g.n} (${(g.d[0]*1000).toFixed(0)} mm)</option>`).join('');
@@ -460,13 +487,14 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
- cur=clamp(i,0,9);
+ cur=clamp(i,0,10);
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('cur',+s.dataset.s===cur));
  bdList.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));$('seNav').classList.toggle('on',cur===0);
  $('bdCur').textContent=`${cur} · ${STEPS[cur]}`;
- $('bBack').disabled=cur===0;$('bNext').disabled=cur===9;
- $('bNext').textContent=cur===7?'Summary ▶':cur===8?'Export ▶':'Next ▶';
- if(cur===9&&typeof xInfo==='function')xInfo();
+ $('bBack').disabled=cur===0;$('bNext').disabled=cur===10;
+ $('bNext').textContent=cur===7?'Bar schedule ▶':cur===8?'Summary ▶':cur===9?'Export ▶':'Next ▶';
+ if(cur===10&&typeof xInfo==='function')xInfo();
+ if(cur===8&&typeof bbRender==='function')bbRender();
  $('v3d').classList.toggle('pick',cur===7);$('v3cap').textContent=cur===7?'3D model – click an element to reinforce it · drag to rotate':'3D model – drag to rotate, scroll to zoom';
  if(cur!==7&&$('rbTip'))$('rbTip').style.display='none';
  if(typeof draw2D==='function')draw2D();
@@ -961,10 +989,11 @@ function ckRows(list){
 }
 function renderUI(){
  for(let i=0;i<6;i++)$('ck'+i).innerHTML=RS?ckRows(RS.ck.filter(c=>c.s===i)):'';
- for(let i=0;i<10;i++){const e=$('st'+i);if(!e)continue;
+ for(let i=0;i<11;i++){const e=$('st'+i);if(!e)continue;
   if(!RS){e.textContent=i===0?'✗':'';e.className='st er';continue}
   if(i===7&&!RS.ck.some(c=>c.s===7)){e.textContent='';continue}
-  const f=i===6?0:RS.ck.filter(c=>(i===8||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
+  if(i===8){const n=RB.info?RB.info.size:0;e.textContent=n?fx(RB.tot/1000,0)+' t':'';e.className='st ok';continue}
+  const f=i===6?0:RS.ck.filter(c=>(i===9||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
  if(!RS){['fdInfo','ssInfo','dkInfo','brInfo','ldInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');$('seSum').textContent='';$('seNavS').textContent='';
   ['sch1','sch2','qtyT','ldT1','ldT2','seT'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
  const{G,SS,D,DK,BC,sups,Q,SP}=RS;
@@ -1539,7 +1568,7 @@ function rbAfter(){
  RS.ck=RS.ck.filter(c=>c.s!==7);RB.info=new Map();let tot=0;
  for(const e of EL.values()){const c=REB[e.nm];if(!c)continue;const S=rbSec(e,c),ck=rbChecks(e,c,S),sch=rbSched(e,c,S),kg=sum(sch.map(r=>r.kg));tot+=kg;
   RB.info.set(e.nm,{S,ck,sch,kg});ck.forEach(x=>RS.ck.push({s:7,n:`${e.nm}: ${x.n}`,d:x.d,u:x.u}))}
- RB.tot=tot;renderUI();rbRender();
+ RB.tot=tot;renderUI();rbRender();if(cur===8)bbRender();
 }
 function rbRender(){
  const sel=$('rbEl'),grp=new Map();
@@ -1583,6 +1612,106 @@ $('rbCsv').onclick=()=>{if(!RB.info||!RB.info.size){status('No reinforcement to 
  const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge bar schedule'],['Element','Type','Mark','Description','Bar','Grade','Dia (mm)','No.','Length each (m)','Total length (m)','Mass (kg)']];
  for(const[nm,i]of RB.info)for(const r of i.sch)rows.push([nm,RBK[EL.get(nm).kind].n,r.mk,r.ds,bl(r.d),r.g,r.d,r.n,fx(r.l,2),fx(r.n*r.l,1),fx(r.kg,1)]);
  rows.push(['Total','','','','','','','','','',fx(RB.tot,0)]);rows.splice(1,0,['Bar standard',BARS[RBS].n]);dl('bridge-bar-schedule.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');status('Bar schedule exported.','ok')};
+// ───────────────────────── bar bending schedule (Step 8) ─────────────────────────
+const BBC={'00':'straight','11':'L-bar','21':'U-bar','51':'closed link','77':'circular hoop','99':'special'};
+function bbSimp(p,cl){const q=p.map(x=>[x[0],x[1]]),ang=(a,b,c)=>{const u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-b[0],c[1]-b[1]];return Math.abs(Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]))};
+ for(let ch=true;ch&&q.length>2;){ch=false;const n=q.length;for(let i=cl?0:1;i<(cl?n:n-1);i++){const a=q[(i-1+n)%n],b=q[i],c=q[(i+1)%n];
+  if(Math.hypot(b[0]-a[0],b[1]-a[1])<1e-4||ang(a,b,c)<0.06){q.splice(i,1);ch=true;break}}}return q}
+// shape code + dimensions (mm) of a schedule row, from the element section
+function bbShape(r,S){const mm=v=>Math.round(v*1000/5)*5,lp=S.loops.find(l=>l.mk===r.mk&&l.ds===r.ds);
+ if(!lp)return{code:'00',dims:{A:mm(r.l)},p:[[0,0],[r.l,0]],cl:false};
+ const q=bbSimp(lp.pts,lp.cl),seg=[],m=lp.cl?q.length:q.length-1;for(let i=0;i<m;i++){const a=q[i],b=q[(i+1)%q.length];seg.push(Math.hypot(b[0]-a[0],b[1]-a[1]))}
+ if(lp.cl&&q.length>=8){const cx=sum(q.map(p=>p[0]))/q.length,cz=sum(q.map(p=>p[1]))/q.length;return{code:'77',dims:{A:mm(2*sum(q.map(p=>Math.hypot(p[0]-cx,p[1]-cz)))/q.length)},p:q,cl:true,circ:true}}
+ if(lp.cl&&q.length===4)return{code:'51',dims:{A:mm(seg[0]),B:mm(seg[1])},p:q,cl:true};
+ if(!lp.cl&&seg.length<=3){const dims={};seg.forEach((s,i)=>dims['ABC'[i]]=mm(s));return{code:['00','11','21'][seg.length-1],dims,p:q,cl:false}}
+ const dims={};seg.forEach((s,i)=>dims[String.fromCharCode(65+i)]=mm(s));return{code:'99',dims,p:q,cl:lp.cl}}
+function bbSvg(sh,col,W=66,H=34){
+ const f=v=>v.toFixed(1),pad=7,ln=(a,b,c,d,w=1.6)=>`<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" stroke="${col}" stroke-width="${w}"/>`,
+  lab=(x,y,t)=>`<text x="${f(x)}" y="${f(y)}" font-size="8.5" fill="${col}" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif">${t}</text>`;
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+ if(sh.circ){const r=Math.min(W,H)/2-4,cx=W/2-5,cy=H/2;return s+`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="none" stroke="${col}" stroke-width="1.6"/>`+ln(cx,cy-r,cx+7,cy-r+5)+ln(cx-r,cy,cx+r,cy,0.6)+lab(cx+r+7,cy,'A')+'</svg>'}
+ let P;
+ if(sh.code==='00')P=[[pad,H/2+3],[W-pad,H/2+3]];
+ else{const q=sh.p,xs=q.map(p=>p[0]),zs=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+  const sx=(W-2*pad)/Math.max(x1-x0,1e-6),sz=(H-2*pad)/Math.max(z1-z0,1e-6),s0=Math.min(sx,sz),kx=Math.min(sx,s0*3),kz=Math.min(sz,s0*3);
+  P=q.map(([x,z])=>[W/2+(x-(x0+x1)/2)*kx,H/2-(z-(z0+z1)/2)*kz])}
+ const cx=sum(P.map(p=>p[0]))/P.length,cy=sum(P.map(p=>p[1]))/P.length;
+ s+=`<${sh.cl?'polygon':'polyline'} points="${P.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/>`;
+ if(sh.cl){const a=P[0],dx=cx-a[0],dy=cy-a[1],L=Math.hypot(dx,dy)||1;for(const t of[-0.4,0.4]){const c=Math.cos(t),sn=Math.sin(t);s+=ln(a[0],a[1],a[0]+(dx*c-dy*sn)/L*7,a[1]+(dx*sn+dy*c)/L*7)}}
+ const ks=Object.keys(sh.dims),n=sh.cl?P.length:P.length-1;
+ for(let i=0;i<Math.min(n,ks.length);i++){const a=P[i],b=P[(i+1)%P.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let dx=mx-cx,dy=my-cy;if(n===1){dx=0;dy=-1}
+  const L=Math.hypot(dx,dy)||1;s+=lab(clamp(mx+dx/L*6,4,W-4),clamp(my+dy/L*6,4,H-4),ks[i])}
+ return s+'</svg>'}
+const bbDims=d=>Object.entries(d).map(([k,v])=>`${k} ${fm(v)}`).join(' · ');
+function bbNames(a){if(a.length===1)return a[0];const sp=a.map(n=>{const k=n.indexOf(' ');return k<0?[n,'']:[n.slice(0,k),n.slice(k+1)]});
+ const s=sp.every(x=>x[1]===sp[0][1])?`${sp.map(x=>x[0]).join(', ')} ${sp[0][1]}`:a.join(', ');return s.length>70&&a.length>3?`${a[0]}, ${a[1]} … ${a[a.length-1]}`:s}
+function bbRem(r,D){const x=Object.entries(r.sh.dims).filter(([k])=>k>'E');
+ return r.ds+(r.laps?`; ${r.laps} lap${r.laps>1?'s':''} of ${D.lapF}d (${fm(D.lapF*r.d)} mm)`:'')+(x.length?`; ${x.map(([k,v])=>k+' '+fm(v)).join(', ')} – see sketch`:'')}
+function bbData(){
+ if(!RB.info||!RB.info.size)return null;
+ const stk=Math.max(1,num('bbStk')||12)*1000,lapF=num('bbLap')||40,rnd=+$('bbRnd').value||25,F=$('bbF').value,grpOn=$('bbG').checked,G=new Map();
+ for(const[nm,i]of RB.info){const e=EL.get(nm);if(!e||(F&&e.kind!==F))continue;
+  const rows=i.sch.map(r=>{const sh=bbShape(r,i.S),L0=r.l*1000;let laps=0;
+   if(!sh.cl)while(laps<50&&L0+laps*lapF*r.d>stk*(laps+1))laps++;
+   const cut=Math.ceil((L0+laps*lapF*r.d)/rnd)*rnd;if(sh.code==='00')sh.dims={A:cut};
+   return{mk:r.mk,ds:r.ds,d:r.d,g:r.g,each:r.n,cut,laps,sh}});
+  const key=grpOn?e.kind+'|'+JSON.stringify(rows.map(r=>[r.mk,r.d,r.g,r.each,r.cut,r.sh.code,r.sh.dims])):nm;
+  if(!G.has(key))G.set(key,{names:[],kind:e.kind,rows});G.get(key).names.push(nm)}
+ const groups=[...G.values()],bySz=new Map();let mk=0,kg=0,nbar=0;
+ for(const g of groups){g.nm=g.names.length;g.kg=0;
+  for(const r of g.rows){r.bm=String(++mk).padStart(2,'0');r.tot=r.each*g.nm;r.L=r.tot*r.cut/1000;r.kgm=kgm(r.d);r.kg=r.L*r.kgm;g.kg+=r.kg;kg+=r.kg;nbar+=r.tot;
+   const k=r.d+'|'+r.g;if(!bySz.has(k))bySz.set(k,{d:r.d,g:r.g,n:0,L:0,kg:0});const z=bySz.get(k);z.n+=r.tot;z.L+=r.L;z.kg+=r.kg}}
+ const w=Math.max(0,num('bbW'))/100;
+ return{groups,sz:[...bySz.values()].sort((a,b)=>a.d-b.d||a.g.localeCompare(b.g)),kg,nbar,w,kgW:kg*(1+w),stk:stk/1000,lapF,rnd,F,
+  mem:groups.reduce((a,g)=>a+g.nm,0),marks:mk}}
+function bbRender(){
+ const sel=$('bbF'),v=sel.value,kinds=[...new Set([...EL.values()].filter(e=>RB.info&&RB.info.has(e.nm)).map(e=>e.kind))];
+ sel.innerHTML='<option value="">All members</option>'+kinds.map(k=>`<option value="${k}">${RBK[k].n}</option>`).join('');sel.value=kinds.includes(v)?v:'';
+ const D=bbData();
+ if(!D||!D.groups.length){$('bbSum').innerHTML='No reinforcement yet – touch elements in <b>Step 7</b>, or <button id="bbAll" style="padding:2px 8px">⚡ Reinforce all elements</button>';
+  $('bbD').innerHTML=$('bbT').innerHTML='';$('bbAll').onclick=()=>{$('rbAll').click();bbRender()};return}
+ $('bbSum').innerHTML=`<b>${fx(D.kg/1000,2)} t</b> net · <b>${fx(D.kgW/1000,2)} t</b> incl. ${fx(D.w*100,1)} % wastage<br>${fm(D.nbar)} bars · ${D.marks} bar marks · ${D.mem} members · ${BARS[RBS].n}`;
+ $('bbD').innerHTML='<tr><th>Size</th><th>Grade</th><th>No.</th><th>Length (m)</th><th>kg</th><th>%</th></tr>'+D.sz.map(z=>`<tr><td>${bl(z.d)}</td><td>${z.g}</td><td>${fm(z.n)}</td><td>${fm(z.L)}</td><td>${fm(z.kg)}</td><td>${fx(z.kg/D.kg*100,1)}</td></tr>`).join('')+
+  `<tr><td><b>Total</b></td><td></td><td><b>${fm(D.nbar)}</b></td><td><b>${fm(sum(D.sz.map(z=>z.L)))}</b></td><td><b>${fm(D.kg)}</b></td><td></td></tr>`;
+ $('bbT').innerHTML='<tr><th>Mark</th><th>Shape</th><th>Bar</th><th>No.</th><th>Cut (mm)</th><th>kg</th></tr>'+D.groups.map(g=>
+  `<tr class="bbg" data-nm="${g.names[0]}" title="${g.names.join(', ')} – click to edit the bars"><td colspan="5">${bbNames(g.names)}${g.nm>1?` <small>(${g.nm} members)</small>`:''}</td><td><b>${fm(g.kg)}</b></td></tr>`+
+  g.rows.map(r=>`<tr title="${r.ds} · ${BBC[r.sh.code]}"><td>${r.bm}</td><td>${bbSvg(r.sh,'#f2c94c')}<small>code ${r.sh.code}</small></td><td>${bl(r.d)}<br><small>${r.g}</small></td><td>${fm(r.tot)}${g.nm>1?`<br><small>${g.nm}×${r.each}</small>`:''}</td><td>${fm(r.cut)}<br><small>${bbDims(r.sh.dims)}${r.laps?` · ${r.laps} lap`:''}</small></td><td>${fm(r.kg)}</td></tr>`).join('')).join('');
+}
+function bbReport(D){
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),dk=['A','B','C','D','E'];
+ let body='';
+ for(const g of D.groups){g.rows.forEach((r,i)=>{body+=`<tr>${i===0?`<td rowspan="${g.rows.length}" class="m">${esc(bbNames(g.names))}<br><span class="s">${RBK[g.kind].n}</span></td><td rowspan="${g.rows.length}">${g.nm}</td>`:''}<td><b>${r.bm}</b></td><td>${bl(r.d)}</td><td>${r.g}</td><td>${r.each}</td><td>${r.tot}</td><td>${r.sh.code}</td><td class="sk">${bbSvg(r.sh,'#000',80,40)}</td>${dk.map(k=>`<td>${r.sh.dims[k]!=null?fm(r.sh.dims[k]):''}</td>`).join('')}<td>${fm(r.cut)}</td><td>${fx(r.L,1)}</td><td>${fx(r.kgm,3)}</td><td>${fx(r.kg,1)}</td><td class="m">${esc(bbRem(r,D))}</td></tr>`});
+  body+=`<tr class="st"><td colspan="17">Sub-total – ${esc(bbNames(g.names))}</td><td>${fx(g.kg,1)}</td><td></td></tr>`}
+ const sz=D.sz.map(z=>`<tr><td>${bl(z.d)}</td><td>${z.g}</td><td>${fx(z.kgm=kgm(z.d),3)}</td><td>${fm(z.n)}</td><td>${fx(z.L,1)}</td><td>${fx(z.kg,1)}</td><td>${fx(z.kg*(1+D.w),1)}</td></tr>`).join('');
+ return`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge – Bar Bending Schedule</title><style>
+@page{size:A4 landscape;margin:10mm}body{font:10.5px Arial,sans-serif;color:#000;margin:0 6px}h1{font-size:17px;margin:4px 0}h2{font-size:13px;margin:14px 0 4px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #555;padding:2px 4px;text-align:center;vertical-align:middle}th{background:#e6e6e6}thead{display:table-header-group}tr{page-break-inside:avoid}
+td.m{text-align:left}.s{color:#555;font-size:9.5px}tr.st td{background:#f2f2f2;font-weight:bold;text-align:right}td.sk{padding:1px}.hd td{border:none;text-align:left;padding:1px 8px 1px 0}.sig td{height:34px;width:33%;text-align:left;vertical-align:top}
+</style></head><body><h1>🌉 ParthaBridge – Bar Bending Schedule</h1>
+<table class="hd"><tr><td><b>Date:</b> ${new Date().toLocaleDateString()}</td><td><b>Bar standard:</b> ${esc(BARS[RBS].n)}</td><td><b>Members:</b> ${D.F?esc(RBK[D.F].n):'All'} (${D.mem})</td><td><b>Bridge length:</b> ${fx(AL&&AL.L,1)} m</td></tr>
+<tr><td><b>Stock length:</b> ${D.stk} m</td><td><b>Lap length:</b> ${D.lapF}d</td><td><b>Cut lengths rounded up to:</b> ${D.rnd} mm</td><td><b>Wastage:</b> ${fx(D.w*100,1)} %</td></tr></table>
+<h2>Schedule</h2><table><thead><tr><th>Member</th><th>No. of mbrs</th><th>Bar mark</th><th>Size</th><th>Grade</th><th>No. in each</th><th>Total no.</th><th>Shape code</th><th>Shape</th>${dk.map(k=>`<th>${k}<br>(mm)</th>`).join('')}<th>Cut length (mm)</th><th>Total length (m)</th><th>Unit mass (kg/m)</th><th>Mass (kg)</th><th>Remarks</th></tr></thead><tbody>${body}
+<tr class="st"><td colspan="17">TOTAL (${fm(D.nbar)} bars)</td><td>${fx(D.kg,1)}</td><td></td></tr></tbody></table>
+<h2>Summary by bar size</h2><table style="width:60%"><tr><th>Size</th><th>Grade</th><th>kg/m</th><th>No. of bars</th><th>Total length (m)</th><th>Net mass (kg)</th><th>Mass incl. wastage (kg)</th></tr>${sz}
+<tr class="st"><td colspan="3">Total</td><td>${fm(D.nbar)}</td><td>${fx(sum(D.sz.map(z=>z.L)),1)}</td><td>${fx(D.kg,1)}</td><td>${fx(D.kgW,1)}</td></tr></table>
+<p><b>Total reinforcement: ${fx(D.kg/1000,3)} t net, ${fx(D.kgW/1000,3)} t including ${fx(D.w*100,1)} % wastage.</b></p>
+<p class="s">Shape codes to BS 8666 – 00 straight, 11 L-bar, 21 U-bar, 51 closed link, 77 circular hoop, 99 special (see sketch). Dimensions are centre-line; links include a 24d hook allowance; bend deductions are not applied. Preliminary schedule – check against the detailed drawings before fabrication.</p>
+<table class="sig" style="margin-top:12px"><tr><td>Prepared by:</td><td>Checked by:</td><td>Approved by:</td></tr></table></body></html>`}
+['bbF','bbG','bbRnd'].forEach(i=>$(i).addEventListener('change',bbRender));['bbStk','bbLap','bbW'].forEach(i=>$(i).addEventListener('input',bbRender));
+$('bbT').addEventListener('click',e=>{const r=e.target.closest('tr.bbg');if(r){go(7);rbSelect(r.dataset.nm,false)}});
+const bbGet=()=>{const D=bbData();if(!D||!D.groups.length)status('No reinforcement to schedule yet – reinforce elements in Step 7.','wn');return D&&D.groups.length?D:null};
+$('bbPrint').onclick=()=>{const D=bbGet();if(!D)return;let f=$('bbFrame');if(f)f.remove();f=document.createElement('iframe');f.id='bbFrame';
+ f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){dl('bridge-bar-bending-schedule.html',bbReport(D),'text/html')}};
+ document.body.appendChild(f);f.srcdoc=bbReport(D);status('Print dialog opened – choose "Save as PDF" for a PDF copy.','ok')};
+$('bbHtml').onclick=()=>{const D=bbGet();if(!D)return;dl('bridge-bar-bending-schedule.html',bbReport(D),'text/html');status('Bar bending schedule report downloaded.','ok')};
+$('bbCsv').onclick=()=>{const D=bbGet();if(!D)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`,dk=['A','B','C','D','E'];
+ const rows=[['ParthaBridge bar bending schedule'],['Bar standard',BARS[RBS].n],['Stock length (m)',D.stk,'Lap (×d)',D.lapF,'Wastage (%)',fx(D.w*100,1)],
+  ['Member','Type','No. of mbrs','Bar mark','Size','Grade','Dia (mm)','No. in each','Total no.','Shape code','Shape',...dk.map(k=>k+' (mm)'),'Cut length (mm)','Total length (m)','Unit mass (kg/m)','Mass (kg)','Remarks']];
+ for(const g of D.groups)for(const r of g.rows)rows.push([bbNames(g.names),RBK[g.kind].n,g.nm,r.bm,bl(r.d),r.g,r.d,r.each,r.tot,r.sh.code,BBC[r.sh.code],...dk.map(k=>r.sh.dims[k]??''),r.cut,fx(r.L,2),fx(r.kgm,3),fx(r.kg,1),bbRem(r,D)]);
+ rows.push([],['Size','Grade','No. of bars','Total length (m)','Net mass (kg)','Mass incl. wastage (kg)']);
+ for(const z of D.sz)rows.push([bl(z.d),z.g,z.n,fx(z.L,1),fx(z.kg,1),fx(z.kg*(1+D.w),1)]);
+ rows.push(['Total','',D.nbar,fx(sum(D.sz.map(z=>z.L)),1),fx(D.kg,1),fx(D.kgW,1)]);
+ dl('bridge-bar-bending-schedule.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');status('Bar bending schedule exported.','ok')};
 // touch / click picking in the 3D view
 {const rc=new THREE.Raycaster(),cv=ren.domElement;let p0=null,hq=0;
  const pick=ev=>{if(!root)return null;const r=cv.getBoundingClientRect();rc.setFromCamera(new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),cam);
@@ -1923,7 +2052,7 @@ $('xDxf2').onclick=()=>$('bDxf').click();
 $('xIfc').onclick=xRun(()=>{const r=ifcText();dl(fnBase()+'.ifc',r.text,'application/x-step');return r},r=>`IFC 4.3 exported: ${r.elements} elements in IfcBridge (georeferenced).`);
 $('xDgn').onclick=xRun(dgnBytes,r=>`DGN V7 exported: ${fm(r.elements)} elements (${fx(r.bytes/1024,0)} kB).`);
 $('xStd').onclick=xRun(()=>{const r=stdText();dl(fnBase()+'.std',r.text,'text/plain');return r},r=>`STAAD.Pro model exported: ${r.joints} joints, ${r.members} members, 6 load cases + 3 combinations.`);
-['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===9)xInfo()}));
+['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===10)xInfo()}));
 
 // ───────────────────────── road import (from the terrain app) ─────────────────────────
 function curvR(A){let r=Infinity;const w=Math.max(2,Math.round(20/A.ds));
@@ -2062,7 +2191,7 @@ $('ssAuto').onclick=()=>{autoSize();recompute()};
 $('bBack').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);
 const onIn=e=>{const id=e.target.id;if(!id||e.target.type==='file')return;
  if(e.target.closest('#qtyT'))return;
- if(id.startsWith('rb'))return;
+ if(id.startsWith('rb')||id.startsWith('bb'))return;
  if(id==='alR'){clearTimeout(rbT);rbT=setTimeout(rebuild,300);return}
  if(id==='vzS'||id==='vzE'||id==='vRise')levelsAuto=false;
  if(e.target.tagName==='SELECT')applyShow();
