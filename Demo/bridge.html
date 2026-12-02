@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ParthaBridge – preliminary design workflow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--bg:#0d1117;--pn:#161b22;--bd:#30363d;--tx:#e6edf3;--mu:#8b949e;--ac:#2f81f7;--ok:#3fb950;--wn:#d29922;--er:#f85149;--hl:#f0883e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.4 system-ui,"Segoe UI",sans-serif}
+header{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--bd);background:var(--pn)}
+header h1{font-size:15px;margin:0 10px 0 0;white-space:nowrap}
+#status{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+button{background:#21262d;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--mu)} button:disabled{opacity:.4;cursor:default}
+button.pri{background:#238636;border-color:#2ea043} button.on{background:var(--ac);border-color:var(--ac)}
+#app{display:flex;height:calc(100% - 44px)}
+aside{width:400px;min-width:400px;display:flex;flex-direction:column;border-right:1px solid var(--bd);background:var(--pn)}
+#steps{display:flex;flex-direction:column;padding:6px 8px;gap:1px;border-bottom:1px solid var(--bd)}
+#steps{gap:3px}
+#steps button{display:flex;align-items:center;gap:8px;text-align:left;background:#12325e;color:#dbe9ff;border:1px solid #1f4f8f;padding:4px 8px}
+#steps button:hover{background:#1a4580;border-color:#3b82f6}
+#steps button.cur{background:#2f81f7;border-color:#79b8ff;color:#fff;font-weight:600}
+#steps .n{width:20px;height:20px;border-radius:50%;background:#1f4f8f;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+#steps .cur .n{background:#fff;color:#1f6feb}
+#steps .cur .st{color:#fff!important}
+#steps .st{margin-left:auto;font-size:11px}
+.ok{color:var(--ok)} .wn{color:var(--wn)} .er{color:var(--er)}
+#panel{flex:1;overflow:auto;padding:10px 14px 16px}
+.step{display:none} .step.cur{display:block}
+.step h2{font-size:14px;margin:0 0 4px} .step p.d{color:var(--mu);margin:0 0 10px}
+h3{font-size:11.5px;margin:14px 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+label{display:flex;flex-direction:column;gap:3px;color:var(--mu);font-size:12px}
+label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--tx)} label.chk input{width:auto}
+.full{grid-column:1/-1}
+.row{display:flex;gap:6px}
+input,select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px 7px;font:inherit;width:100%}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cards.c3{grid-template-columns:1fr 1fr 1fr}
+.card{border:1px solid var(--bd);border-radius:8px;padding:6px 8px;cursor:pointer;background:var(--bg)}
+.card:hover{border-color:var(--mu)}
+.card.sel{border-color:var(--ac);background:#132136}
+.card svg{width:100%;height:40px;display:block;margin-bottom:3px}
+.card b{display:block;font-size:12px} .card span{color:var(--mu);font-size:11px}
+table.ck,table.sc{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+table.ck td,table.sc td,table.sc th{padding:3px 4px;border-bottom:1px solid #21262d}
+table.ck td:nth-child(n+2),table.sc td:nth-child(n+2),table.sc th:nth-child(n+2){text-align:right;white-space:nowrap}
+table.sc th{color:var(--mu);font-weight:500;text-align:left}
+table.sc input{width:80px;padding:2px 4px;text-align:right}
+.nav{display:flex;gap:8px;padding:8px 14px;border-top:1px solid var(--bd)}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;min-width:0}
+.vw{position:relative;border:1px solid var(--bd);min-width:0;min-height:0;overflow:hidden;background:#0b0f14}
+.vw .cap{position:absolute;top:6px;left:8px;z-index:500;font-size:11px;color:var(--mu);background:#0d1117cc;padding:2px 6px;border-radius:4px;pointer-events:none}
+canvas.dw{width:100%;height:100%;display:block}
+#map{position:absolute;inset:0}
+#map.draw{cursor:crosshair}
+.tools{position:absolute;top:4px;right:6px;z-index:600;display:flex;gap:4px}
+.tools select{width:auto;padding:2px 4px;font-size:11px}
+.msg{padding:6px 8px;border-radius:6px;background:#1f2a37;margin-top:8px;font-size:12px}
+.note{color:var(--mu);font-size:11.5px;margin-top:10px}
+.xl{display:grid;gap:6px}
+.xl button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:7px 10px;background:#f2c94c;border-color:#d4a72c;color:#1b1f23;font-weight:600}
+.xl button:hover{background:#ffd95a;border-color:#f0b400}
+.xl button span{color:#4a3b00;font-size:11px;font-weight:400}
+.pi{background:#f0883e;border:2px solid #fff;border-radius:50%;color:#000;font:bold 9px/14px sans-serif;text-align:center}
+.lbl{background:#0d1117cc;border:none;color:#e6edf3;font-size:10px;box-shadow:none;padding:0 3px}
+.lbl::before{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌉 ParthaBridge</h1>
+  <span id="status">Step 0: draw an alignment on the map or load the example.</span>
+  <span class="sp"></span>
+  <button id="bNew" title="Start a new project">New</button>
+  <button id="bOpen" title="Open a saved project (.json)">Open…</button><input type="file" id="fOpen" accept=".json,application/json" hidden>
+  <button id="bSave" title="Save project as JSON">Save</button>
+  <button id="bCsv" title="Schedules, checks and quantities">CSV</button>
+  <button id="bDxf" title="Elevation + cross-section drawing">DXF</button>
+  <button id="bPng" title="Drawings as image">PNG</button>
+</header>
+<div id="app">
+<aside>
+  <nav id="steps"></nav>
+  <div id="panel">
+
+<section class="step" data-s="0">
+  <h2>Step 0 · Alignment</h2>
+  <p class="d">Define the bridge centreline from abutment A1 to A2. Click <b>Draw</b> and click points on the map (drag to edit), or load the example.</p>
+  <div class="g">
+    <button id="alDraw">✎ Draw on map</button><button id="alEx">Load example</button>
+    <button id="alUndo">Undo last point</button><button id="alClear">Clear</button>
+    <label class="full">Go to place or “lat, lon”<span class="row"><input id="alQ" placeholder="e.g. Henderson Waves, Singapore"><button id="alGo">Go</button></span></label>
+    <label>Curve radius at bends (m)<input id="alR" type="number" value="400" min="0"></label>
+    <label>Design speed (km/h)<input id="vSpd" type="number" value="80"></label>
+  </div>
+  <h3>Vertical profile</h3>
+  <div class="g">
+    <label class="full" id="vSrcL" style="display:none">Profile source<select id="vSrc"><option value="road">Road design profile (imported from terrain app)</option><option value="param">Levels below</option></select></label>
+    <label>Deck level at A1 (m)<input id="vzS" type="number" step="0.1"></label>
+    <label>Deck level at A2 (m)<input id="vzE" type="number" step="0.1"></label>
+    <label>Mid-length rise, + = crest (m)<input id="vRise" type="number" value="0" step="0.1"></label>
+    <label>Required clearance (m)<input id="vClr" type="number" value="5" step="0.1"></label>
+    <button id="vAuto" class="full">Set levels from ground (+1.0 m at abutments)</button>
+  </div>
+  <h3>Span arrangement</h3>
+  <div class="g">
+    <label>Arrangement<select id="spMode"><option value="auto">Equal spans</option><option value="list">Custom list</option></select></label>
+    <label data-show="spMode:auto">Target span (m)<input id="spT" type="number" value="40"></label>
+    <label data-show="spMode:list">Spans (m, scaled to length)<input id="spList" value="30, 45, 30"></label>
+    <label>Continuity<select id="spCont"><option value="simple">Simple spans</option><option value="cont">Continuous</option></select></label>
+  </div>
+  <table class="ck" id="ck0"></table>
+</section>
+
+<section class="step" data-s="1">
+  <h2>Step 1 · Foundation</h2>
+  <p class="d">Choose the foundation type and soil parameters. Every pier and abutment foundation is sized automatically for the loads from the current pier, superstructure, deck and barrier choices.</p>
+  <input type="hidden" id="fdType" value="piles">
+  <div class="cards c3" data-for="fdType">
+    <div class="card" data-v="spread"><svg viewBox="0 0 60 40"><rect x="26" y="2" width="8" height="22" fill="#a9a49a"/><rect x="10" y="24" width="40" height="8" fill="#8a7a66"/><line x1="0" y1="20" x2="60" y2="20" stroke="#3fb950"/></svg><b>Spread footing</b><span>Competent soil / rock</span></div>
+    <div class="card" data-v="piles"><svg viewBox="0 0 60 40"><rect x="26" y="0" width="8" height="16" fill="#a9a49a"/><rect x="12" y="16" width="36" height="7" fill="#8a7a66"/><g fill="#c79a3a"><rect x="15" y="23" width="4" height="17"/><rect x="28" y="23" width="4" height="17"/><rect x="41" y="23" width="4" height="17"/></g></svg><b>Pile group + cap</b><span>Bored / driven piles</span></div>
+    <div class="card" data-v="shaft"><svg viewBox="0 0 60 40"><rect x="26" y="0" width="8" height="14" fill="#a9a49a"/><rect x="23" y="14" width="14" height="26" fill="#c79a3a"/></svg><b>Drilled shafts</b><span>One shaft per column</span></div>
+  </div>
+  <h3>Soil &amp; foundation</h3>
+  <div class="g">
+    <label data-show="fdType:spread">Allowable bearing (kPa)<input id="fdQa" type="number" value="400"></label>
+    <label>Soil cover over foundation (m)<input id="fdCov" type="number" value="1.5" step="0.1"></label>
+    <label data-show="fdType:spread">Min. footing thickness (m)<input id="fdT" type="number" value="1.2" step="0.1"></label>
+    <label data-show="fdType:piles,shaft">Unit skin friction (kPa)<input id="fdFs" type="number" value="60"></label>
+    <label data-show="fdType:piles,shaft">Unit end bearing (kPa)<input id="fdQb" type="number" value="2500"></label>
+    <label data-show="fdType:piles,shaft">Factor of safety<input id="fdFS" type="number" value="2.5" step="0.1"></label>
+    <label data-show="fdType:piles">Pile diameter (m)<input id="fdPd" type="number" value="1.0" step="0.05"></label>
+    <label data-show="fdType:piles">Pile length (m)<input id="fdPl" type="number" value="25"></label>
+  </div>
+  <div id="fdInfo" class="msg"></div>
+  <table class="sc" id="sch1"></table>
+  <table class="ck" id="ck1"></table>
+</section>
+
+<section class="step" data-s="2">
+  <h2>Step 2 · Pier</h2>
+  <p class="d">Choose the pier form. Column heights follow the ground and deck levels; the cap carries the girder bearings.</p>
+  <input type="hidden" id="pcType" value="hammer">
+  <div class="cards c3" data-for="pcType">
+    <div class="card" data-v="hammer"><svg viewBox="0 0 60 40"><path d="M6 2h48v5l-18 6h-12l-18-6z" fill="#a9a49a"/><rect x="24" y="13" width="12" height="27" fill="#a9a49a"/></svg><b>Hammerhead</b><span>Single column</span></div>
+    <div class="card" data-v="multi"><svg viewBox="0 0 60 40"><rect x="4" y="2" width="52" height="8" fill="#a9a49a"/><g fill="#a9a49a"><rect x="9" y="10" width="7" height="30"/><rect x="26.5" y="10" width="7" height="30"/><rect x="44" y="10" width="7" height="30"/></g></svg><b>Multi-column bent</b><span>Frame with cap beam</span></div>
+    <div class="card" data-v="wall"><svg viewBox="0 0 60 40"><rect x="4" y="2" width="52" height="7" fill="#a9a49a"/><rect x="9" y="9" width="42" height="31" fill="#a9a49a"/></svg><b>Wall pier</b><span>Solid wall</span></div>
+  </div>
+  <div class="g" style="margin-top:10px">
+    <label data-show="pcType:hammer">Column shape<select id="pcShape"><option value="circ">Circular</option><option value="rect">Rectangular</option></select></label>
+    <label data-show="pcType:hammer,multi">Column diameter / long. size (m)<input id="pcD1" type="number" value="2.0" step="0.1"></label>
+    <label data-show="pcType:hammer;pcShape:rect">Transverse size (m)<input id="pcD2" type="number" value="3.0" step="0.1"></label>
+    <label data-show="pcType:multi">Number of columns<input id="pcNc" type="number" value="3" min="2"></label>
+    <label data-show="pcType:wall">Wall thickness (m)<input id="pcWt" type="number" value="1.2" step="0.1"></label>
+    <label>Cap depth (m)<input id="pcCd" type="number" value="1.8" step="0.1"></label>
+    <label>Cap width along bridge (m)<input id="pcCw" type="number" value="2.4" step="0.1"></label>
+    <label>Concrete f'c (MPa)<input id="pcFc" type="number" value="40"></label>
+    <label>Longitudinal steel ρ (%)<input id="pcRho" type="number" value="1.5" step="0.1"></label>
+  </div>
+  <table class="sc" id="sch2"></table>
+  <table class="ck" id="ck2"></table>
+</section>
+
+<section class="step" data-s="3">
+  <h2>Step 3 · Superstructure girder</h2>
+  <p class="d">Choose I or box girders in concrete or steel. Checked for HL-93 live load at the longest span.</p>
+  <input type="hidden" id="ssType" value="pcI">
+  <div class="cards" data-for="ssType">
+    <div class="card" data-v="pcI"><svg viewBox="0 0 60 40"><path d="M18 2h24v4l-9 4v16l9 5v7h-24v-7l9-5v-16l-9-4z" fill="#b8bcc2"/></svg><b>Concrete I-girder</b><span>Precast, pretensioned</span></div>
+    <div class="card" data-v="cBox"><svg viewBox="0 0 60 40"><path d="M2 4h56v4h-12l-4 28h-24l-4-28h-12z" fill="#b8bcc2"/><path d="M22 10h16l-2 20h-12z" fill="#0d1117"/></svg><b>Concrete box girder</b><span>Cast-in-place, post-tensioned</span></div>
+    <div class="card" data-v="stI"><svg viewBox="0 0 60 40"><path d="M20 4h20v3h-8v26h10v3h-24v-3h10v-26h-8z" fill="#5a7fa8"/></svg><b>Steel I-girder</b><span>Composite plate girder</span></div>
+    <div class="card" data-v="stBox"><svg viewBox="0 0 60 40"><path d="M14 4h8v3h-1l5 26h8l5-26h-1v-3h8v3h-4l-5 29h-14l-5-29h-4z" fill="#5a7fa8"/></svg><b>Steel box (tub) girder</b><span>Composite tub</span></div>
+  </div>
+  <div class="g" style="margin-top:10px">
+    <label>Number of girders / boxes<input id="ssNg" type="number" value="5" min="1"></label>
+    <label>Deck overhang (m, edge → outer girder/web)<input id="dkOh" type="number" value="1.0" step="0.05"></label>
+    <label data-show="ssType:pcI" class="full">Girder section<select id="pcSec"></select></label>
+    <label data-show="ssType:pcI,cBox">Girder concrete f'c (MPa)<input id="gFc" type="number" value="50"></label>
+    <label data-show="ssType:cBox">Overall depth incl. top slab (m)<input id="bxD" type="number" value="2.4" step="0.05"></label>
+    <label data-show="ssType:cBox">Number of cells<input id="bxNc" type="number" value="2" min="1"></label>
+    <label data-show="ssType:cBox">Web thickness (m)<input id="bxTw" type="number" value="0.40" step="0.025"></label>
+    <label data-show="ssType:cBox">Bottom slab thickness (m)<input id="bxTb" type="number" value="0.25" step="0.025"></label>
+    <label data-show="ssType:cBox">Web slope (h : v)<input id="bxSl" type="number" value="0.25" step="0.05"></label>
+    <label data-show="ssType:stI">Web depth (m)<input id="stD" type="number" value="1.6" step="0.05"></label>
+    <label data-show="ssType:stI">Web thickness (mm)<input id="stTw" type="number" value="16"></label>
+    <label data-show="ssType:stI">Top flange width (mm)<input id="stBt" type="number" value="400"></label>
+    <label data-show="ssType:stI">Top flange thickness (mm)<input id="stTt" type="number" value="25"></label>
+    <label data-show="ssType:stI">Bottom flange width (mm)<input id="stBb" type="number" value="550"></label>
+    <label data-show="ssType:stI">Bottom flange thickness (mm)<input id="stTb" type="number" value="40"></label>
+    <label data-show="ssType:stBox">Web depth (m)<input id="tbD" type="number" value="1.8" step="0.05"></label>
+    <label data-show="ssType:stBox">Width between webs at top (m)<input id="tbW" type="number" value="2.6" step="0.1"></label>
+    <label data-show="ssType:stBox">Web thickness (mm)<input id="tbTw" type="number" value="16"></label>
+    <label data-show="ssType:stBox">Bottom flange thickness (mm)<input id="tbTb" type="number" value="30"></label>
+    <label data-show="ssType:stBox">Top flange width, each (mm)<input id="tbBf" type="number" value="450"></label>
+    <label data-show="ssType:stBox">Top flange thickness (mm)<input id="tbTt" type="number" value="30"></label>
+    <label data-show="ssType:stI,stBox">Steel yield Fy (MPa)<input id="stFy" type="number" value="345"></label>
+    <button id="ssAuto" class="full pri">⚙ Auto-size for the longest span</button>
+  </div>
+  <div id="ssInfo" class="msg"></div>
+  <table class="ck" id="ck3"></table>
+</section>
+
+<section class="step" data-s="4">
+  <h2>Step 4 · Deck</h2>
+  <p class="d">Set out the carriageway and the deck slab. Deck width = lanes + shoulders + sidewalks + barriers.</p>
+  <div class="g">
+    <label>Traffic lanes<input id="dkN" type="number" value="2" min="1"></label>
+    <label>Lane width (m)<input id="dkLW" type="number" value="3.65" step="0.05"></label>
+    <label>Shoulder each side (m)<input id="dkSh" type="number" value="1.5" step="0.1"></label>
+    <label>Sidewalk each side (m)<input id="dkSW" type="number" value="0" step="0.1"></label>
+    <label>Slab thickness (m)<input id="dkT" type="number" value="0.225" step="0.005"></label>
+    <label>Deck concrete f'c (MPa)<input id="dkFc" type="number" value="35"></label>
+    <label>Crossfall (%)<input id="dkCf" type="number" value="2.5" step="0.1"></label>
+    <label>Wearing surface (mm)<input id="dkWs" type="number" value="75"></label>
+    <label class="full">Deck construction<select id="dkType"><option value="cip">Cast-in-place on removable forms</option><option value="sip">Cast-in-place on stay-in-place metal forms</option><option value="pcp">Precast panels + CIP topping</option></select></label>
+  </div>
+  <div id="dkInfo" class="msg"></div>
+  <table class="ck" id="ck4"></table>
+</section>
+
+<section class="step" data-s="5">
+  <h2>Step 5 · Barrier</h2>
+  <p class="d">Choose the traffic barrier for both deck edges. The test level (TL) is compared with a recommendation from design speed and truck share.</p>
+  <input type="hidden" id="brType" value="fs">
+  <div class="cards c3" data-for="brType" id="brCards"></div>
+  <div class="g" style="margin-top:10px">
+    <label>Heavy vehicles (%)<input id="vTrk" type="number" value="10"></label>
+    <label class="chk" style="margin-top:16px"><input type="checkbox" id="brPed"> Pedestrian fence on top</label>
+  </div>
+  <div id="brInfo" class="msg"></div>
+  <table class="ck" id="ck5"></table>
+</section>
+
+<section class="step" data-s="6">
+  <h2>Summary</h2>
+  <p class="d">All checks, quantities and an indicative cost. Edit the unit rates to suit your market.</p>
+  <table class="ck" id="ck6"></table>
+  <h3>Quantities &amp; cost</h3>
+  <table class="sc" id="qtyT"></table>
+  <div class="note">Preliminary design only: AASHTO LRFD-style simplified checks (HL-93, interior girder, positive moment, no shear/fatigue/seismic, linear P–M interaction). Verify with a full analysis before use.</div>
+</section>
+
+<section class="step" data-s="7">
+  <h2>Export</h2>
+  <p class="d">Take the bridge into CAD, BIM or structural analysis. Model coordinates are metres from the first PI (x east, y north, z = level).</p>
+  <div class="g">
+    <label class="chk"><input type="checkbox" id="xTer" checked> Include terrain</label>
+    <label class="chk"><input type="checkbox" id="xPile" checked> Include piles</label>
+    <label class="chk full"><input type="checkbox" id="xGeo"> Georeference DXF / DGN to UTM (E, N)</label>
+    <label>STAAD elements per span<input id="xDiv" type="number" value="10" min="2" max="40"></label>
+  </div>
+  <h3>CAD / BIM</h3>
+  <div class="xl">
+    <button id="xDxf3"><b>DXF – 3D model</b><span>3DFACE solids by layer + 3D centreline (AutoCAD, Civil 3D, any CAD)</span></button>
+    <button id="xDxf2"><b>DXF – 2D drawings</b><span>True-scale elevation and cross section</span></button>
+    <button id="xIfc"><b>IFC 4.3 (IFC4X3_ADD2)</b><span>IfcBridge with parts, girders, piers, bearings, piles; georeferenced (IfcMapConversion)</span></button>
+    <button id="xDgn"><b>DGN – MicroStation V7</b><span>3D shapes on levels by element type (MicroStation, OpenBridge, OpenRoads)</span></button>
+  </div>
+  <h3>Analysis</h3>
+  <div class="xl">
+    <button id="xStd"><b>STAAD.Pro (.std)</b><span>Grillage + bearings + piers, materials, DC/DW/LL/BR/WS loads and LRFD combinations</span></button>
+  </div>
+  <div id="xInfo" class="msg"></div>
+  <div class="note">STAAD model: composite girders at their centroid, transverse deck strips, rigid diaphragms at supports, bearings pinned to the cap, columns fixed at the footing top, abutment bearings pinned. Foundations are not modelled.</div>
+</section>
+
+  </div>
+  <div class="nav"><button id="bBack">◀ Back</button><span class="sp"></span><button id="bNext" class="pri">Next ▶</button></div>
+</aside>
+<main>
+  <div class="vw"><div id="map"></div><div class="cap">Plan</div></div>
+  <div class="vw" id="v3d"><div class="cap">3D model – drag to rotate, scroll to zoom</div></div>
+  <div class="vw"><canvas id="cvE" class="dw"></canvas><div class="cap">Elevation (unfolded along chainage) – click a support to section it</div>
+    <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div>
+  <div class="vw"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
+    <div class="tools"><select id="secAt" title="Section location"></select></div></div>
+</main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ───────────────────────── helpers ─────────────────────────
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const str=id=>$(id).value;
+const fx=(v,d=2)=>(v!=null&&isFinite(v))?(+v).toFixed(d):'–';
+const fm=v=>(v!=null&&isFinite(v))?Math.round(v).toLocaleString('en-US'):'–';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sum=a=>a.reduce((s,v)=>s+v,0);
+const PI2=Math.PI*2;
+function status(t,cls){const e=$('status');e.textContent=t;e.className=cls||'';}
+
+// ───────────────────────── catalogues ─────────────────────────
+const IN=0.0254;
+const PCI=[
+ ['AASHTO Type II',[36,12,6,3,6,18,6,6]],['AASHTO Type III',[45,16,7,4.5,7,22,7,7.5]],
+ ['AASHTO Type IV',[54,20,8,6,8,26,8,9]],['AASHTO Type V',[63,42,5,5,8,28,8,10]],
+ ['AASHTO Type VI',[72,42,5,5,8,28,8,10]],['Bulb-tee BT-54',[54,42,3.5,4.5,6,26,6,4.5]],
+ ['Bulb-tee BT-63',[63,42,3.5,4.5,6,26,6,4.5]],['Bulb-tee BT-72',[72,42,3.5,4.5,6,26,6,4.5]]
+].map(([n,d])=>({n,d:d.map(v=>v*IN)}))
+ .concat([900,1100,1350,1600,1800,2000].map(h=>({n:'NU '+h,d:[h/1000,1.225,0.09,0.05,0.15,0.975,0.135,0.2]})))
+ .sort((a,b)=>a.d[0]-b.d[0]);
+function iPoly(h,bt,t1,t2,bw,bb,b1,b2){
+ return [[-bb/2,0],[bb/2,0],[bb/2,b1],[bw/2,b1+b2],[bw/2,h-t1-t2],[bt/2,h-t1],[bt/2,h],[-bt/2,h],[-bt/2,h-t1],[-bw/2,h-t1-t2],[-bw/2,b1+b2],[-bb/2,b1]];
+}
+// barrier profiles: y = distance inward from deck edge, z = up from deck top
+const BAR={
+ nj:{n:'New Jersey 810',tl:4,h:0.813,w:0.381,p:[[0,0],[0.381,0],[0.381,0.076],[0.203,0.330],[0.152,0.813],[0,0.813]],st:0,sp:[]},
+ fs:{n:'F-shape 810',tl:4,h:0.813,w:0.381,p:[[0,0],[0.381,0],[0.381,0.076],[0.254,0.254],[0.152,0.813],[0,0.813]],st:0,sp:[]},
+ ss:{n:'Single slope 1070',tl:5,h:1.067,w:0.41,p:[[0,0],[0.41,0],[0.205,1.067],[0,1.067]],st:0,sp:[]},
+ vw:{n:'Vertical wall 1070',tl:5,h:1.067,w:0.30,p:[[0,0],[0.30,0],[0.30,1.067],[0,1.067]],st:0,sp:[]},
+ pr:{n:'Parapet + steel rail',tl:4,h:1.07,w:0.40,p:[[0,0],[0.40,0],[0.40,0.55],[0,0.55]],st:0.45,
+     sp:[[[0.15,0.55],[0.25,0.55],[0.25,0.97],[0.15,0.97]],[[0.10,0.97],[0.30,0.97],[0.30,1.07],[0.10,1.07]]]},
+ tb:{n:'Thrie-beam on curb',tl:3,h:0.86,w:0.45,p:[[0,0],[0.45,0],[0.45,0.2],[0,0.2]],st:0.6,
+     sp:[[[0.06,0.2],[0.21,0.2],[0.21,0.86],[0.06,0.86]],[[0.21,0.36],[0.33,0.36],[0.33,0.86],[0.21,0.86]]]}
+};
+const polyArea=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}return Math.abs(a)/2};
+for(const k in BAR){const b=BAR[k];b.A=polyArea(b.p);b.wt=b.A*25+b.st;}
+const TLMIN={3:0.685,4:0.81,5:1.07};
+const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Summary','Export'];
+
+// ───────────────────────── UI scaffolding ─────────────────────────
+$('pcSec').innerHTML=PCI.map((g,i)=>`<option value="${i}">${g.n} (${(g.d[0]*1000).toFixed(0)} mm)</option>`).join('');
+$('pcSec').value=String(PCI.findIndex(g=>g.n==='Bulb-tee BT-72'));
+$('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
+ const pt=p=>p.map(([y,z])=>`${(8+y*40).toFixed(1)},${(38-z*32).toFixed(1)}`).join(' ');
+ return `<div class="card" data-v="${k}"><svg viewBox="0 0 60 40"><rect x="0" y="38" width="60" height="2" fill="#8b949e"/><polygon points="${pt(b.p)}" fill="#b8bcc2"/>${b.sp.map(s=>`<polygon points="${pt(s)}" fill="#5a7fa8"/>`).join('')}</svg><b>${b.n}</b><span>TL-${b.tl} · ${b.h.toFixed(2)} m · ${b.wt.toFixed(1)} kN/m</span></div>`}).join('');
+const nav=$('steps');
+STEPS.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>go(i);nav.appendChild(b)});
+let cur=0;
+function go(i){
+ cur=clamp(i,0,7);
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('cur',+s.dataset.s===cur));
+ [...nav.children].forEach((b,j)=>b.classList.toggle('cur',j===cur));
+ $('bBack').disabled=cur===0;$('bNext').disabled=cur===7;
+ $('bNext').textContent=cur===5?'Summary ▶':cur===6?'Export ▶':'Next ▶';
+ if(cur===7&&typeof xInfo==='function')xInfo();
+ if(typeof draw2D==='function')draw2D();
+ if(typeof hl3D==='function')hl3D();
+}
+function applyShow(){
+ document.querySelectorAll('[data-show]').forEach(el=>{
+  const ok=el.dataset.show.split(';').every(c=>{const[id,vs]=c.split(':');return vs.split(',').includes($(id).value)});
+  el.style.display=ok?'':'none';
+ });
+}
+function syncCards(){
+ document.querySelectorAll('.cards').forEach(c=>{const v=$(c.dataset.for).value;c.querySelectorAll('.card').forEach(k=>k.classList.toggle('sel',k.dataset.v===v))});
+ applyShow();
+}
+document.addEventListener('click',e=>{
+ const k=e.target.closest('.card');if(!k)return;
+ const id=k.parentElement.dataset.for;if(!id)return;
+ $(id).value=k.dataset.v;onPreset(id);syncCards();recompute();
+});
+
+// ───────────────────────── terrain tiles ─────────────────────────
+const TZ=15,TS=256,tdat=new Map(),tprom=new Map();
+function gpx(lat,lon){const n=2**TZ,r=lat*Math.PI/180;return[(lon+180)/360*n*TS,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n*TS]}
+function loadTile(tx,ty){
+ const k=tx+'/'+ty;if(tprom.has(k))return tprom.get(k);
+ const p=new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+   const d=g.getImageData(0,0,TS,TS).data,a=new Float32Array(TS*TS);for(let i=0;i<TS*TS;i++)a[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;tdat.set(k,a);res()};
+  im.onerror=()=>{tdat.set(k,null);res()};
+  im.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${TZ}/${tx}/${ty}.png`});
+ tprom.set(k,p);return p;
+}
+function ensureTiles(lls){const s=new Set();for(const[la,lo]of lls){const[x,y]=gpx(la,lo);for(const dx of[-1,1])for(const dy of[-1,1])s.add(((x+dx)>>8)+'/'+((y+dy)>>8))}
+ return Promise.all([...s].map(k=>{const[a,b]=k.split('/');return loadTile(+a,+b)}))}
+function pix(ix,iy){const a=tdat.get((ix>>8)+'/'+(iy>>8));return a?a[(iy&255)*TS+(ix&255)]:NaN}
+function elev(lat,lon){
+ let[x,y]=gpx(lat,lon);x-=0.5;y-=0.5;const ix=Math.floor(x),iy=Math.floor(y),fx_=x-ix,fy=y-iy;
+ const v=(1-fy)*((1-fx_)*pix(ix,iy)+fx_*pix(ix+1,iy))+fy*((1-fx_)*pix(ix,iy+1)+fx_*pix(ix+1,iy+1));
+ return isFinite(v)?v:0;
+}
+
+// ───────────────────────── alignment ─────────────────────────
+let PIs=[],O=null,AL=null,TER=null,btok=0,levelsAuto=true;
+function mpd(lat){const f=lat*Math.PI/180;return{my:111132.92-559.82*Math.cos(2*f)+1.175*Math.cos(4*f),mx:111412.84*Math.cos(f)-93.5*Math.cos(3*f)}}
+function setOrigin(){O=PIs.length?{lat0:PIs[0][0],lon0:PIs[0][1],...mpd(PIs[0][0])}:null}
+const toXY=(lat,lon)=>[(lon-O.lon0)*O.mx,(lat-O.lat0)*O.my];
+const toLL=(x,y)=>[O.lat0+y/O.my,O.lon0+x/O.mx];
+function buildGeom(R){
+ if(PIs.length<2)return null;
+ const P=PIs.map(p=>toXY(p[0],p[1])),pts=[P[0]];let rMin=Infinity;
+ for(let i=1;i<P.length-1;i++){
+  const a=P[i-1],b=P[i],c=P[i+1];
+  const h1=Math.atan2(b[1]-a[1],b[0]-a[0]),h2=Math.atan2(c[1]-b[1],c[0]-b[0]);
+  let d=h2-h1;while(d>Math.PI)d-=PI2;while(d<-Math.PI)d+=PI2;
+  if(Math.abs(d)<1e-4||R<=0){pts.push(b);continue}
+  const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),td=Math.tan(Math.abs(d)/2);
+  const T=Math.min(R*td,0.45*l1,0.45*l2),r=T/td,sg=Math.sign(d);rMin=Math.min(rMin,r);
+  const tc=[b[0]-T*Math.cos(h1),b[1]-T*Math.sin(h1)];
+  const cx=tc[0]-sg*r*Math.sin(h1),cy=tc[1]+sg*r*Math.cos(h1),a0=Math.atan2(tc[1]-cy,tc[0]-cx);
+  const nA=Math.max(2,Math.ceil(r*Math.abs(d)/0.5));
+  for(let k=0;k<=nA;k++){const t=a0+d*k/nA;pts.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}
+ }
+ pts.push(P[P.length-1]);
+ const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const L=cum[cum.length-1];if(L<10)return null;
+ const n=Math.max(2,Math.round(L)),ds=L/n,X=new Float64Array(n+1),Y=new Float64Array(n+1),H=new Float64Array(n+1);
+ let j=0;
+ for(let i=0;i<=n;i++){const s=i*ds;while(j<cum.length-2&&cum[j+1]<s)j++;const t=clamp((s-cum[j])/((cum[j+1]-cum[j])||1),0,1);
+  X[i]=pts[j][0]+t*(pts[j+1][0]-pts[j][0]);Y[i]=pts[j][1]+t*(pts[j+1][1]-pts[j][1])}
+ for(let i=0;i<=n;i++){const a=Math.max(0,i-1),b=Math.min(n,i+1);H[i]=Math.atan2(Y[b]-Y[a],X[b]-X[a])}
+ return{L,n,ds,X,Y,H,rMin};
+}
+function at(s,A=AL){
+ const{n,ds,X,Y,H,L}=A;
+ if(s<=0)return{x:X[0]+s*Math.cos(H[0]),y:Y[0]+s*Math.sin(H[0]),h:H[0]};
+ if(s>=L){const e=s-L;return{x:X[n]+e*Math.cos(H[n]),y:Y[n]+e*Math.sin(H[n]),h:H[n]}}
+ const f=s/ds,i=Math.min(n-1,Math.floor(f)),t=f-i;let dh=H[i+1]-H[i];while(dh>Math.PI)dh-=PI2;while(dh<-Math.PI)dh+=PI2;
+ return{x:X[i]+t*(X[i+1]-X[i]),y:Y[i]+t*(Y[i+1]-Y[i]),h:H[i]+t*dh};
+}
+// point offset o (m, + = right) from centreline at chainage s
+function off(s,o,A=AL){const p=at(s,A);return[p.x+o*Math.sin(p.h),p.y-o*Math.cos(p.h)]}
+const GE=40,GO=[];for(let o=-70;o<=70;o+=5)GO.push(o);
+async function rebuild(){
+ const tok=++btok;setOrigin();
+ const A=O?buildGeom(num('alR')):null;
+ if(!A){AL=null;TER=null;recompute();return}
+ status('Loading terrain along the alignment…');
+ const pl=[],gl=[],gs=[];
+ for(let s=-GE;s<=A.L+GE+1e-6;s+=1){const p=at(s,A);pl.push(toLL(p.x,p.y))}
+ for(let s=-GE;s<=A.L+GE+1e-6;s+=4)gs.push(s);
+ for(const s of gs)for(const o of GO){const q=off(s,o,A);gl.push(toLL(q[0],q[1]))}
+ await ensureTiles(pl.concat(gl));
+ if(tok!==btok)return;
+ TER={pz:Float32Array.from(pl.map(p=>elev(p[0],p[1]))),gs,go:GO,gz:Float32Array.from(gl.map(p=>elev(p[0],p[1])))};
+ AL=A;if(IMP)AL.rMin=curvR(A);
+ if(levelsAuto)setAutoLevels();
+ recompute(true);
+ status(`Alignment ${A.L.toFixed(1)} m loaded with ground profile.`,'ok');
+}
+function gz(s){if(!TER)return 0;const f=clamp(s+GE,0,TER.pz.length-1),i=Math.min(TER.pz.length-2,Math.floor(f)),t=f-i;return TER.pz[i]*(1-t)+TER.pz[i+1]*t}
+function setAutoLevels(){if(!AL)return;$('vzS').value=(gz(0)+1).toFixed(1);$('vzE').value=(gz(AL.L)+1).toFixed(1);levelsAuto=true}
+let IMP=null;   // alignment + design profile imported from the terrain app's road
+const useImp=()=>IMP&&IMP.prof&&$('vSrc').value==='road';
+function impZ(s){const p=IMP.prof;if(s<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(p[i][0]>=s){const a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(s-a[0])/((b[0]-a[0])||1)}return p[p.length-1][1]}
+function zd(s){if(useImp())return impZ(s);const L=AL.L,zs=num('vzS'),ze=num('vzE'),r=num('vRise'),u=s/L;return zs+(ze-zs)*u+r*4*u*(1-u)}
+function gradeAt(s){return(zd(s+0.5)-zd(s-0.5))}
+
+// ───────────────────────── deck & spans ─────────────────────────
+function deckGeo(){
+ const n=Math.max(1,Math.round(num('dkN'))),lw=num('dkLW'),sh=num('dkSh'),sw=Math.max(0,num('dkSW')),br=BAR[str('brType')]||BAR.fs;
+ const Wr=n*lw+2*sh,W=Wr+2*sw+2*br.w,NL=Math.max(1,Math.floor(Wr/3.6)),MPF=NL===1?1.2:NL===2?1:NL===3?0.85:0.65;
+ return{n,lw,sh,sw,br,Wr,W,NL,MPF,ts:num('dkT'),fcd:num('dkFc'),cf:num('dkCf')/100,tws:num('dkWs')/1000,type:str('dkType'),ped:$('brPed').checked};
+}
+function spanList(){
+ if(!AL)return{sp:[],st:[],scaled:false,cont:false};
+ const L=AL.L;let a=null;
+ if(str('spMode')==='list'){a=str('spList').split(/[\s,;]+/).map(Number).filter(v=>v>0);if(!a.length)a=null}
+ if(!a){const n=Math.max(1,Math.round(L/Math.max(5,num('spT'))));a=Array(n).fill(L/n)}
+ const t=sum(a),sp=a.map(v=>v*L/t),st=[0];sp.forEach(v=>st.push(st[st.length-1]+v));
+ return{sp,st,scaled:Math.abs(t-L)>0.5,cont:str('spCont')==='cont'&&sp.length>1};
+}
+
+// ───────────────────────── section properties ─────────────────────────
+const Ec=fc=>4800*Math.sqrt(Math.max(fc,1));// MPa
+const rect=(y0,z0,y1,z1)=>[[y0,z0],[y1,z0],[y1,z1],[y0,z1]];
+function props(list){
+ let A=0,Q=0,I0=0;
+ for(const{pts,f=1}of list){let a=0,q=0,i0=0;
+  for(let k=0;k<pts.length;k++){const[y1,z1]=pts[k],[y2,z2]=pts[(k+1)%pts.length],c=y1*z2-y2*z1;a+=c;q+=(z1+z2)*c;i0+=(z1*z1+z1*z2+z2*z2)*c}
+  const sg=Math.sign(a)||1;A+=f*sg*a/2;Q+=f*sg*q/6;I0+=f*sg*i0/12}
+ const zc=Q/A;return{A,zc,I:I0-A*zc*zc};
+}
+function ssParams(){return{t:str('ssType'),ng:Math.max(1,Math.round(num('ssNg'))),oh:num('dkOh'),sec:+str('pcSec')||0,gFc:num('gFc'),
+ bxD:num('bxD'),bxNc:Math.max(1,Math.round(num('bxNc'))),bxTw:num('bxTw'),bxTb:num('bxTb'),bxSl:num('bxSl'),
+ stD:num('stD'),stTw:num('stTw')/1e3,stBt:num('stBt')/1e3,stTt:num('stTt')/1e3,stBb:num('stBb')/1e3,stTb:num('stTb')/1e3,
+ tbD:num('tbD'),tbW:num('tbW'),tbTw:num('tbTw')/1e3,tbTb:num('tbTb')/1e3,tbBf:num('tbBf')/1e3,tbTt:num('tbTt')/1e3,Fy:num('stFy')}}
+function writeParams(P){
+ const s=(id,v,d)=>{$(id).value=(+v).toFixed(d)};
+ s('ssNg',P.ng,0);s('dkOh',P.oh,2);$('pcSec').value=String(P.sec);
+ s('bxD',P.bxD,2);s('bxNc',P.bxNc,0);s('bxTw',P.bxTw,3);s('bxTb',P.bxTb,3);s('bxSl',P.bxSl,2);
+ s('stD',P.stD,2);s('stTw',P.stTw*1e3,0);s('stBt',P.stBt*1e3,0);s('stTt',P.stTt*1e3,0);s('stBb',P.stBb*1e3,0);s('stTb',P.stTb*1e3,0);
+ s('tbD',P.tbD,2);s('tbW',P.tbW,2);s('tbTw',P.tbTw*1e3,0);s('tbTb',P.tbTb*1e3,0);s('tbBf',P.tbBf*1e3,0);s('tbTt',P.tbTt*1e3,0);
+}
+// girder geometry; polygons: y about girder centre, z = 0 at girder soffit
+function geomSS(P,D){
+ const t=P.t,ng=P.ng,W=D.W,ts=D.ts,steel=t==='stI'||t==='stBox',haunch=t==='cBox'?0:0.05;
+ let polys=[],wy=[0],h,tf=0,Bt=0,bwid=0;
+ if(t==='pcI'){const d=(PCI[P.sec]||PCI[0]).d;h=d[0];polys=[{pts:iPoly(...d)}];tf=d[1]}
+ else if(t==='stI'){const{stD:Dw,stTw:tw,stBt:bt,stTt:tt,stBb:bb,stTb:tb}=P;h=tb+Dw+tt;
+  polys=[{pts:rect(-bb/2,0,bb/2,tb)},{pts:rect(-tw/2,tb,tw/2,tb+Dw)},{pts:rect(-bt/2,tb+Dw,bt/2,h)}];tf=bt}
+ else if(t==='stBox'){const{tbD:Dw,tbW:bw,tbTw:tw,tbTb:tb,tbBf:bf,tbTt:tt}=P,sl=0.25,twh=tw*Math.hypot(1,sl),xb=bw/2-sl*Dw,bbf=2*xb+0.1;h=tb+Dw+tt;
+  polys=[{pts:rect(-bbf/2,0,bbf/2,tb)}];
+  for(const s of[-1,1]){polys.push({pts:[[s*xb-twh/2,tb],[s*xb+twh/2,tb],[s*bw/2+twh/2,tb+Dw],[s*bw/2-twh/2,tb+Dw]]});polys.push({pts:rect(s*bw/2-bf/2,tb+Dw,s*bw/2+bf/2,h)})}
+  wy=[-bw/2,bw/2];tf=2*bf;bwid=bw}
+ else{// cast-in-place box: webs + bottom slab; the deck slab is the top slab
+  h=Math.max(0.5,P.bxD-ts);const nc=P.bxNc,tw=P.bxTw,tb=P.bxTb,sl=P.bxSl,twh=tw*Math.hypot(1,sl);
+  Bt=(W-2*P.oh-(ng-1)*2)/ng;const bb=Bt-2*sl*h;
+  polys=[{pts:[[-bb/2,0],[bb/2,0],[Bt/2,h],[-Bt/2,h]]}];
+  const Wi=Bt-2*twh,cw=(Wi-(nc-1)*tw)/nc,dz=sl*(h-tb);
+  for(let k=0;k<nc;k++){const xl=-Wi/2+k*(cw+tw),xr=xl+cw;polys.push({pts:[[k===0?xl+dz:xl,tb],[k===nc-1?xr-dz:xr,tb],[xr,h],[xl,h]],f:-1})}
+  wy=[-(Bt/2-twh/2)];for(let k=1;k<nc;k++)wy.push(-Wi/2+k*(cw+tw)-tw/2);wy.push(Bt/2-twh/2);
+  tf=Bt;bwid=Bt}
+ let ys;
+ if(t==='pcI'||t==='stI'){const S=ng>1?(W-2*P.oh)/(ng-1):0;ys=Array.from({length:ng},(_,i)=>ng>1?-(W/2-P.oh)+i*S:0)}
+ else if(t==='stBox'){const S=ng>1?(W-2*P.oh-bwid)/(ng-1):0;ys=Array.from({length:ng},(_,i)=>ng>1?-(W/2-P.oh-bwid/2)+i*S:0)}
+ else ys=Array.from({length:ng},(_,i)=>-(W/2-P.oh-Bt/2)+i*(Bt+2));
+ const S=ng>1?ys[1]-ys[0]:W;
+ const webs=ys.flatMap(c=>wy.map(w=>c+w)).sort((a,b)=>a-b);
+ let Sd=0;for(let i=1;i<webs.length;i++)Sd=Math.max(Sd,webs[i]-webs[i-1]);
+ const ohc=W/2-webs[webs.length-1];
+ const Eg=steel?200000:Ec(P.gFc),Ed=Ec(D.fcd),be=W/ng;
+ const nc=props(polys),dk=nr=>({pts:rect(-be/2,h+haunch,be/2,h+haunch+ts),f:nr});
+ const c=props(polys.concat([dk(Ed/Eg)])),c3=steel?props(polys.concat([dk(Ed/Eg/3)])):c;
+ const df=t==='stI'?1.15:1.25,wg=steel?nc.A*78.5*df:nc.A*25;
+ return{t,ng,oh:P.oh,h,haunch,polys,steel,ys,webs,S,Sd,ohc,be,tf,Eg,Ed,nc,c,c3,A:nc.A,wg,hT:h+haunch+ts,Bt,bwid,df,P};
+}
+
+// ───────────────────────── HL-93 live load ─────────────────────────
+const TRK=[[0,35],[4.3,145],[8.6,145]],TAN=[[0,110],[1.2,110]];
+const mC=new Map(),rC=new Map();
+function maxM(L){
+ const k=L.toFixed(1);if(mC.has(k))return mC.get(k);let best=0;
+ for(const ax of[TRK,TAN]){const len=ax[ax.length-1][0];
+  for(let x0=-len;x0<=L;x0+=0.1){const on=[];for(const[d,p]of ax){const x=x0+d;if(x>=0&&x<=L)on.push([x,p])}if(!on.length)continue;
+   let RA=0;for(const[x,p]of on)RA+=p*(L-x)/L;
+   for(const[xi]of on){let m=RA*xi;for(const[xj,pj]of on)if(xj<xi)m-=pj*(xi-xj);if(m>best)best=m}}}
+ mC.set(k,best);return best;
+}
+// max support reaction from one truck/tandem, spans L1 (behind) and L2 (ahead), simple-span influence lines
+function maxR(L1,L2){
+ const k=L1.toFixed(1)+'/'+L2.toFixed(1);if(rC.has(k))return rC.get(k);let best=0;
+ const il=x=>x<0?(x>-L1?1+x/L1:0):(x<L2?1-x/L2:0);
+ for(const ax of[TRK,TAN]){const len=ax[ax.length-1][0];
+  for(let x0=-L1-len;x0<=L2;x0+=0.1){let r=0;for(const[d,p]of ax)r+=p*il(x0+d);if(r>best)best=r}}
+ rC.set(k,best);return best;
+}
+
+// ───────────────────────── superstructure design ─────────────────────────
+function ssDesign(P,D,SP){
+ const G=geomSS(P,D),L=Math.max(...SP.sp),cont=SP.cont,kM=cont?0.8:1,ng=G.ng,ck=[];
+ const add=(n,d,u)=>ck.push({s:3,n,d,u});
+ const DC1=G.wg+D.W*D.ts*25/ng+G.tf*G.haunch*25+(D.type==='sip'?0.7*D.W/ng:0);
+ const DC2=(2*D.br.wt+2*D.sw*0.25*25+(D.ped?2*0.8:0))/ng,DW=D.Wr*D.tws*22.5/ng;
+ const Mf=w=>kM*w*L*L/8,M1=Mf(DC1),M2=Mf(DC2),MW=Mf(DW);
+ const Mtr=maxM(L),Mln=9.3*L*L/8,MLL1=kM*(1.33*Mtr+Mln);
+ let DF;
+ if((G.t==='pcI'||G.t==='stI')&&ng>1){
+  const n=G.Eg/G.Ed,eg=(G.h+G.haunch+D.ts/2)-G.nc.zc,Kg=n*(G.nc.I+G.A*eg*eg)*1e12,Sm=Math.max(G.S,1.1)*1e3,Lm=L*1e3,tm=D.ts*1e3,kg=Math.pow(Kg/(Lm*tm**3),0.1);
+  const d1=0.06+Math.pow(Sm/4300,0.4)*Math.pow(Sm/Lm,0.3)*kg,d2=0.075+Math.pow(Sm/2900,0.6)*Math.pow(Sm/Lm,0.2)*kg;
+  DF=D.NL>1?Math.max(d1,d2):d1;
+ }else DF=ng>1?0.05+0.85*D.NL/ng+0.425/D.NL:D.NL*D.MPF;
+ DF=Math.max(DF,D.NL*D.MPF/ng);
+ const MLL=DF*MLL1,Mu=1.25*(M1+M2)+1.5*MW+1.75*MLL;
+ const lim=(G.steel?(cont?0.032:0.040):(cont?0.040:0.045))*L;
+ add('Span / depth (AASHTO 2.5.2.6.3)',`${fx(G.hT)} m ≥ ${fx(lim)} m`,lim/G.hT);
+ const r={G,L,cont,kM,DC1,DC2,DW,M1,M2,MW,Mtr,MLL,MLL1,DF,Mu,ck,nStr:0,strandKgM:0};
+ if(!G.steel){
+  const integ=G.t==='cBox',nc=G.nc,c=G.c,S0=integ?c:nc,A=S0.A,Sb=S0.I/S0.zc,Sbc=c.I/c.zc;
+  const fload=integ?(M1+M2+MW+0.8*MLL)/Sbc:M1/Sb+(M2+MW+0.8*MLL)/Sbc,ftA=500*Math.sqrt(P.gFc),unit=integ?19*156:156;
+  let perRow=1,maxN,ys=integ?0.2:0.05,n=0;
+  if(!integ){const d=(PCI[P.sec]||PCI[0]).d;perRow=Math.max(2,Math.floor((d[5]-0.1)/0.05)+1);const rows=Math.max(1,Math.floor((d[6]+d[7]*0.5-0.05)/0.05)+1);maxN=Math.floor(perRow*rows*0.8)}
+  else maxN=(P.bxNc+1)*G.ng*Math.max(2,Math.floor(G.h/0.5))/G.ng;
+  for(let it=0;it<3;it++){const e=S0.zc-ys,Preq=Math.max(0,(fload-ftA)/(1/A+e/Sb));n=Math.max(integ?2:4,Math.ceil(Preq/unit));if(!integ)ys=0.05+0.025*(Math.ceil(n/perRow)-1)}
+  const e=S0.zc-ys,Pe=n*unit,St=S0.I/(G.h-S0.zc),Stc=c.I/(G.h-c.zc);
+  const fb=-Pe/A-Pe*e/Sb+fload;
+  const ftop=Pe/A-Pe*e/St+(integ?(M1+M2+MW+MLL)/Stc:M1/St+(M2+MW+MLL)/Stc);
+  const Pi=Pe/0.8,Mg=G.wg*L*L/8,Sb0=nc.I/nc.zc,fbi=Pi/nc.A+Pi*(nc.zc-ys)/Sb0-Mg/Sb0,fc=P.gFc*1e3;
+  const Aps=n*(integ?19:1)*140e-6,fps=1700e3,dp=G.hT-ys,a=Aps*fps/(0.85*D.fcd*1e3*G.be),Mn=Aps*fps*(dp-a/2);
+  add(integ?'PT tendons (19 × 15.2 mm) per box':'Strands 15.2 mm per girder',`${n} ≤ ${Math.floor(maxN)}`,n/maxN);
+  add('Bottom tension, Service III',`${fx(fb/1e3)} ≤ ${fx(ftA/1e3)} MPa`,Math.max(0,fb)/ftA);
+  add('Top compression, Service I',`${fx(ftop/1e3,1)} ≤ ${fx(0.6*P.gFc,1)} MPa`,ftop/(0.6*fc));
+  add('Bottom compression at transfer',`${fx(fbi/1e3,1)} ≤ ${fx(0.49*P.gFc,1)} MPa`,fbi/(0.49*fc));
+  add('Flexure, Strength I',`Mu ${fm(Mu)} ≤ φMn ${fm(Mn)} kN·m`,Mu/Mn);
+  Object.assign(r,{nStr:n,Pe,ys,Mn,strandKgM:n*(integ?19:1)*1.102});
+ }else{
+  const nc=G.nc,c=G.c,c3=G.c3,Fy=P.Fy*1e3,Sb=nc.I/nc.zc,St=nc.I/(G.h-nc.zc),Sb3=c3.I/c3.zc,Sbn=c.I/c.zc;
+  const fbS=1.25*M1/Sb+(1.25*M2+1.5*MW)/Sb3+1.75*MLL/Sbn,fbV=M1/Sb+(M2+MW)/Sb3+1.3*MLL/Sbn,ftc=1.25*M1/St;
+  add('Bottom flange, Strength I',`${fx(fbS/1e3,0)} ≤ ${fx(P.Fy,0)} MPa`,fbS/Fy);
+  add('Bottom flange, Service II',`${fx(fbV/1e3,0)} ≤ ${fx(0.95*P.Fy,0)} MPa`,fbV/(0.95*Fy));
+  add('Top flange during deck pour',`${fx(ftc/1e3,0)} ≤ ${fx(P.Fy,0)} MPa`,ftc/Fy);
+  const Dw=G.t==='stI'?P.stD:P.tbD,tw=G.t==='stI'?P.stTw:P.tbTw,bt=G.t==='stI'?P.stBt:P.tbBf,tt=G.t==='stI'?P.stTt:P.tbTt;
+  add('Web slenderness D/tw',`${fx(Dw/tw,0)} ≤ 150`,Dw/tw/150);
+  add('Top flange bf/2tf',`${fx(bt/2/tt,1)} ≤ 12`,bt/2/tt/12);
+ }
+ const Mdef=kM*Math.max(1.33*Mtr,0.25*1.33*Mtr+Mln)*D.NL*D.MPF/ng,dl=5*Mdef*L*L/(48*G.Eg*1e3*G.c.I);
+ add('Live-load deflection',`${fx(dl*1000,0)} ≤ ${fx(L/800*1000,0)} mm (L/800)`,dl/(L/800));
+ r.defl=dl;r.ok=ck.every(c=>c.u<=1);
+ return r;
+}
+function autoSize(){
+ if(!AL){status('Define the alignment first – auto-size needs the span lengths.','wn');return false}
+ const D=deckGeo(),SP=spanList(),P=ssParams(),Lm=Math.max(...SP.sp);let best=null;
+ const ok=q=>ssDesign(q,D,SP).ok;
+ if(P.t==='pcI'){outer:for(let ng=P.ng;ng<=P.ng+4;ng++)for(let i=0;i<PCI.length;i++){const q={...P,ng,sec:i};if(ok(q)){best=q;break outer}}}
+ else if(P.t==='cBox'){for(let d=Math.max(1.2,Math.round(Lm/30*10)/10);d<=8;d=+(d+0.1).toFixed(2)){const q={...P,bxD:d};if(ok(q)){best=q;break}}}
+ else if(P.t==='stI'){let bw=Infinity;
+  for(let Dw=0.8;Dw<=4.01;Dw+=0.1){const tw=Math.max(0.012,Math.ceil(Dw*1000/150/2)*2/1000);
+   for(let bt=0.3;bt<=0.701;bt+=0.05){const tt=Math.max(0.02,Math.ceil(bt*1000/24/5)*5/1000);
+    for(let bb=0.4;bb<=0.901;bb+=0.05)for(let tb=0.02;tb<=0.0801;tb+=0.005){
+     const A=bt*tt+bb*tb+Dw*tw;if(A>=bw)continue;
+     const q={...P,stD:+Dw.toFixed(2),stTw:tw,stBt:+bt.toFixed(3),stTt:tt,stBb:+bb.toFixed(3),stTb:+tb.toFixed(3)};
+     if(ok(q)){bw=A;best=q}}}}}
+ else{let bw=Infinity;
+  for(let Dw=1.0;Dw<=3.51;Dw+=0.1){const tw=Math.max(0.014,Math.ceil(Dw*1000/150/2)*2/1000);
+   for(let tb=0.02;tb<=0.0601;tb+=0.005)for(let bf=0.3;bf<=0.701;bf+=0.05){const tt=Math.max(0.02,Math.ceil(bf*1000/24/5)*5/1000);
+    const A=(P.tbW+0.1)*tb+2*Dw*1.03*tw+2*bf*tt;if(A>=bw)continue;
+    const q={...P,tbD:+Dw.toFixed(2),tbTw:tw,tbTb:+tb.toFixed(3),tbBf:+bf.toFixed(3),tbTt:tt};
+    if(ok(q)){bw=A;best=q}}}}
+ if(best){writeParams(best);status('Auto-size: lightest section that passes all superstructure checks selected.','ok');return true}
+ status('Auto-size: no section in the search range passes – add girders, shorten the spans or change the type.','er');return false;
+}
+function onPreset(id){
+ if(id==='ssType'){const t=str('ssType'),W=deckGeo().W;let ng,oh;
+  if(t==='pcI'){ng=Math.ceil((W-2)/2.8)+1;oh=1.0}else if(t==='stI'){ng=Math.ceil((W-2)/3.5)+1;oh=1.0}
+  else if(t==='cBox'){ng=1;oh=+(0.22*W).toFixed(2)}else{ng=Math.max(2,Math.round(W/7));oh=1.5}
+  $('ssNg').value=ng;$('dkOh').value=oh;if(AL)autoSize()}
+ if(id==='pcType'){const t=str('pcType');if(t==='multi')$('pcD1').value=1.2;if(t==='hammer')$('pcD1').value=2.0}
+}
+
+// ───────────────────────── deck, barrier & alignment checks ─────────────────────────
+function deckDesign(D,G){
+ const ck=[],add=(n,d,u)=>ck.push({s:4,n,d,u});
+ const S=Math.max(0.5,G.Sd),ts=D.ts,tmin=Math.max(0.175,(S*1000+3000)/30/1000);
+ add('Slab thickness (AASHTO 2.5.2.6.3)',`${fx(ts*1000,0)} ≥ ${fx(tmin*1000,0)} mm`,tmin/ts);
+ const ohMax=(G.t==='pcI'||G.t==='stI')?Math.min(1.8,0.5*S):4.0;
+ add('Overhang, edge → outer web',`${fx(G.ohc)} ≤ ${fx(ohMax)} m`,G.ohc/ohMax);
+ add('Overhang slab thickness',`${fx(ts*1000,0)} ≥ 200 mm`,0.2/ts);
+ const wd=ts*25,ww=D.tws*22.5,d=ts-0.05;
+ const MLL=0.8*(S+0.61)/9.74*72.5*1.33,Mu=(1.25*wd+1.5*ww)*S*S/10+1.75*MLL;
+ const X=G.ohc-D.br.w-0.3,E=1.14+0.833*Math.max(0,X),ohc=Math.max(0,G.ohc);
+ const MoS=1.25*(wd*ohc*ohc/2+D.br.wt*Math.max(0,ohc-D.br.w/2))+1.5*ww*Math.max(0,ohc-D.br.w)**2/2+(X>0?1.75*1.33*72.5*X/E:0);
+ const FT={3:240,4:240,5:551}[D.br.tl],Lc={3:1.07,4:1.07,5:2.44}[D.br.tl];
+ const MoX=FT*D.br.h/(Lc+2*D.br.h)+wd*ohc*ohc/2+D.br.wt*Math.max(0,ohc-D.br.w/2);
+ const spc=As=>Math.min(300,Math.floor(201e-6/Math.max(As,1e-9)*1000/5)*5);
+ const s1=spc(Mu/(0.9*420e3*0.9*d)),s2=spc(Math.max(MoS/0.9,MoX)/(420e3*0.9*(Math.max(ts,0.2)-0.05)));
+ add('Transverse top/bottom steel (N16)',`@ ${s1} mm, Mu ${fx(Mu,1)} kN·m/m`,100/s1);
+ add('Overhang steel incl. barrier impact (N16)',`@ ${s2} mm, Mu ${fx(Math.max(MoS,MoX),1)} kN·m/m`,100/s2);
+ return{ck,S,tmin,Mu,Mo:Math.max(MoS,MoX),s1,s2,MLL};
+}
+function barrierCheck(D){
+ const b=D.br,V=num('vSpd'),trk=num('vTrk'),ck=[],add=(n,d,u)=>ck.push({s:5,n,d,u});
+ const rec=(V<=70&&trk<5)?3:(trk>=15&&V>=80)?5:4;
+ add('Test level vs recommendation',`TL-${b.tl} (recommended TL-${rec})`,b.tl>=rec?0.5:1.5);
+ add('Barrier height',`${fx(b.h)} ≥ ${fx(TLMIN[rec])} m`,TLMIN[rec]/b.h);
+ if(D.sw>0)add('Pedestrian protection on sidewalk',D.ped?'fence fitted':'add a pedestrian fence',D.ped?0.5:1.5);
+ return{ck,rec};
+}
+function alignChecks(SS,SP){
+ const ck=[],add=(n,d,u)=>ck.push({s:0,n,d,u}),V=num('vSpd'),L=AL.L;
+ const Rmin=V*V/(127*(0.06+Math.max(0.1,0.188-0.0007*V)));
+ if(isFinite(AL.rMin))add('Minimum curve radius',`${fx(AL.rMin,0)} ≥ ${fx(Rmin,0)} m (V ${V})`,Rmin/AL.rMin);
+ let gm=0,cl=Infinity,sc=0;const n=SP.st.length-1,ca=n>2?SP.st[1]:L*0.25,cb=n>2?SP.st[n-1]:L*0.75;
+ for(let s=0;s<=L;s+=1){gm=Math.max(gm,Math.abs(gradeAt(s)));if(s>=ca&&s<=cb){const c=zd(s)-SS.G.hT-gz(s);if(c<cl){cl=c;sc=s}}}
+ add('Maximum grade',`${fx(gm*100)} ≤ 6.00 %`,gm/0.06);
+ if(isFinite(cl))add('Vertical clearance under soffit',`${fx(cl)} ≥ ${fx(num('vClr'))} m at Ch ${fx(sc,0)}`,cl>0?num('vClr')/cl:9);
+ const rng={pcI:[15,55],cBox:[30,200],stI:[25,120],stBox:[40,150]}[SS.G.t],Lm=Math.max(...SP.sp);
+ add('Longest span within the typical range for the girder type',`${fx(Lm,1)} m in ${rng[0]}–${rng[1]} m`,Lm>rng[1]?Lm/rng[1]:Lm<rng[0]?1.05:Lm/rng[1]);
+ return{ck,gm,cl,sc};
+}
+
+// ───────────────────────── foundations ─────────────────────────
+function foundation(kind,N,H,arm,fp,cols,W){
+ const t=str('fdType'),cov=num('fdCov'),ck=[],add=(n,d,u)=>ck.push({s:1,n,d,u});
+ if(t==='spread'){
+  const qa=num('fdQa'),tmin=num('fdT');let Bx=fp.lx+1,By=fp.ly+1,r;
+  for(let k=0;k<400;k++){
+   const tt=Math.max(tmin,Math.ceil(Math.max(Bx-fp.lx,By-fp.ly)/2*0.5*10)/10),Nt=N+(25*tt+19*cov)*Bx*By,M=H*(arm+tt),e=M/Nt;
+   const q=e<=Bx/6?Nt/(Bx*By)*(1+6*e/Bx):2*Nt/(3*By*Math.max(0.01,Bx/2-e));
+   r={Bx,By,t:tt,q,e,Nt,M};if(q<=qa&&e<=Bx/6)break;
+   Bx+=0.25;if(kind==='pier')By+=0.25;
+  }
+  add('Bearing pressure',`${fm(r.q)} ≤ ${fm(qa)} kPa`,r.q/qa);
+  add('Eccentricity e ≤ B/6',`${fx(r.e)} ≤ ${fx(r.Bx/6)} m`,r.e/(r.Bx/6));
+  return{type:t,...r,piles:[],ck,vol:r.Bx*r.By*r.t,pileVol:0,pileLen:0,desc:`Footing ${fx(r.Bx)} × ${fx(r.By)} × ${fx(r.t)} m`,util:Math.max(...ck.map(c=>c.u))};
+ }
+ const fs=num('fdFs'),qb=num('fdQb'),FS=Math.max(1,num('fdFS'));
+ if(t==='piles'){
+  const d=num('fdPd'),Lp=num('fdPl'),Ab=Math.PI*d*d/4,Qa=(fs*Math.PI*d*Lp+qb*Ab)/FS-6*Ab*Lp,sx=3*d,tc=Math.max(1.2,Math.ceil((1.5*d+0.3)*10)/10);
+  let r=null;
+  search:for(let n=4;n<=120;n++)for(const nr of[2,3]){
+   if(n%nr)continue;const nc=n/nr;if(nc<2)continue;
+   const ly=kind==='abut'?W:fp.ly+1,sy=Math.max(3*d,(ly-2*d)/(nc-1)),Bx=Math.max((nr-1)*sx+2*d,fp.lx+1),By=(nc-1)*sy+2*d;
+   const Nt=N+(25*tc+19*cov)*Bx*By,M=H*(arm+tc),xs=[...Array(nr)].map((_,i)=>(i-(nr-1)/2)*sx),Sx2=nc*sum(xs.map(x=>x*x)),xm=(nr-1)/2*sx;
+   const Pmax=Nt/n+M*xm/Sx2,Pmin=Nt/n-M*xm/Sx2;
+   r={n,nr,nc,sx,sy,Bx,By,t:tc,Nt,M,Pmax,Pmin,xs};if(Pmax<=Qa)break search;
+  }
+  const piles=[];for(const x of r.xs)for(let j=0;j<r.nc;j++)piles.push({x,y:(j-(r.nc-1)/2)*r.sy,d,L:Lp});
+  add('Max pile load',`${fm(r.Pmax)} ≤ ${fm(Qa)} kN`,r.Pmax/Qa);
+  add('Min pile load (no uplift)',`${fm(r.Pmin)} ≥ 0 kN`,r.Pmin>=0?0.3:1.5);
+  return{type:t,...r,Qa,d,Lp,piles,ck,vol:r.Bx*r.By*tc,pileVol:r.n*Ab*Lp,pileLen:r.n*Lp,desc:`${r.n} × Ø${fx(d)} m piles × ${fx(Lp,1)} m, cap ${fx(r.Bx)} × ${fx(r.By)} × ${fx(tc)} m`,util:Math.max(...ck.map(c=>c.u))};
+ }
+ // drilled shafts
+ let ys,d;
+ if(cols&&cols.length>1){ys=cols.map(c=>c.y);d=clamp(Math.ceil((cols[0].cl+0.15)/0.15)*0.15,1.2,3.0)}
+ else if(cols&&cols[0].ct<=3.2){ys=[0];d=clamp(Math.ceil((Math.max(cols[0].cl,cols[0].ct)+0.15)/0.15)*0.15,1.2,3.0)}
+ else{const ly=cols?cols[0].ct:W-1,n=Math.max(2,Math.ceil(ly/5)+1);d=1.5;ys=[...Array(n)].map((_,j)=>-ly/2+d/2+j*(ly-d)/(n-1))}
+ const nS=ys.length,cap=nS>1,Bx=cap?Math.max(d+0.6,fp.lx+0.6):0,By=cap?Math.max(...ys)-Math.min(...ys)+d+0.6:0,tc=cap?1.2:0;
+ const Nt=N+25*Bx*By*tc,Ab=Math.PI*d*d/4,P=Nt/nS*(H>0&&nS>1?1.1:1);
+ const Ls=clamp(Math.ceil((P*FS-qb*Ab)/(fs*Math.PI*d)),6,90),Qa=(fs*Math.PI*d*Ls+qb*Ab)/FS;
+ add('Shaft axial load',`${fm(P)} ≤ ${fm(Qa)} kN`,P/Qa);
+ add('Shaft length (practical ≤ 50 m)',`${Ls} m`,Ls/50);
+ return{type:t,n:nS,d,Lp:Ls,Bx,By,t:tc,Nt,Qa,piles:ys.map(y=>({x:0,y,d,L:Ls})),ck,vol:Bx*By*tc,pileVol:nS*Ab*Ls,pileLen:nS*Ls,
+  desc:`${nS} × Ø${fx(d)} m shaft${nS>1?'s':''} × ${Ls} m${cap?`, cap ${fx(Bx)} × ${fx(By)} × ${fx(tc)} m`:''}`,util:Math.max(...ck.map(c=>c.u))};
+}
+
+// ───────────────────────── supports: piers & abutments ─────────────────────────
+function bearingY(G){
+ if(G.t==='pcI'||G.t==='stI')return G.ys.slice();
+ const bot=G.polys[0].pts.filter(p=>p[1]<1e-6).map(p=>Math.abs(p[0])),hb=Math.max(0.3,Math.max(...bot)-0.35);
+ return G.ys.flatMap(c=>[c-hb,c+hb]);
+}
+function supports(D,SS,SP){
+ const G=SS.G,out=[],ns=SP.sp.length,wDC=(SS.DC1+SS.DC2)*G.ng,wDW=SS.DW*G.ng,cont=SP.cont;
+ const brY=bearingY(G),nb=brY.length,brSpan=Math.max(...brY)-Math.min(...brY);
+ const pt=str('pcType'),shape=str('pcShape'),D1=num('pcD1'),D2=num('pcD2'),nc=Math.max(2,Math.round(num('pcNc'))),Wt=num('pcWt');
+ const cd=num('pcCd'),cw=num('pcCw'),fc=num('pcFc'),rho=num('pcRho')/100,hb=0.3,cov=num('fdCov'),fy=420;
+ for(let i=0;i<=ns;i++){
+  const s=SP.st[i],abut=i===0||i===ns,L1=i?SP.sp[i-1]:0,L2=i<ns?SP.sp[i]:0,kc=cont?(abut?0.8:1.1):1;
+  const RDC=wDC*(L1+L2)/2*kc,RDW=wDW*(L1+L2)/2*kc,RLL=(1.33*maxR(L1,L2)+9.3*(L1+L2)/2)*D.NL*D.MPF;
+  const zdk=zd(s),zs=zdk-G.hT,zcap=zs-hb,zg=gz(s),name=abut?(i?'A2':'A1'):'P'+i;
+  const BR=0.25*325*D.NL*D.MPF,WS=2.4*(G.hT+D.br.h)*(L1+L2)/2,Rf=(1.25*RDC+1.5*RDW+1.75*RLL)/nb;
+  const sup={i,s,name,abut,L1,L2,RDC,RDW,RLL,zd:zdk,zs,zcap,zg,brY,BR,WS,ck:[]};
+  const add=(st,n,d,u)=>sup.ck.push({s:st,n:`${name}: ${n}`,d,u});
+  if(!abut){
+   let cols;
+   if(pt==='hammer'){const ct=shape==='circ'?D1:D2;cols=[{y:0,cl:D1,ct,circ:shape==='circ'}]}
+   const capL=Math.max(brSpan+1.2,pt==='hammer'?cols[0].ct+1:3);
+   if(pt==='multi'){const e=capL/2-0.4-D1/2;cols=[...Array(nc)].map((_,k)=>({y:-e+2*e*k/(nc-1),cl:D1,ct:D1,circ:true}))}
+   if(pt==='wall')cols=[{y:0,cl:Wt,ct:Math.max(3,capL-1),circ:false}];
+   const zcb=zcap-cd,zft=zg-cov,hc=zcb-zft,capBot=pt==='hammer'?Math.min(capL,Math.max(cols[0].ct+0.6,capL*0.45)):capL;
+   const Acol=c=>c.circ?Math.PI*c.cl*c.cl/4:c.cl*c.ct,Vcap=(capL+capBot)/2*cw*cd,Vcol=sum(cols.map(Acol))*Math.max(0,hc),Pself=(Vcap+Vcol)*25;
+   const c0=cols[0],ncol=cols.length,Ag=Acol(c0),As=rho*Ag,arm=Math.max(0,hc)+cd;
+   const Pu=(1.25*(RDC+Pself)+1.5*RDW+1.75*RLL)/ncol,Ml=1.75*BR*arm/ncol,Mt=1.4*WS*(arm+G.hT/2)/(pt==='multi'?2*ncol:ncol);
+   const hM=pt==='wall'?c0.cl:Math.min(c0.cl,c0.ct),Mu=pt==='wall'?Ml:Math.hypot(Ml,Mt);
+   const phiPn=0.75*0.8*(0.85*fc*(Ag-As)+fy*As)*1e3,phiMn=0.9*As*fy*1e3*0.4*hM*(c0.circ?0.85:1);
+   add(2,'Column P–M (linear interaction)',`Pu ${fm(Pu)} kN, Mu ${fm(Mu)} kN·m`,Pu/phiPn+Mu/phiMn);
+   const rg=c0.circ?0.25*c0.cl:0.289*hM,kl=2.1*Math.max(hc,0)/rg;
+   add(2,'Slenderness kℓu/r',`${fx(kl,0)} ≤ 100`,kl/100);
+   add(2,'Column height above foundation',`${fx(hc)} m ≥ 1.0 m`,hc>0?Math.min(9,1/hc):9);
+   const yl=Math.min(...cols.map(c=>c.y-c.ct/2)),yr=Math.max(...cols.map(c=>c.y+c.ct/2));
+   let Mc=0;for(const side of[-1,1]){let m=0;for(const y of brY){const dd=side<0?yl-y:y-yr;if(dd>0)m+=Rf*dd}
+    const ov=side<0?yl+capL/2:capL/2-yr;m+=1.25*25*cw*cd*ov*ov/2*(pt==='hammer'?0.7:1);Mc=Math.max(Mc,m)}
+   if(pt==='multi'){const l=2*(capL/2-0.4-D1/2)/(nc-1);Mc=Math.max(Mc,(nb*Rf/capL+1.25*25*cw*cd)*l*l/10)}
+   const dc=cd-0.1,rq=Mc/(0.9*fy*1e3*0.9*dc)/(cw*dc);
+   add(2,'Cap flexure, required ρ',`${fx(rq*100)} ≤ 1.50 %`,rq/0.015);
+   const Nseat=0.2+0.0017*(L1+L2)/2+0.0067*Math.max(hc,0),cwReq=cont?Math.max(0.9,Nseat+0.3):2*Nseat+0.15;
+   add(2,'Cap width for bearing seats (AASHTO 4.7.4.4)',`${fx(cw)} ≥ ${fx(cwReq)} m`,cwReq/cw);
+   const fpx={lx:Math.max(...cols.map(c=>c.cl)),ly:yr-yl};
+   sup.F=foundation('pier',RDC+RDW+RLL+Pself,BR,arm,fpx,cols,D.W);
+   sup.pier={type:pt,capL,capBot,cw,cd,cols,hc,zcb,zft,Pself,Vcap,Vcol,Pu,Mu,phiPn,phiMn,util:Math.max(...sup.ck.map(c=>c.u))};
+  }else{
+   const sg=i?1:-1,zft=Math.min(zg-cov,zcap-1.5),hs=zcap-zft,Lb=(L1+L2),Nseat=0.2+0.0017*Lb,bw=0.4,ts_=Math.max(1.2,Math.ceil((Nseat+bw+0.25)*10)/10);
+   const wl=Math.max(2,1.5*Math.max(hs,1)),Hb=hs+G.hT+hb,Vstem=D.W*ts_*hs,Vbw=D.W*bw*(G.hT+hb),Vwing=2*0.5*wl*Hb*0.6,Pself=(Vstem+Vbw+Vwing)*25;
+   const Pa=0.5*0.33*19*Hb*Hb*D.W,Ps=0.33*19*0.6*Hb*D.W,Hh=Pa+Ps,Mearth=Pa*Hb/3+Ps*Hb/2;
+   add(1,'Seat width (AASHTO 4.7.4.4)',`${fx(ts_-bw)} ≥ ${fx(Nseat)} m`,Nseat/(ts_-bw));
+   sup.F=foundation('abut',RDC+RDW+RLL+Pself,Hh,Mearth/Hh,{lx:ts_,ly:D.W},null,D.W);
+   sup.abut={sg,zft,hs,ts:ts_,bw,wl,Hb,Pself,Vstem,Vbw,Vwing,Hh};
+  }
+  sup.F.ck.forEach(c=>add(1,c.n,c.d,c.u));
+  sup.zfb=(abut?sup.abut.zft:sup.pier.zft)-sup.F.t;
+  out.push(sup);
+ }
+ return out;
+}
+
+// ───────────────────────── quantities & cost ─────────────────────────
+const RATES={deck:900,pcg:1400,cbox:1100,steel:6500,pt:7000,rebar:2200,sub:750,fdn:550,pile:1200,bar:600,brg:6000,jnt:4000,ws:40,misc:15};
+const RNAME={deck:'Deck slab concrete',pcg:'Precast girder concrete',cbox:'CIP box girder concrete',steel:'Structural steel',pt:'Prestressing / PT steel',rebar:'Reinforcing steel',
+ sub:'Pier & abutment concrete',fdn:'Footing / pile cap concrete',pile:'Piles / shafts (concrete volume)',bar:'Traffic barrier',brg:'Bearings',jnt:'Expansion joints',ws:'Wearing surface',misc:'Prelims, temporary works & contingency'};
+function quantities(D,SS,SP,sups){
+ const G=SS.G,L=AL.L,q={};
+ q.deck=[D.W*D.ts*L,'m³'];
+ if(G.t==='pcI')q.pcg=[G.A*G.ng*L,'m³'];
+ if(G.t==='cBox')q.cbox=[G.A*G.ng*L,'m³'];
+ if(G.steel)q.steel=[G.A*7.85*G.df*G.ng*L,'t'];
+ if(!G.steel)q.pt=[SS.strandKgM*G.ng*L/1000,'t'];
+ const sub=sum(sups.map(s=>s.abut?s.abut.Vstem+s.abut.Vbw+s.abut.Vwing:s.pier.Vcap+s.pier.Vcol)),fdn=sum(sups.map(s=>s.F.vol)),pv=sum(sups.map(s=>s.F.pileVol));
+ q.sub=[sub,'m³'];q.fdn=[fdn,'m³'];if(pv>0)q.pile=[pv,'m³'];
+ q.rebar=[(q.deck[0]*0.18+(q.cbox?q.cbox[0]*0.15:0)+(q.pcg?q.pcg[0]*0.08:0)+sub*0.16+fdn*0.11+pv*0.09),'t'];
+ q.bar=[2*L,'m'];
+ const nSup=sups.length,rows=sups.reduce((a,s)=>a+(s.abut||SP.cont?1:2),0);q.brg=[rows*bearingY(G).length,'no.'];
+ q.jnt=[(SP.cont?2:nSup)*D.W,'m'];q.ws=[D.Wr*L,'m²'];
+ let tot=0;const lines=[];
+ for(const k in q){const c=q[k][0]*RATES[k];tot+=c;lines.push({k,n:RNAME[k],q:q[k][0],u:q[k][1],r:RATES[k],c})}
+ const misc=tot*RATES.misc/100;lines.push({k:'misc',n:RNAME.misc,q:RATES.misc,u:'%',r:RATES.misc,c:misc,pct:true});tot+=misc;
+ return{lines,tot,perM2:tot/(D.W*L)};
+}
+
+// ───────────────────────── compute ─────────────────────────
+let RS=null,selS=-1;
+function compute(){
+ if(!AL)return null;
+ const D=deckGeo(),SP=spanList(),P=ssParams(),SS=ssDesign(P,D,SP),G=SS.G;
+ const DK=deckDesign(D,G),BC=barrierCheck(D),AC=alignChecks(SS,SP),sups=supports(D,SS,SP),Q=quantities(D,SS,SP,sups);
+ const ck=[...AC.ck,...sups.flatMap(s=>s.ck),...SS.ck,...DK.ck,...BC.ck];
+ return{D,SP,P,SS,G,DK,BC,AC,sups,Q,ck};
+}
+// ───────────────────────── tables & info panels ─────────────────────────
+const uCls=u=>u<=1?'ok':'er';
+function ckRows(list){
+ if(!list.length)return'<tr><td style="color:var(--mu)">No checks yet.</td></tr>';
+ return list.map(c=>`<tr><td>${c.n}</td><td>${c.d}</td><td class="${uCls(c.u)}">${c.u<=1?'✓':'✗'} ${isFinite(c.u)?fx(c.u*100,0)+'%':''}</td></tr>`).join('');
+}
+function renderUI(){
+ for(let i=0;i<6;i++)$('ck'+i).innerHTML=RS?ckRows(RS.ck.filter(c=>c.s===i)):'';
+ for(let i=0;i<7;i++){const e=$('st'+i);
+  if(!RS){e.textContent=i===0?'✗':'';e.className='st er';continue}
+  const f=RS.ck.filter(c=>(i===6||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
+ if(!RS){['fdInfo','ssInfo','dkInfo','brInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');
+  ['sch1','sch2','qtyT'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
+ const{G,SS,D,DK,BC,sups,Q,SP}=RS;
+ const fl=RS.ck.filter(c=>c.u>1);
+ $('ck6').innerHTML=`<tr><td colspan="3"><b class="${fl.length?'er':'ok'}">${fl.length?fl.length+' check(s) fail':'All '+RS.ck.length+' checks pass'}</b></td></tr>`+
+  (fl.length?ckRows(fl):'')+`<tr><td colspan="3" style="color:var(--mu);padding-top:8px">Bridge ${fx(AL.L,1)} m · ${SP.sp.length} span(s) ${SP.sp.map(v=>fx(v,1)).join(' + ')} · deck ${fx(D.W)} m · ${$('ssType').closest('section').querySelector('.card.sel b').textContent} · ${G.ng} × ${fx(G.hT)} m deep</td></tr>`;
+ const fdn={spread:'Spread footings',piles:'Pile groups with caps',shaft:'Drilled shafts'}[str('fdType')];
+ const gov=sups.reduce((a,s)=>s.F.util>a.F.util?s:a,sups[0]);
+ $('fdInfo').innerHTML=`${fdn} at ${sups.length} supports. Governing: <b>${gov.name}</b> at ${fx(gov.F.util*100,0)} % (${gov.F.desc}).`;
+ $('sch1').innerHTML='<tr><th>Support</th><th>N serv. (kN)</th><th>Foundation</th><th>Util.</th></tr>'+sups.map(s=>
+  `<tr><td>${s.name} · Ch ${fx(s.s,1)}</td><td>${fm(s.RDC+s.RDW+s.RLL+(s.abut?s.abut.Pself:s.pier.Pself))}</td><td style="text-align:left;white-space:normal">${s.F.desc}</td><td class="${uCls(s.F.util)}">${fx(s.F.util*100,0)}%</td></tr>`).join('');
+ const pr=sups.filter(s=>!s.abut);
+ $('sch2').innerHTML=pr.length?'<tr><th>Pier</th><th>Column h (m)</th><th>Pu/col (kN)</th><th>Cap (m)</th><th>Util.</th></tr>'+pr.map(s=>
+  `<tr><td>${s.name} · Ch ${fx(s.s,1)}</td><td>${fx(s.pier.hc)}</td><td>${fm(s.pier.Pu)}</td><td>${fx(s.pier.capL,1)} × ${fx(s.pier.cw,1)} × ${fx(s.pier.cd,1)}</td><td class="${uCls(s.pier.util)}">${fx(s.pier.util*100,0)}%</td></tr>`).join('')
+  :'<tr><td style="color:var(--mu)">Single span – no piers. Increase the length or reduce the target span to add piers.</td></tr>';
+ const pre=!G.steel?` · ${SS.nStr} ${G.t==='cBox'?'tendons':'strands'}`:'';
+ $('ssInfo').innerHTML=`Depth ${fx(G.h)} m (+ deck = ${fx(G.hT)} m) · spacing ${fx(G.S)} m · ${G.steel?fx(G.A*7.85*G.df*1000,0)+' kg/m steel':fx(G.wg,1)+' kN/m self-weight'}${pre}<br>
+  L<sub>max</sub> ${fx(SS.L,1)} m${SS.cont?' (continuous, k=0.8)':''} · DF ${fx(SS.DF,3)} · M<sub>DC</sub> ${fm(SS.M1+SS.M2)} · M<sub>LL+IM</sub> ${fm(SS.MLL)} · <b>M<sub>u</sub> ${fm(SS.Mu)} kN·m</b>`;
+ $('dkInfo').innerHTML=`Roadway ${fx(D.Wr)} m · deck width <b>${fx(D.W)} m</b> · ${D.NL} design lane(s), m = ${D.MPF} · slab span ${fx(DK.S)} m<br>
+  Transverse steel N16 @ ${DK.s1} mm · overhang N16 @ ${DK.s2} mm · min. slab ${fx(DK.tmin*1000,0)} mm`;
+ $('brInfo').innerHTML=`<b>${D.br.n}</b>: TL-${D.br.tl}, ${fx(D.br.h)} m high, ${fx(D.br.w)} m wide, ${fx(D.br.wt,1)} kN/m. Recommended for ${num('vSpd')} km/h with ${num('vTrk')} % trucks: <b>TL-${BC.rec}</b>.`;
+ $('qtyT').innerHTML='<tr><th>Item</th><th>Qty</th><th>Rate (USD)</th><th>Cost (USD)</th></tr>'+Q.lines.map(l=>
+  `<tr><td>${l.n}</td><td>${l.pct?'':fx(l.q,1)+' '+l.u}</td><td><input data-rate="${l.k}" type="number" value="${l.r}">${l.pct?' %':''}</td><td>${fm(l.c)}</td></tr>`).join('')+
+  `<tr><td><b>Total</b></td><td></td><td></td><td><b>${fm(Q.tot)}</b></td></tr><tr><td style="color:var(--mu)">per m² of deck</td><td></td><td></td><td>${fm(Q.perM2)}</td></tr>`;
+ const sa=$('secAt'),v=sa.value;
+ sa.innerHTML='<option value="-1">Typical deck section</option>'+sups.map((s,i)=>`<option value="${i}">${s.name} – Ch ${fx(s.s,1)}</option>`).join('');
+ sa.value=selS<sups.length?String(selS):'-1';
+}
+$('qtyT').addEventListener('change',e=>{const k=e.target.dataset.rate;if(!k)return;RATES[k]=parseFloat(e.target.value)||0;recompute()});
+
+// ───────────────────────── 2D drawings ─────────────────────────
+let DXR=null;   // when set, drawing primitives are also recorded (world units) for DXF
+function cvPrep(cv){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);return{g,W:r.width,H:r.height}}
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),f=r/p;return(f<1.5?1:f<3.5?2:f<7.5?5:10)*p};
+function msg(g,W,H,t){g.fillStyle='#8b949e';g.font='13px system-ui';g.textAlign='center';g.fillText(t,W/2,H/2)}
+function shp(g,M,pts,o={}){
+ if(pts.length<2)return;
+ g.beginPath();pts.forEach((p,i)=>{const x=M.X(p[0]),y=M.Y(p[1]);i?g.lineTo(x,y):g.moveTo(x,y)});if(o.close!==false)g.closePath();
+ if(o.fill){g.fillStyle=o.fill;g.fill()}
+ if(o.stroke!==null){g.strokeStyle=o.stroke||'#e6edf3';g.lineWidth=o.lw||1;g.setLineDash(o.dash||[]);g.stroke();g.setLineDash([])}
+ if(DXR)DXR.push({layer:o.layer||'0',pts:pts.map(p=>[p[0]+(M.ox||0),p[1]+(M.oz||0)]),close:o.close!==false});
+}
+function txt(g,M,x,y,t,o={}){
+ g.font=(o.b?'bold ':'')+(o.sz||11)+'px system-ui';g.fillStyle=o.c||'#e6edf3';g.textAlign=o.al||'center';g.textBaseline=o.bl||'bottom';
+ g.fillText(t,M.X(x)+(o.dx||0),M.Y(y)+(o.dy||0));
+ if(DXR)DXR.push({t,x:x+(M.ox||0),y:y+(M.oz||0),h:o.h||0.6,layer:o.layer||'TEXT'});
+}
+const HL='#f0883e',C_CON='#9aa0a6',C_STL='#5a7fa8',C_GRD='#3fb950',C_SOIL='#3a2f24';
+const stepCol=(st,c)=>cur===st?HL:c;
+function grid(g,M,W,H,x0,x1,z0,z1,ml,mb,lx){
+ g.strokeStyle='#21262d';g.lineWidth=1;g.font='10px system-ui';g.fillStyle='#8b949e';
+ const dz=nice((z1-z0)/6),dx=nice((x1-x0)/8);
+ g.textAlign='right';g.textBaseline='middle';
+ for(let z=Math.ceil(z0/dz)*dz;z<=z1;z+=dz){const y=M.Y(z);if(y<14||y>H-mb)continue;g.beginPath();g.moveTo(ml,y);g.lineTo(W,y);g.stroke();g.fillText(fx(z,dz<1?1:0),ml-4,y)}
+ g.textAlign='center';g.textBaseline='top';
+ for(let x=Math.ceil(x0/dx)*dx;x<=x1;x+=dx){const X=M.X(x);if(X<ml)continue;g.beginPath();g.moveTo(X,14);g.lineTo(X,H-mb);g.stroke();g.fillText(fx(x,0),X,H-mb+3)}
+ g.fillText(lx,(ml+W)/2,H-12);
+}
+let EV=null;
+function drawElev(){
+ const cv=$('cvE'),{g,W,H}=cvPrep(cv);EV=null;
+ if(!RS){msg(g,W,H,'Define an alignment in Step 0 to see the elevation.');return}
+ const{sups,G,D,SP}=RS,L=AL.L,vx=+$('elVx').value,ml=46,mr=10,mt=30,mb=30;
+ let z0=Infinity,z1=-Infinity;
+ for(let s=-GE/2;s<=L+GE/2;s+=2){const z=gz(s);z0=Math.min(z0,z);z1=Math.max(z1,z)}
+ for(let s=0;s<=L;s+=L/100)z1=Math.max(z1,zd(s)+D.br.h);
+ for(const sp of sups)z0=Math.min(z0,sp.zfb-(sp.F.piles.length?sp.F.piles[0].L:0));
+ z0-=2;z1+=3;
+ const s0=-GE/2,s1=L+GE/2,sx=Math.min((W-ml-mr)/(s1-s0),(H-mt-mb)/((z1-z0)*vx)),sz=sx*vx;
+ const ox=ml+(W-ml-mr-(s1-s0)*sx)/2,oy=mt+(H-mt-mb-(z1-z0)*sz)/2;
+ const M={X:s=>ox+(s-s0)*sx,Y:z=>oy+(z1-z)*sz};
+ grid(g,M,W,H,s0,s1,z0,z1,ml,mb,'Chainage (m)');
+ // ground
+ const gp=[];for(let s=s0;s<=s1;s+=1)gp.push([s,gz(s)]);
+ shp(g,M,gp.concat([[s1,z0],[s0,z0]]),{fill:C_SOIL,stroke:null});shp(g,M,gp,{close:false,stroke:C_GRD,lw:1.5,layer:'GROUND'});
+ // superstructure
+ const n=Math.max(40,Math.round(L/2)),top=[],bot=[],slb=[];
+ for(let k=0;k<=n;k++){const s=L*k/n,z=zd(s);top.push([s,z]);slb.push([s,z-D.ts]);bot.push([s,z-G.hT])}
+ shp(g,M,top.concat(bot.slice().reverse()),{fill:stepCol(3,G.steel?C_STL:'#7d8590'),stroke:'#c9d1d9',lw:0.8,layer:'SUPER'});
+ shp(g,M,top.concat(slb.slice().reverse()),{fill:stepCol(4,'#b8bcc2'),stroke:null});
+ shp(g,M,top.map(p=>[p[0],p[1]+D.br.h]),{close:false,stroke:stepCol(5,'#d0d7de'),lw:cur===5?2.5:1.2,layer:'BARRIER'});
+ shp(g,M,top,{close:false,stroke:stepCol(0,'#e6edf3'),lw:cur===0?2.5:1,layer:'PROFILE'});
+ if(!SP.cont)for(const sp of sups)if(!sp.abut)shp(g,M,[[sp.s,sp.zd+0.1],[sp.s,sp.zs]],{close:false,stroke:'#0d1117',lw:2});
+ // supports
+ sups.forEach((sp,i)=>{
+  const F=sp.F,sel=i===selS,fc=stepCol(1,'#8a7a66'),pc=stepCol(2,C_CON);
+  if(sp.abut){const a=sp.abut,s=sp.s,sg=a.sg;
+   shp(g,M,[[s-a.ts/2,a.zft],[s+a.ts/2,a.zft],[s+a.ts/2,sp.zcap],[s-a.ts/2,sp.zcap]],{fill:pc,stroke:'#e6edf3',lw:0.6,layer:'SUB'});
+   const xb=s+sg*a.ts/2;shp(g,M,[[xb-sg*a.bw,sp.zcap],[xb,sp.zcap],[xb,sp.zd],[xb-sg*a.bw,sp.zd]],{fill:pc,stroke:'#e6edf3',lw:0.6,layer:'SUB'});
+   shp(g,M,[[xb,sp.zd],[xb+sg*a.wl,sp.zd],[xb+sg*a.wl,sp.zd-a.Hb*0.4],[xb,a.zft]],{stroke:pc,dash:[4,3],layer:'SUB'});
+  }else{const p=sp.pier,s=sp.s;
+   const cl=Math.max(...p.cols.map(c=>c.cl));
+   shp(g,M,[[s-cl/2,p.zft],[s+cl/2,p.zft],[s+cl/2,p.zcb],[s-cl/2,p.zcb]],{fill:pc,stroke:'#e6edf3',lw:0.6,layer:'SUB'});
+   shp(g,M,[[s-p.cw/2,p.zcb],[s+p.cw/2,p.zcb],[s+p.cw/2,sp.zcap],[s-p.cw/2,sp.zcap]],{fill:pc,stroke:'#e6edf3',lw:0.6,layer:'SUB'});
+  }
+  const zt=sp.abut?sp.abut.zft:sp.pier.zft;
+  if(F.t>0)shp(g,M,[[sp.s-F.Bx/2,zt],[sp.s+F.Bx/2,zt],[sp.s+F.Bx/2,zt-F.t],[sp.s-F.Bx/2,zt-F.t]],{fill:fc,stroke:'#e6edf3',lw:0.6,layer:'FDN'});
+  const xs=[...new Set(F.piles.map(q=>q.x.toFixed(3)))].map(Number);
+  for(const x of xs){const q=F.piles[0];shp(g,M,[[sp.s+x-q.d/2,sp.zfb],[sp.s+x+q.d/2,sp.zfb],[sp.s+x+q.d/2,sp.zfb-q.L],[sp.s+x-q.d/2,sp.zfb-q.L]],{fill:stepCol(1,'#c79a3a'),stroke:null,layer:'FDN'})}
+  for(const y of sp.brY.slice(0,1))shp(g,M,[[sp.s-0.3,sp.zcap],[sp.s+0.3,sp.zcap],[sp.s+0.3,sp.zs],[sp.s-0.3,sp.zs]],{fill:'#d29922',stroke:null});
+  txt(g,M,sp.s,sp.zd+D.br.h,sp.name,{dy:-6,b:true,c:sel?HL:'#e6edf3'});
+  if(sel){g.strokeStyle=HL;g.lineWidth=1.5;g.setLineDash([4,3]);g.strokeRect(M.X(sp.s)-14,M.Y(sp.zd+D.br.h)-22,28,M.Y(sp.zfb-(F.piles[0]?.L||0))-M.Y(sp.zd+D.br.h)+26);g.setLineDash([])}
+ });
+ // span dimensions
+ const zdim=Math.max(...top.map(p=>p[1]))+D.br.h;
+ SP.sp.forEach((l,i)=>{const a=SP.st[i],b=SP.st[i+1],y=M.Y(zdim)-20;
+  g.strokeStyle='#8b949e';g.lineWidth=1;g.beginPath();g.moveTo(M.X(a),y);g.lineTo(M.X(b),y);g.moveTo(M.X(a),y-4);g.lineTo(M.X(a),y+4);g.moveTo(M.X(b),y-4);g.lineTo(M.X(b),y+4);g.stroke();
+  g.fillStyle='#8b949e';g.font='10px system-ui';g.textAlign='center';g.textBaseline='bottom';g.fillText(fx(l,1)+' m',(M.X(a)+M.X(b))/2,y-1)});
+ if(isFinite(RS.AC.cl)){const s=RS.AC.sc,zs=zd(s)-G.hT,z=gz(s);g.strokeStyle=RS.AC.cl>=num('vClr')?'#3fb950':'#f85149';g.setLineDash([2,2]);g.beginPath();g.moveTo(M.X(s),M.Y(zs));g.lineTo(M.X(s),M.Y(z));g.stroke();g.setLineDash([]);
+  txt(g,M,s,(zs+z)/2,`clr ${fx(RS.AC.cl,1)} m`,{al:'left',dx:4,bl:'middle',sz:10,c:'#8b949e'})}
+ EV={M,sups};
+}
+$('cvE').addEventListener('click',e=>{
+ if(!EV)return;const r=e.target.getBoundingClientRect(),x=e.clientX-r.left;let best=-1,bd=18;
+ EV.sups.forEach((s,i)=>{const d=Math.abs(EV.M.X(s.s)-x);if(d<bd){bd=d;best=i}});
+ selS=best;$('secAt').value=String(best);draw2D();hl3D();
+});
+$('secAt').onchange=()=>{selS=+$('secAt').value;draw2D();hl3D()};
+$('elVx').onchange=()=>draw2D();
+
+function secParts(D,G){   // superstructure section parts, y = offset (+ right), z relative to deck crown
+ const W=D.W,cf=D.cf,zt=y=>-cf*Math.abs(y),parts=[];
+ const slab=[[-W/2,zt(W/2)],[0,0],[W/2,zt(W/2)],[W/2,zt(W/2)-D.ts],[0,-D.ts],[-W/2,zt(W/2)-D.ts]];
+ parts.push({k:4,pts:slab,fill:'#b8bcc2'});
+ for(const yc of G.ys){const zb=zt(yc)-D.ts-G.haunch-G.h;
+  for(const p of G.polys)parts.push({k:3,pts:p.pts.map(([y,z])=>[yc+y,zb+z]),fill:p.f<0?'#0b0f14':(G.steel?C_STL:'#7d8590')});
+  if(G.haunch>0){const hw=G.t==='stBox'?null:G.tf/2;
+   if(hw)parts.push({k:3,pts:rect(yc-hw,zb+G.h,yc+hw,zb+G.h+G.haunch),fill:'#8b949e'});
+   else for(const s of[-1,1]){const c=yc+s*G.P.tbW/2,h=G.P.tbBf/2;parts.push({k:3,pts:rect(c-h,zb+G.h,c+h,zb+G.h+G.haunch),fill:'#8b949e'})}}}
+ for(const s of[-1,1]){const e=s*W/2,z0=zt(W/2);
+  parts.push({k:5,pts:D.br.p.map(([y,z])=>[e-s*y,z0+z]),fill:'#d0d7de'});
+  D.br.sp.forEach(q=>parts.push({k:5,pts:q.map(([y,z])=>[e-s*y,z0+z]),fill:C_STL}));
+  if(D.sw>0){const a=e-s*D.br.w,b=a-s*D.sw;parts.push({k:4,pts:[[a,zt(a)],[b,zt(b)],[b,zt(b)+0.25],[a,zt(a)+0.25]],fill:'#a8adb3'})}}
+ return parts;
+}
+function drawSec(){
+ const cv=$('cvS'),{g,W,H}=cvPrep(cv);
+ if(!RS){msg(g,W,H,'Cross section appears once an alignment exists.');$('secCap').textContent='Cross section';return}
+ const{D,G,sups}=RS,sp=selS>=0?sups[selS]:null,s=sp?sp.s:AL.L/2,zc=zd(s),parts=secParts(D,G),ml=46,mb=30,mt=26,mr=10;
+ $('secCap').textContent=sp?`Section at ${sp.name} – Ch ${fx(s,1)}`:'Typical deck cross section';
+ const sub=[];
+ if(sp){
+  const zr=z=>z-zc;
+  for(const y of sp.brY){const zb=-D.cf*Math.abs(y)-D.ts-G.haunch-G.h;sub.push({k:2,pts:rect(y-0.25,zr(sp.zcap),y+0.25,zb),fill:'#d29922'})}
+  if(sp.abut){const a=sp.abut,w=D.W/2;
+   sub.push({k:2,pts:[[-w,zr(a.zft)],[w,zr(a.zft)],[w,zr(sp.zcap)],[-w,zr(sp.zcap)]],fill:C_CON});
+   sub.push({k:2,pts:[[-w-0.5,zr(a.zft)],[-w,zr(a.zft)],[-w,0.2],[-w-0.5,0.2]],fill:'#6e7681'},{k:2,pts:[[w,zr(a.zft)],[w+0.5,zr(a.zft)],[w+0.5,0.2],[w,0.2]],fill:'#6e7681'});
+  }else{const p=sp.pier;
+   sub.push({k:2,pts:[[-p.capL/2,zr(sp.zcap)],[p.capL/2,zr(sp.zcap)],[p.capL/2,zr(sp.zcap)-(p.type==='hammer'?p.cd*0.4:p.cd)],[p.capBot/2,zr(p.zcb)],[-p.capBot/2,zr(p.zcb)],[-p.capL/2,zr(sp.zcap)-(p.type==='hammer'?p.cd*0.4:p.cd)]],fill:C_CON});
+   for(const c of p.cols)sub.push({k:2,pts:rect(c.y-c.ct/2,zr(p.zft),c.y+c.ct/2,zr(p.zcb)),fill:C_CON});
+  }
+  const F=sp.F,zt=sp.abut?sp.abut.zft:sp.pier.zft;
+  if(F.t>0)sub.push({k:1,pts:rect(-F.By/2,zr(zt-F.t),F.By/2,zr(zt)),fill:'#8a7a66'});
+  const ys=[...new Set(F.piles.map(q=>q.y.toFixed(3)))].map(Number);
+  for(const y of ys){const q=F.piles[0];sub.push({k:1,pts:rect(y-q.d/2,zr(sp.zfb-q.L),y+q.d/2,zr(sp.zfb)),fill:'#c79a3a'})}
+ }
+ const all=parts.concat(sub);let y0=-D.W/2-1.5,y1=D.W/2+1.5,z0=Infinity,z1=-Infinity;
+ for(const p of all)for(const[y,z]of p.pts){y0=Math.min(y0,y-1);y1=Math.max(y1,y+1);z0=Math.min(z0,z);z1=Math.max(z1,z)}
+ let gl=null;
+ if(sp&&TER){const gi=clamp(Math.round((s+GE)/4),0,TER.gs.length-1);gl=TER.go.map((o,j)=>[o,TER.gz[gi*TER.go.length+j]-zc]).filter(p=>p[0]>=y0-5&&p[0]<=y1+5);
+  for(const p of gl){z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}}
+ z0-=0.5;z1+=1.5;
+ const sc=Math.min((W-ml-mr)/(y1-y0),(H-mt-mb)/(z1-z0)),ox=ml+(W-ml-mr-(y1-y0)*sc)/2,oy=mt+(H-mt-mb-(z1-z0)*sc)/2;
+ const M={X:y=>ox+(y-y0)*sc,Y:z=>oy+(z1-z)*sc,ox:DXR?AL.L+60:0,oz:DXR?zc:0};
+ const Mg={X:M.X,Y:z=>M.Y(z-zc),ox:M.ox};
+ grid(g,Mg,W,H,y0,y1,z0+zc,z1+zc,ml,mb,'Offset from centreline (m, + right)');
+ if(gl&&gl.length>1){shp(g,M,gl.concat([[gl[gl.length-1][0],z0],[gl[0][0],z0]]),{fill:C_SOIL+'aa',stroke:null});shp(g,M,gl,{close:false,stroke:C_GRD,lw:1.5,layer:'GROUND'})}
+ for(const p of all)shp(g,M,p.pts,{fill:p.fill,stroke:cur===p.k?HL:'#0d1117',lw:cur===p.k?1.6:0.6,layer:{1:'FDN',2:'SUB',3:'SUPER',4:'DECK',5:'BARRIER'}[p.k]});
+ // carriageway dimensions
+ const zt=0.9+D.br.h,segs=[['barrier',D.br.w]];if(D.sw>0)segs.push(['sidewalk',D.sw]);segs.push(['sh.',D.sh]);for(let i=0;i<D.n;i++)segs.push(['lane',D.lw]);segs.push(['sh.',D.sh]);if(D.sw>0)segs.push(['sidewalk',D.sw]);segs.push(['barrier',D.br.w]);
+ let y=-D.W/2;g.strokeStyle='#8b949e';g.lineWidth=1;g.font='10px system-ui';g.fillStyle='#8b949e';g.textAlign='center';g.textBaseline='bottom';
+ for(const[nm,w]of segs){if(w<=0)continue;const a=M.X(y),b=M.X(y+w),yy=M.Y(zt);g.beginPath();g.moveTo(a,yy);g.lineTo(b,yy);g.moveTo(a,yy-3);g.lineTo(a,yy+3);g.moveTo(b,yy-3);g.lineTo(b,yy+3);g.stroke();
+  if(b-a>26)g.fillText(fx(w),(a+b)/2,yy-1);y+=w}
+ txt(g,M,0,zt+0.2,`Deck ${fx(D.W)} m · ${D.cf*100}% crossfall`,{dy:-12,c:'#8b949e',sz:10});
+ if(sp)txt(g,M,y1-0.5,z1-0.3,`Deck level ${fx(zc,2)} m`,{al:'right',bl:'top',c:'#8b949e',sz:10});
+}
+function draw2D(){drawElev();drawSec()}
+// ───────────────────────── recompute ─────────────────────────
+let rq=0,rqFit=false;
+function recompute(fit){rqFit=rqFit||!!fit;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const f=rqFit;rqFit=false;doRecompute(f)})}
+function doRecompute(fit){
+ try{RS=AL?compute():null}catch(e){console.error(e);RS=null;status('Calculation error: '+e.message,'er')}
+ if(RS&&selS>=RS.sups.length)selS=-1;
+ renderUI();drawMap(fit);draw2D();build3D(fit);
+}
+
+// ───────────────────────── plan map ─────────────────────────
+const LF=window.L;
+const map=LF.map('map',{zoomControl:true}).setView([56.8768,-5.4318],15);
+const bases={
+ 'OpenTopoMap':LF.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap, © OSM'}),
+ 'OpenStreetMap':LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+ 'Satellite (Esri)':LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'})};
+bases['Satellite (Esri)'].addTo(map);LF.control.layers(bases,null,{position:'bottomright'}).addTo(map);
+const piLayer=LF.layerGroup().addTo(map),alLayer=LF.layerGroup().addTo(map);
+let drawMode=false,rbT=0;
+function setDraw(on){drawMode=on;$('map').classList.toggle('draw',on);$('alDraw').classList.toggle('on',on);$('alDraw').textContent=on?'✓ Finish drawing':'✎ Draw on map'}
+function drawPIs(){
+ piLayer.clearLayers();if(!PIs.length)return;
+ if(PIs.length>30)return;
+ LF.polyline(PIs,{color:'#f0883e',weight:1,dashArray:'4 4',interactive:false}).addTo(piLayer);
+ PIs.forEach((p,i)=>{
+  const m=LF.marker(p,{draggable:true,title:`PI ${i+1} – drag to move, right-click to delete`,icon:LF.divIcon({className:'pi',html:String(i+1),iconSize:[16,16]})}).addTo(piLayer);
+  m.on('dragend',()=>{const q=m.getLatLng();PIs[i]=[q.lat,q.lng];onPIedit()});
+  m.on('contextmenu',()=>{PIs.splice(i,1);onPIedit()});
+ });
+}
+function onPIedit(){
+ if(IMP){IMP=null;$('vSrcL').style.display='none';status('Alignment edited – the imported road profile is no longer used.','wn')}
+ drawPIs();clearTimeout(rbT);rbT=setTimeout(rebuild,150);
+}
+map.on('click',e=>{if(!drawMode)return;PIs.push([e.latlng.lat,e.latlng.lng]);onPIedit()});
+function drawMap(fit){
+ alLayer.clearLayers();if(!AL)return;
+ const ll=(x,y)=>toLL(x,y),cl=[],le=[],re=[],W=RS?RS.D.W:10;
+ for(let s=0;s<=AL.L+1e-6;s+=Math.max(1,AL.L/300)){const p=at(s);cl.push(ll(p.x,p.y));le.push(ll(...off(s,-W/2)));re.push(ll(...off(s,W/2)))}
+ const e=at(AL.L);cl.push(ll(e.x,e.y));le.push(ll(...off(AL.L,-W/2)));re.push(ll(...off(AL.L,W/2)));
+ const dk=LF.polygon(le.concat(re.reverse()),{color:cur>=3&&cur<=5?'#f0883e':'#c9d1d9',weight:1,fillOpacity:0.25,interactive:false}).addTo(alLayer);
+ LF.polyline(cl,{color:'#f0883e',weight:cur===0?3:2,interactive:false}).addTo(alLayer);
+ if(RS)RS.sups.forEach((sp,i)=>{
+  LF.circleMarker(ll(...off(sp.s,0)),{radius:i===selS?7:5,color:'#fff',weight:1,fillColor:i===selS?'#f0883e':sp.abut?'#2f81f7':'#d29922',fillOpacity:1})
+   .bindTooltip(sp.name,{permanent:true,direction:'top',className:'lbl',offset:[0,-4]})
+   .on('click',()=>{selS=i;$('secAt').value=String(i);draw2D();hl3D();drawMap()}).addTo(alLayer);
+ });
+ if(fit){map.invalidateSize();map.fitBounds(dk.getBounds(),{padding:[30,30],maxZoom:18})}
+}
+
+// ───────────────────────── 3D model ─────────────────────────
+const V3=$('v3d'),ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ren.setPixelRatio(devicePixelRatio||1);ren.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';V3.appendChild(ren.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0f14);
+const cam=new THREE.PerspectiveCamera(45,1,0.5,20000);cam.position.set(150,80,150);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xdfe8f5,0x3a2f24,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(300,500,200);scene.add(sun);
+new ResizeObserver(()=>{const w=V3.clientWidth,h=V3.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(V3);
+ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam)});
+let root=null,Z0=0;
+const W3=(x,y,z)=>new THREE.Vector3(x,z-Z0,-y);
+function mat(c,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:o.steel?0.45:0.85,metalness:o.steel?0.5:0,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:1});m.userData.base=c;return m}
+function sweep(pts,s0,s1,c,o){
+ const n=Math.max(2,Math.ceil((s1-s0)/2)),np=pts.length,pos=[],idx=[];
+ for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n,z=zd(s);for(const[y,dz]of pts){const[x,yy]=off(s,y);const v=W3(x,yy,z+dz);pos.push(v.x,v.y,v.z)}}
+ for(let i=0;i<n;i++)for(let j=0;j<np;j++){const a=i*np+j,b=i*np+(j+1)%np,c2=a+np,d=b+np;idx.push(a,b,d,a,d,c2)}
+ const tri=THREE.ShapeUtils.triangulateShape(pts.map(p=>new THREE.Vector2(p[0],p[1])),[]);
+ for(const t of tri){idx.push(t[0],t[2],t[1]);idx.push(n*np+t[0],n*np+t[1],n*np+t[2])}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+ return new THREE.Mesh(g,mat(c,o));
+}
+function boxAt(s,yc,lx,ly,z0,z1,c,o){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(lx,0.01),Math.max(z1-z0,0.01),Math.max(ly,0.01)),mat(c,o));
+ const[x,y]=off(s,yc);m.position.copy(W3(x,y,(z0+z1)/2));m.rotation.y=at(s).h;return m;
+}
+function cylAt(s,yc,d,z0,z1,c){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,Math.max(z1-z0,0.01),20),mat(c));
+ const[x,y]=off(s,yc);m.position.copy(W3(x,y,(z0+z1)/2));return m;
+}
+function disposeRoot(){if(!root)return;root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});scene.remove(root);root=null}
+function build3D(fit){
+ disposeRoot();if(!RS||!TER)return;
+ const{D,G,SP,sups}=RS;root=new THREE.Group();const grp=[...Array(6)].map((_,k)=>{const g=new THREE.Group();g.userData.k=k;root.add(g);return g});
+ Z0=Math.min(...TER.pz);
+ // terrain ribbon
+ const ns=TER.gs.length,no=TER.go.length,pos=[],idx=[];
+ for(let i=0;i<ns;i++)for(let j=0;j<no;j++){const[x,y]=off(TER.gs[i],TER.go[j]);const v=W3(x,y,TER.gz[i*no+j]);pos.push(v.x,v.y,v.z)}
+ for(let i=0;i<ns-1;i++)for(let j=0;j<no-1;j++){const a=i*no+j,b=a+1,c=a+no,d=c+1;idx.push(a,c,b,b,c,d)}
+ const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setIndex(idx);tg.computeVertexNormals();
+ const tm=new THREE.Mesh(tg,mat(0x56704a));tm.userData.terrain=true;tm.userData.cls='TERRAIN';tm.userData.nm='Terrain';grp[0].add(tm);
+ const lp=[];for(let s=0;s<=AL.L;s+=1){const p=at(s);lp.push(W3(p.x,p.y,zd(s)+0.02))}
+ grp[0].add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lp),new THREE.LineBasicMaterial({color:0xf0883e})));
+ // superstructure, deck, barriers
+ const segs=SP.cont?[[0,AL.L]]:SP.sp.map((_,i)=>[SP.st[i]+(i?0.04:0),SP.st[i+1]-(i<SP.sp.length-1?0.04:0)]);
+ const T=(m,cls,nm)=>{m.userData.cls=cls;m.userData.nm=nm;return m};
+ const my=p=>sum(p.pts.map(q=>q[0]))/p.pts.length,side=p=>my(p)<0?'left':'right';
+ for(const p of secParts(D,G)){
+  if(p.k===3){if(p.fill==='#0b0f14')continue;const y=my(p),j=G.ys.reduce((b,v,i)=>Math.abs(v-y)<Math.abs(G.ys[b]-y)?i:b,0),hn=p.fill==='#8b949e';
+   segs.forEach(([a,b],si)=>grp[3].add(T(sweep(p.pts,a,b,G.steel?0x5a7fa8:0x8d939a,{steel:G.steel}),'GIRDER',`${hn?'Haunch':'Girder'} G${j+1}${segs.length>1?' span '+(si+1):''}`)))}
+  else{const rail=p.fill===C_STL,cls=p.k===4?(p.fill==='#a8adb3'?'SIDEWALK':'DECK'):rail?'RAIL':'BARRIER';
+   grp[p.k].add(T(sweep(p.pts,0,AL.L,p.k===4?0xb8bcc2:rail?0x5a7fa8:0xd0d7de,{steel:rail}),cls,cls==='DECK'?'Deck slab':cls==='SIDEWALK'?'Sidewalk '+side(p):(rail?'Steel rail ':'Barrier ')+side(p)))}
+ }
+ // supports
+ sups.forEach((sp,i)=>{
+  const F=sp.F,tag=(m,cls,nm)=>{m.userData.sup=i;return T(m,cls,`${sp.name} ${nm}`)},s=sp.s;
+  sp.brY.forEach((y,k)=>{const zb=sp.zd-D.cf*Math.abs(y)-D.ts-G.haunch-G.h;grp[2].add(tag(boxAt(s,y,0.5,0.5,sp.zcap,zb,0xd29922),'BEARING','bearing '+(k+1)))});
+  let zt;
+  if(sp.abut){const a=sp.abut,sg=a.sg;zt=a.zft;
+   grp[2].add(tag(boxAt(s,0,a.ts,D.W,a.zft,sp.zcap,0x9aa0a6),'ABUTMENT','abutment stem'));
+   grp[2].add(tag(boxAt(s+sg*(a.ts/2-a.bw/2),0,a.bw,D.W,sp.zcap,sp.zd,0x9aa0a6),'ABUTMENT','backwall'));
+   for(const e of[-1,1])grp[2].add(tag(boxAt(s+sg*(a.ts/2+a.wl/2),e*(D.W/2-0.25),a.wl,0.5,a.zft+a.Hb*0.3,sp.zd,0x8b9096),'WING','wing wall '+(e<0?'left':'right')));
+  }else{const p=sp.pier;zt=p.zft;
+   if(p.type==='hammer'){const t=p.cd*0.4;grp[2].add(tag(boxAt(s,0,p.cw,p.capL,sp.zcap-t,sp.zcap,0x9aa0a6),'PIERCAP','pier cap'));grp[2].add(tag(boxAt(s,0,p.cw,p.capBot,p.zcb,sp.zcap-t,0x9aa0a6),'PIERCAP','pier cap haunch'))}
+   else grp[2].add(tag(boxAt(s,0,p.cw,p.capL,p.zcb,sp.zcap,0x9aa0a6),'PIERCAP','pier cap'));
+   p.cols.forEach((c,k)=>grp[2].add(tag(c.circ&&c.cl===c.ct?cylAt(s,c.y,c.cl,p.zft,p.zcb,0x9aa0a6):boxAt(s,c.y,c.cl,c.ct,p.zft,p.zcb,0x9aa0a6),'COLUMN',(p.type==='wall'?'wall':'column')+(p.cols.length>1?' '+(k+1):''))));
+  }
+  if(F.t>0)grp[1].add(tag(boxAt(s,0,F.Bx,F.By,zt-F.t,zt,0x8a7a66),'FOOTING',F.piles.length?'pile cap':'footing'));
+  F.piles.forEach((q,k)=>grp[1].add(tag(cylAt(s+q.x,q.y,q.d,sp.zfb-q.L,sp.zfb,0xc79a3a),'PILE','pile '+(k+1))));
+ });
+ scene.add(root);hl3D();
+ if(fit){const b=new THREE.Box3().setFromObject(grp[3].children.length?grp[3]:root),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2;
+  ctl.target.copy(c);const h=at(AL.L/2).h;cam.position.set(c.x+Math.sin(h)*r*1.6+Math.cos(h)*r*0.7,c.y+r*0.7,c.z+Math.cos(h)*r*1.6-Math.sin(h)*r*0.7);cam.far=Math.max(5000,r*20);cam.updateProjectionMatrix()}
+}
+function hl3D(){
+ if(!root)return;
+ root.children.forEach(g=>{const k=g.userData.k;g.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+  const focus=cur>=1&&cur<=5,isCur=k===cur,sel=o.userData.sup!=null&&o.userData.sup===selS;
+  m.emissive.setHex(sel?0x8a4500:isCur?0x5a2a00:0);
+  m.opacity=o.userData.terrain?(cur===1||cur===2?0.45:0.92):(focus&&!isCur&&k>0?0.3:1);
+  m.depthWrite=m.opacity>0.5;m.needsUpdate=true})});
+}
+
+// ───────────────────────── exports ─────────────────────────
+function dl(name,data,type){const a=document.createElement('a');a.href=data instanceof Blob?URL.createObjectURL(data):URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[id]')].filter(e=>e.type!=='file');
+function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
+function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
+const DEF={},DEFR={...RATES};
+$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto},null,1),'application/json');status('Project saved.','ok')};
+$('bOpen').onclick=()=>$('fOpen').click();
+$('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;
+  $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
+ catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
+$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
+$('bCsv').onclick=()=>{
+ if(!RS){status('Nothing to export yet.','wn');return}
+ const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
+  ['CHECKS'],['Step','Check','Detail','Utilisation %','Result']];
+ for(const c of RS.ck)rows.push([STEPS[c.s],c.n,c.d,fx(c.u*100,0),c.u<=1?'OK':'FAIL']);
+ rows.push([],['SUPPORTS'],['Support','Chainage','Deck level','Ground','Foundation','Util. %','Pier','Pier util. %']);
+ for(const s of RS.sups)rows.push([s.name,fx(s.s,2),fx(s.zd,2),fx(s.zg,2),s.F.desc,fx(s.F.util*100,0),s.pier?`${s.pier.type}, h ${fx(s.pier.hc)} m, cap ${fx(s.pier.capL,1)}×${fx(s.pier.cw,1)}×${fx(s.pier.cd,1)}`:'abutment',s.pier?fx(s.pier.util*100,0):'']);
+ rows.push([],['QUANTITIES'],['Item','Qty','Unit','Rate','Cost']);
+ for(const l of RS.Q.lines)rows.push([l.n,fx(l.q,2),l.u,l.r,Math.round(l.c)]);
+ rows.push(['Total','','','',Math.round(RS.Q.tot)]);
+ dl('bridge-schedule.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');status('CSV exported.','ok')};
+$('bDxf').onclick=()=>{
+ if(!RS){status('Nothing to export yet.','wn');return}
+ DXR=[];drawElev();drawSec();const rec=DXR;DXR=null;draw2D();
+ const o=['0','SECTION','2','ENTITIES'];
+ for(const e of rec){
+  if(e.pts){o.push('0','POLYLINE','8',e.layer,'66','1','70',e.close?'1':'0');for(const[x,y]of e.pts)o.push('0','VERTEX','8',e.layer,'10',x.toFixed(3),'20',y.toFixed(3));o.push('0','SEQEND')}
+  else o.push('0','TEXT','8',e.layer,'10',e.x.toFixed(3),'20',e.y.toFixed(3),'40',String(e.h),'1',e.t);
+ }
+ o.push('0','ENDSEC','0','EOF');dl('bridge-drawings.dxf',o.join('\r\n'),'application/dxf');
+ status('DXF exported: true-scale elevation (x = chainage, y = level) with the section to its right.','ok')};
+$('bPng').onclick=()=>{
+ const a=$('cvE'),b=$('cvS'),c=document.createElement('canvas');c.width=Math.max(a.width,b.width);c.height=a.height+b.height;
+ const g=c.getContext('2d');g.fillStyle='#0b0f14';g.fillRect(0,0,c.width,c.height);g.drawImage(a,0,0);g.drawImage(b,0,a.height);
+ c.toBlob(bl=>dl('bridge-drawings.png',bl));status('PNG exported.','ok')};
+
+// ───────────────────────── model export (DXF 3D / IFC / DGN / STAAD) ─────────────────────────
+// cls: layer, AutoCAD colour, DGN level+colour, IFC entity + predefined type, material, bridge part
+const XC={
+ TERRAIN:{L:'BR_TERRAIN',aci:94,lv:1,dc:2,ifc:'IFCGEOGRAPHICELEMENT',pt:'TERRAIN',mat:'Ground'},
+ DECK:{L:'BR_DECK',aci:9,lv:10,dc:0,ifc:'IFCSLAB',pt:'NOTDEFINED',mat:'Concrete',ss:1},
+ SIDEWALK:{L:'BR_SIDEWALK',aci:8,lv:11,dc:9,ifc:'IFCSLAB',pt:'NOTDEFINED',mat:'Concrete',ss:1},
+ GIRDER:{L:'BR_GIRDER',aci:5,lv:12,dc:1,ifc:'IFCBEAM',pt:'GIRDER_SEGMENT',mat:'Girder',ss:1},
+ BARRIER:{L:'BR_BARRIER',aci:254,lv:13,dc:7,ifc:'IFCWALL',pt:'PARAPET',mat:'Concrete',ss:1},
+ RAIL:{L:'BR_RAIL',aci:150,lv:14,dc:1,ifc:'IFCRAILING',pt:'GUARDRAIL',mat:'Steel',ss:1},
+ BEARING:{L:'BR_BEARING',aci:40,lv:20,dc:4,ifc:'IFCBEARING',pt:'ELASTOMERIC',mat:'Elastomer'},
+ ABUTMENT:{L:'BR_ABUTMENT',aci:253,lv:21,dc:8,ifc:'IFCWALL',pt:'NOTDEFINED',mat:'Concrete'},
+ WING:{L:'BR_WINGWALL',aci:252,lv:22,dc:8,ifc:'IFCWALL',pt:'RETAININGWALL',mat:'Concrete'},
+ PIERCAP:{L:'BR_PIER_CAP',aci:9,lv:23,dc:9,ifc:'IFCBEAM',pt:'PIERCAP',mat:'Concrete'},
+ COLUMN:{L:'BR_COLUMN',aci:9,lv:24,dc:10,ifc:'IFCCOLUMN',pt:'PIERSTEM',mat:'Concrete'},
+ FOOTING:{L:'BR_FOOTING',aci:33,lv:30,dc:6,ifc:'IFCFOOTING',pt:'PAD_FOOTING',mat:'Concrete'},
+ PILE:{L:'BR_PILE',aci:42,lv:31,dc:4,ifc:'IFCPILE',pt:'BORED',mat:'Concrete'}
+};
+const XCL={L:'BR_CENTRELINE',aci:1,lv:2,dc:3},XTX={L:'BR_TEXT',aci:7};
+const xOpt=()=>({terrain:$('xTer').checked,piles:$('xPile').checked});
+function xMeshes(o=xOpt()){
+ if(!root)build3D(false);if(!root)return[];
+ root.updateMatrixWorld(true);const out=[],v=new THREE.Vector3();
+ root.traverse(m=>{
+  const c=m.isMesh&&m.userData.cls;if(!c||(c==='TERRAIN'&&!o.terrain)||(c==='PILE'&&!o.piles))return;
+  const g=m.geometry,P=g.attributes.position,I=g.index,map=new Map(),V=[],T=[],vid=[];
+  for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(m.matrixWorld);const x=v.x,y=-v.z,z=v.y+Z0,k=`${x.toFixed(4)},${y.toFixed(4)},${z.toFixed(4)}`;
+   let j=map.get(k);if(j==null){j=V.length;map.set(k,j);V.push([x,y,z])}vid.push(j)}
+  const n=I?I.count:P.count,ix=i=>vid[I?I.getX(i):i];
+  for(let i=0;i<n;i+=3){const a=ix(i),b=ix(i+1),d=ix(i+2);if(a!==b&&b!==d&&a!==d)T.push([a,b,d])}
+  const h=m.material.userData.base??0x999999;
+  out.push({cls:c,nm:m.userData.nm||c,sup:m.userData.sup,V,T,rgb:[(h>>16)&255,(h>>8)&255,h&255]});
+ });
+ return out;
+}
+const xCL=()=>{const p=[];for(let s=0;s<=AL.L+1e-6;s+=Math.min(2,AL.L/10)){const a=at(s);p.push([a.x,a.y,zd(s)])}if(p.length&&AL.L-0>0){const a=at(AL.L);p[p.length-1]=[a.x,a.y,zd(AL.L)]}return p};
+function toUTM(lat,lon,zone){
+ const D2R=Math.PI/180,a=6378137,f=1/298.257223563,k0=0.9996,e2=f*(2-f),ep2=e2/(1-e2);
+ const l0=((zone-1)*6-180+3)*D2R,p=lat*D2R,l=lon*D2R;
+ const N=a/Math.sqrt(1-e2*Math.sin(p)**2),T=Math.tan(p)**2,C=ep2*Math.cos(p)**2,A=Math.cos(p)*(l-l0);
+ const M=a*((1-e2/4-3*e2**2/64-5*e2**3/256)*p-(3*e2/8+3*e2**2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2**2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p));
+ const E=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep2)*A**5/120)+500000;
+ let Nn=k0*(M+N*Math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep2)*A**6/720));
+ if(lat<0)Nn+=1e7;return[E,Nn];
+}
+// rigid (rotation + scale) fit of the local x/y frame onto UTM at the origin PI
+function geoRef(){
+ const zone=Math.floor((O.lon0+180)/6)+1,u=(x,y)=>{const[la,lo]=toLL(x,y);return toUTM(la,lo,zone)};
+ const[E0,N0]=u(0,0),[E1,N1]=u(100,0),a=Math.atan2(N1-N0,E1-E0),k=Math.hypot(E1-E0,N1-N0)/100,c=Math.cos(a),s=Math.sin(a);
+ return{zone,south:O.lat0<0,epsg:(O.lat0<0?32700:32600)+zone,E0,N0,c,s,k,f:(x,y)=>[E0+k*(c*x-s*y),N0+k*(s*x+c*y)]};
+}
+const xXY=()=>$('xGeo').checked?geoRef().f:(x,y)=>[x,y];
+const fnBase=()=>'bridge'+(IMP&&IMP.name?'-'+IMP.name.replace(/[^\w-]+/g,'_'):'');
+
+// DXF R12 3D model
+function dxf3D(){
+ const M=xMeshes(),T=xXY(),o=[],used=new Map();
+ const P=(c,x,y,z)=>{const[X,Y]=T(x,y);o.push(String(10+c),X.toFixed(4),String(20+c),Y.toFixed(4),String(30+c),z.toFixed(4))};
+ let nf=0;
+ for(const m of M){const L=XC[m.cls];used.set(L.L,L.aci);
+  for(const t of m.T){o.push('0','3DFACE','8',L.L);P(0,...m.V[t[0]]);P(1,...m.V[t[1]]);P(2,...m.V[t[2]]);P(3,...m.V[t[2]]);nf++}}
+ used.set(XCL.L,XCL.aci);o.push('0','POLYLINE','8',XCL.L,'66','1','10','0.0','20','0.0','30','0.0','70','8');
+ for(const p of xCL()){o.push('0','VERTEX','8',XCL.L);P(0,...p);o.push('70','32')}
+ o.push('0','SEQEND','8',XCL.L);
+ used.set(XTX.L,XTX.aci);
+ for(const sp of RS.sups){const[x,y]=off(sp.s,-RS.D.W/2-2);o.push('0','TEXT','8',XTX.L);P(0,x,y,sp.zd+1.5);o.push('40','1.5','1',`${sp.name} Ch ${fx(sp.s,2)}`)}
+ const h=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','6','0','ENDSEC',
+  '0','SECTION','2','TABLES','0','TABLE','2','LTYPE','70','1','0','LTYPE','2','CONTINUOUS','70','0','3','Solid line','72','65','73','0','40','0.0','0','ENDTAB',
+  '0','TABLE','2','LAYER','70',String(used.size+1),'0','LAYER','2','0','70','0','62','7','6','CONTINUOUS'];
+ for(const[n,c]of used)h.push('0','LAYER','2',n,'70','0','62',String(c),'6','CONTINUOUS');
+ h.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');
+ dl(fnBase()+'-3d.dxf',h.concat(o,['0','ENDSEC','0','EOF']).join('\r\n'),'application/dxf');
+ return{faces:nf,objects:M.length};
+}
+
+// IFC 4.3 (IFC4X3_ADD2), tessellated geometry, georeferenced with IfcMapConversion
+const B64='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
+function ifcGuid(){const b=crypto.getRandomValues(new Uint8Array(16));let n=0n;for(const x of b)n=(n<<8n)|BigInt(x);let s='';for(let i=0;i<22;i++){s=B64[Number(n&63n)]+s;n>>=6n}return`'${s}'`}
+const iF=v=>{let s=String(Math.round(v*1e5)/1e5);if(s==='-0')s='0';return/[.e]/i.test(s)?s:s+'.'};
+const iS=t=>t==null?'$':`'${String(t).replace(/\\/g,'\\\\').replace(/'/g,"''").replace(/[^\x20-\x7e]/g,c=>'\\X2\\'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')+'\\X0\\')}'`;
+function ifcText(){
+ const M=xMeshes(),{D,G,SP,sups}=RS,L=[];let id=0;
+ const e=s=>{id++;L.push(`#${id}=${s};`);return'#'+id};
+ const nm=IMP&&IMP.name?`${IMP.name} bridge`:'Bridge';
+ const u=[e(`IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.)`),e(`IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.)`),e(`IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.)`),e(`IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.)`)];
+ const ua=e(`IFCUNITASSIGNMENT((${u.join(',')}))`);
+ const p0=e(`IFCCARTESIANPOINT((0.,0.,0.))`),ax=e(`IFCAXIS2PLACEMENT3D(${p0},$,$)`);
+ const ctx=e(`IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-05,${ax},$)`);
+ const body=e(`IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Body','Model',*,*,*,*,${ctx},$,.MODEL_VIEW.,$)`);
+ const axc=e(`IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Axis','Model',*,*,*,*,${ctx},$,.GRAPH_VIEW.,$)`);
+ const proj=e(`IFCPROJECT(${ifcGuid()},$,${iS(nm)},'Exported from ParthaBridge',$,$,$,(${ctx}),${ua})`);
+ const g=geoRef();
+ const crs=e(`IFCPROJECTEDCRS('EPSG:${g.epsg}','WGS 84 / UTM zone ${g.zone}${g.south?'S':'N'}','WGS84',$,'UTM','${g.zone}${g.south?'S':'N'}',${u[0]})`);
+ e(`IFCMAPCONVERSION(${ctx},${crs},${iF(g.E0)},${iF(g.N0)},0.,${iF(g.c)},${iF(g.s)},${iF(g.k)})`);
+ const dms=d=>{const sg=d<0?-1:1,a=Math.abs(d),D0=Math.floor(a),m=Math.floor((a-D0)*60),s=Math.floor(((a-D0)*60-m)*60),us=Math.round(((((a-D0)*60-m)*60)-s)*1e6);return`(${[D0,m,s,us].map(v=>sg*v).join(',')})`};
+ const lp=r=>e(`IFCLOCALPLACEMENT(${r||'$'},${ax})`);
+ const sP=lp(),site=e(`IFCSITE(${ifcGuid()},$,'Site',$,$,${sP},$,$,.ELEMENT.,${dms(O.lat0)},${dms(O.lon0)},0.,$,$)`);
+ const bP=lp(sP),br=e(`IFCBRIDGE(${ifcGuid()},$,${iS(nm)},${iS(`${fx(AL.L,1)} m, ${SP.sp.length} span(s), ${{pcI:'precast I-girder',cBox:'concrete box',stI:'steel I-girder',stBox:'steel box'}[G.t]}`)},$,${bP},$,$,.ELEMENT.,.GIRDER.)`);
+ e(`IFCRELAGGREGATES(${ifcGuid()},$,$,$,${proj},(${site}))`);e(`IFCRELAGGREGATES(${ifcGuid()},$,$,$,${site},(${br}))`);
+ const part=(n,t)=>{const p=lp(bP);return{p,id:e(`IFCBRIDGEPART(${ifcGuid()},$,${iS(n)},$,$,${p},$,$,.ELEMENT.,.NOTDEFINED.,.${t}.)`),el:[]}};
+ const SS=part('Superstructure','SUPERSTRUCTURE'),SUB=sups.map(sp=>part(`${sp.name} ${sp.abut?'abutment':'pier'}`,sp.abut?'ABUTMENT':'PIER'));
+ e(`IFCRELAGGREGATES(${ifcGuid()},$,$,$,${br},(${[SS,...SUB].map(q=>q.id).join(',')}))`);
+ // alignment centreline as an Axis representation on the bridge
+ const cl=xCL(),clp=e(`IFCCARTESIANPOINTLIST3D((${cl.map(p=>`(${p.map(iF).join(',')})`).join(',')}),$)`),clc=e(`IFCINDEXEDPOLYCURVE(${clp},$,.F.)`);
+ const clr=e(`IFCSHAPEREPRESENTATION(${axc},'Axis','Curve3D',(${clc}))`);
+ const terr=[],styles=new Map(),mats=new Map(),gm=G.steel?'Steel':'Concrete';
+ for(const m of M){
+  const C=XC[m.cls],pl=e(`IFCCARTESIANPOINTLIST3D((${m.V.map(p=>`(${p.map(iF).join(',')})`).join(',')}),$)`);
+  const fs=e(`IFCTRIANGULATEDFACESET(${pl},$,$,(${m.T.map(t=>`(${t[0]+1},${t[1]+1},${t[2]+1})`).join(',')}),$)`);
+  const sk=m.rgb.join(',');let st=styles.get(sk);
+  if(!st){const col=e(`IFCCOLOURRGB($,${m.rgb.map(v=>iF(v/255)).join(',')})`),sh=e(`IFCSURFACESTYLESHADING(${col},${m.cls==='TERRAIN'?'0.3':'0.'})`);st=e(`IFCSURFACESTYLE($,.BOTH.,(${sh}))`);styles.set(sk,st)}
+  e(`IFCSTYLEDITEM(${fs},(${st}),$)`);
+  const rep=e(`IFCSHAPEREPRESENTATION(${body},'Body','Tessellation',(${fs}))`),pds=e(`IFCPRODUCTDEFINITIONSHAPE($,$,(${rep}))`);
+  const own=m.cls==='TERRAIN'?null:C.ss?SS:SUB[m.sup],plc=lp(own?own.p:sP);
+  let pt=C.pt;if(m.cls==='FOOTING'&&sups[m.sup].F.piles.length)pt='PILE_CAP';
+  const el=e(`${C.ifc}(${ifcGuid()},$,${iS(m.nm)},$,$,${plc},${pds},$,.${pt}.${C.ifc==='IFCPILE'?',$':''})`);
+  (own?own.el:terr).push(el);
+  const mn=C.mat==='Girder'?gm:C.mat;if(!mats.has(mn))mats.set(mn,[]);mats.get(mn).push(el);
+ }
+ e(`IFCRELDEFINESBYPROPERTIES(${ifcGuid()},$,$,$,(${br}),${e(`IFCPROPERTYSET(${ifcGuid()},$,'BridgeDesigner_General',$,(${[
+  e(`IFCPROPERTYSINGLEVALUE('Length',$,IFCLENGTHMEASURE(${iF(AL.L)}),$)`),
+  e(`IFCPROPERTYSINGLEVALUE('Spans',$,IFCLABEL(${iS(SP.sp.map(v=>fx(v,2)).join(' + '))}),$)`),
+  e(`IFCPROPERTYSINGLEVALUE('DeckWidth',$,IFCLENGTHMEASURE(${iF(D.W)}),$)`),
+  e(`IFCPROPERTYSINGLEVALUE('Girders',$,IFCINTEGER(${G.ng}),$)`),
+  e(`IFCPROPERTYSINGLEVALUE('DesignLanes',$,IFCINTEGER(${D.NL}),$)`),
+  e(`IFCPROPERTYSINGLEVALUE('Continuous',$,IFCBOOLEAN(${SP.cont?'.T.':'.F.'}),$)`)].join(',')}))`)})`);
+ // bridge axis: IfcBridge's representation holds the centreline
+ L.push(`#${++id}=IFCPRODUCTDEFINITIONSHAPE($,$,(${clr}));`);const brRep='#'+id;
+ const bi=L.findIndex(s=>s.startsWith(br+'='));L[bi]=L[bi].replace(`${bP},$,$`,`${bP},${brRep},$`);
+ for(const q of[SS,...SUB])if(q.el.length)e(`IFCRELCONTAINEDINSPATIALSTRUCTURE(${ifcGuid()},$,$,$,(${q.el.join(',')}),${q.id})`);
+ if(terr.length)e(`IFCRELCONTAINEDINSPATIALSTRUCTURE(${ifcGuid()},$,$,$,(${terr.join(',')}),${site})`);
+ for(const[mn,els]of mats)e(`IFCRELASSOCIATESMATERIAL(${ifcGuid()},$,$,$,(${els.join(',')}),${e(`IFCMATERIAL(${iS(mn)},$,$)`)})`);
+ const ts=new Date().toISOString().slice(0,19);
+ const hd=['ISO-10303-21;','HEADER;',"FILE_DESCRIPTION(('ViewDefinition [Reference View]'),'2;1');",
+  `FILE_NAME(${iS(fnBase()+'.ifc')},'${ts}',(''),(''),'ParthaBridge','ParthaBridge web app','');`,"FILE_SCHEMA(('IFC4X3_ADD2'));",'ENDSEC;','DATA;'];
+ return{text:hd.concat(L,['ENDSEC;','END-ISO-10303-21;']).join('\n'),elements:M.length};
+}
+
+// MicroStation DGN V7 (3D), built on GDAL's seed_3d.dgn TCB; 1 m = 1000 UOR
+const SEED3D='yAn+AggBAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAgEAAAAAAAAAAABAnCgAABdy0//////////+FI3hrTQ0B79j/R6RaAMCaRgDJLk4AcreAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAADiOZAJ+BkIPycAuFvctP//////////dCNJZ0QNM1BO/xB4nQD3NnkAaNRpAWabgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBAAAAAAAAAgjmIRCCjwCuxAPCHXLT//////////6oj8cxmDYeP//8M/gAApyQAAGccAADoA4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAIs+4LBztmhcAAD0AVy0///////////+/2B5//9b6P//DP4AAHdQAABbPgAA6AOAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAAD+PWaFXi74IwAA9AFctP////////////+/6gAAm0T//wz+AAD/ewAAC2AAAOgDgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBAAAAAAAAAJT6fKr4wmEUAAPQBXLT/////////////rtYAAE8Z//8M/gAA21QAAMFBAADoA4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAPE9/FnOs/h4AAD0AVy0//////////8AAJkpZ/+Aaf//DP4AANpUAADCQQAA6AOAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAADxPdRcMd4I2AAA9AFctP//////////mACAlgAAYyf//wz+AADaVAAAwkEAAOgDgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBAAAAAAAAA8T3UXDHeCNgAAPQB+bGjEGhkAAAGgACAAAAAgAAA//8M/v9/////f///AADoA4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAAAAAAAAAAAAAEEAN4kAAOgDAAABAG0AbW2zRACAAAAAAIBAAAAAAAAAgEAAAAAAAACAQAAAAAAAAIBAAAAAAAAAgEAAAAAAAAAAAOIEAADiBAAA6AP/ARgAcQgBAAAAAAAAAAAAAACIggC0PjEEAQAAAAXwAHYjGlJYDcdv//8G/g8kb7OJDex7BgB/jQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOF4M4AAJQTAQFXbQAAAAAAAAAAAACnggAAAAAAAAAAAAAAAAAAAAAAAAt6QFE4WEANnhsCAAAADw8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAgMZ6AAAAAAAAAAAAAICAxnoAAAEAAAAAAAAAAAAAAAAAAAAAAICAxnoAAAEAAAAAAAAAAAAAAAAAAAAAAICAxnoAAAEAAAAAAAAAAAAAAAEAZgBmAGYAZgAAAOIEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACGAAADAQiwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAMOAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAgQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAYOoAAP///38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACkwAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=';
+function vaxD(v){const o=new Uint8Array(8);if(!v)return o;const dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,v);const hi=dv.getUint32(0),lo=dv.getUint32(4);
+ const vh=(((hi>>>31)<<31)|((((hi>>>20)&0x7ff)-894)<<23)|((hi&0xfffff)<<3)|(lo>>>29))>>>0,vl=(lo<<3)>>>0;
+ o.set([(vh>>>16)&255,vh>>>24,vh&255,(vh>>>8)&255,(vl>>>16)&255,vl>>>24,vl&255,(vl>>>8)&255]);return o}
+function dgnBytes(){
+ const M=xMeshes(),geo=$('xGeo').checked,g=geo?geoRef():null;
+ // world = UOR/1000 + base; base keeps the integers small when georeferenced
+ const bx=geo?Math.round(g.E0/1000)*1000:0,by=geo?Math.round(g.N0/1000)*1000:0,T=xXY();
+ const seed=Uint8Array.from(atob(SEED3D),c=>c.charCodeAt(0));
+ seed.set(vaxD(-bx*1000),1240);seed.set(vaxD(-by*1000),1248);seed.set(vaxD(0),1256);
+ const parts=[seed];let n=0,size=seed.length;
+ const wi=(b,o,v)=>{v=Math.max(-2147483647,Math.min(2147483647,Math.round(v)));const u=v>>>0;b[o]=(u>>>16)&255;b[o+1]=u>>>24;b[o+2]=u&255;b[o+3]=(u>>>8)&255};
+ const uor=(x,y,z)=>{const[X,Y]=T(x,y);return[(X-bx)*1000,(Y-by)*1000,z*1000]};
+ function elem(type,lv,col,pts){
+  const rb=38+12*pts.length,b=new Uint8Array(rb),mn=[1/0,1/0,1/0],mx=[-1/0,-1/0,-1/0];
+  b[0]=lv;b[1]=type;b[2]=(rb/2-2)&255;b[3]=(rb/2-2)>>8;b[30]=((rb-32)/2)&255;b[31]=((rb-32)/2)>>8;b[35]=col;b[36]=pts.length&255;b[37]=pts.length>>8;
+  pts.forEach((p,i)=>{for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],Math.round(p[k]));mx[k]=Math.max(mx[k],Math.round(p[k]));wi(b,38+12*i+4*k,p[k])}});
+  for(let k=0;k<3;k++){wi(b,4+4*k,mn[k]);wi(b,16+4*k,mx[k])}
+  for(const o of[5,9,13,17,21,25])b[o]^=0x80;
+  parts.push(b);size+=rb;n++;
+ }
+ for(const m of M){const C=XC[m.cls],V=m.V.map(p=>uor(...p));for(const t of m.T)elem(6,C.lv,C.dc,[V[t[0]],V[t[1]],V[t[2]],V[t[0]]])}
+ const cl=xCL().map(p=>uor(...p));for(let i=0;i<cl.length-1;i+=100)elem(4,XCL.lv,XCL.dc,cl.slice(i,i+101));
+ parts.push(new Uint8Array([255,255]));
+ dl(fnBase()+'.dgn',new Blob(parts,{type:'application/octet-stream'}));
+ return{elements:n,bytes:size+2};
+}
+
+// STAAD.Pro space-frame grillage
+function stdText(){
+ const{D,G,SP,SS,sups}=RS,nd=clamp(Math.round(num('xDiv'))||10,2,40),ns=SP.sp.length,f3=v=>{const s=(Math.round(v*1000)/1000).toString();return s==='-0'?'0':s};
+ const J=[],JM=new Map(),node=(s,y,z)=>{const[x,yy]=off(s,y),X=f3(x),Y=f3(z),Z=f3(-yy),k=X+' '+Y+' '+Z;let n=JM.get(k);if(!n){n=J.length+1;JM.set(k,n);J.push(`${n} ${k}`)}return n};
+ const MB=[],mem=(a,b,g,x={})=>{if(a===b)return 0;const m={id:MB.length+1,a,b,g,...x};MB.push(m);return m.id};
+ const zc=(s,y)=>zd(s)-D.cf*Math.abs(y)-G.hT+G.c.zc,zb=(s,y)=>zd(s)-D.cf*Math.abs(y)-G.hT;
+ const S=[];for(let i=0;i<ns;i++)for(let k=0;k<nd;k++)S.push(SP.st[i]+SP.sp[i]*k/nd);S.push(SP.st[ns]);
+ const supK=new Map(sups.map(sp=>[SP.st.indexOf(sp.s)*nd,sp]));
+ const GL=G.ys.map(y=>S.map(s=>node(s,y,zc(s,y)))),gird=[],rS=[],rE=[];
+ G.ys.forEach((y,j)=>{for(let k=0;k<S.length-1;k++){const id=mem(GL[j][k],GL[j][k+1],'G');gird.push({id,s0:S[k],s1:S[k+1],j});
+  if(!SP.cont){if(supK.has(k)&&!supK.get(k).abut)rS.push(id);if(supK.has(k+1)&&!supK.get(k+1).abut)rE.push(id)}}});
+ S.forEach((s,k)=>{if(supK.has(k))return;const i=Math.min(ns-1,Math.floor(k/nd));for(let j=0;j<G.ys.length-1;j++)mem(GL[j][k],GL[j+1][k],'T',{ds:SP.sp[i]/nd})});
+ const fixed=[],pinned=[],relB=[],colP=[];
+ for(const[k,sp]of supK){const s=sp.s,uq=a=>[...new Set(a.map(v=>+v.toFixed(3)))].sort((a,b)=>a-b);
+  const dy=uq(G.ys.concat(sp.brY)),dn=dy.map(y=>node(s,y,zc(s,y)));for(let i=0;i<dn.length-1;i++)mem(dn[i],dn[i+1],'R');
+  let capN=null;
+  if(!sp.abut){const p=sp.pier,zcc=sp.zcap-(p.type==='hammer'?p.cd*0.7:p.cd)/2,cy=uq(sp.brY.concat(p.cols.map(c=>c.y)));
+   capN=new Map(cy.map(y=>[y,node(s,y,zcc)]));for(let i=0;i<cy.length-1;i++)mem(capN.get(cy[i]),capN.get(cy[i+1]),'C',{cd:p.cd,cw:p.cw});
+   for(const c of p.cols){const b=node(s,c.y,p.zft);mem(b,capN.get(+c.y.toFixed(3)),'K',{c,h:at(s).h});fixed.push(b)}}
+  for(const y of sp.brY){const t=node(s,y,zb(s,y));mem(node(s,y,zc(s,y)),t,'R');
+   if(sp.abut){const b=node(s,y,sp.zcap);mem(t,b,'B');pinned.push(b)}
+   else relB.push(mem(t,capN.get(+y.toFixed(3)),'B'))}
+ }
+ // list helpers: "1 TO 9 12 15 TO 20" wrapped with STAAD " -" continuation
+ const rng=a=>{a=[...new Set(a)].sort((x,y)=>x-y);const o=[];for(let i=0;i<a.length;){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j-i>1?`${a[i]} TO ${a[j]}`:j>i?`${a[i]} ${a[j]}`:`${a[i]}`);i=j+1}return o};
+ const wrap=(toks,tail='',pre='')=>{const out=[];let ln=pre;for(const t of toks){if(ln.length>pre.length&&ln.length+t.length+3>76){out.push(ln+' -');ln=t}else ln=ln?ln+' '+t:t}
+  if(tail){if(ln.length+tail.length+1>78){out.push(ln+' -');ln=tail}else ln+=' '+tail}out.push(ln);return out};
+ const ids=g=>MB.filter(m=>m.g===g).map(m=>m.id);
+ const Eg=G.Eg*1e3,Ed=G.Ed*1e3,Es=Ec(num('pcFc'))*1e3,n=G.Ed/G.Eg;
+ const box=G.t==='cBox'||G.t==='stBox',bb=G.bwid||G.Bt||1,A0=bb*G.h*0.9,tw=G.steel?0.016:0.25;
+ const IX=box?4*A0*A0*tw/(2*(bb+G.h)):G.be*D.ts**3/3*n*0.5+0.002,IY=G.be**3*D.ts/12*n+(box?bb**3*G.h/24:0.01);
+ const L=[],P=(...a)=>L.push(...a);
+ P('STAAD SPACE',`* ParthaBridge export - ${IMP&&IMP.name?IMP.name+' - ':''}${fx(AL.L,2)} m, spans ${SP.sp.map(v=>fx(v,2)).join(' + ')}`,
+  `* ${G.ng} x ${{pcI:'precast I-girder',cBox:'CIP box',stI:'steel I-girder',stBox:'steel box'}[G.t]}, deck ${fx(D.W)} m, ${SP.cont?'continuous':'simple spans'}`,
+  '* Global axes: X = east, Y = up (level), Z = south. Origin = first PI.','INPUT WIDTH 79','UNIT METER KN','JOINT COORDINATES');
+ J.forEach(j=>P(j+';'));
+ P('MEMBER INCIDENCES');MB.forEach(m=>P(`${m.id} ${m.a} ${m.b};`));
+ P('DEFINE MATERIAL START',
+  'ISOTROPIC GIRDER',`E ${Math.round(Eg)}`,`POISSON ${G.steel?0.3:0.2}`,'DENSITY 0',`ALPHA ${G.steel?'1.2e-05':'1e-05'}`,
+  'ISOTROPIC DECK',`E ${Math.round(Ed)}`,'POISSON 0.2','DENSITY 0','ALPHA 1e-05',
+  'ISOTROPIC SUBCONC',`E ${Math.round(Es)}`,'POISSON 0.2','DENSITY 25','ALPHA 1e-05',
+  'ISOTROPIC RIGID',`E ${Math.round(Math.max(Eg,Es)*10)}`,'POISSON 0.2','DENSITY 0','ALPHA 1e-05','END DEFINE MATERIAL');
+ P('MEMBER PROPERTY');
+ const gi=ids('G');if(gi.length)P(...wrap(rng(gi),`PRIS AX ${f3(G.c.A*1e3/1e3)} IX ${IX.toPrecision(4)} IY ${IY.toPrecision(4)} IZ ${G.c.I.toPrecision(4)}`));
+ const tg=new Map();MB.filter(m=>m.g==='T').forEach(m=>{const k=f3(m.ds);if(!tg.has(k))tg.set(k,[]);tg.get(k).push(m.id)});
+ for(const[k,a]of tg)P(...wrap(rng(a),`PRIS YD ${f3(D.ts)} ZD ${k}`));
+ const ri=ids('R').concat(ids('B'));if(ri.length)P(...wrap(rng(ri),'PRIS YD 1 ZD 1'));
+ const cg=new Map();MB.filter(m=>m.g==='C').forEach(m=>{const k=`PRIS YD ${f3(m.cd)} ZD ${f3(m.cw)}`;if(!cg.has(k))cg.set(k,[]);cg.get(k).push(m.id)});
+ for(const[k,a]of cg)P(...wrap(rng(a),k));
+ const kg=new Map(),beta=[];MB.filter(m=>m.g==='K').forEach(m=>{const c=m.c,k=c.circ&&c.cl===c.ct?`PRIS YD ${f3(c.cl)}`:`PRIS YD ${f3(c.cl)} ZD ${f3(c.ct)}`;if(!kg.has(k))kg.set(k,[]);kg.get(k).push(m.id);
+  if(!(c.circ&&c.cl===c.ct))beta.push([m.id,f3(m.h*180/Math.PI)])});
+ for(const[k,a]of kg)P(...wrap(rng(a),k));
+ P('CONSTANTS');
+ if(gi.length)P(...wrap(rng(gi),'','MATERIAL GIRDER MEMB'));
+ const ti=ids('T');if(ti.length)P(...wrap(rng(ti),'','MATERIAL DECK MEMB'));
+ if(ri.length)P(...wrap(rng(ri),'','MATERIAL RIGID MEMB'));
+ const si=ids('C').concat(ids('K'));if(si.length)P(...wrap(rng(si),'','MATERIAL SUBCONC MEMB'));
+ // columns run base->top: local x = +Y, local y = -X at BETA 0; rotate so the column length cl lies along the alignment tangent
+ for(const[id,b]of beta)P(`BETA ${b} MEMB ${id}`);
+ P('SUPPORTS');if(fixed.length)P(...wrap(rng(fixed),'FIXED'));if(pinned.length)P(...wrap(rng(pinned),'PINNED'));
+ if(rS.length||rE.length||relB.length){P('MEMBER RELEASE');if(relB.length)P(...wrap(rng(relB),'START MY MZ'));if(rS.length)P(...wrap(rng(rS),'START MZ'));if(rE.length)P(...wrap(rng(rE),'END MZ'))}
+ const uni=(ids_,w,dir='GY')=>wrap(rng(ids_),`UNI ${dir} ${f3(w)}`);
+ const f=D.NL*D.MPF/G.ng;
+ P('LOAD 1 LOADTYPE Dead TITLE DC1 - STRUCTURAL SELFWEIGHT','SELFWEIGHT Y -1','MEMBER LOAD',...uni(gi,-SS.DC1));
+ P('LOAD 2 LOADTYPE Dead TITLE DC2 - BARRIERS AND SIDEWALKS','MEMBER LOAD',...uni(gi,-SS.DC2));
+ P('LOAD 3 LOADTYPE Dead TITLE DW - WEARING SURFACE','MEMBER LOAD',...uni(gi,-Math.max(SS.DW,1e-3)));
+ const li=SP.sp.indexOf(Math.max(...SP.sp)),mid=SP.st[li]+SP.sp[li]/2;
+  P('LOAD 4 LOADTYPE Live TITLE LL - HL-93 LANE + TRUCK IN LONGEST SPAN','MEMBER LOAD',...uni(gi,-9.3*f));
+ for(const[dx,Pk]of[[-4.3,145],[0,145],[4.3,35]]){const sa=clamp(mid+dx,0,AL.L);
+  for(let j=0;j<G.ys.length;j++){const gm=gird.find(q=>q.j===j&&sa>=q.s0-1e-9&&sa<q.s1-1e-9)||gird.filter(q=>q.j===j).at(-1);P(`${gm.id} CON GY ${f3(-Pk*1.33*f)} ${f3(clamp(sa-gm.s0,0.01,gm.s1-gm.s0-0.01))}`)}}
+ const gn=[...new Set(GL.flat())],bk=sups[0].BR/gn.length;
+ P('LOAD 5 LOADTYPE Live TITLE BR - BRAKING ALONG THE ALIGNMENT','JOINT LOAD');
+ G.ys.forEach((y,j)=>S.forEach((s,k)=>{const h=at(s).h;P(`${GL[j][k]} FX ${f3(bk*Math.cos(h))} FZ ${f3(-bk*Math.sin(h))}`)}));
+ const ww=2.4*(G.hT+D.br.h),ext=gird.filter(q=>q.j===0);
+ P('LOAD 6 LOADTYPE Wind TITLE WS - TRANSVERSE WIND 2.4 KPA','MEMBER LOAD');
+ for(const q of ext){const h=at((q.s0+q.s1)/2).h;P(`${q.id} UNI GX ${f3(ww*Math.sin(h))}`,`${q.id} UNI GZ ${f3(ww*Math.cos(h))}`)}
+ P('LOAD COMB 101 STRENGTH I','1 1.25 2 1.25 3 1.5 4 1.75 5 1.75',
+  'LOAD COMB 102 SERVICE I','1 1.0 2 1.0 3 1.0 4 1.0 5 1.0 6 0.3',
+  'LOAD COMB 103 STRENGTH III','1 1.25 2 1.25 3 1.5 6 1.0',
+  'PERFORM ANALYSIS PRINT STATICS CHECK','FINISH');
+ return{text:L.map(l=>l.length>79&&l[0]==='*'?l.slice(0,79):l).join('\r\n'),joints:J.length,members:MB.length};
+}
+
+function xInfo(){
+ if(!RS){$('xInfo').textContent='Create an alignment first – there is nothing to export yet.';return}
+ const M=xMeshes(),nt=sum(M.map(m=>m.T.length)),g=geoRef();
+ $('xInfo').innerHTML=`<b>${M.length}</b> objects, <b>${fm(nt)}</b> triangles · UTM zone ${g.zone}${g.south?'S':'N'} (EPSG:${g.epsg}), origin E ${fx(g.E0,1)} N ${fx(g.N0,1)}`;
+}
+const xRun=(f,msg)=>()=>{if(!RS){status('Nothing to export yet.','wn');return}try{const r=f();status(msg(r),'ok')}catch(err){console.error(err);status('Export failed: '+err.message,'er')}};
+$('xDxf3').onclick=xRun(dxf3D,r=>`3D DXF exported: ${r.objects} objects, ${fm(r.faces)} faces.`);
+$('xDxf2').onclick=()=>$('bDxf').click();
+$('xIfc').onclick=xRun(()=>{const r=ifcText();dl(fnBase()+'.ifc',r.text,'application/x-step');return r},r=>`IFC 4.3 exported: ${r.elements} elements in IfcBridge (georeferenced).`);
+$('xDgn').onclick=xRun(dgnBytes,r=>`DGN V7 exported: ${fm(r.elements)} elements (${fx(r.bytes/1024,0)} kB).`);
+$('xStd').onclick=xRun(()=>{const r=stdText();dl(fnBase()+'.std',r.text,'text/plain');return r},r=>`STAAD.Pro model exported: ${r.joints} joints, ${r.members} members, 6 load cases + 3 combinations.`);
+['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===7)xInfo()}));
+
+// ───────────────────────── road import (from the terrain app) ─────────────────────────
+function curvR(A){let r=Infinity;const w=Math.max(2,Math.round(20/A.ds));
+ for(let i=w;i<=A.n-w;i+=Math.max(1,w>>1)){let dh=A.H[i+w]-A.H[i-w];while(dh>Math.PI)dh-=PI2;while(dh<-Math.PI)dh+=PI2;if(Math.abs(dh)>1e-4)r=Math.min(r,2*w*A.ds/Math.abs(dh))}
+ return r>5000?Infinity:r}
+async function importRoad(d){
+ if(!d||!d.ll||d.ll.length<2)throw new Error('Need at least two centreline points');
+ PIs=d.ll.map(p=>[+p[0],+p[1]]);
+ IMP={prof:d.prof&&d.prof.length>1?d.prof.map(p=>[+p[0],+p[1]]):null,name:d.name||'Road',from:d.from,to:d.to};
+ $('alR').value=0;$('vSrcL').style.display=IMP.prof?'':'none';$('vSrc').value=IMP.prof?'road':'param';
+ levelsAuto=!IMP.prof;selS=-1;setDraw(false);drawPIs();go(0);
+ await rebuild();
+ if(IMP&&AL){const z=IMP.prof;if(z){$('vzS').value=fx(impZ(0),2);$('vzE').value=fx(impZ(AL.L),2)}}
+ status(`Imported ${IMP.name}${isFinite(d.from)?` Ch ${fx(d.from,0)}–${fx(d.to,0)}`:''}: ${fx(AL?AL.L:0,1)} m bridge${IMP.prof?' on the road design profile':''}.`,'ok');
+ return{L:AL?AL.L:0};
+}
+window.__bridge={importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+
+// ───────────────────────── listeners & init ─────────────────────────
+$('alDraw').onclick=()=>setDraw(!drawMode);
+$('alUndo').onclick=()=>{PIs.pop();onPIedit()};
+$('alClear').onclick=()=>{PIs=[];onPIedit()};
+$('alEx').onclick=()=>{IMP=null;$('vSrcL').style.display='none';PIs=[[56.87603,-5.43474],[56.87663,-5.43135],[56.87671,-5.42780]];$('alR').value=300;levelsAuto=true;setDraw(false);drawPIs();rebuild();status('Example: valley crossing – loading terrain…')};
+$('alGo').onclick=async()=>{
+ const q=str('alQ').trim();if(!q)return;const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+ if(m){map.setView([+m[1],+m[2]],16);return}
+ try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
+  if(r[0]){map.setView([+r[0].lat,+r[0].lon],16);status(r[0].display_name)}else status('Place not found.','wn')}catch(e){status('Search failed: '+e.message,'er')}};
+$('alQ').onkeydown=e=>{if(e.key==='Enter')$('alGo').click()};
+$('vAuto').onclick=()=>{if(IMP)$('vSrc').value='param';setAutoLevels();recompute()};
+$('ssAuto').onclick=()=>{autoSize();recompute()};
+$('bBack').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);
+const onIn=e=>{const id=e.target.id;if(!id||e.target.type==='file')return;
+ if(e.target.closest('#qtyT'))return;
+ if(id==='alR'){clearTimeout(rbT);rbT=setTimeout(rebuild,300);return}
+ if(id==='vzS'||id==='vzE'||id==='vRise')levelsAuto=false;
+ if(e.target.tagName==='SELECT')applyShow();
+ recompute()};
+$('panel').addEventListener('input',onIn);$('panel').addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onIn(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawMode)setDraw(false)});
+new ResizeObserver(()=>draw2D()).observe($('cvE'));new ResizeObserver(()=>draw2D()).observe($('cvS'));
+Object.assign(DEF,snapshot());
+syncCards();go(0);recompute();
+const qs=new URLSearchParams(location.search);
+if(qs.has('example'))$('alEx').click();
+
+</script>
+</body>
+</html>

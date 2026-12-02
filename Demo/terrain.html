@@ -1,0 +1,2330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrain Extractor – 1 km × 1 km</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:14px system-ui,Segoe UI,sans-serif;color:#e6edf3;background:#0d1117;display:flex;height:100vh}
+  aside{width:330px;padding:16px;overflow:auto;border-right:1px solid #30363d;background:#161b22}
+  main{flex:1;display:flex;flex-direction:column;min-width:0}
+  #map{flex:1;min-height:200px}
+  #view3d{flex:1;min-height:200px;position:relative;border-top:1px solid #30363d}
+  #view3d .hint{position:absolute;left:10px;top:8px;color:#8b949e;font-size:12px;pointer-events:none}
+  h1{font-size:18px;margin:0 0 4px}
+  .sub{color:#8b949e;font-size:12px;margin-bottom:14px}
+  label{display:block;margin:10px 0 4px;color:#8b949e;font-size:12px}
+  input,select,button{width:100%;padding:7px 9px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font:inherit}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  button{cursor:pointer;background:#21262d;margin-top:8px}
+  button.primary{background:#238636;border-color:#2ea043;font-weight:600}
+  button:disabled{opacity:.5;cursor:default}
+  #status{margin-top:10px;font-size:12px;color:#8b949e;min-height:18px}
+  #status.err{color:#f85149}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+  td{padding:3px 0;border-bottom:1px solid #21262d}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .note{font-size:11px;color:#8b949e;margin-top:14px;line-height:1.4}
+  h2{font-size:14px;margin:18px 0 0;padding-top:12px;border-top:1px solid #30363d}
+  button.active{background:#1f6feb;border-color:#388bfd}
+  .abm{background:#1f6feb;color:#fff;border-radius:50%;text-align:center;line-height:18px;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px #0008}
+  #profile{height:240px;position:relative;border-top:1px solid #30363d;flex:0 0 auto}
+  #profile canvas{display:block;cursor:crosshair}
+  #profile .close{position:absolute;right:6px;bottom:4px;width:auto;margin:0;padding:1px 8px;font-size:12px}
+  #roadPanel{height:280px;display:flex;position:relative;border-top:1px solid #30363d;flex:0 0 auto}
+  #roadPanel[hidden]{display:none}
+  #roadPanel>div{min-width:0;position:relative}
+  #roadPanel canvas{display:block}
+  #roadPanel .close{position:absolute;right:6px;bottom:4px;width:auto;margin:0;padding:1px 8px;font-size:12px}
+  .warn{color:#d29922;font-size:11px;margin-top:6px;white-space:pre-line}
+  .tabs{display:flex;gap:2px;border-bottom:1px solid #30363d;margin-bottom:4px}
+  .tabs button{flex:1;width:auto;margin:0;padding:6px 2px;border-radius:6px 6px 0 0;border-bottom:none;  background:#12325e;color:#dbe9ff;border-color:#1f4f8f;font-size:13px}
+    .tabs button:hover{background:#1a4580}
+    .tabs button.on{background:#2f81f7;color:#fff;border-color:#79b8ff;font-weight:600}
+  .tab>h2:first-child{border:0;margin-top:6px;padding-top:0}
+  h3{font-size:13px;margin:18px 0 0;padding-top:10px;border-top:1px dashed #30363d}
+  .pix{image-rendering:pixelated}
+  .subtabs{display:flex;gap:4px;margin-top:8px}
+  .subtabs button{margin:0;padding:4px;font-size:12px;color:#8b949e}
+  .subtabs button.on{background:#1f6feb;border-color:#388bfd;color:#fff;font-weight:600}
+  label.chk{display:flex;align-items:center;gap:6px;color:#e6edf3}label.chk input{width:auto}
+  #tplCv{width:100%;height:190px;margin-top:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;display:block}
+  .dgarr{background:none;border:none;color:#39c5cf;font-size:13px;line-height:14px;text-align:center;text-shadow:0 0 2px #000}
+  #drainPanel{height:210px;overflow:auto;position:relative;border-top:1px solid #30363d;flex:0 0 auto;padding:0 8px 8px}
+  #drainPanel table{font-size:12px;margin-top:6px}
+  #drainPanel th,#drainPanel td{padding:2px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #21262d}
+  #drainPanel th{position:sticky;top:0;background:#161b22;color:#8b949e;font-weight:500}
+  #drainPanel td:first-child,#drainPanel th:first-child{text-align:left}
+  #drainPanel tr[data-i]{cursor:pointer}#drainPanel tr[data-i]:hover td{background:#1f2937}
+  #drainPanel caption{text-align:left;color:#e6edf3;font-weight:600;padding:8px 0 2px}
+  #drainPanel .bad{color:#f85149}
+  #drainPanel .close{position:sticky;float:right;top:4px;width:auto;margin:4px 0 0;padding:1px 8px;font-size:12px;z-index:2}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<aside>
+  <h1>Terrain Extractor</h1>
+  <div class="sub">Extract a terrain patch, then cut sections, design a road, its drainage and bridges.</div>
+  <nav class="tabs">
+    <button data-tab="terrain" class="on">Terrain</button><button data-tab="section">Section</button>
+    <button data-tab="road">Road</button><button data-tab="drain">Drainage</button><button data-tab="measure">Measure</button><button data-tab="bridge">Bridge</button>
+  </nav>
+  <div id="status"></div>
+
+  <div class="tab" id="tab-terrain">
+  <label>Location (lat, lon or place name)</label>
+  <div class="row"><input id="q" placeholder="e.g. 1.3521, 103.8198 or Mount Kinabalu"><button id="go" style="flex:0 0 60px;margin:0">Go</button></div>
+  <div class="row">
+    <div><label>Latitude</label><input id="lat" type="number" step="any" value="1.3521"></div>
+    <div><label>Longitude</label><input id="lon" type="number" step="any" value="103.8198"></div>
+  </div>
+  <div class="row">
+    <div><label>Area size (m)</label><input id="size" type="number" value="1000" min="50" max="10000"></div>
+    <div><label>Grid spacing (m)</label>
+      <select id="step"><option>5</option><option selected>10</option><option>20</option><option>25</option><option>50</option></select></div>
+  </div>
+  <label>Export coordinates</label>
+  <select id="crs"><option value="local">Local (centre = 0,0) metres</option><option value="utm">UTM WGS84 (E, N) metres</option></select>
+
+  <button id="extract" class="primary">Extract terrain</button>
+
+  <table id="stats" hidden>
+    <tr><td>Grid</td><td id="sGrid"></td></tr>
+    <tr><td>Min elevation</td><td id="sMin"></td></tr>
+    <tr><td>Max elevation</td><td id="sMax"></td></tr>
+    <tr><td>Mean elevation</td><td id="sMean"></td></tr>
+    <tr><td>Relief</td><td id="sRel"></td></tr>
+    <tr><td>UTM zone</td><td id="sZone"></td></tr>
+  </table>
+
+  <div id="exports" hidden>
+    <label>Vertical exaggeration (preview)</label>
+    <input id="exag" type="range" min="1" max="10" step="0.5" value="2">
+    <label>Download</label>
+    <div class="dl">
+      <button data-f="csv">CSV</button><button data-f="xyz">XYZ</button>
+      <button data-f="dxf">DXF (3D faces)</button><button data-f="stl">STL (mesh)</button>
+      <button data-f="asc">ESRI ASCII grid</button><button data-f="png">Heightmap PNG</button>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="tab" id="tab-section" hidden>
+  <h2>Cross section</h2>
+  <div class="sub" style="margin:4px 0 0">Click <b>Draw section</b>, then click A and B on the map. You can drag A/B or type coordinates.</div>
+  <div class="row"><button id="secDraw">Draw section A → B</button><button id="secClear" style="flex:0 0 70px">Clear</button></div>
+  <div class="row">
+    <div><label>A (lat, lon)</label><input id="secA" placeholder="lat, lon"></div>
+    <div><label>B (lat, lon)</label><input id="secB" placeholder="lat, lon"></div>
+  </div>
+  <label>Sample interval (m)</label>
+  <input id="secStep" type="number" value="5" min="0.5" step="any">
+  <table id="secStats" hidden>
+    <tr><td>Length</td><td id="ssLen"></td></tr>
+    <tr><td>Bearing A→B</td><td id="ssBrg"></td></tr>
+    <tr><td>Elev. at A / B</td><td id="ssAB"></td></tr>
+    <tr><td>Min / Max</td><td id="ssMM"></td></tr>
+    <tr><td>Total ascent / descent</td><td id="ssUD"></td></tr>
+    <tr><td>Max slope</td><td id="ssSl"></td></tr>
+  </table>
+  <div id="secExports" hidden>
+    <label>Download section</label>
+    <div class="dl">
+      <button data-s="csv">Profile CSV</button><button data-s="dxf">Profile DXF</button>
+      <button data-s="png" style="grid-column:span 2">Profile image PNG</button>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="tab" id="tab-road" hidden>
+  <h2>Road design</h2>
+  <nav class="subtabs"><button data-sub="align" class="on">Alignment</button><button data-sub="tpl">Template</button></nav>
+  <div id="rdAlignPane">
+  <div class="sub" style="margin:4px 0 0">Click <b>Draw alignment</b>, click PIs on the map (start → bends → end), then <b>Finish</b>. Drag PIs to edit, right-click a PI to delete it.
+    On the long section: drag PVIs, click empty space to add one, double-click to remove.</div>
+  <div class="row"><button id="rdDraw">Draw alignment</button><button id="rdClear" style="flex:0 0 70px">Clear</button></div>
+  <div class="row">
+    <div><label>Curve radius (m)</label><input id="rdR" type="number" value="60" min="5"></div>
+    <div><label>Station interval (m)</label><input id="rdIv" type="number" value="10" min="1"></div>
+  </div>
+  <div class="row">
+    <div><label>Max grade (%)</label><input id="rdGmax" type="number" value="8" min="0.5" step="0.5"></div>
+    <div><label>Vert. curve K</label><input id="rdK" type="number" value="10" min="0" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Auto PVI spacing (m)</label><input id="rdPviSp" type="number" value="100" min="10"></div>
+    <div></div>
+  </div>
+  <button id="rdAuto">Auto-fit vertical alignment</button>
+  </div>
+  <div id="rdTplPane" hidden>
+  <div class="sub" style="margin:4px 0 0">Typical cross section applied at every station. Changes update the road, 3D, sections, exports and drainage.</div>
+  <label>Preset</label>
+  <select id="tpPreset">
+    <option value="custom">Custom</option>
+    <option value="rural2" selected>2-lane rural – 2×3.5 m, 1.5 m shoulders</option>
+    <option value="local2">2-lane local – 2×3.0 m, 1.0 m shoulders</option>
+    <option value="div4">4-lane divided – 4×3.65 m, 3 m median</option>
+    <option value="single">Single-lane access – 4.0 m, one-way crossfall</option>
+  </select>
+  <h3>Carriageway</h3>
+  <div class="row">
+    <div><label>Number of lanes</label><input id="tpN" type="number" value="2" min="1" step="1"></div>
+    <div><label>Lane width (m)</label><input id="tpLW" type="number" value="3.5" min="2" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Median width (m)</label><input id="tpMed" type="number" value="0" min="0" step="any"></div>
+    <div><label>Camber</label><select id="tpCamber"><option value="crown">Crowned</option><option value="oneway">One-way crossfall</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Crossfall (%)</label><input id="tpCf" type="number" value="2.5" step="any"></div>
+    <div></div>
+  </div>
+  <h3>Shoulders &amp; verges</h3>
+  <div class="row">
+    <div><label>Shoulder width (m)</label><input id="tpSh" type="number" value="1.5" min="0" step="any"></div>
+    <div><label>Shoulder fall (%)</label><input id="tpShCf" type="number" value="4" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Verge width (m)</label><input id="tpVg" type="number" value="0" min="0" step="any"></div>
+    <div><label>Verge fall (%)</label><input id="tpVgCf" type="number" value="5" step="any"></div>
+  </div>
+  <h3>Side slopes</h3>
+  <div class="row">
+    <div><label>Cut slope (H:1V)</label><input id="tpCut" type="number" value="1" min="0.1" step="any"></div>
+    <div><label>Fill slope (H:1V)</label><input id="tpFill" type="number" value="2" min="0.1" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Cut bench every (m, 0 = none)</label><input id="tpCbH" type="number" value="6" min="0" step="any"></div>
+    <div><label>Fill bench every (m, 0 = none)</label><input id="tpFbH" type="number" value="0" min="0" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Bench width (m)</label><input id="tpBW" type="number" value="2" min="0" step="any"></div>
+    <div></div>
+  </div>
+  <h3>Pavement (mm)</h3>
+  <div class="row">
+    <div><label>Surface</label><input id="tpT1" type="number" value="50" min="0"></div>
+    <div><label>Base</label><input id="tpT2" type="number" value="200" min="0"></div>
+    <div><label>Subbase</label><input id="tpT3" type="number" value="300" min="0"></div>
+  </div>
+  <h3>Superelevation</h3>
+  <label class="chk"><input id="tpSe" type="checkbox" checked> Superelevate horizontal curves</label>
+  <div class="row">
+    <div><label>Design speed (km/h)</label><input id="tpV" type="number" value="60" min="10" step="5"></div>
+    <div><label>e max (%)</label><input id="tpEmax" type="number" value="6" min="0" step="any"></div>
+  </div>
+  <canvas id="tplCv"></canvas>
+  <table id="tpStats">
+    <tr><td>Formation width</td><td id="tsForm"></td></tr>
+    <tr><td>Paved width</td><td id="tsPave"></td></tr>
+    <tr><td>Min radius at e max</td><td id="tsRmin"></td></tr>
+    <tr><td>Superelevated curves</td><td id="tsSe"></td></tr>
+    <tr><td>Surfacing area</td><td id="tsQ1"></td></tr>
+    <tr><td>Base / subbase volume</td><td id="tsQ2"></td></tr>
+  </table>
+  </div>
+  <table id="rdStats" hidden>
+    <tr><td>Length</td><td id="rsLen"></td></tr>
+    <tr><td>Horizontal curves</td><td id="rsHc"></td></tr>
+    <tr><td>Max grade</td><td id="rsG"></td></tr>
+    <tr><td>Max cut / fill at CL</td><td id="rsCF"></td></tr>
+    <tr><td>Cut volume</td><td id="rsVc"></td></tr>
+    <tr><td>Fill volume</td><td id="rsVf"></td></tr>
+    <tr><td>Net (cut − fill)</td><td id="rsNet"></td></tr>
+  </table>
+  <div id="rdWarn" class="warn"></div>
+  <div id="rdExports" hidden>
+    <label>Download road</label>
+    <div class="dl">
+      <button data-r="csv">Setting-out CSV</button><button data-r="dxf">Road DXF</button>
+      <button data-r="png" style="grid-column:span 2">Long section PNG</button>
+    </div>
+  </div>
+  </div>
+
+  <div class="tab" id="tab-drain" hidden>
+  <h2>Drainage design</h2>
+  <div class="sub" style="margin:4px 0 0"><b>Analyse flow</b> traces streams on the extracted terrain. <b>Pick catchment</b>, then click a stream/valley to get its catchment and peak flow.
+    With a road designed, <b>Design road drainage</b> sizes the side drains and culverts.</div>
+  <label>Rainfall IDF: i = a / (t + b)<sup>c</sup> &nbsp;(i mm/h, t min)</label>
+  <div class="row">
+    <div><label style="margin-top:0">a</label><input id="dgA" type="number" value="3000" step="any"></div>
+    <div><label style="margin-top:0">b</label><input id="dgB" type="number" value="20" step="any"></div>
+    <div><label style="margin-top:0">c</label><input id="dgC" type="number" value="0.8" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Runoff C – natural</label><input id="dgCn" type="number" value="0.5" min="0" max="1" step="0.05"></div>
+    <div><label>Runoff C – paved</label><input id="dgCp" type="number" value="0.9" min="0" max="1" step="0.05"></div>
+  </div>
+  <div class="row">
+    <div><label>Stream / culvert threshold (ha)</label><input id="dgThr" type="number" value="2" min="0.01" step="any"></div>
+    <div><label>Min. time of conc. (min)</label><input id="dgTi" type="number" value="5" min="1" step="any"></div>
+  </div>
+  <div class="row"><button id="dgRun">Analyse flow</button><button id="dgPick">Pick catchment</button></div>
+  <table id="dgCatch" hidden>
+    <tr><td>Catchment area</td><td id="dcA"></td></tr>
+    <tr><td>Longest flow path</td><td id="dcL"></td></tr>
+    <tr><td>Fall / mean slope</td><td id="dcS"></td></tr>
+    <tr><td>Time of conc. (Kirpich)</td><td id="dcT"></td></tr>
+    <tr><td>Rainfall intensity</td><td id="dcI"></td></tr>
+    <tr><td>Peak flow Q = CiA/3.6</td><td id="dcQ"></td></tr>
+  </table>
+  <div id="dcWarn" class="warn"></div>
+
+  <h3>Road drainage</h3>
+  <div class="row">
+    <div><label>Side drain type</label><select id="dgType"><option value="trap">Trapezoidal</option><option value="rect">Rectangular (U)</option><option value="v">V-drain</option></select></div>
+    <div><label>Drain side slope (H:1V)</label><input id="dgZ" type="number" value="1" min="0.1" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Manning n – drain</label><input id="dgN" type="number" value="0.015" min="0.005" step="0.001"></div>
+    <div><label>Manning n – culvert</label><input id="dgNc" type="number" value="0.013" min="0.005" step="0.001"></div>
+  </div>
+  <div class="row">
+    <div><label>Freeboard (m)</label><input id="dgFb" type="number" value="0.15" min="0" step="any"></div>
+    <div><label>Max drain depth (m)</label><input id="dgDmax" type="number" value="1.2" min="0.2" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Min drain slope (%)</label><input id="dgSmin" type="number" value="0.3" min="0.05" step="any"></div>
+    <div><label>Max run to outlet (m)</label><input id="dgMaxRun" type="number" value="200" min="20" step="any"></div>
+  </div>
+  <div class="row">
+    <div><label>Min velocity (m/s)</label><input id="dgVmin" type="number" value="0.6" min="0" step="any"></div>
+    <div><label>Max velocity (m/s)</label><input id="dgVmax" type="number" value="3" min="0.1" step="any"></div>
+  </div>
+  <button id="dgRoad" class="primary">Design road drainage</button>
+  <table id="dgStats" hidden>
+    <tr><td>Side drain runs</td><td id="dsRuns"></td></tr>
+    <tr><td>Total drain length</td><td id="dsLen"></td></tr>
+    <tr><td>Culverts (stream / relief)</td><td id="dsCv"></td></tr>
+    <tr><td>Turnouts / end outfalls</td><td id="dsTo"></td></tr>
+    <tr><td>Max drain flow</td><td id="dsQd"></td></tr>
+    <tr><td>Max culvert flow</td><td id="dsQc"></td></tr>
+  </table>
+  <div id="dgWarn" class="warn"></div>
+  <div id="dgExports" hidden>
+    <label>Download drainage</label>
+    <div class="dl">
+      <button data-d="csv">Schedule CSV</button><button data-d="dxf">Drainage DXF</button>
+      <button data-d="geojson" style="grid-column:span 2">GeoJSON (streams, catchment, drains, culverts)</button>
+    </div>
+  </div>
+  </div>
+
+  <div class="tab" id="tab-measure" hidden>
+  <h2>Measurement</h2>
+  <div class="sub" style="margin:4px 0 0">Measure on the chart canvases: section profile, road long section, road cross section and the template preview.
+    Points snap to chart lines and vertices (hold <b>Alt</b> to place freely). <b>Esc</b> cancels, <b>Backspace</b> removes the last point.</div>
+  <label>Measurement tool</label>
+  <select id="msTool">
+    <option value="none">Off – normal chart interaction</option>
+    <optgroup label="Dimensions">
+      <option value="single">Single Measurement</option>
+      <option value="running">Running Measurement</option>
+      <option value="dimstring">Dimension String</option>
+      <option value="area">Area Measurement</option>
+    </optgroup>
+    <optgroup label="Spot labels">
+      <option value="spotC">Spot Coordinate</option>
+      <option value="spotE">Spot Elevation</option>
+      <option value="spotS">Spot Slope</option>
+    </optgroup>
+    <optgroup label="Arcs">
+      <option value="arcR">Arc Radius</option>
+      <option value="arcL">Arc Length</option>
+    </optgroup>
+  </select>
+  <div id="msHelp" class="sub" style="margin:6px 0 0;color:#e6edf3"></div>
+  <div id="msAvail" class="warn"></div>
+  <div class="row">
+    <div><label>Decimals</label><select id="msDec"><option>1</option><option selected>2</option><option>3</option></select></div>
+    <div><label>&nbsp;</label><button id="msUndo" style="margin:0">Undo last</button></div>
+    <div><label>&nbsp;</label><button id="msClear" style="margin:0">Clear all</button></div>
+  </div>
+  <table id="msList"></table>
+  <button id="msCsv">Export measurements CSV</button>
+  </div>
+
+  <div class="tab" id="tab-bridge" hidden>
+  <h2>Bridge</h2>
+  <div class="sub" style="margin:4px 0 0">Design a bridge on the road: pick the chainage range, then send it to ParthaBridge
+    (alignment → foundation → pier → superstructure → deck → barrier → summary). The road centreline and its design profile are carried across.</div>
+  <div class="row">
+    <div><label>From chainage (m)</label><input id="brFrom" type="number" step="1"></div>
+    <div><label>To chainage (m)</label><input id="brTo" type="number" step="1"></div>
+  </div>
+  <label>Suggest from fill depth over (m)</label><input id="brFill" type="number" value="6" step="0.5">
+  <button id="brSuggest">Suggest from deepest fill / valley</button>
+  <div id="brRoadInfo" class="sub" style="margin:6px 0 0"></div>
+  <button id="brSend" class="primary">Send road section to ParthaBridge ▶</button>
+  <button id="brOpen">Open ParthaBridge (blank)</button>
+  </div>
+
+  <div class="note">
+    Elevation: AWS Terrain Tiles (Terrarium, zoom 15) – a global blend of SRTM, NED, ETOPO1 and others.
+    Source resolution is usually ~30 m (finer in parts of the US/Europe), so spacing below that is interpolated.
+    Heights are metres above mean sea level (EGM96 geoid); sea areas show bathymetry or 0.
+    STL always uses local coordinates (float32 precision). ESRI ASCII grid is in the local frame.
+    Cross sections are sampled straight from the elevation tiles, so they can extend beyond the extracted area (max 50 km).
+    Profile DXF: layer PROFILE = chainage (X) vs elevation (Y); layer SECTION_3D = the line in plan with Z.
+    Road: preliminary design only – circular curves (no spirals), superelevation by e = e<sub>max</sub>·R<sub>min</sub>/R with linear runoff (⅔ on tangent, rotation about the CL or median edges), symmetric parabolic vertical curves,
+    volumes by average end area with no bulking/shrinkage. Road DXF holds the 3D road surface, centreline, edges and daylight lines, plus
+    the long section (right of plan) and cross sections at every station (below plan).
+    Drainage: preliminary only. Sinks are filled, then D8 flow routing on the extracted grid; peak flow by the Rational method with
+    Kirpich time of concentration. The default IDF (a, b, c) is a generic tropical placeholder – enter your local curve for the
+    design return period. Side drains sized by Manning (normal depth); culverts by full-flow Manning plus a simple inlet-control
+    check (HW/D ≤ 1.2, cover ≥ 0.6 m). Surface-model heights (trees/buildings) can misroute small flows.
+  </div>
+</aside>
+
+<main>
+  <div id="map"></div>
+  <div id="profile" hidden><canvas id="profCanvas"></canvas><button class="close" id="profClose" title="Hide profile">✕</button></div>
+  <div id="roadPanel" hidden>
+    <div style="flex:2"><canvas id="longCv"></canvas></div>
+    <div style="flex:1;border-left:1px solid #30363d"><canvas id="xsCv"></canvas><button class="close" id="rdClose" title="Hide road panel">✕</button></div>
+  </div>
+  <div id="drainPanel" hidden><button class="close" id="dpClose" title="Hide drainage schedule">✕</button><table id="dpRuns"></table><table id="dpCulv"></table></div>
+  <div id="view3d"><div class="hint">3D preview – drag to rotate, scroll to zoom</div></div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const Z = 15, TS = 256;
+const D2R = Math.PI / 180;
+
+/* ---------------- Map ---------------- */
+const map = L.map('map').setView([+$('lat').value, +$('lon').value], 14);
+new ResizeObserver(() => map.invalidateSize()).observe($('map'));
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' });
+const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)' });
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri' });
+topo.addTo(map);
+L.control.layers({ 'Topographic': topo, 'Street': osm, 'Satellite': sat }).addTo(map);
+let marker = null, square = null;
+
+function metersPerDeg(lat) {
+  const p = lat * D2R;
+  return {
+    lat: 111132.92 - 559.82 * Math.cos(2 * p) + 1.175 * Math.cos(4 * p) - 0.0023 * Math.cos(6 * p),
+    lon: 111412.84 * Math.cos(p) - 93.5 * Math.cos(3 * p) + 0.118 * Math.cos(5 * p)
+  };
+}
+function drawArea() {
+  const lat = +$('lat').value, lon = +$('lon').value, half = +$('size').value / 2;
+  if (!isFinite(lat) || !isFinite(lon)) return;
+  const m = metersPerDeg(lat);
+  const b = [[lat - half / m.lat, lon - half / m.lon], [lat + half / m.lat, lon + half / m.lon]];
+  if (marker) marker.setLatLng([lat, lon]); else marker = L.marker([lat, lon]).addTo(map);
+  if (square) square.setBounds(b); else square = L.rectangle(b, { color: '#f85149', weight: 2, fillOpacity: 0.08 }).addTo(map);
+}
+function setLoc(lat, lon, fly = true) {
+  $('lat').value = lat.toFixed(6); $('lon').value = lon.toFixed(6);
+  drawArea(); if (fly) map.setView([lat, lon], Math.max(map.getZoom(), 14));
+}
+map.on('click', e => secMode ? secClick(e.latlng) : roadMode ? addPI(e.latlng) : dgMode ? dgClick(e.latlng) : setLoc(e.latlng.lat, e.latlng.lng, false));
+let secMode = false, roadMode = false;
+['lat', 'lon', 'size'].forEach(id => $(id).addEventListener('change', () => { drawArea(); map.panTo([+$('lat').value, +$('lon').value]); }));
+drawArea();
+
+async function search() {
+  const q = $('q').value.trim(); if (!q) return;
+  const m = q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (m) return setLoc(+m[1], +m[2]);
+  status('Searching…');
+  try {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q));
+    const j = await r.json();
+    if (!j.length) return status('Place not found', true);
+    setLoc(+j[0].lat, +j[0].lon); status(j[0].display_name);
+  } catch (e) { status('Search failed: ' + e.message, true); }
+}
+$('go').onclick = search;
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+
+function status(t, err = false) { $('status').textContent = t; $('status').className = err ? 'err' : ''; }
+
+/* ---------------- Elevation tiles ---------------- */
+const tiles = new Map();
+function loadTile(x, y) {
+  const k = x + '/' + y;
+  if (!tiles.has(k)) {
+    const p = new Promise((res, rej) => {
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = TS;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, TS, TS).data, h = new Float32Array(TS * TS);
+        for (let i = 0; i < TS * TS; i++) h[i] = d[4 * i] * 256 + d[4 * i + 1] + d[4 * i + 2] / 256 - 32768;
+        res(h);
+      };
+      img.onerror = () => { tiles.delete(k); rej(new Error('Failed to load elevation tile ' + k)); };
+      img.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${x}/${y}.png`;
+    });
+    tiles.set(k, p);
+  }
+  return tiles.get(k);
+}
+function toPx(lat, lon) {   // global Web-Mercator pixel coords at zoom Z
+  const n = TS * 2 ** Z, s = Math.sin(lat * D2R);
+  return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
+}
+
+/* ---------------- UTM ---------------- */
+function toUTM(lat, lon, zone) {
+  const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const l0 = ((zone - 1) * 6 - 180 + 3) * D2R, p = lat * D2R, l = lon * D2R;
+  const N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2), T = Math.tan(p) ** 2, C = ep2 * Math.cos(p) ** 2, A = Math.cos(p) * (l - l0);
+  const M = a * ((1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 ** 2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * p)
+    + (15 * e2 ** 2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * p) - (35 * e2 ** 3 / 3072) * Math.sin(6 * p));
+  const E = k0 * N * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120) + 500000;
+  let Nn = k0 * (M + N * Math.tan(p) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6 / 720));
+  if (lat < 0) Nn += 1e7;
+  return [E, Nn];
+}
+
+/* ---------------- Extraction ---------------- */
+let R = null; // result
+async function extract() {
+  const lat0 = +$('lat').value, lon0 = +$('lon').value, size = +$('size').value, step = +$('step').value;
+  if (!isFinite(lat0) || !isFinite(lon0) || Math.abs(lat0) > 84) return status('Enter a valid latitude (|lat| ≤ 84) and longitude', true);
+  if (!(size >= 50 && size <= 10000)) return status('Area size must be 50–10000 m', true);
+  const n = Math.round(size / step) + 1;
+  if (n * n > 1.5e6) return status('Too many points – increase grid spacing', true);
+  $('extract').disabled = true; status('Downloading elevation tiles…');
+  try {
+    const m = metersPerDeg(lat0), half = (n - 1) * step / 2;
+    const [x0, y0] = toPx(lat0 + half / m.lat, lon0 - half / m.lon);
+    const [x1, y1] = toPx(lat0 - half / m.lat, lon0 + half / m.lon);
+    const need = [];
+    for (let tx = Math.floor((x0 - 2) / TS); tx <= Math.floor((x1 + 2) / TS); tx++)
+      for (let ty = Math.floor((y0 - 2) / TS); ty <= Math.floor((y1 + 2) / TS); ty++) need.push([tx, ty]);
+    const data = new Map();
+    await Promise.all(need.map(async ([tx, ty]) => data.set(tx + '/' + ty, await loadTile(tx, ty))));
+    const get = (ix, iy) => {
+      const tx = Math.floor(ix / TS), ty = Math.floor(iy / TS);
+      return data.get(tx + '/' + ty)[(iy - ty * TS) * TS + (ix - tx * TS)];
+    };
+    status('Sampling grid…');
+    const zone = Math.floor((lon0 + 180) / 6) + 1;
+    const pts = new Array(n * n); // row j = south→north, col i = west→east
+    let zmin = Infinity, zmax = -Infinity, sum = 0;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const dx = -half + i * step, dy = -half + j * step;
+      const lat = lat0 + dy / m.lat, lon = lon0 + dx / m.lon;
+      const [px, py] = toPx(lat, lon);
+      const u = px - 0.5, v = py - 0.5, ix = Math.floor(u), iy = Math.floor(v), fx = u - ix, fy = v - iy;
+      const z = get(ix, iy) * (1 - fx) * (1 - fy) + get(ix + 1, iy) * fx * (1 - fy) + get(ix, iy + 1) * (1 - fx) * fy + get(ix + 1, iy + 1) * fx * fy;
+      const [E, N] = toUTM(lat, lon, zone);
+      pts[j * n + i] = { dx, dy, lat, lon, z, E, N };
+      zmin = Math.min(zmin, z); zmax = Math.max(zmax, z); sum += z;
+    }
+    R = { n, step, lat0, lon0, size: (n - 1) * step, zone, hemi: lat0 >= 0 ? 'N' : 'S', pts, zmin, zmax, mean: sum / (n * n) };
+    $('sGrid').textContent = `${n} × ${n} (${(n * n).toLocaleString()} pts)`;
+    $('sMin').textContent = zmin.toFixed(2) + ' m'; $('sMax').textContent = zmax.toFixed(2) + ' m';
+    $('sMean').textContent = R.mean.toFixed(2) + ' m'; $('sRel').textContent = (zmax - zmin).toFixed(2) + ' m';
+    $('sZone').textContent = zone + R.hemi;
+    $('stats').hidden = false; $('exports').hidden = false;
+    build3d(); status('Done.');
+    resetHydro();
+    if (secA && secB) runSection();
+    if (pis.length >= 2) runRoad();
+  } catch (e) { status(e.message, true); }
+  $('extract').disabled = false;
+}
+$('extract').onclick = extract;
+
+/* ---------------- 3D preview ---------------- */
+const el = $('view3d');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+el.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0d1117);
+const camera = new THREE.PerspectiveCamera(45, 1, 1, 1e6);
+camera.position.set(0, 900, 1200);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(-1, 1.5, 0.6); scene.add(sun);
+let mesh = null;
+function resize() { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(el); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+
+function ramp(t) { // green → yellow → brown → white
+  const s = [[0, [0.12, 0.45, 0.2]], [0.35, [0.75, 0.75, 0.3]], [0.7, [0.55, 0.35, 0.2]], [1, [0.95, 0.95, 0.95]]];
+  for (let k = 1; k < s.length; k++) if (t <= s[k][0]) {
+    const [a, ca] = s[k - 1], [b, cb] = s[k], f = (t - a) / (b - a || 1);
+    return ca.map((c, i) => c + (cb[i] - c) * f);
+  }
+  return s[s.length - 1][1];
+}
+function build3d() {
+  if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); }
+  const { n, pts, zmin, zmax } = R, rel = zmax - zmin || 1;
+  const pos = new Float32Array(n * n * 3), col = new Float32Array(n * n * 3), idx = [];
+  pts.forEach((p, k) => {
+    pos.set([p.dx, p.z - zmin, -p.dy], k * 3);
+    col.set(ramp((p.z - zmin) / rel), k * 3);
+  });
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) {
+    const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
+    idx.push(a, b, d, a, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  mesh.scale.y = +$('exag').value;
+  scene.add(mesh);
+  const s = R.size;
+  camera.position.set(0.0, s * 0.8, s * 1.1); controls.target.set(0, rel * mesh.scale.y / 2, 0); controls.update();
+}
+$('exag').oninput = () => { if (mesh) mesh.scale.y = +$('exag').value; };
+
+/* ---------------- Exports ---------------- */
+function xy(p) { return $('crs').value === 'utm' ? [p.E, p.N] : [p.dx, p.dy]; }
+function fname(ext) { return `terrain_${R.lat0.toFixed(5)}_${R.lon0.toFixed(5)}_${R.size}m_${R.step}m${ext}`; }
+function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function tris(cb) { const n = R.n; for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; cb(a, b, d); cb(a, d, c); } }
+
+const exporters = {
+  csv() {
+    const utm = $('crs').value === 'utm';
+    const h = (utm ? `easting_utm${R.zone}${R.hemi}` : 'x_east_m') + ',' + (utm ? 'northing' : 'y_north_m') + ',elevation_m,latitude,longitude\n';
+    save(new Blob([h + R.pts.map(p => { const [x, y] = xy(p); return `${x.toFixed(3)},${y.toFixed(3)},${p.z.toFixed(3)},${p.lat.toFixed(8)},${p.lon.toFixed(8)}`; }).join('\n')]), fname('.csv'));
+  },
+  xyz() { save(new Blob([R.pts.map(p => { const [x, y] = xy(p); return `${x.toFixed(3)} ${y.toFixed(3)} ${p.z.toFixed(3)}`; }).join('\n')]), fname('.xyz')); },
+  dxf() {
+    const o = ['0', 'SECTION', '2', 'ENTITIES'];
+    tris((a, b, c) => {
+      const v = [a, b, c, c].map(k => { const p = R.pts[k]; const [x, y] = xy(p); return [x, y, p.z]; });
+      o.push('0', '3DFACE', '8', 'TERRAIN');
+      v.forEach((q, i) => o.push('1' + i, q[0].toFixed(3), '2' + i, q[1].toFixed(3), '3' + i, q[2].toFixed(3)));
+    });
+    o.push('0', 'ENDSEC', '0', 'EOF');
+    save(new Blob([o.join('\r\n')]), fname('.dxf'));
+  },
+  stl() {
+    const nt = 2 * (R.n - 1) ** 2, buf = new ArrayBuffer(84 + nt * 50), dv = new DataView(buf);
+    dv.setUint32(80, nt, true); let off = 84;
+    tris((a, b, c) => {
+      const P = [a, b, c].map(k => { const p = R.pts[k]; return [p.dx, p.dy, p.z]; });
+      const u = P[1].map((v, i) => v - P[0][i]), w = P[2].map((v, i) => v - P[0][i]);
+      let nx = u[1] * w[2] - u[2] * w[1], ny = u[2] * w[0] - u[0] * w[2], nz = u[0] * w[1] - u[1] * w[0];
+      const l = Math.hypot(nx, ny, nz) || 1;
+      [nx / l, ny / l, nz / l, ...P.flat()].forEach(v => { dv.setFloat32(off, v, true); off += 4; });
+      off += 2;
+    });
+    save(new Blob([buf]), fname('.stl'));
+  },
+  asc() {
+    const n = R.n, h = `ncols ${n}\nnrows ${n}\nxllcenter ${(-R.size / 2).toFixed(3)}\nyllcenter ${(-R.size / 2).toFixed(3)}\ncellsize ${R.step}\nNODATA_value -9999\n`;
+    const rows = []; for (let j = n - 1; j >= 0; j--) rows.push(R.pts.slice(j * n, j * n + n).map(p => p.z.toFixed(3)).join(' '));
+    save(new Blob([h + rows.join('\n')]), fname('.asc'));
+  },
+  png() {
+    const n = R.n, c = document.createElement('canvas'); c.width = c.height = n;
+    const g = c.getContext('2d'), im = g.createImageData(n, n), rel = R.zmax - R.zmin || 1;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const v = Math.round((R.pts[j * n + i].z - R.zmin) / rel * 255), k = ((n - 1 - j) * n + i) * 4;
+      im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255;
+    }
+    g.putImageData(im, 0, 0); c.toBlob(b => save(b, fname(`_${R.zmin.toFixed(1)}-${R.zmax.toFixed(1)}m.png`)));
+  }
+};
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => R && exporters[b.dataset.f]());
+window.__terrain = () => R; // for testing
+
+/* ---------------- Cross section ---------------- */
+let secA = null, secB = null, secPoly = null, hoverDot = null, line3d = null, S = null;
+const abIcon = t => L.divIcon({ className: 'abm', html: t, iconSize: [22, 22], iconAnchor: [11, 11] });
+const fmtLL = ll => `${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`;
+
+function setSecMode(on) {
+  if (on && roadMode) setRoadMode(false);
+  if (on && dgMode) setDgMode(false);
+  secMode = on; $('secDraw').classList.toggle('active', on);
+  map.getContainer().style.cursor = on ? 'crosshair' : '';
+  if (on) status('Click point A on the map');
+}
+$('secDraw').onclick = () => setSecMode(!secMode);
+function secClick(ll) {
+  if (!secA || secB) { clearSection(); placeAB('A', ll); status('Click point B on the map'); }
+  else { placeAB('B', ll); setSecMode(false); runSection(); }
+}
+function placeAB(which, ll) {
+  let mk = which === 'A' ? secA : secB;
+  if (mk) mk.setLatLng(ll);
+  else {
+    mk = L.marker(ll, { icon: abIcon(which), draggable: true }).addTo(map);
+    mk.on('drag', () => { updPoly(); syncAB(); });
+    mk.on('dragend', () => runSection());
+    if (which === 'A') secA = mk; else secB = mk;
+  }
+  updPoly(); syncAB();
+}
+function updPoly() {
+  if (!(secA && secB)) return;
+  const ll = [secA.getLatLng(), secB.getLatLng()];
+  if (secPoly) secPoly.setLatLngs(ll);
+  else secPoly = L.polyline(ll, { color: '#1f6feb', weight: 3, dashArray: '8 5' }).addTo(map);
+}
+function syncAB() { $('secA').value = secA ? fmtLL(secA.getLatLng()) : ''; $('secB').value = secB ? fmtLL(secB.getLatLng()) : ''; }
+function parseLL(s) {
+  const m = s.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  return m && Math.abs(+m[1]) <= 84 && Math.abs(+m[2]) <= 180 ? L.latLng(+m[1], +m[2]) : null;
+}
+['A', 'B'].forEach(w => $('sec' + w).addEventListener('change', () => {
+  const ll = parseLL($('sec' + w).value);
+  if (!ll) return status(`Point ${w}: enter "lat, lon"`, true);
+  placeAB(w, ll); if (secA && secB) { runSection(); map.fitBounds(secPoly.getBounds(), { padding: [40, 40] }); }
+}));
+$('secStep').addEventListener('change', () => secA && secB && runSection());
+function clearSection() {
+  [secA, secB, secPoly, hoverDot].forEach(l => l && map.removeLayer(l));
+  secA = secB = secPoly = hoverDot = null; S = null; syncAB();
+  if (line3d) { line3d.parent && line3d.parent.remove(line3d); line3d.geometry.dispose(); line3d = null; }
+  $('secStats').hidden = $('secExports').hidden = true; $('profile').hidden = true;
+}
+$('secClear').onclick = () => { setSecMode(false); clearSection(); status(''); };
+$('profClose').onclick = () => { $('profile').hidden = true; };
+
+async function sampleElev(lls) {   // bilinear elevation for [[lat,lon],...] straight from tiles
+  const px = lls.map(([a, b]) => toPx(a, b)), keys = new Set();
+  px.forEach(([x, y]) => {
+    const ix = Math.floor(x - 0.5), iy = Math.floor(y - 0.5);
+    for (const u of [ix, ix + 1]) for (const v of [iy, iy + 1]) keys.add(Math.floor(u / TS) + '/' + Math.floor(v / TS));
+  });
+  if (keys.size > 600) throw new Error('Section crosses too many tiles – make it shorter');
+  const data = new Map();
+  await Promise.all([...keys].map(async k => { const [x, y] = k.split('/').map(Number); data.set(k, await loadTile(x, y)); }));
+  const get = (ix, iy) => { const tx = Math.floor(ix / TS), ty = Math.floor(iy / TS); return data.get(tx + '/' + ty)[(iy - ty * TS) * TS + (ix - tx * TS)]; };
+  return px.map(([x, y]) => {
+    const u = x - 0.5, v = y - 0.5, ix = Math.floor(u), iy = Math.floor(v), fx = u - ix, fy = v - iy;
+    return get(ix, iy) * (1 - fx) * (1 - fy) + get(ix + 1, iy) * fx * (1 - fy) + get(ix, iy + 1) * (1 - fx) * fy + get(ix + 1, iy + 1) * fx * fy;
+  });
+}
+
+let secRun = 0;
+async function runSection() {
+  if (!(secA && secB)) return;
+  const id = ++secRun;
+  // same local frame as the extracted grid (or current centre if nothing extracted yet)
+  const lat0 = R ? R.lat0 : +$('lat').value, lon0 = R ? R.lon0 : +$('lon').value;
+  const zone = R ? R.zone : Math.floor((lon0 + 180) / 6) + 1, m = metersPerDeg(lat0);
+  const A = secA.getLatLng(), B = secB.getLatLng();
+  const ax = (A.lng - lon0) * m.lon, ay = (A.lat - lat0) * m.lat, bx = (B.lng - lon0) * m.lon, by = (B.lat - lat0) * m.lat;
+  const Lm = Math.hypot(bx - ax, by - ay);
+  if (Lm < 1) return status('A and B are too close', true);
+  if (Lm > 50000) return status('Section longer than 50 km – shorten it', true);
+  let step = +$('secStep').value; if (!(step > 0)) step = 5;
+  const nseg = Math.min(10000, Math.max(2, Math.ceil(Lm / step))), ds = Lm / nseg;
+  const pts = [];
+  for (let k = 0; k <= nseg; k++) {
+    const t = k / nseg, dx = ax + (bx - ax) * t, dy = ay + (by - ay) * t;
+    pts.push({ ch: k * ds, dx, dy, lat: lat0 + dy / m.lat, lon: lon0 + dx / m.lon });
+  }
+  status('Sampling cross section…');
+  let zs;
+  try { zs = await sampleElev(pts.map(p => [p.lat, p.lon])); } catch (e) { return status(e.message, true); }
+  if (id !== secRun) return;
+  let zmin = Infinity, zmax = -Infinity, up = 0, down = 0, maxSl = 0, maxSlCh = 0;
+  pts.forEach((p, k) => {
+    p.z = zs[k]; [p.E, p.N] = toUTM(p.lat, p.lon, zone);
+    zmin = Math.min(zmin, p.z); zmax = Math.max(zmax, p.z);
+    if (k) { const d = p.z - pts[k - 1].z; if (d > 0) up += d; else down -= d; }
+  });
+  pts.forEach((p, k) => {   // central-difference slope
+    const a = pts[Math.max(0, k - 1)], b = pts[Math.min(nseg, k + 1)];
+    p.slope = (b.z - a.z) / (b.ch - a.ch) * 100;
+    if (Math.abs(p.slope) > Math.abs(maxSl)) { maxSl = p.slope; maxSlCh = p.ch; }
+  });
+  const brg = (Math.atan2(bx - ax, by - ay) / D2R + 360) % 360;
+  S = { pts, L: Lm, ds, nseg, zmin, zmax, up, down, brg, zone, hemi: lat0 >= 0 ? 'N' : 'S', A, B };
+  $('ssLen').textContent = Lm.toFixed(1) + ' m';
+  $('ssBrg').textContent = brg.toFixed(1) + '°';
+  $('ssAB').textContent = `${pts[0].z.toFixed(2)} / ${pts[nseg].z.toFixed(2)} m`;
+  $('ssMM').textContent = `${zmin.toFixed(2)} / ${zmax.toFixed(2)} m`;
+  $('ssUD').textContent = `+${up.toFixed(1)} / −${down.toFixed(1)} m`;
+  $('ssSl').textContent = `${Math.abs(maxSl).toFixed(1)}% (${(Math.atan(Math.abs(maxSl) / 100) / D2R).toFixed(1)}°) @ ${maxSlCh.toFixed(0)} m`;
+  $('secStats').hidden = $('secExports').hidden = false; $('profile').hidden = false;
+  drawProfile(); add3dLine();
+  status(`Section A→B: ${Lm.toFixed(1)} m, ${nseg + 1} samples`);
+}
+
+/* profile chart */
+const prof = $('profCanvas');
+function drawProfile(h = -1, target = prof, W, H) {
+  const box = $('profile'), dpr = target === prof ? (window.devicePixelRatio || 1) : 1;
+  W = W || box.clientWidth; H = H || box.clientHeight;
+  target.width = W * dpr; target.height = H * dpr;
+  if (target === prof) { target.style.width = W + 'px'; target.style.height = H + 'px'; }
+  const g = target.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0d1117'; g.fillRect(0, 0, W, H);
+  if (!S) return;
+  const m = { l: 60, r: 20, t: 26, b: 34 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const pad = Math.max((S.zmax - S.zmin) * 0.1, 2), z0 = S.zmin - pad, z1 = S.zmax + pad;
+  const X = ch => m.l + ch / S.L * pw, Y = z => m.t + (z1 - z) / (z1 - z0) * ph;
+  S.chart = { m, pw };
+  if (target === prof) mreg(prof, X, Y, [{ n: 'Ground', p: S.pts.map(p => [p.ch, p.z]) }]);
+  const nice = (span, n) => { const r = span / n, p = 10 ** Math.floor(Math.log10(r)), f = r / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; };
+  g.font = '11px system-ui,sans-serif'; g.fillStyle = '#8b949e'; g.strokeStyle = '#21262d'; g.lineWidth = 1;
+  const dz = nice(z1 - z0, 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let z = Math.ceil(z0 / dz) * dz; z <= z1; z += dz) {
+    const y = Y(z); g.beginPath(); g.moveTo(m.l, y); g.lineTo(W - m.r, y); g.stroke(); g.fillText(z.toFixed(dz < 1 ? 1 : 0), m.l - 6, y);
+  }
+  const dc = nice(S.L, Math.max(2, Math.floor(pw / 90))); g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let ch = 0; ch <= S.L + 1e-6; ch += dc) {
+    const x = X(ch); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.fillText(ch.toFixed(dc < 1 ? 1 : 0), x, m.t + ph + 5);
+  }
+  g.fillText('Chainage (m)', m.l + pw / 2, m.t + ph + 19);
+  g.save(); g.translate(14, m.t + ph / 2); g.rotate(-Math.PI / 2); g.fillText('Elevation (m)', 0, -6); g.restore();
+  g.beginPath(); g.moveTo(X(0), Y(z0)); S.pts.forEach(p => g.lineTo(X(p.ch), Y(p.z))); g.lineTo(X(S.L), Y(z0)); g.closePath();
+  g.fillStyle = 'rgba(46,160,67,0.22)'; g.fill();
+  g.beginPath(); S.pts.forEach((p, i) => i ? g.lineTo(X(p.ch), Y(p.z)) : g.moveTo(X(p.ch), Y(p.z)));
+  g.strokeStyle = '#3fb950'; g.lineWidth = 2; g.stroke();
+  const ve = (pw / S.L) / (ph / (z1 - z0));
+  g.textBaseline = 'bottom'; g.font = 'bold 13px system-ui,sans-serif'; g.fillStyle = '#58a6ff';
+  g.textAlign = 'left'; g.fillText('A', m.l, m.t - 6); g.textAlign = 'right'; g.fillText('B', W - m.r, m.t - 6);
+  g.font = '11px system-ui,sans-serif'; g.fillStyle = '#8b949e'; g.textAlign = 'center';
+  g.fillText(`Section A→B  ·  L = ${S.L.toFixed(1)} m  ·  bearing ${S.brg.toFixed(1)}°  ·  V.E. ×${ve.toFixed(1)}`, m.l + pw / 2, m.t - 6);
+  if (h >= 0) {
+    const p = S.pts[h], x = X(p.ch), y = Y(p.z);
+    g.strokeStyle = '#e6edf3'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#ffd33d'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();
+    const t = [`Ch ${p.ch.toFixed(1)} m`, `Z ${p.z.toFixed(2)} m`, `Slope ${p.slope.toFixed(1)}%`];
+    g.font = '12px system-ui,sans-serif'; const tw = Math.max(...t.map(s => g.measureText(s).width)) + 12;
+    const bx = x + tw + 10 > W - m.r ? x - tw - 8 : x + 8, by = m.t + 4;
+    g.fillStyle = 'rgba(22,27,34,.92)'; g.fillRect(bx, by, tw, 52); g.strokeStyle = '#30363d'; g.strokeRect(bx, by, tw, 52);
+    g.fillStyle = '#e6edf3'; g.textAlign = 'left'; g.textBaseline = 'top'; t.forEach((s, i) => g.fillText(s, bx + 6, by + 4 + i * 16));
+  }
+}
+new ResizeObserver(() => S && !$('profile').hidden && drawProfile()).observe($('profile'));
+prof.addEventListener('mousemove', e => {
+  if (!S || !S.chart) return;
+  const r = prof.getBoundingClientRect(), { m, pw } = S.chart;
+  const k = Math.max(0, Math.min(S.nseg, Math.round((e.clientX - r.left - m.l) / pw * S.L / S.ds)));
+  drawProfile(k);
+  const p = S.pts[k];
+  if (hoverDot) hoverDot.setLatLng([p.lat, p.lon]);
+  else hoverDot = L.circleMarker([p.lat, p.lon], { radius: 6, color: '#000', weight: 1, fillColor: '#ffd33d', fillOpacity: 1 }).addTo(map);
+});
+prof.addEventListener('mouseleave', () => { if (S) drawProfile(); if (hoverDot) { map.removeLayer(hoverDot); hoverDot = null; } });
+
+function add3dLine() {
+  if (line3d) { line3d.parent && line3d.parent.remove(line3d); line3d.geometry.dispose(); line3d = null; }
+  if (!mesh || !S) return;
+  const pos = new Float32Array(S.pts.length * 3);
+  S.pts.forEach((p, k) => pos.set([p.dx, p.z - R.zmin + 1, -p.dy], k * 3));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  line3d = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xffd33d, depthTest: false }));
+  line3d.renderOrder = 1; mesh.add(line3d);   // child of mesh so it follows vertical exaggeration
+}
+
+/* section exports */
+function sname(ext) { return `section_${S.A.lat.toFixed(5)}_${S.A.lng.toFixed(5)}_to_${S.B.lat.toFixed(5)}_${S.B.lng.toFixed(5)}${ext}`; }
+const secExporters = {
+  csv() {
+    const utm = $('crs').value === 'utm';
+    const h = 'chainage_m,' + (utm ? `easting_utm${S.zone}${S.hemi},northing` : 'x_east_m,y_north_m') + ',elevation_m,slope_pct,latitude,longitude\n';
+    save(new Blob([h + S.pts.map(p => {
+      const [x, y] = utm ? [p.E, p.N] : [p.dx, p.dy];
+      return `${p.ch.toFixed(3)},${x.toFixed(3)},${y.toFixed(3)},${p.z.toFixed(3)},${p.slope.toFixed(2)},${p.lat.toFixed(8)},${p.lon.toFixed(8)}`;
+    }).join('\n')]), sname('.csv'));
+  },
+  dxf() {
+    const utm = $('crs').value === 'utm', o = ['0', 'SECTION', '2', 'ENTITIES'];
+    const line = (layer, a, b) => o.push('0', 'LINE', '8', layer, '10', a[0].toFixed(3), '20', a[1].toFixed(3), '30', a[2].toFixed(3), '11', b[0].toFixed(3), '21', b[1].toFixed(3), '31', b[2].toFixed(3));
+    const text = (layer, x, y, hgt, s) => o.push('0', 'TEXT', '8', layer, '10', x.toFixed(3), '20', y.toFixed(3), '30', '0', '40', hgt.toFixed(3), '1', s);
+    for (let k = 1; k < S.pts.length; k++) {
+      const a = S.pts[k - 1], b = S.pts[k];
+      line('PROFILE', [a.ch, a.z, 0], [b.ch, b.z, 0]);
+      const pa = utm ? [a.E, a.N] : [a.dx, a.dy], pb = utm ? [b.E, b.N] : [b.dx, b.dy];
+      line('SECTION_3D', [...pa, a.z], [...pb, b.z]);
+    }
+    const th = Math.max(S.L / 100, 1), base = Math.floor(S.zmin) - 2 * th;
+    line('PROFILE_AXES', [0, base, 0], [S.L, base, 0]);
+    line('PROFILE_AXES', [0, base, 0], [0, S.pts[0].z, 0]); line('PROFILE_AXES', [S.L, base, 0], [S.L, S.pts[S.nseg].z, 0]);
+    text('PROFILE_AXES', 0, S.pts[0].z + th, th * 1.5, 'A'); text('PROFILE_AXES', S.L, S.pts[S.nseg].z + th, th * 1.5, 'B');
+    text('PROFILE_AXES', 0, base - 2 * th, th, `DATUM ${base.toFixed(1)} m  L=${S.L.toFixed(1)} m  BRG ${S.brg.toFixed(1)}`);
+    o.push('0', 'ENDSEC', '0', 'EOF');
+    save(new Blob([o.join('\r\n')]), sname('.dxf'));
+  },
+  png() { const c = document.createElement('canvas'); drawProfile(-1, c, 1600, 600); c.toBlob(b => save(b, sname('.png'))); }
+};
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => S && secExporters[b.dataset.s]());
+window.__section = () => S; // for testing
+
+/* ================= Road design ================= */
+const OFF_MAX = 60, OFF_STEP = 2, NOFF = 2 * OFF_MAX / OFF_STEP + 1;   // ground sampled ±60 m across each station
+const num = id => +$(id).value;
+const niceStep = (span, n) => { const r = span / n, p = 10 ** Math.floor(Math.log10(r)), f = r / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; };
+let pis = [], piMarkers = [], tanPoly = null, RD = null, road3d = null, rdDot = null, drag = -1, downXY = null;
+const roadLayers = L.layerGroup().addTo(map);
+const piIcon = t => L.divIcon({ className: 'abm', html: t, iconSize: [22, 22], iconAnchor: [11, 11] });
+
+function setRoadMode(on) {
+  if (on && secMode) setSecMode(false);
+  if (on && dgMode) setDgMode(false);
+  roadMode = on; $('rdDraw').classList.toggle('active', on);
+  $('rdDraw').textContent = on ? 'Finish alignment' : 'Draw alignment';
+  map.getContainer().style.cursor = on ? 'crosshair' : '';
+  if (on) status('Click the map to add PIs (start, bends, end), then click Finish.');
+  else if (pis.length >= 2) runRoad();
+  else if (pis.length) status('Add at least 2 PIs', true);
+}
+$('rdDraw').onclick = () => setRoadMode(!roadMode);
+function updTan() {
+  if (tanPoly) tanPoly.setLatLngs(pis); else tanPoly = L.polyline(pis, { color: '#8b949e', weight: 1.5, dashArray: '4 4' }).addTo(map);
+}
+function addPI(ll) {
+  const mk = L.marker(ll, { icon: piIcon(pis.length + 1), draggable: true }).addTo(map);
+  mk.on('drag', () => { pis[piMarkers.indexOf(mk)] = mk.getLatLng(); updTan(); });
+  mk.on('dragend', () => runRoad());
+  mk.on('contextmenu', () => {
+    const i = piMarkers.indexOf(mk); map.removeLayer(mk); piMarkers.splice(i, 1); pis.splice(i, 1);
+    piMarkers.forEach((m, k) => m.setIcon(piIcon(k + 1))); updTan();
+    if (pis.length >= 2) runRoad(); else clearRoadResult();
+  });
+  pis.push(ll); piMarkers.push(mk); updTan();
+  if (roadMode) status(`PI ${pis.length} added – keep clicking, or click Finish`);
+}
+function clearRoadResult() {
+  RD = null; roadLayers.clearLayers(); rm3d();
+  if (rdDot) { map.removeLayer(rdDot); rdDot = null; }
+  $('rdStats').hidden = $('rdExports').hidden = true; $('roadPanel').hidden = true; $('rdWarn').textContent = '';
+  clearRoadDrain(); DG.roadOn = false; updTplStats();
+}
+$('rdClear').onclick = () => {
+  setRoadMode(false); piMarkers.forEach(m => map.removeLayer(m)); piMarkers = []; pis = [];
+  if (tanPoly) { map.removeLayer(tanPoly); tanPoly = null; } clearRoadResult(); status('');
+};
+$('rdClose').onclick = () => { $('roadPanel').hidden = true; };
+['rdR', 'rdIv'].forEach(id => $(id).addEventListener('change', () => pis.length >= 2 && runRoad()));
+['rdGmax', 'rdPviSp'].forEach(id => $(id).addEventListener('change', () => { if (RD) { autoPVI(); designRoad(); } }));
+['rdK'].forEach(id => $(id).addEventListener('change', () => RD && designRoad()));
+$('rdAuto').onclick = () => { if (RD) { autoPVI(); designRoad(); } };
+
+/* horizontal alignment: tangents + circular curves */
+function buildAlign(P, Rdes) {
+  const els = [], warn = [], n = P.length;
+  const head = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  let cur = P[0], s = 0, minR = Infinity, nc = 0;
+  const line = (a, b) => { const len = dist(a, b); if (len > 1e-6) { els.push({ t: 'L', s0: s, len, x: a[0], y: a[1], h: head(a, b) }); s += len; } };
+  for (let i = 1; i < n - 1; i++) {
+    const hin = head(P[i - 1], P[i]), hout = head(P[i], P[i + 1]);
+    let D = hout - hin; D = Math.atan2(Math.sin(D), Math.cos(D));
+    if (Math.abs(D) < 1e-4) continue;
+    const k = Math.sign(D), tf = Math.tan(Math.abs(D) / 2);
+    const Tmax = Math.min(dist(P[i - 1], P[i]) * (i === 1 ? 1 : 0.5), dist(P[i], P[i + 1]) * (i === n - 2 ? 1 : 0.5));
+    let Rr = Rdes;
+    if (Rr * tf > Tmax) { Rr = Tmax / tf; warn.push(`PI ${i + 1}: radius reduced to ${Rr.toFixed(1)} m to fit tangents`); }
+    const T = Rr * tf;
+    const TC = [P[i][0] - T * Math.cos(hin), P[i][1] - T * Math.sin(hin)], CT = [P[i][0] + T * Math.cos(hout), P[i][1] + T * Math.sin(hout)];
+    line(cur, TC);
+    const len = Rr * Math.abs(D);
+    els.push({ t: 'C', s0: s, len, x: TC[0], y: TC[1], h: hin, R: Rr, k, pi: i + 1, D });
+    s += len; cur = CT; minR = Math.min(minR, Rr); nc++;
+  }
+  line(cur, P[n - 1]);
+  return { els, L: s, warn, minR, nc };
+}
+function alignAt(A, s) {
+  let e = A.els[A.els.length - 1];
+  for (const q of A.els) if (s <= q.s0 + q.len) { e = q; break; }
+  const d = Math.min(Math.max(s - e.s0, 0), e.len);
+  if (e.t === 'L') return { x: e.x + d * Math.cos(e.h), y: e.y + d * Math.sin(e.h), h: e.h };
+  const h = e.h + e.k * d / e.R, cx = e.x - e.k * e.R * Math.sin(e.h), cy = e.y + e.k * e.R * Math.cos(e.h);
+  return { x: cx + e.k * e.R * Math.sin(h), y: cy - e.k * e.R * Math.cos(h), h };
+}
+const offXY = (p, o) => [p.x + o * Math.sin(p.h), p.y - o * Math.cos(p.h)];   // o > 0 = right of travel
+function localToLL(x, y) { return [RD.lat0 + y / RD.m.lat, RD.lon0 + x / RD.m.lon]; }
+
+let roadRun = 0;
+async function runRoad() {
+  if (pis.length < 2) return;
+  const id = ++roadRun;
+  const lat0 = R ? R.lat0 : +$('lat').value, lon0 = R ? R.lon0 : +$('lon').value;
+  const zone = R ? R.zone : Math.floor((lon0 + 180) / 6) + 1, m = metersPerDeg(lat0);
+  const P = pis.map(ll => [(ll.lng - lon0) * m.lon, (ll.lat - lat0) * m.lat]);
+  const A = buildAlign(P, Math.max(1, num('rdR') || 60));
+  if (A.L < 5) return status('Alignment too short', true);
+  if (A.L > 20000) return status('Alignment longer than 20 km – shorten it', true);
+  let iv = Math.max(1, num('rdIv') || 10); if (A.L / iv > 2000) iv = A.L / 2000;
+  const ss = []; for (let s = 0; s < A.L - 1e-6; s += iv) ss.push(s);
+  A.els.forEach(e => ss.push(e.s0)); ss.push(A.L);
+  ss.sort((a, b) => a - b);
+  const st = [];
+  ss.forEach(s => { if (!st.length || s - st[st.length - 1].s > 0.01) st.push({ s, ...alignAt(A, s) }); });
+  const lls = [];
+  st.forEach(p => { for (let j = 0; j < NOFF; j++) { const [x, y] = offXY(p, -OFF_MAX + j * OFF_STEP); lls.push([lat0 + y / m.lat, lon0 + x / m.lon]); } });
+  status('Sampling ground along the road…');
+  let zs;
+  try { zs = await sampleElev(lls); } catch (e) { return status(e.message, true); }
+  if (id !== roadRun) return;
+  st.forEach((p, i) => {
+    p.gnd = zs.slice(i * NOFF, (i + 1) * NOFF); p.zg = p.gnd[(NOFF - 1) / 2];
+    p.lat = lat0 + p.y / m.lat; p.lon = lon0 + p.x / m.lon; [p.E, p.N] = toUTM(p.lat, p.lon, zone);
+  });
+  const cl = []; for (let s = 0; s <= A.L; s += 2) { const q = alignAt(A, s); cl.push([lat0 + q.y / m.lat, lon0 + q.x / m.lon]); }
+  { const q = alignAt(A, A.L); cl.push([lat0 + q.y / m.lat, lon0 + q.x / m.lon]); }
+  RD = { A, st, cl, lat0, lon0, m, zone, hemi: lat0 >= 0 ? 'N' : 'S', pvis: [], hover: -1 };
+  autoPVI(); designRoad();
+  status(`Road: ${A.L.toFixed(1)} m, ${st.length} stations`);
+}
+
+/* vertical alignment */
+function groundAtS(s) {
+  const st = RD.st; let i = 1; while (i < st.length - 1 && st[i].s < s) i++;
+  const a = st[i - 1], b = st[i], t = (s - a.s) / (b.s - a.s || 1); return a.zg + (b.zg - a.zg) * Math.min(1, Math.max(0, t));
+}
+function autoPVI() {
+  const { st, A } = RD, sp = Math.max(10, num('rdPviSp') || 100), g = Math.max(0.001, num('rdGmax') / 100);
+  const n = Math.max(1, Math.round(A.L / sp)), ds = A.L / n, s = [], z = [];
+  for (let i = 0; i <= n; i++) {
+    const c = i * ds, w = st.filter(p => Math.abs(p.s - c) <= ds / 2);
+    s.push(c); z.push(i === 0 || i === n || !w.length ? groundAtS(c) : w.reduce((a, p) => a + p.zg, 0) / w.length);
+  }
+  const f = [...z], b = [...z];   // grade-limited forward & backward passes; their mean also satisfies the limit
+  for (let i = 1; i <= n; i++) f[i] = Math.min(Math.max(f[i], f[i - 1] - g * ds), f[i - 1] + g * ds);
+  for (let i = n - 1; i >= 0; i--) b[i] = Math.min(Math.max(b[i], b[i + 1] - g * ds), b[i + 1] + g * ds);
+  RD.pvis = s.map((c, i) => ({ s: c, z: (f[i] + b[i]) / 2 }));
+}
+function vcurves() {
+  const V = RD.pvis, K = Math.max(0, num('rdK') || 0), cs = [];
+  for (let i = 1; i < V.length - 1; i++) {
+    const g1 = (V[i].z - V[i - 1].z) / (V[i].s - V[i - 1].s), g2 = (V[i + 1].z - V[i].z) / (V[i + 1].s - V[i].s);
+    const Lv = Math.min(K * Math.abs(g2 - g1) * 100, V[i].s - V[i - 1].s, V[i + 1].s - V[i].s);
+    cs.push({ i, g1, g2, Lv });
+  }
+  return cs;
+}
+function zDesign(s) {
+  const V = RD.pvis;
+  for (const c of RD.vc) {
+    const v = V[c.i];
+    if (c.Lv > 0 && Math.abs(s - v.s) < c.Lv / 2) { const x = s - (v.s - c.Lv / 2); return v.z - c.g1 * c.Lv / 2 + c.g1 * x + (c.g2 - c.g1) * x * x / (2 * c.Lv); }
+  }
+  let i = 1; while (i < V.length - 1 && V[i].s < s) i++;
+  const a = V[i - 1], b = V[i]; return a.z + (b.z - a.z) * (s - a.s) / (b.s - a.s);
+}
+
+/* typical cross section + daylight + areas */
+function gAtOff(p, o) {
+  const t = (o + OFF_MAX) / OFF_STEP, i = Math.max(0, Math.min(NOFF - 2, Math.floor(t))), f = Math.min(1, Math.max(0, t - i));
+  return p.gnd[i] * (1 - f) + p.gnd[i + 1] * f;
+}
+/* road template: points are [daylight L … bench vertices … hinge L, shoulder edge L, lane edge L, median edge L, CL, mirror …];
+   side slopes are padded to NS points so every station has the same point count. Falls are + when dropping away from the CL. */
+const MB = 6, NS = 2 * MB + 1, TPL_SEG = ['verge', 'shoulder', 'lane', 'median', 'median', 'lane', 'shoulder', 'verge'];
+function readTpl() {
+  const n = Math.max(1, Math.round(num('tpN') || 2)), lw = Math.max(2, num('tpLW') || 3.5), med = Math.max(0, num('tpMed')), cf = num('tpCf') / 100;
+  const nR = med > 0 ? Math.ceil(n / 2) : n / 2, nL = n - nR, m = med / 2, wL = nL * lw, wR = nR * lw;
+  const sh = Math.max(0, num('tpSh')), vg = Math.max(0, num('tpVg')), oneway = $('tpCamber').value === 'oneway';
+  const V = Math.max(10, num('tpV') || 60), emax = Math.max(0, num('tpEmax')) / 100, fr = Math.min(0.17, Math.max(0.08, 0.2 - 0.001 * V));
+  return {
+    n, lw, med, m, wL, wR, sh, vg, cf, oneway, shCf: num('tpShCf') / 100, vgCf: num('tpVgCf') / 100,
+    cs: Math.max(0.1, num('tpCut')), fs: Math.max(0.1, num('tpFill')), cbH: Math.max(0, num('tpCbH')), fbH: Math.max(0, num('tpFbH')), bw: Math.max(0, num('tpBW')),
+    t: ['tpT1', 'tpT2', 'tpT3'].map(id => Math.max(0, num(id) || 0) / 1000),
+    se: $('tpSe').checked && emax > 0, V, emax, Rmin: emax > 0 ? V * V / (127 * (emax + fr)) : Infinity,
+    dRel: Math.max(0.35, 0.8 - 0.0045 * (V - 20)) / 100,            // max relative gradient of edge vs axis
+    nL: oneway ? -cf : cf, nR: cf,                                    // normal lane falls
+    ohL: m + wL + sh + vg, ohR: m + wR + sh + vg, oh: m + Math.max(wL, wR) + sh + vg, pave: wL + wR + 2 * sh
+  };
+}
+let TP = readTpl();
+function seCurves() {
+  const T = TP, out = [];
+  if (!T.se) return out;
+  RD.A.els.forEach(c => {
+    if (c.t !== 'C') return;
+    let e = Math.min(T.emax, T.emax * T.Rmin / c.R);
+    if (e < T.cf / 2) return;                                          // very flat curve: keep normal crown
+    e = Math.max(e, T.cf);
+    const w = Math.max(0.5, c.k > 0 ? T.wR : T.wL);                    // outer carriageway width rotated
+    out.push({ s0: c.s0, s1: c.s0 + c.len, k: c.k, e, w, Lr: w * e / T.dRel, R: c.R, pi: c.pi, low: c.R < T.Rmin - 1e-6 });
+  });
+  return out;
+}
+function falls(s) {   // lane falls at chainage s: runoff 2/3 on tangent, 1/3 on curve
+  const T = TP; let fL = T.nL, fR = T.nR, best = 0, e = 0;
+  for (const c of RD.se || []) {
+    const d = Math.max(0, c.s0 + c.Lr / 3 - s, s - (c.s1 - c.Lr / 3));
+    const right = c.k > 0, nO = right ? T.nR : T.nL, nI = right ? T.nL : T.nR;
+    const fo = Math.min(nO, Math.max(-c.e, -c.e + d * T.dRel / c.w));
+    if (nO - fo <= best) continue;
+    best = nO - fo; const fi = Math.max(nI, -fo);
+    if (right) { fR = fo; fL = fi; } else { fL = fo; fR = fi; }
+    e = Math.max(0, -fo);
+  }
+  return { fL, fR, e };
+}
+function sectionDesign(p, zc, F) {
+  const T = TP; F = F || { fL: T.nL, fR: T.nR, e: 0 };
+  const half = (sg, f, w) => {
+    const ze = zc - f * w, fsh = f < 0 ? Math.min(T.shCf, f + 0.08) : Math.max(T.shCf, f);   // 8 % max rollover on the high side
+    const zs = ze - fsh * T.sh, zh = zs - T.vgCf * T.vg;
+    return [[sg * T.m, zc], [sg * (T.m + w), ze], [sg * (T.m + w + T.sh), zs], [sg * (T.m + w + T.sh + T.vg), zh]];
+  };
+  const slope = (sg, oh, zh) => {   // offsets here are positive distances from the CL
+    const g = o => gAtOff(p, sg * o), fill = g(oh) < zh, r = fill ? T.fs : T.cs, bh = fill ? T.fbH : T.cbH, dir = fill ? -1 : 1;
+    const v = [[oh, zh]]; let o = oh, z = zh, nb = 0;
+    while (o < OFF_MAX - 1e-9) {
+      const bench = bh > 0 && T.bw > 0 && nb < MB, o2 = Math.min(OFF_MAX, bench ? o + bh * r : OFF_MAX);
+      z += dir * (o2 - o) / r; o = o2; v.push([o, z]);
+      if (bench && o < OFF_MAX - 1e-9) { o = Math.min(OFF_MAX, o + T.bw); v.push([o, z]); nb++; }
+    }
+    let po = oh, pd = zh - g(oh);
+    for (let k = 1; k < v.length; k++) {
+      const [a, za] = v[k - 1], [b, zb] = v[k], ns = Math.max(1, Math.ceil((b - a) / 0.25));
+      for (let j = 1; j <= ns; j++) {
+        const oo = a + (b - a) * j / ns, d = za + (zb - za) * j / ns - g(oo);
+        if (fill ? d <= 0 : d >= 0) {
+          const od = po + (oo - po) * (pd / (pd - d || 1)), zd = za + (zb - za) * (od - a) / (b - a || 1), q = v.slice(1, k);
+          return { q: [...q, [od, zd]], o: od, z: zd, ok: true, fill, nb: q.filter((x, i) => i && x[1] === q[i - 1][1]).length };
+        }
+        po = oo; pd = d;
+      }
+    }
+    const q = v.slice(1), lst = q[q.length - 1];
+    return { q, o: lst[0], z: lst[1], ok: false, fill, nb };
+  };
+  const L = half(-1, F.fL, T.wL), Rh = half(1, F.fR, T.wR);
+  const sl = slope(-1, -L[3][0], L[3][1]), sr = slope(1, Rh[3][0], Rh[3][1]);
+  [sl, sr].forEach(s => { while (s.q.length < NS) s.q.push(s.q[s.q.length - 1]); });
+  const pts = [...sl.q.slice().reverse().map(([o, z]) => [-o, z]), ...L.slice().reverse(), [0, zc], ...Rh, ...sr.q];
+  const cls = [];
+  for (let k = 0; k < pts.length - 1; k++)
+    cls.push(k < NS || k >= NS + 8 ? (pts[k + 1][0] - pts[k][0] > 1e-6 && Math.abs(pts[k + 1][1] - pts[k][1]) < 1e-9 ? 'bench' : 'slope') : TPL_SEG[k - NS]);
+  const dl = { o: sl.o, z: sl.z, ok: sl.ok, fill: sl.fill }, dr = { o: sr.o, z: sr.z, ok: sr.ok, fill: sr.fill };
+  const dAt = o => { for (let k = 1; k < pts.length; k++) if (o <= pts[k][0]) { const [a, za] = pts[k - 1], [b, zb] = pts[k]; return za + (zb - za) * (o - a) / (b - a || 1); } return pts[pts.length - 1][1]; };
+  let cut = 0, fill = 0; const h = 0.25;
+  for (let o = -dl.o + h / 2; o < dr.o; o += h) { const d = dAt(o) - gAtOff(p, o); if (d > 0) fill += d * h; else cut -= d * h; }
+  return { pts, dl, dr, cut, fill, cls, fL: F.fL, fR: F.fR, e: F.e, iHL: NS, iCL: NS + 4, iHR: NS + 8, nb: sl.nb + sr.nb };
+}
+
+function designRoad(fast = false) {
+  if (!RD) return;
+  RD.vc = vcurves(); TP = readTpl(); RD.se = seCurves();
+  let vc = 0, vf = 0, maxC = 0, maxF = 0, noDay = 0;
+  RD.st.forEach((p, i) => {
+    p.zd = zDesign(p.s); p.sec = sectionDesign(p, p.zd, falls(p.s)); p.dz = p.zd - p.zg;
+    if (!p.sec.dl.ok || !p.sec.dr.ok) noDay++;
+    if (i) { const q = RD.st[i - 1], ds = p.s - q.s; vc += (p.sec.cut + q.sec.cut) / 2 * ds; vf += (p.sec.fill + q.sec.fill) / 2 * ds; }
+    p.vc = vc; p.vf = vf; maxC = Math.max(maxC, -p.dz); maxF = Math.max(maxF, p.dz);
+  });
+  const V = RD.pvis; let gmax = 0;
+  for (let i = 1; i < V.length; i++) gmax = Math.max(gmax, Math.abs((V[i].z - V[i - 1].z) / (V[i].s - V[i - 1].s)));
+  RD.vcut = vc; RD.vfill = vf;
+  const A = RD.A;
+  $('rsLen').textContent = A.L.toFixed(1) + ' m';
+  $('rsHc').textContent = A.nc ? `${A.nc} (min R ${A.minR.toFixed(1)} m)` : 'none';
+  $('rsG').textContent = (gmax * 100).toFixed(2) + ' %' + (gmax * 100 > num('rdGmax') + 1e-6 ? ' ⚠' : '');
+  $('rsCF').textContent = `${maxC.toFixed(2)} / ${maxF.toFixed(2)} m`;
+  $('rsVc').textContent = Math.round(vc).toLocaleString() + ' m³';
+  $('rsVf').textContent = Math.round(vf).toLocaleString() + ' m³';
+  $('rsNet').textContent = Math.round(vc - vf).toLocaleString() + ' m³';
+  const w = [...A.warn];
+  if (gmax * 100 > num('rdGmax') + 1e-6) w.push(`Grade ${(gmax * 100).toFixed(2)} % exceeds max ${num('rdGmax')} %`);
+  if (noDay) w.push(`${noDay} station(s): side slope does not meet ground within ${OFF_MAX} m`);
+  RD.se.filter(c => c.low).forEach(c => w.push(`PI ${c.pi}: R ${c.R.toFixed(0)} m < min ${TP.Rmin.toFixed(0)} m for ${TP.V} km/h at e ${(TP.emax * 100).toFixed(1)} %`));
+  $('rdWarn').textContent = w.join('\n');
+  updTplStats();
+  $('rdStats').hidden = $('rdExports').hidden = false; $('roadPanel').hidden = false;
+  if (RD.xs == null || RD.xs >= RD.st.length) RD.xs = RD.st.reduce((b, p, i) => Math.abs(p.dz) > Math.abs(RD.st[b].dz) ? i : b, 0);
+  drawLong(RD.hover); drawXS(RD.hover >= 0 ? RD.hover : RD.xs);
+  if (!fast) { drawRoadMap(); build3dRoad(); if (DG.roadOn && R) designDrainage(true); }
+}
+
+/* map */
+function drawRoadMap() {
+  roadLayers.clearLayers();
+  const side = (o) => RD.st.map(p => localToLL(...offXY(p, o(p))));
+  L.polyline(side(p => -p.sec.dl.o), { color: '#a371f7', weight: 1.5, dashArray: '5 4' }).addTo(roadLayers);
+  L.polyline(side(p => p.sec.dr.o), { color: '#a371f7', weight: 1.5, dashArray: '5 4' }).addTo(roadLayers);
+  L.polyline(side(() => -TP.ohL), { color: '#e6edf3', weight: 1.5 }).addTo(roadLayers);
+  L.polyline(side(() => TP.ohR), { color: '#e6edf3', weight: 1.5 }).addTo(roadLayers);
+  [-(TP.m + TP.wL), TP.m + TP.wR, ...(TP.m > 0 ? [-TP.m, TP.m] : [])].forEach(o =>
+    L.polyline(side(() => o), { color: '#8b949e', weight: 1, dashArray: '2 3' }).addTo(roadLayers));
+  L.polyline(RD.cl, { color: '#f0883e', weight: 3 }).addTo(roadLayers);
+  const tick = niceStep(RD.A.L, 10);
+  RD.st.forEach(p => {
+    if (Math.abs(p.s / tick - Math.round(p.s / tick)) < 1e-6)
+      L.circleMarker([p.lat, p.lon], { radius: 3, color: '#f0883e', fillColor: '#fff', fillOpacity: 1, weight: 1.5 })
+        .bindTooltip(`Ch ${p.s.toFixed(0)} m · ${p.dz < 0 ? 'cut ' + (-p.dz).toFixed(2) : 'fill ' + p.dz.toFixed(2)} m`).addTo(roadLayers);
+  });
+}
+
+/* 3D */
+function rm3d() { if (road3d) { road3d.parent && road3d.parent.remove(road3d); road3d.traverse(o => o.geometry && o.geometry.dispose()); road3d = null; } }
+function build3dRoad() {
+  rm3d(); if (!mesh || !RD) return;
+  const pos = [], col = [], st = RD.st;
+  const cols = { slope: [0.55, 0.4, 0.25], bench: [0.65, 0.5, 0.3], verge: [0.35, 0.55, 0.3], shoulder: [0.7, 0.7, 0.7], lane: [0.25, 0.25, 0.28], median: [0.3, 0.5, 0.28] };
+  const V = (p, [o, z]) => { const [x, y] = offXY(p, o); return [x, z - R.zmin + 0.15, -y]; };
+  for (let i = 1; i < st.length; i++) {
+    const a = st[i - 1].sec.pts.map(q => V(st[i - 1], q)), b = st[i].sec.pts.map(q => V(st[i], q)), cl = st[i].sec.cls;
+    for (let k = 0; k < a.length - 1; k++) { [a[k], a[k + 1], b[k + 1], a[k], b[k + 1], b[k]].forEach(v => { pos.push(...v); col.push(...cols[cl[k]]); }); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  road3d = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  const lg = new THREE.BufferGeometry();
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(st.flatMap(p => V(p, [0, p.zd + 0.3])), 3));
+  const ln = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xf0883e, depthTest: false })); ln.renderOrder = 2;
+  road3d.add(ln); mesh.add(road3d);
+}
+
+/* long section chart (drag PVIs) */
+const lcv = $('longCv'), xcv = $('xsCv');
+function fitCanvas(c, W, H) {
+  const live = c === lcv || c === xcv, dpr = live ? (window.devicePixelRatio || 1) : 1;
+  if (live) { W = c.parentElement.clientWidth; H = c.parentElement.clientHeight; c.style.width = W + 'px'; c.style.height = H + 'px'; }
+  c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d1117'; g.fillRect(0, 0, W, H);
+  g.font = '11px system-ui,sans-serif'; return [g, W, H];
+}
+function drawLong(h = -1, target = lcv, W0, H0) {
+  if (!RD) return;
+  const [g, W, H] = fitCanvas(target, W0, H0), st = RD.st, Lr = RD.A.L;
+  const m = { l: 60, r: 16, t: 26, b: 34 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  let z0, z1;
+  if (target === lcv && drag >= 0 && RD.lc) ({ z0, z1 } = RD.lc);   // freeze scale while dragging
+  else {
+    let lo = Infinity, hi = -Infinity;
+    st.forEach(p => { lo = Math.min(lo, p.zg, p.zd); hi = Math.max(hi, p.zg, p.zd); });
+    const pad = Math.max((hi - lo) * 0.12, 2); z0 = lo - pad; z1 = hi + pad;
+  }
+  const X = s => m.l + s / Lr * pw, Y = z => m.t + (z1 - z) / (z1 - z0) * ph;
+  if (target === lcv) RD.lc = { m, pw, ph, z0, z1, X, Y };
+  if (target === lcv) mreg(lcv, X, Y, [{ n: 'Ground', p: st.map(p => [p.s, p.zg]) }, { n: 'Design', p: st.map(p => [p.s, p.zd]) }, { n: 'PVI tangent', p: RD.pvis.map(v => [v.s, v.z]) }],
+    longArcs(z1 - (ph - 2.5) / ph * (z1 - z0)));
+  g.strokeStyle = '#21262d'; g.lineWidth = 1; g.fillStyle = '#8b949e';
+  const dz = niceStep(z1 - z0, 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let z = Math.ceil(z0 / dz) * dz; z <= z1; z += dz) { const y = Y(z); g.beginPath(); g.moveTo(m.l, y); g.lineTo(W - m.r, y); g.stroke(); g.fillText(z.toFixed(dz < 1 ? 1 : 0), m.l - 6, y); }
+  const dc = niceStep(Lr, Math.max(2, Math.floor(pw / 90))); g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let s = 0; s <= Lr + 1e-6; s += dc) { const x = X(s); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.fillText(s.toFixed(0), x, m.t + ph + 5); }
+  g.fillText('Chainage (m)', m.l + pw / 2, m.t + ph + 19);
+  g.save(); g.translate(14, m.t + ph / 2); g.rotate(-Math.PI / 2); g.fillText('Elevation (m)', 0, -6); g.restore();
+  for (let i = 1; i < st.length; i++) {
+    const a = st[i - 1], b = st[i];
+    g.fillStyle = a.dz + b.dz < 0 ? 'rgba(248,81,73,.35)' : 'rgba(56,139,253,.35)';
+    g.beginPath(); g.moveTo(X(a.s), Y(a.zg)); g.lineTo(X(b.s), Y(b.zg)); g.lineTo(X(b.s), Y(b.zd)); g.lineTo(X(a.s), Y(a.zd)); g.closePath(); g.fill();
+  }
+  RD.A.els.filter(e => e.t === 'C').forEach(e => {   // horizontal curves band
+    g.fillStyle = 'rgba(163,113,247,.6)'; g.fillRect(X(e.s0), m.t + ph - 5, X(e.s0 + e.len) - X(e.s0), 5);
+    g.fillStyle = '#a371f7'; g.textBaseline = 'bottom'; g.fillText('R' + e.R.toFixed(0), X(e.s0 + e.len / 2), m.t + ph - 7);
+  });
+  if (DG.road) DG.road.culv.forEach(c => {   // culvert markers
+    const x = X(c.s); g.strokeStyle = c.kind === 'stream' ? '#58a6ff' : '#79c0ff'; g.setLineDash([2, 3]); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(x, m.t + 10); g.lineTo(x, m.t + ph); g.stroke(); g.setLineDash([]);
+    g.fillStyle = g.strokeStyle; g.beginPath(); g.moveTo(x, m.t + 10); g.lineTo(x - 5, m.t + 1); g.lineTo(x + 5, m.t + 1); g.fill();
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(c.id, x + 6, m.t + 1);
+  });
+  const path = (k, c, w) => { g.beginPath(); st.forEach((p, i) => i ? g.lineTo(X(p.s), Y(p[k])) : g.moveTo(X(p.s), Y(p[k]))); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
+  path('zg', '#3fb950', 1.5); path('zd', '#f0883e', 2.2);
+  const V = RD.pvis;
+  g.setLineDash([4, 4]); g.strokeStyle = '#8b949e'; g.lineWidth = 1; g.beginPath();
+  V.forEach((v, i) => i ? g.lineTo(X(v.s), Y(v.z)) : g.moveTo(X(v.s), Y(v.z))); g.stroke(); g.setLineDash([]);
+  g.font = '10px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+  for (let i = 1; i < V.length; i++) {
+    const gr = (V[i].z - V[i - 1].z) / (V[i].s - V[i - 1].s) * 100;
+    g.fillStyle = Math.abs(gr) > num('rdGmax') + 1e-6 ? '#f85149' : '#e6edf3';
+    g.fillText((Math.abs(gr) < 0.05 ? 0 : gr).toFixed(1) + '%', X((V[i].s + V[i - 1].s) / 2), Y((V[i].z + V[i - 1].z) / 2) - 6);
+  }
+  V.forEach(v => { g.fillStyle = '#f0883e'; g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(X(v.s), Y(v.z), 5, 0, 7); g.fill(); g.stroke(); });
+  g.font = '11px system-ui,sans-serif'; g.fillStyle = '#8b949e'; g.textAlign = 'left'; g.textBaseline = 'bottom';
+  g.fillText(`Long section · ground (green) · design (orange) · cut (red) / fill (blue) · drag PVIs`, m.l, m.t - 6);
+  if (h >= 0) {
+    const p = st[h], x = X(p.s);
+    g.strokeStyle = '#e6edf3'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.setLineDash([]);
+    const t = [`Ch ${p.s.toFixed(1)} m`, `Ground ${p.zg.toFixed(2)}`, `Design ${p.zd.toFixed(2)}`, `${p.dz < 0 ? 'Cut' : 'Fill'} ${Math.abs(p.dz).toFixed(2)} m`];
+    g.font = '12px system-ui,sans-serif'; const tw = Math.max(...t.map(s => g.measureText(s).width)) + 12;
+    const bx = x + tw + 10 > W - m.r ? x - tw - 8 : x + 8;
+    g.fillStyle = 'rgba(22,27,34,.92)'; g.fillRect(bx, m.t + 4, tw, 68); g.strokeStyle = '#30363d'; g.strokeRect(bx, m.t + 4, tw, 68);
+    g.fillStyle = '#e6edf3'; g.textBaseline = 'top'; t.forEach((s, i) => g.fillText(s, bx + 6, m.t + 8 + i * 16));
+  }
+}
+function drawXS(i, target = xcv, W0, H0) {
+  if (!RD) return;
+  const [g, W, H] = fitCanvas(target, W0, H0), p = RD.st[Math.max(0, i)], sec = p.sec;
+  const m = { l: 46, r: 12, t: 40, b: 28 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const oL = Math.max(-OFF_MAX, -sec.dl.o - 5), oR = Math.min(OFF_MAX, sec.dr.o + 5);
+  const gp = []; for (let o = oL; o <= oR + 1e-6; o += 0.5) gp.push([o, gAtOff(p, o)]);
+  let lo = Infinity, hi = -Infinity; [...gp, ...sec.pts].forEach(([, z]) => { lo = Math.min(lo, z); hi = Math.max(hi, z); });
+  const sc = Math.min(pw / (oR - oL), ph / (hi - lo + 2)), oc = (oL + oR) / 2, zc = (lo + hi) / 2;   // true scale (H = V)
+  const X = o => m.l + pw / 2 + (o - oc) * sc, Y = z => m.t + ph / 2 - (z - zc) * sc;
+  if (target === xcv) mreg(xcv, X, Y, [{ n: 'Ground', p: gp }, { n: 'Design', p: sec.pts }], [], ['Off', 'Z']);
+  g.strokeStyle = '#21262d'; g.lineWidth = 1; g.fillStyle = '#8b949e';
+  const zt0 = zc - ph / 2 / sc, zt1 = zc + ph / 2 / sc, dz = niceStep(zt1 - zt0, 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let z = Math.ceil(zt0 / dz) * dz; z <= zt1; z += dz) { const y = Y(z); g.beginPath(); g.moveTo(m.l, y); g.lineTo(W - m.r, y); g.stroke(); g.fillText(z.toFixed(dz < 1 ? 1 : 0), m.l - 4, y); }
+  const ot0 = oc - pw / 2 / sc, ot1 = oc + pw / 2 / sc, dof = niceStep(ot1 - ot0, 6); g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let o = Math.ceil(ot0 / dof) * dof; o <= ot1; o += dof) { const x = X(o); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.fillText(o.toFixed(0), x, m.t + ph + 4); }
+  const dAt = o => { const q = sec.pts; for (let k = 1; k < q.length; k++) if (o <= q[k][0]) return q[k - 1][1] + (q[k][1] - q[k - 1][1]) * (o - q[k - 1][0]) / (q[k][0] - q[k - 1][0] || 1); return q[q.length - 1][1]; };
+  for (let o = -sec.dl.o; o < sec.dr.o; o += 0.25) {
+    const d = dAt(o + 0.125), gz = gAtOff(p, o + 0.125);
+    g.fillStyle = d < gz ? 'rgba(248,81,73,.45)' : 'rgba(56,139,253,.45)';
+    g.fillRect(X(o), Math.min(Y(d), Y(gz)), 0.25 * sc + 0.6, Math.abs(Y(d) - Y(gz)));
+  }
+  g.beginPath(); gp.forEach(([o, z], k) => k ? g.lineTo(X(o), Y(z)) : g.moveTo(X(o), Y(z))); g.strokeStyle = '#3fb950'; g.lineWidth = 1.5; g.stroke();
+  drawPavement(g, sec, X, Y);
+  g.beginPath(); sec.pts.forEach(([o, z], k) => k ? g.lineTo(X(o), Y(z)) : g.moveTo(X(o), Y(z))); g.strokeStyle = '#f0883e'; g.lineWidth = 2; g.stroke();
+  g.setLineDash([3, 3]); g.strokeStyle = '#8b949e'; g.beginPath(); g.moveTo(X(0), m.t); g.lineTo(X(0), m.t + ph); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#e6edf3'; g.textAlign = 'left'; g.textBaseline = 'top'; g.font = '12px system-ui,sans-serif';
+  g.fillText(`Cross section Ch ${p.s.toFixed(1)} m (true scale)`, 8, 6);
+  g.font = '11px system-ui,sans-serif'; g.fillStyle = '#8b949e';
+  g.fillText(`CL ${p.zd.toFixed(2)} · ground ${p.zg.toFixed(2)} · cut ${sec.cut.toFixed(1)} m² · fill ${sec.fill.toFixed(1)} m² · fall L ${(sec.fL * 100).toFixed(1)}% R ${(sec.fR * 100).toFixed(1)}%${sec.e ? ` · super e ${(sec.e * 100).toFixed(1)}%` : ''}${sec.nb ? ` · ${sec.nb} bench(es)` : ''}`, 8, 22);
+}
+function drawPavement(g, sec, X, Y) {   // pavement layers under lanes + shoulders, each side
+  const cs = ['#57606a', '#9e6a03', '#7d5f3a'], q = sec.pts, med = TP.m > 0;
+  [[sec.iHL + 1, sec.iCL - (med ? 1 : 0)], [sec.iCL + (med ? 1 : 0), sec.iHR - 1]].forEach(([a, b]) => {
+    const top = q.slice(a, b + 1); let d0 = 0;
+    TP.t.forEach((t, j) => {
+      if (t <= 0) return; const d1 = d0 + t;
+      g.beginPath(); top.forEach(([o, z], k) => k ? g.lineTo(X(o), Y(z - d0)) : g.moveTo(X(o), Y(z - d0)));
+      top.slice().reverse().forEach(([o, z]) => g.lineTo(X(o), Y(z - d1))); g.closePath(); g.fillStyle = cs[j]; g.fill(); d0 = d1;
+    });
+  });
+}
+new ResizeObserver(() => { if (RD && !$('roadPanel').hidden) { drawLong(RD.hover); drawXS(RD.hover >= 0 ? RD.hover : RD.xs); } }).observe($('roadPanel'));
+
+const lcPos = e => { const r = lcv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function nearPVI(x, y) { const { X, Y } = RD.lc; let best = -1, bd = 9; RD.pvis.forEach((v, i) => { const d = Math.hypot(X(v.s) - x, Y(v.z) - y); if (d < bd) { bd = d; best = i; } }); return best; }
+function lcToSZ(x, y) { const { m, pw, ph, z0, z1 } = RD.lc; return [(x - m.l) / pw * RD.A.L, z1 - (y - m.t) / ph * (z1 - z0)]; }
+lcv.addEventListener('mousedown', e => { if (!RD || !RD.lc) return; const [x, y] = lcPos(e); drag = nearPVI(x, y); downXY = [x, y]; e.preventDefault(); });
+window.addEventListener('mouseup', e => {
+  if (!RD || !downXY) return;
+  const [x, y] = lcPos(e), wasDrag = drag >= 0; drag = -1;
+  if (wasDrag) designRoad();
+  else if (e.target === lcv && Math.hypot(x - downXY[0], y - downXY[1]) < 4) {
+    const [s, z] = lcToSZ(x, y);
+    if (s > 1 && s < RD.A.L - 1) { const V = RD.pvis; let k = 1; while (k < V.length && V[k].s < s) k++; if (Math.abs(V[k - 1].s - s) > 2 && Math.abs(V[k].s - s) > 2) { V.splice(k, 0, { s, z }); designRoad(); } }
+  }
+  downXY = null;
+});
+lcv.addEventListener('dblclick', e => {
+  if (!RD) return; const [x, y] = lcPos(e), k = nearPVI(x, y);
+  if (k > 0 && k < RD.pvis.length - 1) { RD.pvis.splice(k, 1); designRoad(); }
+});
+lcv.addEventListener('mousemove', e => {
+  if (!RD || !RD.lc) return;
+  const [x, y] = lcPos(e), [s, z] = lcToSZ(x, y), V = RD.pvis;
+  if (drag >= 0) {
+    const v = V[drag];
+    if (drag > 0 && drag < V.length - 1) v.s = Math.min(Math.max(s, V[drag - 1].s + 1), V[drag + 1].s - 1);
+    v.z = z;
+  }
+  lcv.style.cursor = drag >= 0 ? 'grabbing' : nearPVI(x, y) >= 0 ? 'grab' : 'crosshair';
+  let k = 0; RD.st.forEach((p, i) => { if (Math.abs(p.s - s) < Math.abs(RD.st[k].s - s)) k = i; });
+  RD.hover = k; RD.xs = k;
+  if (drag >= 0) designRoad(true); else { drawLong(k); drawXS(k); }
+  const p = RD.st[k];
+  if (rdDot) rdDot.setLatLng([p.lat, p.lon]); else rdDot = L.circleMarker([p.lat, p.lon], { radius: 6, color: '#000', weight: 1, fillColor: '#ffd33d', fillOpacity: 1 }).addTo(map);
+});
+lcv.addEventListener('mouseleave', () => { if (!RD) return; RD.hover = -1; if (drag < 0) drawLong(); if (rdDot) { map.removeLayer(rdDot); rdDot = null; } });
+
+/* road exports */
+function rname(ext) { return `road_${RD.A.L.toFixed(0)}m_${RD.st[0].lat.toFixed(5)}_${RD.st[0].lon.toFixed(5)}${ext}`; }
+const roadExporters = {
+  csv() {
+    const utm = $('crs').value === 'utm';
+    const h = 'chainage_m,' + (utm ? `easting_utm${RD.zone}${RD.hemi},northing` : 'x_east_m,y_north_m') +
+      ',bearing_deg,ground_cl_m,design_cl_m,cut(-)_fill(+)_m,cut_area_m2,fill_area_m2,cum_cut_m3,cum_fill_m3,left_daylight_offset_m,right_daylight_offset_m,left_lane_fall_pct,right_lane_fall_pct,left_hinge_z_m,right_hinge_z_m,latitude,longitude\n';
+    save(new Blob([h + RD.st.map(p => {
+      const [x, y] = utm ? [p.E, p.N] : [p.x, p.y], brg = ((90 - p.h / D2R) % 360 + 360) % 360;
+      return [p.s.toFixed(3), x.toFixed(3), y.toFixed(3), brg.toFixed(4), p.zg.toFixed(3), p.zd.toFixed(3), p.dz.toFixed(3), p.sec.cut.toFixed(3), p.sec.fill.toFixed(3),
+        p.vc.toFixed(1), p.vf.toFixed(1), (-p.sec.dl.o).toFixed(2), p.sec.dr.o.toFixed(2), (p.sec.fL * 100).toFixed(2), (p.sec.fR * 100).toFixed(2),
+        p.sec.pts[p.sec.iHL][1].toFixed(3), p.sec.pts[p.sec.iHR][1].toFixed(3), p.lat.toFixed(8), p.lon.toFixed(8)].join(',');
+    }).join('\n')]), rname('_setout.csv'));
+  },
+  dxf() {
+    const utm = $('crs').value === 'utm', o = ['0', 'SECTION', '2', 'ENTITIES'], f3 = v => v.toFixed(3);
+    const P = (p, off, z) => { const [x, y] = offXY(p, off); if (!utm) return [x, y, z]; const [la, lo] = localToLL(x, y); return [...toUTM(la, lo, RD.zone), z]; };
+    const line = (ly, a, b) => o.push('0', 'LINE', '8', ly, '10', f3(a[0]), '20', f3(a[1]), '30', f3(a[2] || 0), '11', f3(b[0]), '21', f3(b[1]), '31', f3(b[2] || 0));
+    const face = (ly, a, b, c, d) => { o.push('0', '3DFACE', '8', ly); [a, b, c, d].forEach((q, i) => o.push('1' + i, f3(q[0]), '2' + i, f3(q[1]), '3' + i, f3(q[2]))); };
+    const text = (ly, x, y, hh, s) => o.push('0', 'TEXT', '8', ly, '10', f3(x), '20', f3(y), '30', '0', '40', f3(hh), '1', s);
+    const st = RD.st, lays = { slope: 'RD_SLOPES', bench: 'RD_BENCH', verge: 'RD_VERGE', shoulder: 'RD_SHOULDER', lane: 'RD_CARRIAGEWAY', median: 'RD_MEDIAN' };
+    let xmin = Infinity, xmax = -Infinity, ymin = Infinity;
+    for (let i = 0; i < st.length; i++) {
+      const s = st[i].sec, b7 = s.pts.map(([off, z]) => P(st[i], off, z)), n = b7.length - 1;
+      b7.forEach(q => { xmin = Math.min(xmin, q[0]); xmax = Math.max(xmax, q[0]); ymin = Math.min(ymin, q[1]); });
+      if (!i) continue;
+      const a7 = st[i - 1].sec.pts.map(([off, z]) => P(st[i - 1], off, z));
+      for (let k = 0; k < n; k++) if (Math.hypot(a7[k + 1][0] - a7[k][0], a7[k + 1][1] - a7[k][1]) > 1e-4 || Math.hypot(b7[k + 1][0] - b7[k][0], b7[k + 1][1] - b7[k][1]) > 1e-4) face(lays[s.cls[k]], a7[k], a7[k + 1], b7[k + 1], b7[k]);
+      line('RD_CENTRELINE', a7[s.iCL], b7[s.iCL]); line('RD_EDGE', a7[s.iHL], b7[s.iHL]); line('RD_EDGE', a7[s.iHR], b7[s.iHR]);
+      line('RD_LANE_EDGE', a7[s.iCL - 2], b7[s.iCL - 2]); line('RD_LANE_EDGE', a7[s.iCL + 2], b7[s.iCL + 2]);
+      line('RD_DAYLIGHT', a7[0], b7[0]); line('RD_DAYLIGHT', a7[n], b7[n]);
+    }
+    const th = Math.max(RD.A.L / 300, 1);
+    st.forEach(p => { if (Math.abs(p.s % 100) < 1e-6 || p === st[st.length - 1]) { const q = P(p, 0, p.zd); text('RD_CHAINAGE', q[0], q[1], th, 'Ch ' + p.s.toFixed(0)); } });
+    // long section to the right of the plan: X = chainage, Y = elevation above datum
+    let zlo = Infinity; st.forEach(p => zlo = Math.min(zlo, p.zg, p.zd)); const datum = Math.floor(zlo / 5) * 5 - 5;
+    const lx = xmax + 100, ly0 = ymin;
+    for (let i = 1; i < st.length; i++) {
+      const a = st[i - 1], b = st[i];
+      line('RD_LS_GROUND', [lx + a.s, ly0 + a.zg - datum], [lx + b.s, ly0 + b.zg - datum]);
+      line('RD_LS_DESIGN', [lx + a.s, ly0 + a.zd - datum], [lx + b.s, ly0 + b.zd - datum]);
+    }
+    line('RD_LS_AXES', [lx, ly0], [lx + RD.A.L, ly0]);
+    for (let s = 0; s <= RD.A.L; s += niceStep(RD.A.L, 10)) { line('RD_LS_AXES', [lx + s, ly0], [lx + s, ly0 - th]); text('RD_LS_AXES', lx + s, ly0 - 3 * th, th, s.toFixed(0)); }
+    text('RD_LS_AXES', lx, ly0 - 6 * th, th * 1.5, `LONG SECTION  DATUM ${datum} m  (H=V)`);
+    // cross sections at every station, gridded below the plan
+    const cols = 6, cw = 2 * OFF_MAX + 20; let rowH = 0;
+    st.forEach(p => { const zs = [...p.sec.pts.map(q => q[1]), ...p.gnd]; rowH = Math.max(rowH, Math.max(...zs) - Math.min(...zs)); });
+    rowH = Math.min(rowH, 150) + 25;
+    st.forEach((p, i) => {
+      const cx = xmin + (i % cols) * cw + cw / 2, cy = ymin - 100 - Math.floor(i / cols) * rowH - rowH, zb = Math.min(...p.sec.pts.map(q => q[1]), p.zg) - 3;
+      const Y = z => cy + z - zb, oL = -p.sec.dl.o - 5, oR = p.sec.dr.o + 5;
+      for (let off = Math.max(-OFF_MAX, oL); off < Math.min(OFF_MAX, oR); off += OFF_STEP) line('RD_XS_GROUND', [cx + off, Y(gAtOff(p, off))], [cx + off + OFF_STEP, Y(gAtOff(p, off + OFF_STEP))]);
+      for (let k = 1; k < p.sec.pts.length; k++) if (p.sec.pts[k][0] - p.sec.pts[k - 1][0] > 1e-6) line('RD_XS_DESIGN', [cx + p.sec.pts[k - 1][0], Y(p.sec.pts[k - 1][1])], [cx + p.sec.pts[k][0], Y(p.sec.pts[k][1])]);
+      line('RD_XS_AXES', [cx, cy], [cx, Y(p.zd) + 2]);
+      text('RD_XS_AXES', cx - 25, cy - 4, 2, `Ch ${p.s.toFixed(1)}  CL ${p.zd.toFixed(2)}  C ${p.sec.cut.toFixed(1)} F ${p.sec.fill.toFixed(1)} m2`);
+    });
+    o.push('0', 'ENDSEC', '0', 'EOF');
+    save(new Blob([o.join('\r\n')]), rname('.dxf'));
+  },
+  png() { const c = document.createElement('canvas'); drawLong(-1, c, 1800, 600); c.toBlob(b => save(b, rname('_longsection.png'))); }
+};
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => RD && roadExporters[b.dataset.r]());
+/* road template tab */
+const tcv = $('tplCv');
+function drawTpl() {
+  const W = tcv.clientWidth, H = tcv.clientHeight; if (!W || !H) return;
+  const dpr = window.devicePixelRatio || 1; tcv.width = W * dpr; tcv.height = H * dpr;
+  const g = tcv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d1117'; g.fillRect(0, 0, W, H);
+  const keep = TP, T = TP = readTpl();
+  try {
+    const hc = T.cbH > 0 && T.bw > 0 ? T.cbH * 1.25 : 3, hf = T.fbH > 0 && T.bw > 0 ? T.fbH * 1.25 : 2;   // sample ground: cut on the left, fill on the right
+    const gf = o => o < 0 ? hc * Math.min(1, -o / Math.max(1, T.ohL)) + Math.max(0, -o - T.ohL) * 0.3 / T.cs
+                          : -hf * Math.min(1, o / Math.max(1, T.ohR)) - Math.max(0, o - T.ohR) * 0.3 / T.fs;
+    const fp = { gnd: Array.from({ length: NOFF }, (_, j) => gf(-OFF_MAX + j * OFF_STEP)) };
+    const s0 = sectionDesign(fp, 0), s1 = T.se ? sectionDesign(fp, 0, { fL: T.emax, fR: -T.emax, e: T.emax }) : null;
+    const oL = -s0.dl.o - 2, oR = s0.dr.o + 2; let lo = Infinity, hi = -Infinity;
+    for (let o = oL; o <= oR; o += 0.5) { const z = gAtOff(fp, o); lo = Math.min(lo, z); hi = Math.max(hi, z); }
+    s0.pts.forEach(([, z]) => { lo = Math.min(lo, z); hi = Math.max(hi, z); });
+    const m = { l: 8, r: 8, t: 30, b: 8 }, pw = W - m.l - m.r, ph = H - m.t - m.b, sc = Math.min(pw / (oR - oL), ph / (hi - lo + 1));
+    const X = o => m.l + pw / 2 + (o - (oL + oR) / 2) * sc, Y = z => m.t + ph / 2 - (z - (lo + hi) / 2) * sc;
+    const gL = [], gR = []; for (let o = oL; o <= -T.ohL + 1e-9; o += 0.25) gL.push([o, gAtOff(fp, o)]); for (let o = T.ohR; o <= oR + 1e-9; o += 0.25) gR.push([o, gAtOff(fp, o)]);
+    mreg(tcv, X, Y, [{ n: 'Ground', p: gL }, { n: 'Ground', p: gR }, { n: 'Template', p: s0.pts }], [], ['Off', 'Z']);
+    g.strokeStyle = '#3fb950'; g.lineWidth = 1;
+    [[oL, -T.ohL], [T.ohR, oR]].forEach(([a, b]) => { g.beginPath(); for (let o = a; o <= b + 1e-9; o += 0.25) { const z = gAtOff(fp, o); o === a ? g.moveTo(X(o), Y(z)) : g.lineTo(X(o), Y(z)); } g.stroke(); });
+    drawPavement(g, s0, X, Y);
+    g.beginPath(); s0.pts.forEach(([o, z], k) => k ? g.lineTo(X(o), Y(z)) : g.moveTo(X(o), Y(z))); g.strokeStyle = '#f0883e'; g.lineWidth = 1.8; g.stroke();
+    if (s1) {
+      g.setLineDash([4, 3]); g.strokeStyle = '#39c5cf'; g.lineWidth = 1.2; g.beginPath();
+      s1.pts.slice(s1.iHL, s1.iHR + 1).forEach(([o, z], k) => k ? g.lineTo(X(o), Y(z)) : g.moveTo(X(o), Y(z))); g.stroke(); g.setLineDash([]);
+    }
+    g.setLineDash([2, 3]); g.strokeStyle = '#8b949e'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(0), m.t - 4); g.lineTo(X(0), H - m.b); g.stroke(); g.setLineDash([]);
+    g.font = '10px system-ui,sans-serif'; g.textBaseline = 'top'; g.textAlign = 'left'; g.fillStyle = '#8b949e';
+    g.fillText(`Formation ${(T.ohL + T.ohR).toFixed(1)} m · lanes ${T.n}×${T.lw} m · falls ${(T.nL * 100).toFixed(1)}/${(T.nR * 100).toFixed(1)} %`, 6, 4);
+    g.fillStyle = '#f0883e'; g.fillText('normal', 6, 16); g.fillStyle = '#39c5cf'; if (s1) g.fillText(`full super ${(T.emax * 100).toFixed(1)} % (left turn)`, 48, 16);
+    g.textAlign = 'right'; g.fillStyle = '#8b949e'; g.fillText('sample: cut ◂ │ ▸ fill', W - 6, 16);
+  } finally { TP = keep; }
+}
+function updTplStats() {
+  const T = TP;
+  $('tsForm').textContent = (T.ohL + T.ohR).toFixed(2) + ' m';
+  $('tsPave').textContent = `${T.pave.toFixed(2)} m`;
+  $('tsRmin').textContent = T.emax > 0 ? `${T.Rmin.toFixed(0)} m @ ${T.V} km/h` : '–';
+  if (RD && RD.se) {
+    const L = RD.A.L, me = RD.se.length ? Math.max(...RD.se.map(c => c.e)) : 0;
+    $('tsSe').textContent = T.se ? `${RD.se.length} of ${RD.A.nc}${me ? ` · max e ${(me * 100).toFixed(1)} %` : ''}` : 'off';
+    $('tsQ1').textContent = Math.round(T.pave * L).toLocaleString() + ' m²';
+    $('tsQ2').textContent = `${Math.round(T.pave * L * T.t[1]).toLocaleString()} / ${Math.round(T.pave * L * T.t[2]).toLocaleString()} m³`;
+  } else ['tsSe', 'tsQ1', 'tsQ2'].forEach(id => $(id).textContent = 'no road yet');
+}
+const PRESETS = {
+  rural2: { tpN: 2, tpLW: 3.5, tpMed: 0, tpCamber: 'crown', tpCf: 2.5, tpSh: 1.5, tpShCf: 4, tpVg: 0 },
+  local2: { tpN: 2, tpLW: 3.0, tpMed: 0, tpCamber: 'crown', tpCf: 2.5, tpSh: 1.0, tpShCf: 4, tpVg: 0.5 },
+  div4: { tpN: 4, tpLW: 3.65, tpMed: 3, tpCamber: 'crown', tpCf: 2.5, tpSh: 2.5, tpShCf: 4, tpVg: 1 },
+  single: { tpN: 1, tpLW: 4, tpMed: 0, tpCamber: 'oneway', tpCf: 3, tpSh: 1, tpShCf: 4, tpVg: 0.5 }
+};
+function tplChanged() { TP = readTpl(); drawTpl(); updTplStats(); if (RD) designRoad(); }
+$('tpPreset').onchange = () => { const P = PRESETS[$('tpPreset').value]; if (P) Object.entries(P).forEach(([k, v]) => $(k).value = v); tplChanged(); };
+['tpN', 'tpLW', 'tpMed', 'tpCamber', 'tpCf', 'tpSh', 'tpShCf', 'tpVg', 'tpVgCf', 'tpCut', 'tpFill', 'tpCbH', 'tpFbH', 'tpBW', 'tpT1', 'tpT2', 'tpT3', 'tpSe', 'tpV', 'tpEmax']
+  .forEach(id => $(id).addEventListener('change', () => { if (id in PRESETS.rural2) $('tpPreset').value = 'custom'; tplChanged(); }));
+document.querySelectorAll('.subtabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.subtabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('rdAlignPane').hidden = b.dataset.sub !== 'align'; $('rdTplPane').hidden = b.dataset.sub !== 'tpl';
+  if (b.dataset.sub === 'tpl') drawTpl();
+});
+new ResizeObserver(() => drawTpl()).observe(tcv);
+updTplStats();
+
+window.__road = { get: () => RD, addPI: (lat, lon) => addPI(L.latLng(lat, lon)), run: () => runRoad() }; // for testing
+
+/* ================= Drainage design ================= */
+const D8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+let H = null, dgMode = false, streams3d = null;
+const DG = { roadOn: false, catch: null, road: null };
+const dgLayers = L.layerGroup().addTo(map), catchLayers = L.layerGroup().addTo(map), drLayers = L.layerGroup().addTo(map);
+const idf = t => Math.max(0, num('dgA')) / Math.pow(t + num('dgB'), num('dgC'));             // mm/h
+const kirpich = (Lm, dz) => Lm > 0 ? 0.0195 * Lm ** 0.77 * Math.max(dz / Lm, 0.002) ** -0.385 : 0;   // min
+const tcOf = (Lm, dz) => Math.max(num('dgTi') || 5, kirpich(Lm, dz));
+const qRat = (CA, i) => CA * i / 3.6e6;   // rational method: CA (m²), i (mm/h) → m³/s
+const fq = q => q < 1 ? q.toFixed(3) : q.toFixed(2);
+const stepLen = (c, d) => { const a = Math.abs(d - c); return R.step * (a === 1 || a === R.n ? 1 : Math.SQRT2); };
+const ohF = () => TP.oh;
+
+/* sink filling (priority-flood + ε), D8 directions, flow accumulation, longest flow path */
+function hydrology() {
+  const n = R.n, N = n * n, z = new Float64Array(N), fz = new Float64Array(N);
+  R.pts.forEach((p, k) => z[k] = p.z);
+  const heap = new Int32Array(N); let hn = 0;
+  const push = v => { let i = hn++; const kv = fz[v]; while (i > 0) { const p = (i - 1) >> 1; if (fz[heap[p]] <= kv) break; heap[i] = heap[p]; i = p; } heap[i] = v; };
+  const pop = () => {
+    const top = heap[0], v = heap[--hn], kv = fz[v]; let i = 0;
+    for (;;) { let c = 2 * i + 1; if (c >= hn) break; if (c + 1 < hn && fz[heap[c + 1]] < fz[heap[c]]) c++; if (fz[heap[c]] >= kv) break; heap[i] = heap[c]; i = c; }
+    heap[i] = v; return top;
+  };
+  const closed = new Uint8Array(N); let pits = 0;
+  for (let k = 0; k < N; k++) { const i = k % n, j = (k / n) | 0; if (!i || !j || i === n - 1 || j === n - 1) { fz[k] = z[k]; closed[k] = 1; push(k); } }
+  while (hn) {
+    const c = pop(), ci = c % n, cj = (c / n) | 0;
+    for (const [di, dj] of D8) {
+      const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= n || j >= n) continue;
+      const k = j * n + i; if (closed[k]) continue; closed[k] = 1;
+      if (z[k] > fz[c]) fz[k] = z[k]; else { fz[k] = fz[c] + 1e-4; if (fz[k] - z[k] > 0.05) pits++; }
+      push(k);
+    }
+  }
+  const dir = new Int32Array(N).fill(-1);
+  for (let k = 0; k < N; k++) {
+    const ci = k % n, cj = (k / n) | 0; let best = 0;
+    for (const [di, dj] of D8) {
+      const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= n || j >= n) continue;
+      const kk = j * n + i, s = (fz[k] - fz[kk]) / (di && dj ? Math.SQRT2 : 1);
+      if (s > best) { best = s; dir[k] = kk; }
+    }
+  }
+  const indeg = new Int32Array(N); for (let k = 0; k < N; k++) if (dir[k] >= 0) indeg[dir[k]]++;
+  const order = new Int32Array(N); let qh = 0, qt = 0;
+  for (let k = 0; k < N; k++) if (!indeg[k]) order[qt++] = k;
+  while (qh < qt) { const d = dir[order[qh++]]; if (d >= 0 && --indeg[d] === 0) order[qt++] = d; }
+  const acc = new Float64Array(N).fill(1), Lf = new Float64Array(N), top = new Int32Array(N);
+  for (let k = 0; k < N; k++) top[k] = k;
+  for (let q = 0; q < qt; q++) {
+    const c = order[q], d = dir[c]; if (d < 0) continue;
+    acc[d] += acc[c]; const l = Lf[c] + stepLen(c, d); if (l > Lf[d]) { Lf[d] = l; top[d] = top[c]; }
+  }
+  return { n, N, z, fz, dir, acc, Lf, top, order, cellA: R.step * R.step, pits };
+}
+
+function rmStreams3d() { if (streams3d) { streams3d.parent && streams3d.parent.remove(streams3d); streams3d.geometry.dispose(); streams3d = null; } }
+const streamThr = () => Math.max(0.01, num('dgThr')) * 1e4 / H.cellA;   // in cells
+function drawStreams() {
+  dgLayers.clearLayers(); rmStreams3d(); if (!H) return;
+  const thr = streamThr(), segs = [[], [], []], pos = []; let cnt = 0;
+  for (let k = 0; k < H.N; k++) {
+    const d = H.dir[k]; if (d < 0 || H.acc[k] < thr) continue; cnt++;
+    const a = H.acc[k], c = a >= thr * 10 ? 2 : a >= thr * 3 ? 1 : 0, p = R.pts[k], q = R.pts[d];
+    segs[c].push([[p.lat, p.lon], [q.lat, q.lon]]);
+    pos.push(p.dx, p.z - R.zmin + 1, -p.dy, q.dx, q.z - R.zmin + 1, -q.dy);
+  }
+  segs.forEach((s, c) => s.length && L.polyline(s, { color: '#58a6ff', weight: [1.5, 2.5, 4][c], opacity: 0.9, interactive: false }).addTo(dgLayers));
+  H.nStream = cnt;
+  if (mesh && pos.length) {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    streams3d = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x58a6ff })); mesh.add(streams3d);
+  }
+}
+function runHydro(quiet) {
+  if (!R) { status('Extract terrain first (Terrain tab)', true); return false; }
+  const t0 = performance.now(); H = hydrology(); drawStreams(); $('dgExports').hidden = false;
+  if (!quiet) status(`Flow analysed in ${Math.round(performance.now() - t0)} ms – ${H.pits} sink cell(s) filled; streams ≥ ${num('dgThr')} ha shown in blue.`);
+  return true;
+}
+function resetHydro() {
+  const had = !!H; H = null; DG.catch = null; if (dgMode) setDgMode(false);
+  dgLayers.clearLayers(); catchLayers.clearLayers(); rmStreams3d(); clearRoadDrain();
+  $('dgCatch').hidden = true; $('dcWarn').textContent = ''; $('dgExports').hidden = true;
+  if (had) runHydro(true);
+}
+$('dgRun').onclick = () => runHydro();
+
+/* catchment delineation */
+function setDgMode(on) {
+  if (on) { if (secMode) setSecMode(false); if (roadMode) setRoadMode(false); }
+  dgMode = on; $('dgPick').classList.toggle('active', on); $('dgPick').textContent = on ? 'Click the map…' : 'Pick catchment';
+  map.getContainer().style.cursor = on ? 'crosshair' : '';
+  if (on) status('Click a stream or valley point – it snaps to the strongest flow line within ~30 m');
+}
+$('dgPick').onclick = () => { if (dgMode) return setDgMode(false); if (H || runHydro(true)) setDgMode(true); };
+function cellAt(lat, lon) {
+  const m = metersPerDeg(R.lat0), half = (R.n - 1) * R.step / 2;
+  const i = Math.round(((lon - R.lon0) * m.lon + half) / R.step), j = Math.round(((lat - R.lat0) * m.lat + half) / R.step);
+  return i < 0 || j < 0 || i >= R.n || j >= R.n ? -1 : j * R.n + i;
+}
+function dgClick(ll) {
+  const k = cellAt(ll.lat, ll.lng);
+  if (k < 0) return status('That point is outside the extracted terrain', true);
+  const n = H.n, ci = k % n, cj = (k / n) | 0, r = Math.max(1, Math.round(30 / R.step)); let o = k;
+  for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) {
+    const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= n || j >= n || di * di + dj * dj > r * r) continue;
+    const kk = j * n + i; if (H.acc[kk] > H.acc[o]) o = kk;
+  }
+  setDgMode(false); DG.catch = { o }; calcCatch();
+}
+function calcCatch() {
+  if (!DG.catch || !H) return;
+  const o = DG.catch.o, n = H.n, mask = new Uint8Array(H.N), stack = [o]; mask[o] = 1; let cnt = 0, edge = false;
+  while (stack.length) {
+    const c = stack.pop(), ci = c % n, cj = (c / n) | 0; cnt++;
+    if (!ci || !cj || ci === n - 1 || cj === n - 1) edge = true;
+    for (const [di, dj] of D8) {
+      const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= n || j >= n) continue;
+      const k = j * n + i; if (!mask[k] && H.dir[k] === c) { mask[k] = 1; stack.push(k); }
+    }
+  }
+  const A = cnt * H.cellA, Lm = H.Lf[o], t = H.top[o], dz = Math.max(0, H.z[t] - H.z[o]), tc = tcOf(Lm, dz), i = idf(tc), Q = qRat(num('dgCn') * A, i);
+  Object.assign(DG.catch, { mask, A, L: Lm, dz, tc, i, Q, edge, top: t });
+  $('dcA').textContent = A >= 1e6 ? (A / 1e6).toFixed(3) + ' km²' : (A / 1e4).toFixed(2) + ' ha';
+  $('dcL').textContent = Lm.toFixed(0) + ' m';
+  $('dcS').textContent = `${dz.toFixed(1)} m / ${(Lm ? dz / Lm * 100 : 0).toFixed(1)} %`;
+  $('dcT').textContent = tc.toFixed(1) + ' min';
+  $('dcI').textContent = i.toFixed(1) + ' mm/h';
+  $('dcQ').textContent = fq(Q) + ' m³/s';
+  $('dgCatch').hidden = false;
+  $('dcWarn').textContent = edge ? 'Catchment reaches the edge of the extracted area, so the real catchment is larger – extract a bigger area (Terrain tab).' : '';
+  drawCatch();
+  status(`Catchment ${(A / 1e4).toFixed(2)} ha · Tc ${tc.toFixed(1)} min · Q ${fq(Q)} m³/s`);
+}
+function drawCatch() {
+  catchLayers.clearLayers(); const C = DG.catch; if (!C || !C.mask) return;
+  const n = H.n, st = R.step, m = metersPerDeg(R.lat0), half = (n - 1) * st / 2, h = st / 2;
+  const LL = (dx, dy) => [R.lat0 + dy / m.lat, R.lon0 + dx / m.lon];
+  const inM = (i, j) => i >= 0 && j >= 0 && i < n && j < n && C.mask[j * n + i];
+  const segs = [], cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const g = cv.getContext('2d'), img = g.createImageData(n, n);
+  for (let k = 0; k < H.N; k++) {
+    if (!C.mask[k]) continue;
+    const i = k % n, j = (k / n) | 0, x = -half + i * st, y = -half + j * st;
+    img.data.set([88, 166, 255, 70], ((n - 1 - j) * n + i) * 4);
+    if (!inM(i - 1, j)) segs.push([LL(x - h, y - h), LL(x - h, y + h)]);
+    if (!inM(i + 1, j)) segs.push([LL(x + h, y - h), LL(x + h, y + h)]);
+    if (!inM(i, j - 1)) segs.push([LL(x - h, y - h), LL(x + h, y - h)]);
+    if (!inM(i, j + 1)) segs.push([LL(x - h, y + h), LL(x + h, y + h)]);
+  }
+  g.putImageData(img, 0, 0);
+  L.imageOverlay(cv.toDataURL(), [LL(-half - h, -half - h), LL(half + h, half + h)], { className: 'pix', interactive: false }).addTo(catchLayers);
+  L.polyline(segs, { color: '#1f6feb', weight: 2, interactive: false }).addTo(catchLayers);
+  const path = []; for (let k = C.top, g2 = 0; g2 < H.N; g2++) { path.push(k); if (k === C.o || H.dir[k] < 0) break; k = H.dir[k]; }
+  L.polyline(path.map(k => [R.pts[k].lat, R.pts[k].lon]), { color: '#ffd33d', weight: 2, dashArray: '6 4', interactive: false }).addTo(catchLayers);
+  L.circleMarker([R.pts[C.o].lat, R.pts[C.o].lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#1f6feb', fillOpacity: 1 })
+    .bindTooltip(`Outlet · ${(C.A / 1e4).toFixed(2)} ha · Tc ${C.tc.toFixed(1)} min · Q ${fq(C.Q)} m³/s`).addTo(catchLayers);
+  C.segs = segs; C.path = path;
+}
+
+/* hydraulics */
+function normalDepth(Q, b, z, n, S) {   // Manning, trapezoid (b bottom width, z side slope H:1V)
+  if (!(Q > 0)) return 0;
+  const f = y => { const A = (b + z * y) * y, P = b + 2 * y * Math.sqrt(1 + z * z); return A * Math.pow(A / P, 2 / 3) * Math.sqrt(S) / n - Q; };
+  let lo = 0, hi = 0.05; while (f(hi) < 0 && hi < 50) hi *= 2;
+  for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (f(mid) < 0) lo = mid; else hi = mid; }
+  return hi;
+}
+function sizeDrain(Q, S) {
+  const type = $('dgType').value, z = type === 'rect' ? 0 : Math.max(0.1, num('dgZ')), n = num('dgN') || 0.015;
+  const fb = Math.max(0, num('dgFb')), Dmax = num('dgDmax') || 1.2; let r;
+  for (const b of type === 'v' ? [0] : [0.3, 0.45, 0.6, 0.75, 0.9, 1.2, 1.5, 1.8, 2.4, 3.0]) { r = { b, z, y: normalDepth(Q, b, z, n, S) }; if (r.y + fb <= Dmax) break; }
+  r.ok = r.y + fb <= Dmax + 1e-9; r.D = Math.max(0.3, Math.ceil((r.y + fb) / 0.05 - 1e-9) * 0.05);
+  const A = (r.b + z * r.y) * r.y; r.V = A > 0 ? Q / A : 0; r.T = r.b + 2 * z * r.D;
+  r.desc = type === 'v' ? `V ${r.T.toFixed(2)}w × ${r.D.toFixed(2)}d` : `${type === 'rect' ? 'U' : 'Trap'} ${r.b.toFixed(2)}b × ${r.D.toFixed(2)}d`;
+  return r;
+}
+const PIPES = [0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.8, 2.1, 2.4];
+const BOXES = [[1.5, 1], [1.5, 1.5], [2, 1.5], [2, 2], [2.5, 2], [3, 2], [3, 2.5], [3, 3], [3.6, 3], [4, 3]];
+const CULV = (() => {
+  const c = [];
+  for (let nb = 1; nb <= 3; nb++) {
+    PIPES.forEach(D => c.push({ nb, H: D, A: Math.PI * D * D / 4, P: Math.PI * D, desc: `${nb} × Ø${Math.round(D * 1000)} pipe` }));
+    BOXES.forEach(([W, Hh]) => c.push({ nb, H: Hh, A: W * Hh, P: 2 * (W + Hh), desc: `${nb} × ${W.toFixed(1)}×${Hh.toFixed(1)} box` }));
+  }
+  return c.sort((a, b) => a.nb * a.A - b.nb * b.A || a.nb - b.nb);
+})();
+function culvEnds(c) {
+  const p = RD.st[c.si], sIn = c.sideIn, dIn = sIn < 0 ? p.sec.dl.o : p.sec.dr.o, dOut = sIn < 0 ? p.sec.dr.o : p.sec.dl.o;
+  return { p, dIn, dOut, inXY: offXY(p, sIn * (dIn + 1)), outXY: offXY(p, -sIn * (dOut + 1)) };
+}
+function sizeCulvert(c) {
+  const { p, dIn, dOut } = culvEnds(c), sIn = c.sideIn, n = num('dgNc') || 0.013, Lc = dIn + dOut + 2, flags = [];
+  const hinge = p.sec.pts[sIn < 0 ? p.sec.iHL : p.sec.iHR][1];
+  const gIn = gAtOff(p, sIn * Math.min(OFF_MAX, dIn + 1)), gOut = gAtOff(p, -sIn * Math.min(OFF_MAX, dOut + 1));
+  const base = Math.min(gIn, hinge - 0.6), Q = c.Q;
+  // invert: natural inlet level, lowered (drop inlet / catch pit) where needed for 0.6 m cover at the road centreline
+  const geo = k => {
+    let invIn = base, S = 0.005;
+    for (let it = 0; it < 4; it++) {
+      S = Math.min(0.1, Math.max(0.005, (invIn - gOut) / Lc));
+      invIn = Math.min(invIn, p.zd - 0.65 - 1.1 * k.H + S * (dIn + 1));
+    }
+    const invCL = invIn - S * (dIn + 1);
+    return { invIn, S, invOut: invIn - S * Lc, cover: p.zd - (invCL + k.H * 1.1 + 0.05) };
+  };
+  const fits = k => {
+    const g = geo(k), Qf = k.nb * k.A * Math.pow(k.A / k.P, 2 / 3) * Math.sqrt(g.S) / n, v = Q / k.nb / (0.62 * k.A);
+    return Q <= Qf && v * v / 19.62 + k.H / 2 <= 1.2 * k.H;
+  };
+  let pick = CULV.find(fits);
+  if (!pick) { pick = CULV[CULV.length - 1]; flags.push('exceeds largest culvert – bridge / special structure'); }
+  const g = geo(pick);
+  if ((g.invIn - gOut) / Lc > 0.1) flags.push('steep fall – outlet drop / energy dissipator');
+  if (g.invIn < base - 0.3) flags.push(`drop inlet / catch pit ${(base - g.invIn).toFixed(1)} m deep`);
+  if (g.invOut < gOut - 0.3) flags.push(`outlet ${(gOut - g.invOut).toFixed(1)} m below ground – outfall channel needed`);
+  const v = Q / pick.nb / (0.62 * pick.A);
+  Object.assign(c, { size: pick.desc, pick, Lc, S: g.S, invIn: g.invIn, invOut: g.invOut, cover: g.cover, HW: v * v / 19.62 + pick.H / 2, Vf: Q / (pick.nb * pick.A), flags });
+}
+const drainOff = (p, side, oh) => { const d = side < 0 ? p.sec.dl : p.sec.dr; return side * (d.fill ? d.o + 1.5 : oh + 0.6); };
+const drainInv = (p, side, oh, D) => { const d = side < 0 ? p.sec.dl : p.sec.dr; return (d.fill ? gAtOff(p, side * Math.min(OFF_MAX, d.o + 1.5)) : p.sec.pts[side < 0 ? p.sec.iHL : p.sec.iHR][1]) - D; };
+
+/* road drainage: intercepted inflow → side drain runs → culverts */
+function clearRoadDrain() {
+  DG.road = null; drLayers.clearLayers(); $('dgStats').hidden = true; $('dgWarn').textContent = ''; $('drainPanel').hidden = true;
+  if (RD && !$('roadPanel').hidden) drawLong(RD.hover);
+}
+function designDrainage(quiet) {
+  if (!R) return status('Extract terrain first (Terrain tab)', true);
+  if (!RD) return status('Design a road first (Road tab)', true);
+  if (!H && !runHydro(true)) return;
+  DG.roadOn = true;
+  const n = H.n, N = H.N, st = RD.st, step = R.step, warn = [], oh = ohF();
+  const Cn = num('dgCn'), Cp = num('dgCp'), thrA = Math.max(0.01, num('dgThr')) * 1e4;
+  const mR = metersPerDeg(R.lat0), half = (n - 1) * step / 2;
+  const cellXY = k => [(R.pts[k].lon - RD.lon0) * RD.m.lon, (R.pts[k].lat - RD.lat0) * RD.m.lat];
+  const toCell = (x, y) => {
+    const [la, lo] = localToLL(x, y), i = Math.round(((lo - R.lon0) * mR.lon + half) / step), j = Math.round(((la - R.lat0) * mR.lat + half) / step);
+    return i < 0 || j < 0 || i >= n || j >= n ? -1 : j * n + i;
+  };
+  // 1. rasterise the road footprint (daylight to daylight) onto the grid
+  const roadSt = new Int32Array(N).fill(-1); let outside = 0;
+  for (let a = 1; a < st.length; a++) {
+    const p = st[a - 1], q = st[a], ds = q.s - p.s, nA = Math.max(1, Math.ceil(ds / (step / 2)));
+    for (let u = 0; u <= nA; u++) {
+      const t = u / nA, pp = alignAt(RD.A, p.s + t * ds), oL = -(p.sec.dl.o * (1 - t) + q.sec.dl.o * t), oR = p.sec.dr.o * (1 - t) + q.sec.dr.o * t;
+      const no = Math.max(1, Math.ceil((oR - oL) / (step / 2)));
+      for (let v = 0; v <= no; v++) { const k = toCell(...offXY(pp, oL + (oR - oL) * v / no)); if (k < 0) outside++; else if (roadSt[k] < 0) roadSt[k] = t < 0.5 ? a - 1 : a; }
+    }
+  }
+  if (outside) warn.push('Part of the road is outside the extracted terrain – inflow there is not captured');
+  // 2. route flow with the footprint as a sink → each cell flowing into the road is an inflow point
+  const acc = new Float64Array(N).fill(1), Lf = new Float64Array(N), top = new Int32Array(N), ent = [];
+  for (let k = 0; k < N; k++) top[k] = k;
+  for (let q = 0; q < N; q++) {
+    const c = H.order[q], d = H.dir[c]; if (roadSt[c] >= 0 || d < 0) continue;
+    const l = Lf[c] + stepLen(c, d);
+    if (roadSt[d] >= 0) {
+      const si = roadSt[d], p = st[si], [x, y] = cellXY(c), o = (x - p.x) * Math.sin(p.h) - (y - p.y) * Math.cos(p.h);
+      ent.push({ k: c, si, s: p.s, side: o < 0 ? -1 : 1, A: acc[c] * H.cellA, tc: tcOf(l, Math.max(0, H.z[top[c]] - H.z[d])) });
+      continue;
+    }
+    acc[d] += acc[c]; if (l > Lf[d]) { Lf[d] = l; top[d] = top[c]; }
+  }
+  // 3. stream crossings → culverts (inflows within 40 m merged)
+  const big = ent.filter(e => e.A >= thrA).sort((a, b) => a.s - b.s), small = ent.filter(e => e.A < thrA), culv = [];
+  big.forEach(e => { const last = culv[culv.length - 1]; if (last && e.s - last.sEnd <= 40) { last.ents.push(e); last.sEnd = e.s; } else culv.push({ kind: 'stream', ents: [e], sEnd: e.s }); });
+  culv.forEach(c => {
+    const main = c.ents.reduce((a, b) => b.A > a.A ? b : a);
+    Object.assign(c, { si: main.si, s: st[main.si].s, sideIn: main.side, Aext: c.ents.reduce((a, e) => a + e.A, 0), tc: Math.max(...c.ents.map(e => e.tc)), Qd: 0 });
+    c.i = idf(c.tc); c.Qext = qRat(Cn * c.Aext, c.i);
+  });
+  // 4. drain runs: split at profile crests/sags, culverts and the max run length
+  const bp = new Set([0, st.length - 1]); let lastSg = 0;
+  for (let i = 1; i < st.length; i++) { const g = Math.sign(st[i].zd - st[i - 1].zd); if (g && lastSg && g !== lastSg) bp.add(i - 1); if (g) lastSg = g; }
+  culv.forEach(c => bp.add(c.si));
+  const B = [...bp].sort((a, b) => a - b), maxRun = Math.max(20, num('dgMaxRun') || 200), runs = [], order = [];
+  for (let b = 1; b < B.length; b++) {
+    const ia = B[b - 1], ib = B[b], len = st[ib].s - st[ia].s; if (len <= 0) continue;
+    const down = st[ib].zd <= st[ia].zd, nr = Math.ceil(len / maxRun - 1e-9), cuts = [ia], pairs = [];
+    for (let r = 1; r < nr; r++) { const sT = st[ia].s + len * r / nr; let j = ia; while (j < ib && st[j].s < sT) j++; if (j > cuts[cuts.length - 1] && j < ib) cuts.push(j); }
+    cuts.push(ib);
+    for (let r = 1; r < cuts.length; r++) { const pr = [-1, 1].map(side => ({ ja: cuts[r - 1], jb: cuts[r], dn: down ? cuts[r] : cuts[r - 1], side, ents: [], ups: [] })); runs.push(...pr); pairs.push(pr); }
+    if (!down) pairs.reverse();   // downstream order
+    pairs.forEach((pr, i) => { if (i + 1 < pairs.length) pr.forEach((r, s) => r.next = pairs[i + 1][s]); order.push(...pr); });
+  }
+  small.forEach(e => { const r = runs.find(r => r.side === e.side && e.si >= r.ja && (e.si < r.jb || r.jb === st.length - 1)); if (r) r.ents.push(e); });
+  // 5. size each run; decide its outlet
+  const Smin = Math.max(0.0005, num('dgSmin') / 100), Vmin = num('dgVmin'), Vmax = num('dgVmax'), relief = new Map();
+  order.forEach(r => {
+    let Ap = 0, As = 0; const w = p => (r.side < 0 ? p.sec.dl.o : p.sec.dr.o) - oh;
+    for (let i = r.ja + 1; i <= r.jb; i++) { const a = st[i - 1], b = st[i], ds = b.s - a.s; Ap += oh * ds; As += (w(a) + w(b)) / 2 * ds; }
+    const Ae = r.ents.reduce((s, e) => s + e.A, 0), Au = r.ups.reduce((s, u) => s + u.A, 0);
+    r.L = st[r.jb].s - st[r.ja].s; r.A = Ap + As + Ae + Au; r.Aext = Ae; r.CA = Cp * Ap + Cn * (As + Ae) + r.ups.reduce((s, u) => s + u.CA, 0);
+    r.Sroad = Math.abs(st[r.jb].zd - st[r.ja].zd) / r.L; r.S = Math.max(r.Sroad, Smin);
+    let V = 1;
+    for (let it = 0; it < 4; it++) {   // iterate travel time ↔ velocity
+      const sDn = st[r.dn].s;
+      r.tc = Math.max(tcOf(0, 0) + r.L / V / 60, ...r.ents.map(e => e.tc + Math.abs(sDn - e.s) / V / 60), ...r.ups.map(u => u.tc + r.L / V / 60));
+      r.i = idf(r.tc); r.Q = qRat(r.CA, r.i); r.sz = sizeDrain(r.Q, r.S); V = Math.max(0.3, r.sz.V || 0.3);
+    }
+    r.flags = []; r.note = r.Sroad < Smin ? `invert graded at ${(Smin * 100).toFixed(2)} % (road flatter)` : '';
+    if (!r.sz.ok) r.flags.push('exceeds max depth – add outlet');
+    if (r.sz.V > Vmax) r.flags.push('high velocity – lining / check drops');
+    if (r.Q > 0.005 && r.sz.V < Vmin) r.flags.push('low velocity – silting risk');
+    const cv = culv.find(c => c.si === r.dn);
+    if (cv) { r.outCv = cv; if (r.side === cv.sideIn) cv.Qd += r.Q; }
+    else if (r.dn === 0 || r.dn === st.length - 1) r.out = 'outfall at road end';
+    else {
+      const p = st[r.dn], upSide = p.gnd[NOFF - 1] > p.gnd[0] ? 1 : -1;
+      // water must leave the corridor on the downhill side; in a deep cut it can't, so keep it in the drain
+      const deepCut = side => { const d = side < 0 ? p.sec.dl : p.sec.dr; return !d.fill && gAtOff(p, side * Math.min(OFF_MAX, d.o + 1)) - p.zd > 1.5; };
+      if (r.next && deepCut(-upSide)) { r.next.ups.push(r); r.outRun = r.next; }
+      else if (r.side === upSide) {   // uphill side has to cross the road
+        let rc = relief.get(r.dn);
+        if (!rc) relief.set(r.dn, rc = { kind: 'relief', si: r.dn, s: p.s, sideIn: r.side, Aext: 0, Qext: 0, Qd: 0, tc: 0, i: 0 });
+        rc.Qd += r.Q; rc.tc = Math.max(rc.tc, r.tc); r.outCv = rc;
+      } else {
+        r.out = 'turnout to natural ground';
+        if (deepCut(r.side)) r.flags.push('turnout in cut – outfall channel needed');
+      }
+    }
+  });
+  const all = [...culv, ...relief.values()].sort((a, b) => a.s - b.s);
+  all.forEach((c, i) => { c.id = 'C' + (i + 1); c.Q = c.Qext + c.Qd; if (c.kind === 'relief') c.i = idf(c.tc); sizeCulvert(c); });
+  runs.forEach((r, i) => {
+    r.id = `D${Math.floor(i / 2) + 1}${r.side < 0 ? 'L' : 'R'}`;
+    r.outTxt = r.outCv ? (r.side === r.outCv.sideIn ? `into ${r.outCv.id} inlet` : `to ${r.outCv.id} outlet channel`) : r.outRun ? `continues into next run` : r.out;
+  });
+  runs.forEach(r => { if (r.outRun) r.outTxt = `continues into ${r.outRun.id}`; });
+  const badR = runs.filter(r => r.flags.length).length, badC = all.filter(c => c.flags.length).length;
+  if (badR) warn.push(`${badR} drain run(s) flagged (red) – see schedule`);
+  if (badC) warn.push(`${badC} culvert(s) flagged – see schedule`);
+  DG.road = { runs, culv: all, ent, warn };
+  const nS = all.filter(c => c.kind === 'stream').length;
+  $('dsRuns').textContent = `${runs.length} (${runs.length / 2} each side)`;
+  $('dsLen').textContent = Math.round(runs.reduce((s, r) => s + r.L, 0)).toLocaleString() + ' m';
+  $('dsCv').textContent = `${all.length} (${nS} / ${all.length - nS})`;
+  $('dsTo').textContent = runs.filter(r => r.out).length;
+  $('dsQd').textContent = fq(Math.max(0, ...runs.map(r => r.Q))) + ' m³/s';
+  $('dsQc').textContent = all.length ? fq(Math.max(...all.map(c => c.Q))) + ' m³/s' : '–';
+  $('dgStats').hidden = false; $('dgWarn').textContent = warn.join('\n');
+  drawDrainMap(); drawDrainPanel();
+  if (!quiet) { $('drainPanel').hidden = false; status(`Drainage: ${runs.length} drain runs, ${all.length} culverts (${nS} stream, ${all.length - nS} relief)`); }
+  if (!$('roadPanel').hidden) drawLong(RD.hover);
+}
+function runTip(r) {
+  const st = RD.st;
+  return `<b>${r.id}</b> · Ch ${st[r.ja].s.toFixed(0)}–${st[r.jb].s.toFixed(0)} m, flows to Ch ${st[r.dn].s.toFixed(0)}<br>` +
+    `Area ${(r.A / 1e4).toFixed(2)} ha (external ${(r.Aext / 1e4).toFixed(2)}) · Tc ${r.tc.toFixed(1)} min · Q ${fq(r.Q)} m³/s<br>` +
+    `${r.sz.desc} m · slope ${(r.S * 100).toFixed(2)} % · y ${r.sz.y.toFixed(2)} m · V ${r.sz.V.toFixed(2)} m/s<br>Outlet: ${r.outTxt}` +
+    (r.flags.length ? `<br><span style="color:#f85149">${r.flags.join('; ')}</span>` : '');
+}
+function culvTip(c) {
+  return `<b>${c.id}</b> ${c.kind === 'stream' ? 'stream culvert' : 'relief culvert'} · Ch ${c.s.toFixed(0)} m<br>` +
+    `Q ${fq(c.Q)} m³/s${c.kind === 'stream' ? ` (catchment ${(c.Aext / 1e4).toFixed(2)} ha, Tc ${c.tc.toFixed(1)} min)` : ''}<br>` +
+    `<b>${c.size}</b> · L ${c.Lc.toFixed(1)} m · slope ${(c.S * 100).toFixed(1)} % · HW ${c.HW.toFixed(2)} m · cover ${c.cover.toFixed(2)} m<br>` +
+    `Invert in ${c.invIn.toFixed(2)} / out ${c.invOut.toFixed(2)}` + (c.flags.length ? `<br><span style="color:#f85149">${c.flags.join('; ')}</span>` : '');
+}
+function drawDrainMap() {
+  drLayers.clearLayers(); const D = DG.road, st = RD.st, oh = ohF();
+  D.runs.forEach(r => {
+    const ll = []; for (let i = r.ja; i <= r.jb; i++) ll.push(localToLL(...offXY(st[i], drainOff(st[i], r.side, oh))));
+    r.ll = ll;
+    L.polyline(ll, { color: r.flags.length ? '#f85149' : '#39c5cf', weight: 3 }).bindTooltip(runTip(r), { sticky: true }).addTo(drLayers);
+    const mi = Math.floor((ll.length - 1) / 2), a = ll[mi], b = ll[Math.min(ll.length - 1, mi + 1)], [f, t] = r.dn === r.jb ? [a, b] : [b, a];
+    const ang = Math.atan2(-(t[0] - f[0]) * RD.m.lat, (t[1] - f[1]) * RD.m.lon) / D2R;
+    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    L.marker(mid, { icon: L.divIcon({ className: 'dgarr', html: `<div style="transform:rotate(${ang.toFixed(1)}deg)">➤</div>`, iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false }).addTo(drLayers);
+    if (r.out) L.circleMarker(r.dn === r.jb ? ll[ll.length - 1] : ll[0], { radius: 5, color: '#3fb950', weight: 2, fillColor: '#0d1117', fillOpacity: 1 }).bindTooltip(`${r.id}: ${r.out}`).addTo(drLayers);
+  });
+  D.culv.forEach(c => {
+    const { p, dIn, inXY, outXY } = culvEnds(c);
+    c.ll = [localToLL(...inXY), localToLL(...outXY)];
+    L.polyline(c.ll, { color: c.flags.length ? '#f85149' : c.kind === 'stream' ? '#1f6feb' : '#79c0ff', weight: 6, opacity: 0.95 }).bindTooltip(culvTip(c), { sticky: true }).addTo(drLayers);
+    L.marker(localToLL(...offXY(p, c.sideIn * (dIn + 9))), { icon: L.divIcon({ className: 'abm', html: `<span style="font-size:10px">${c.id}</span>`, iconSize: [24, 20], iconAnchor: [12, 10] }), interactive: false }).addTo(drLayers);
+  });
+}
+function drawDrainPanel() {
+  const D = DG.road, st = RD.st, f = (v, d = 2) => v.toFixed(d), bad = a => a.length ? `<span class="bad">${a.join('; ')}</span>` : '';
+  $('dpRuns').innerHTML = `<caption>Side drains – ${D.runs.length} runs</caption><tr><th>Run</th><th>Ch from–to</th><th>L m</th><th>Flows to</th><th>Area ha</th><th>Tc min</th><th>i mm/h</th><th>Q m³/s</th><th>Slope %</th><th>Section (m)</th><th>y m</th><th>V m/s</th><th>Outlet</th><th style="text-align:left">Notes</th></tr>` +
+    D.runs.map((r, i) => `<tr data-i="r${i}"><td>${r.id}</td><td>${f(st[r.ja].s, 0)}–${f(st[r.jb].s, 0)}</td><td>${f(r.L, 0)}</td><td>${f(st[r.dn].s, 0)}</td><td>${f(r.A / 1e4)}</td><td>${f(r.tc, 1)}</td><td>${f(r.i, 0)}</td><td>${fq(r.Q)}</td><td>${f(r.S * 100)}</td><td>${r.sz.desc}</td><td>${f(r.sz.y)}</td><td>${f(r.sz.V)}</td><td>${r.outTxt}</td><td style="text-align:left">${bad(r.flags)} ${r.note}</td></tr>`).join('');
+  $('dpCulv').innerHTML = `<caption>Culverts – ${D.culv.length}</caption><tr><th>ID</th><th>Type</th><th>Ch</th><th>Inlet side</th><th>Ext. area ha</th><th>Q m³/s</th><th>Size</th><th>L m</th><th>Slope %</th><th>Inv in / out</th><th>Cover m</th><th>HW m</th><th>V m/s</th><th style="text-align:left">Notes</th></tr>` +
+    (D.culv.length ? D.culv.map((c, i) => `<tr data-i="c${i}"><td>${c.id}</td><td>${c.kind}</td><td>${f(c.s, 0)}</td><td>${c.sideIn < 0 ? 'left' : 'right'}</td><td>${f(c.Aext / 1e4)}</td><td>${fq(c.Q)}</td><td>${c.size}</td><td>${f(c.Lc, 1)}</td><td>${f(c.S * 100, 1)}</td><td>${f(c.invIn)} / ${f(c.invOut)}</td><td>${f(c.cover)}</td><td>${f(c.HW)}</td><td>${f(c.Vf)}</td><td style="text-align:left">${bad(c.flags)}</td></tr>`).join('')
+      : '<tr><td colspan="14" style="text-align:left;color:#8b949e">No stream crossings or relief culverts needed</td></tr>');
+  $('drainPanel').querySelectorAll('tr[data-i]').forEach(tr => tr.onclick = () => {
+    const id = tr.dataset.i, o = id[0] === 'r' ? D.runs[+id.slice(1)] : D.culv[+id.slice(1)];
+    map.fitBounds(L.latLngBounds(o.ll).pad(1.5), { maxZoom: 18 });
+  });
+}
+$('dgRoad').onclick = () => designDrainage();
+$('dpClose').onclick = () => { $('drainPanel').hidden = true; };
+function refreshDrain() { if (DG.catch && DG.catch.mask) calcCatch(); if (DG.road) designDrainage(true); }
+['dgA', 'dgB', 'dgC', 'dgCn', 'dgCp', 'dgTi'].forEach(id => $(id).addEventListener('change', refreshDrain));
+$('dgThr').addEventListener('change', () => { if (H) drawStreams(); refreshDrain(); });
+['dgType', 'dgZ', 'dgN', 'dgNc', 'dgFb', 'dgDmax', 'dgSmin', 'dgMaxRun', 'dgVmin', 'dgVmax'].forEach(id => $(id).addEventListener('change', () => DG.road && designDrainage(true)));
+
+/* drainage exports */
+const dgName = ext => `drainage_${R.lat0.toFixed(5)}_${R.lon0.toFixed(5)}${ext}`;
+const drainExporters = {
+  csv() {
+    const q = s => `"${String(s).replace(/"/g, '""')}"`, rows = ['type,id,side,from_ch_m,to_ch_m,length_m,outlet_ch_m,outlet,area_m2,CA_m2,tc_min,i_mm_h,Q_m3_s,slope_pct,size,flow_depth_m,section_depth_m,velocity_m_s,culvert_length_m,invert_in_m,invert_out_m,cover_m,headwater_m,latitude,longitude,notes'];
+    const C = DG.catch;
+    if (C && C.mask) { const p = R.pts[C.o]; rows.push(['CATCHMENT', 'outlet', '', '', '', C.L.toFixed(1), '', '', C.A.toFixed(0), (C.A * num('dgCn')).toFixed(0), C.tc.toFixed(2), C.i.toFixed(1), C.Q.toFixed(4), (C.L ? C.dz / C.L * 100 : 0).toFixed(2), '', '', '', '', '', '', '', '', '', p.lat.toFixed(7), p.lon.toFixed(7), C.edge ? 'reaches edge of extracted area' : ''].map(q).join(',')); }
+    if (DG.road && RD) {
+      const st = RD.st;
+      DG.road.runs.forEach(r => { const [la, lo] = r.ll[r.dn === r.jb ? r.ll.length - 1 : 0]; rows.push(['DRAIN', r.id, r.side < 0 ? 'L' : 'R', st[r.ja].s.toFixed(2), st[r.jb].s.toFixed(2), r.L.toFixed(2), st[r.dn].s.toFixed(2), r.outTxt, r.A.toFixed(0), r.CA.toFixed(0), r.tc.toFixed(2), r.i.toFixed(1), r.Q.toFixed(4), (r.S * 100).toFixed(3), r.sz.desc, r.sz.y.toFixed(3), r.sz.D.toFixed(2), r.sz.V.toFixed(2), '', '', '', '', '', la.toFixed(7), lo.toFixed(7), [...r.flags, r.note].filter(Boolean).join('; ')].map(q).join(',')); });
+      DG.road.culv.forEach(c => { const [la, lo] = c.ll[0]; rows.push(['CULVERT', c.id, c.sideIn < 0 ? 'L' : 'R', c.s.toFixed(2), '', '', '', c.kind, c.Aext.toFixed(0), (c.Aext * num('dgCn')).toFixed(0), c.tc.toFixed(2), c.i.toFixed(1), c.Q.toFixed(4), (c.S * 100).toFixed(2), c.size, '', c.pick.H.toFixed(2), c.Vf.toFixed(2), c.Lc.toFixed(1), c.invIn.toFixed(3), c.invOut.toFixed(3), c.cover.toFixed(2), c.HW.toFixed(2), la.toFixed(7), lo.toFixed(7), c.flags.join('; ')].map(q).join(',')); });
+    }
+    if (rows.length === 1) return status('Nothing to export yet – pick a catchment or design road drainage', true);
+    save(new Blob([rows.join('\n')]), dgName('_schedule.csv'));
+  },
+  dxf() {
+    const utm = $('crs').value === 'utm', o = ['0', 'SECTION', '2', 'ENTITIES'], f3 = v => v.toFixed(3), mR = metersPerDeg(R.lat0);
+    const P = (lat, lon, z) => utm ? [...toUTM(lat, lon, R.zone), z] : [(lon - R.lon0) * mR.lon, (lat - R.lat0) * mR.lat, z];
+    const line = (ly, a, b) => o.push('0', 'LINE', '8', ly, '10', f3(a[0]), '20', f3(a[1]), '30', f3(a[2]), '11', f3(b[0]), '21', f3(b[1]), '31', f3(b[2]));
+    const text = (ly, a, hh, s) => o.push('0', 'TEXT', '8', ly, '10', f3(a[0]), '20', f3(a[1]), '30', f3(a[2]), '40', f3(hh), '1', s);
+    const thr = streamThr(), th = Math.max(R.size / 300, 1);
+    for (let k = 0; k < H.N; k++) { const d = H.dir[k]; if (d >= 0 && H.acc[k] >= thr) { const p = R.pts[k], q = R.pts[d]; line('DR_STREAMS', P(p.lat, p.lon, p.z), P(q.lat, q.lon, q.z)); } }
+    const C = DG.catch;
+    if (C && C.mask) {
+      const zo = R.pts[C.o].z; C.segs.forEach(([a, b]) => line('DR_CATCHMENT', P(...a, zo), P(...b, zo)));
+      for (let i = 1; i < C.path.length; i++) { const a = R.pts[C.path[i - 1]], b = R.pts[C.path[i]]; line('DR_FLOWPATH', P(a.lat, a.lon, a.z), P(b.lat, b.lon, b.z)); }
+      text('DR_TEXT', P(R.pts[C.o].lat, R.pts[C.o].lon, zo), th, `CATCHMENT ${(C.A / 1e4).toFixed(2)} ha  Tc ${C.tc.toFixed(1)} min  Q ${fq(C.Q)} m3/s`);
+    }
+    if (DG.road && RD) {
+      const st = RD.st, oh = ohF();
+      DG.road.runs.forEach(r => {
+        const pts = []; for (let i = r.ja; i <= r.jb; i++) { const [la, lo] = localToLL(...offXY(st[i], drainOff(st[i], r.side, oh))); pts.push(P(la, lo, drainInv(st[i], r.side, oh, r.sz.D))); }
+        for (let i = 1; i < pts.length; i++) line('DR_DRAINS', pts[i - 1], pts[i]);
+        text('DR_TEXT', pts[Math.floor(pts.length / 2)], th * 0.6, `${r.id} ${r.sz.desc} Q=${fq(r.Q)}`);
+      });
+      DG.road.culv.forEach(c => {
+        const a = P(...c.ll[0], c.invIn), b = P(...c.ll[1], c.invOut);
+        line('DR_CULVERTS', a, b); text('DR_TEXT', a, th * 0.8, `${c.id} ${c.size} Q=${fq(c.Q)}`);
+      });
+    }
+    o.push('0', 'ENDSEC', '0', 'EOF');
+    save(new Blob([o.join('\r\n')]), dgName('.dxf'));
+  },
+  geojson() {
+    const F = [], ll = ([la, lo]) => [+lo.toFixed(7), +la.toFixed(7)], thr = streamThr(), cls = [[], [], []];
+    for (let k = 0; k < H.N; k++) { const d = H.dir[k]; if (d >= 0 && H.acc[k] >= thr) { const p = R.pts[k], q = R.pts[d]; cls[H.acc[k] >= thr * 10 ? 2 : H.acc[k] >= thr * 3 ? 1 : 0].push([ll([p.lat, p.lon]), ll([q.lat, q.lon])]); } }
+    cls.forEach((c, i) => c.length && F.push({ type: 'Feature', properties: { layer: 'stream', class: i + 1, min_area_ha: num('dgThr') * [1, 3, 10][i] }, geometry: { type: 'MultiLineString', coordinates: c } }));
+    const C = DG.catch;
+    if (C && C.mask) {
+      const props = { area_m2: Math.round(C.A), flow_path_m: +C.L.toFixed(1), tc_min: +C.tc.toFixed(2), i_mm_h: +C.i.toFixed(1), Q_m3_s: +C.Q.toFixed(4), reaches_edge: C.edge };
+      F.push({ type: 'Feature', properties: { layer: 'catchment_boundary', ...props }, geometry: { type: 'MultiLineString', coordinates: C.segs.map(s => s.map(ll)) } });
+      F.push({ type: 'Feature', properties: { layer: 'flow_path' }, geometry: { type: 'LineString', coordinates: C.path.map(k => ll([R.pts[k].lat, R.pts[k].lon])) } });
+      F.push({ type: 'Feature', properties: { layer: 'catchment_outlet', ...props }, geometry: { type: 'Point', coordinates: ll([R.pts[C.o].lat, R.pts[C.o].lon]) } });
+    }
+    if (DG.road) {
+      DG.road.runs.forEach(r => F.push({ type: 'Feature', properties: { layer: 'side_drain', id: r.id, length_m: +r.L.toFixed(1), Q_m3_s: +r.Q.toFixed(4), section: r.sz.desc, slope_pct: +(r.S * 100).toFixed(3), velocity_m_s: +r.sz.V.toFixed(2), outlet: r.outTxt, flags: r.flags.join('; ') }, geometry: { type: 'LineString', coordinates: (r.dn === r.jb ? r.ll : [...r.ll].reverse()).map(ll) } }));
+      DG.road.culv.forEach(c => F.push({ type: 'Feature', properties: { layer: 'culvert', id: c.id, kind: c.kind, chainage_m: +c.s.toFixed(1), Q_m3_s: +c.Q.toFixed(4), size: c.size, length_m: +c.Lc.toFixed(1), invert_in: +c.invIn.toFixed(3), invert_out: +c.invOut.toFixed(3), flags: c.flags.join('; ') }, geometry: { type: 'LineString', coordinates: c.ll.map(ll) } }));
+    }
+    save(new Blob([JSON.stringify({ type: 'FeatureCollection', features: F })], { type: 'application/geo+json' }), dgName('.geojson'));
+  }
+};
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => H && drainExporters[b.dataset.d]());
+
+/* sidebar tabs */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('aside .tab').forEach(t => t.hidden = t.id !== 'tab-' + b.dataset.tab);
+});
+/* ───────── measurement tools on the chart canvases ───────── */
+const MS = { tool: 'none', items: [], cur: null, hov: null, dec: 2 };
+const MS_NAME = { single: 'Single', running: 'Running', dimstring: 'Dim. string', area: 'Area', spotC: 'Spot coord.', spotE: 'Spot elev.', spotS: 'Spot slope', arcR: 'Arc radius', arcL: 'Arc length' };
+const MS_HELP = {
+  none: 'Tools are off – the charts behave normally (hover readout, drag PVIs…).',
+  single: 'Single Measurement – click two points, then move to offset the dimension and click to place it.',
+  running: 'Running Measurement – click continuous segments. Enter (or double-click / right-click) finishes the run.',
+  dimstring: 'Dimension String – pick points along a run, Enter to finish, then move to offset and click.',
+  area: 'Area Measurement – click points to create a polygon. Enter, double-click or clicking the first point closes it.',
+  spotC: 'Spot Coordinate – click the point, then click to place the label.',
+  spotE: 'Spot Elevation – click the point to read its level (snaps vertically to the nearest line), then click to place the label.',
+  spotS: 'Spot Slope – click two points to read the grade (% and 1:n), then click to place the label.',
+  arcR: 'Arc Radius – hover an arc to read its radius; click to pin a label. Arcs: vertical curves and the horizontal-curve band on the long section; on other lines a local circle is fitted.',
+  arcL: 'Arc Length – hover an arc and click. The label is the length along the curve.'
+};
+const MCV = [prof, lcv, xcv, tcv], MC = '#ffd33d';
+const CVN = c => c === prof ? 'section profile' : c === lcv ? 'long section' : c === xcv ? 'road cross section' : 'template';
+const MF = v => (+v).toFixed(MS.dec);
+const mDist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+function mreg(c, X, Y, lines, arcs = [], lab = ['Ch', 'Z']) {
+  const x0 = X(0), x1 = X(1), y0 = Y(0), y1 = Y(1);
+  c._mx = { X, Y, iu: x => (x - x0) / (x1 - x0), iv: y => (y - y0) / (y1 - y0), lines: lines.filter(l => l.p && l.p.length > 1), arcs, lab };
+}
+function longArcs(vb) {   // explicit arcs on the long section: parabolic vertical curves + plan curves (band)
+  const out = [];
+  (RD.vc || []).forEach(c => {
+    if (!(c.Lv > 0.5)) return;
+    const v = RD.pvis[c.i], s0 = v.s - c.Lv / 2, pts = [];
+    for (let k = 0; k <= 40; k++) { const s = s0 + c.Lv * k / 40; pts.push([s, zDesign(s)]); }
+    let len = 0; for (let k = 1; k < pts.length; k++) len += mDist(pts[k - 1], pts[k]);
+    const A = Math.abs(c.g2 - c.g1);
+    out.push({ n: `${c.g2 < c.g1 ? 'Crest' : 'Sag'} VC @ Ch ${v.s.toFixed(1)}`, pts, R: A > 0 ? c.Lv / A : Infinity, len, x: `L ${c.Lv.toFixed(1)} m · K ${(c.Lv / A / 100).toFixed(1)}` });
+  });
+  RD.A.els.filter(e => e.t === 'C').forEach(e => out.push({ n: `Plan curve Ch ${e.s0.toFixed(1)}–${(e.s0 + e.len).toFixed(1)}`, pts: [[e.s0, vb], [e.s0 + e.len, vb]], R: e.R, len: e.len, x: 'horizontal alignment' }));
+  return out;
+}
+const mRedraw = c => { if (c === prof) { if (S) drawProfile(); } else if (c === lcv) { if (RD) drawLong(); } else if (c === xcv) { if (RD) drawXS(RD.xs ?? 0); } else drawTpl(); };
+const mRedrawAll = () => MCV.forEach(c => c._mx && mRedraw(c));
+const wrapM = (f, c, ti) => function (...a) { const r = f.apply(this, a); if (a[ti] === undefined || a[ti] === c) mOverlay(c); return r; };
+drawProfile = wrapM(drawProfile, prof, 1); drawLong = wrapM(drawLong, lcv, 1); drawXS = wrapM(drawXS, xcv, 1); drawTpl = wrapM(drawTpl, tcv, 9);
+
+function segNear(M, p, x, y) {   // nearest point on a world polyline, in screen px
+  let best = null;
+  for (let i = 1; i < p.length; i++) {
+    const ax = M.X(p[i - 1][0]), ay = M.Y(p[i - 1][1]), bx = M.X(p[i][0]), by = M.Y(p[i][1]), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)), px = ax + t * dx, py = ay + t * dy, d = Math.hypot(px - x, py - y);
+    if (!best || d < best.d) best = { d, x: px, y: py, i };
+  }
+  return best;
+}
+function mSnap(c, x, y, free) {
+  const M = c._mx, raw = { x, y, u: M.iu(x), v: M.iv(y), k: 0 };
+  if (free) return raw;
+  let best = null, bd = 7;
+  for (const L of M.lines) for (const [u, v] of L.p) { const px = M.X(u), py = M.Y(v), d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = { x: px, y: py, u, v, k: 2, n: L.n }; } }
+  if (best) return best;
+  bd = 7;
+  for (const L of M.lines) { const s = segNear(M, L.p, x, y); if (s && s.d < bd) { bd = s.d; best = { x: s.x, y: s.y, u: M.iu(s.x), v: M.iv(s.y), k: 1, n: L.n }; } }
+  return best || raw;
+}
+function lineAt(p, u) {
+  if (u < Math.min(p[0][0], p[p.length - 1][0]) || u > Math.max(p[0][0], p[p.length - 1][0])) return null;
+  for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]]; if ((u - a[0]) * (u - b[0]) <= 0 && a[0] !== b[0]) return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); }
+  return null;
+}
+function circ3(a, b, c) {
+  const A = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+  return A < 1e-9 ? Infinity : mDist(a, b) * mDist(b, c) * mDist(c, a) / (4 * A);
+}
+function mArcAt(c, x, y) {
+  const M = c._mx; let best = null, bd = 8;
+  for (const a of M.arcs) { const s = segNear(M, a.pts, x, y); if (s && s.d < bd) { bd = s.d; best = a; } }
+  if (best) return best;
+  let bl = null; bd = 8;
+  for (const L of M.lines) { const s = segNear(M, L.p, x, y); if (s && s.d < bd) { bd = s.d; bl = L; } }
+  if (!bl) return null;
+  const u = M.iu(x), w = Math.abs(M.iu(40) - M.iu(0)), sub = bl.p.filter(q => Math.abs(q[0] - u) <= w);
+  if (sub.length < 3) return null;
+  let len = 0; for (let k = 1; k < sub.length; k++) len += mDist(sub[k - 1], sub[k]);
+  return { n: `${bl.n} (fitted over ${len.toFixed(1)} m)`, pts: sub, R: circ3(sub[0], sub[sub.length >> 1], sub[sub.length - 1]), len, fit: true };
+}
+function polyAP(p) { let a = 0, per = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; per += mDist(p[i], q); } return { A: Math.abs(a) / 2, P: per }; }
+function slopeTxt(a, b) {
+  const du = b[0] - a[0], dv = b[1] - a[1];
+  if (Math.abs(du) < 1e-9) return ['vertical', '1 : 0'];
+  return [`${dv / du >= 0 ? '+' : ''}${MF(dv / du * 100)} %`, Math.abs(dv) < 1e-9 ? 'flat (1 : ∞)' : `1 : ${MF(Math.abs(du / dv))}`];
+}
+const arcR = A => isFinite(A.R) ? `R = ${MF(A.R)} m` : 'R = ∞ (straight)';
+function mText(it) {
+  const p = it.p || [], L = it.cv._mx ? it.cv._mx.lab : ['Ch', 'Z'];
+  switch (it.t) {
+    case 'single': return `${MF(mDist(p[0], p[1]))} m (Δ${L[0]} ${MF(p[1][0] - p[0][0])}, ΔZ ${MF(p[1][1] - p[0][1])})`;
+    case 'running': { let t = 0; for (let i = 1; i < p.length; i++) t += mDist(p[i - 1], p[i]); return `Σ ${MF(t)} m in ${p.length - 1} segment(s)`; }
+    case 'dimstring': { const d = dsParts(p); return d.seg.map(MF).join(' + ') + ` = ${MF(d.tot)} m`; }
+    case 'area': { const r = polyAP(p); return `${MF(r.A)} m² · perimeter ${MF(r.P)} m`; }
+    case 'spotC': return `${L[0]} ${MF(p[0][0])}, ${L[1]} ${MF(p[0][1])}`;
+    case 'spotE': return `▽ ${MF(p[0][1])} m${it.n ? ' (' + it.n + ')' : ''}`;
+    case 'spotS': return slopeTxt(p[0], p[1]).join(' · ');
+    case 'arcR': return `${arcR(it.arc)} – ${it.arc.n}`;
+    case 'arcL': return `L = ${MF(it.arc.len)} m – ${it.arc.n}`;
+  }
+  return '';
+}
+function dsParts(p) {
+  const o = p[0], e = p[p.length - 1], l = mDist(o, e) || 1, d = [(e[0] - o[0]) / l, (e[1] - o[1]) / l];
+  const t = p.map(q => (q[0] - o[0]) * d[0] + (q[1] - o[1]) * d[1]), seg = [];
+  for (let i = 1; i < t.length; i++) seg.push(Math.abs(t[i] - t[i - 1]));
+  return { o, d, t, seg, tot: Math.abs(t[t.length - 1] - t[0]) };
+}
+
+/* drawing primitives (screen px) */
+function mBox(g, x, y, lines, ang = 0) {
+  g.save(); g.translate(x, y); g.rotate(ang); g.font = '11px system-ui,sans-serif';
+  const w = Math.max(...lines.map(s => g.measureText(s).width)) + 8, h = lines.length * 13 + 3;
+  g.fillStyle = 'rgba(13,17,23,.9)'; g.fillRect(-w / 2, -h / 2, w, h); g.strokeStyle = MC; g.lineWidth = 1; g.strokeRect(-w / 2, -h / 2, w, h);
+  g.fillStyle = '#e6edf3'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((s, i) => g.fillText(s, 0, -h / 2 + 8 + i * 13));
+  g.restore();
+}
+function mDot(g, a, r = 3) { g.fillStyle = MC; g.beginPath(); g.arc(a[0], a[1], r, 0, 7); g.fill(); }
+function mTag(g, a, b, lines) { g.strokeStyle = MC; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); mDot(g, a); mBox(g, b[0], b[1], lines); }
+const readable = a => a > Math.PI / 2 ? a - Math.PI : a < -Math.PI / 2 ? a + Math.PI : a;
+function mDim(g, A, B, off, text, EA = A, EB = B) {
+  const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy); if (l < 1) return;
+  const ux = dx / l, uy = dy / l, nx = -uy, ny = ux, sg = off < 0 ? -1 : 1;
+  const a = [A[0] + nx * off, A[1] + ny * off], b = [B[0] + nx * off, B[1] + ny * off];
+  g.strokeStyle = MC; g.lineWidth = 1; g.beginPath();
+  for (const [E, P] of [[EA, a], [EB, b]]) {
+    const ex = P[0] - E[0], ey = P[1] - E[1], el = Math.hypot(ex, ey);
+    if (el > 3) { g.moveTo(E[0] + ex / el * 2, E[1] + ey / el * 2); g.lineTo(P[0] + nx * sg * 4, P[1] + ny * sg * 4); }
+  }
+  g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+  for (const P of [a, b]) { g.moveTo(P[0] - (ux + nx) * 4, P[1] - (uy + ny) * 4); g.lineTo(P[0] + (ux + nx) * 4, P[1] + (uy + ny) * 4); }
+  g.stroke();
+  mBox(g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [text], readable(Math.atan2(uy, ux)));
+}
+function mArrow(g, a, b) {   // line a→b with arrowhead at b
+  const an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - 9 * Math.cos(an - 0.4), b[1] - 9 * Math.sin(an - 0.4)); g.lineTo(b[0] - 9 * Math.cos(an + 0.4), b[1] - 9 * Math.sin(an + 0.4)); g.closePath(); g.fill();
+}
+function mDraw(g, it, M) {
+  const P = q => [M.X(q[0]), M.Y(q[1])], p = it.p || [], S_ = p.map(P), L = M.lab;
+  const path = close => { g.beginPath(); S_.forEach((s, i) => i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1])); if (close) g.closePath(); };
+  switch (it.t) {
+    case 'single':
+      if (p.length > 1) mDim(g, S_[0], S_[1], it.off || 0, MF(mDist(p[0], p[1])) + ' m');
+      S_.forEach(s => mDot(g, s, 2.5)); break;
+    case 'running': case 'area': {
+      const closed = it.t === 'area' && p.length > 2;
+      if (closed) { g.fillStyle = 'rgba(255,211,61,.16)'; path(true); g.fill(); }
+      g.strokeStyle = MC; g.lineWidth = 1.5; path(closed); g.stroke(); S_.forEach(s => mDot(g, s, 2.5));
+      if (it.t === 'running') {
+        let tot = 0;
+        for (let i = 1; i < p.length; i++) {
+          const d = mDist(p[i - 1], p[i]), a = S_[i - 1], b = S_[i]; tot += d;
+          if (mDist(a, b) > 34) mBox(g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [MF(d)], readable(Math.atan2(b[1] - a[1], b[0] - a[0])));
+        }
+        if (p.length > 1) { const e = S_[S_.length - 1]; mTag(g, e, [e[0] + 18, e[1] - 18], [`Σ ${MF(tot)} m`]); }
+      } else if (closed) {
+        const r = polyAP(p), cx = S_.reduce((s, q) => s + q[0], 0) / S_.length, cy = S_.reduce((s, q) => s + q[1], 0) / S_.length;
+        mBox(g, cx, cy, [`A = ${MF(r.A)} m²`, `P = ${MF(r.P)} m`]);
+      }
+      break;
+    }
+    case 'dimstring': {
+      if (p.length < 2) { S_.forEach(s => mDot(g, s, 2.5)); break; }
+      const D = dsParts(p), B = D.t.map(v => P([D.o[0] + D.d[0] * v, D.o[1] + D.d[1] * v])), off = it.off || 0;
+      for (let i = 1; i < p.length; i++) {
+        if (D.seg[i - 1] < 1e-9) continue;
+        const fw = D.t[i] >= D.t[i - 1];
+        mDim(g, fw ? B[i - 1] : B[i], fw ? B[i] : B[i - 1], fw ? off : -off, MF(D.seg[i - 1]), fw ? S_[i - 1] : S_[i], fw ? S_[i] : S_[i - 1]);
+      }
+      if (p.length > 2) mDim(g, B[0], B[B.length - 1], off + (off < 0 ? -22 : 22), `Σ ${MF(D.tot)} m`, S_[0], S_[S_.length - 1]);
+      S_.forEach(s => mDot(g, s, 2.5)); break;
+    }
+    case 'spotC': case 'spotE': {
+      if (!p.length) break;
+      const a = S_[0], b = it.lab ? P(it.lab) : a;
+      if (it.t === 'spotE') { g.fillStyle = MC; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(a[0] - 5, a[1] - 8); g.lineTo(a[0] + 5, a[1] - 8); g.closePath(); g.fill(); }
+      mTag(g, a, b, it.t === 'spotC' ? [`${L[0]} ${MF(p[0][0])}`, `${L[1]} ${MF(p[0][1])}`] : [`▽ ${MF(p[0][1])} m`].concat(it.n ? [it.n] : []));
+      break;
+    }
+    case 'spotS': {
+      if (p.length < 2) { S_.forEach(s => mDot(g, s)); break; }
+      const [a, b] = p[0][1] >= p[1][1] ? [S_[0], S_[1]] : [S_[1], S_[0]];
+      g.strokeStyle = MC; g.fillStyle = MC; g.lineWidth = 1.5; g.setLineDash([5, 3]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]);
+      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ln = mDist(a, b) || 1, ux = (b[0] - a[0]) / ln, uy = (b[1] - a[1]) / ln;
+      mArrow(g, [mid[0] - ux * Math.min(20, ln / 3), mid[1] - uy * Math.min(20, ln / 3)], [mid[0] + ux * Math.min(20, ln / 3), mid[1] + uy * Math.min(20, ln / 3)]);
+      S_.forEach(s => mDot(g, s, 2.5));
+      mTag(g, mid, it.lab ? P(it.lab) : mid, slopeTxt(p[0], p[1]));
+      break;
+    }
+    case 'arcR': case 'arcL': {
+      const q = it.arc.pts.map(P); g.strokeStyle = '#39c5cf'; g.lineWidth = 3; g.beginPath(); q.forEach((s, i) => i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1])); g.stroke();
+      const mid = q[q.length >> 1];
+      mTag(g, mid, P(it.lab), it.t === 'arcR' ? [arcR(it.arc), it.arc.n] : [`Arc L = ${MF(it.arc.len)} m`, it.arc.n]);
+      break;
+    }
+  }
+}
+function mOverlay(c) {
+  const M = c._mx; if (!M || !c.width) return;
+  const g = c.getContext('2d'), r = c.getBoundingClientRect(), dpr = c.width / (r.width || c.width);
+  g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = 'round';
+  for (const it of MS.items) if (it.cv === c) mDraw(g, it, M);
+  const cur = MS.cur, h = MS.hov && MS.hov.cv === c ? MS.hov : null;
+  if (cur && cur.cv === c) { const it = { ...cur, p: [...cur.p] }; if (cur.stage === 'pick' && h) it.p.push([h.u, h.v]); mDraw(g, it, M); }
+  if (h && MS.tool !== 'none') {
+    if (MS.tool === 'arcR' || MS.tool === 'arcL') {
+      if (h.arc) {
+        const q = h.arc.pts.map(s => [M.X(s[0]), M.Y(s[1])]); g.strokeStyle = '#39c5cf'; g.lineWidth = 4; g.globalAlpha = .7;
+        g.beginPath(); q.forEach((s, i) => i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1])); g.stroke(); g.globalAlpha = 1;
+        const t = MS.tool === 'arcR' ? [arcR(h.arc), h.arc.n] : [`Arc L = ${MF(h.arc.len)} m`, h.arc.n, 'click to place'];
+        g.font = '11px system-ui,sans-serif'; const w = Math.max(...t.map(s => g.measureText(s).width)) + 8;
+        mBox(g, Math.min(h.x + 14 + w / 2, c.clientWidth - w / 2 - 2), Math.max(h.y - 20, 20), t);
+      }
+    } else if (!cur || cur.stage === 'pick') {
+      g.strokeStyle = h.k ? '#39c5cf' : MC; g.lineWidth = 1.5;
+      if (h.k === 2) g.strokeRect(h.x - 4.5, h.y - 4.5, 9, 9);
+      else if (h.k === 1) { g.beginPath(); g.arc(h.x, h.y, 5, 0, 7); g.moveTo(h.x - 4, h.y - 4); g.lineTo(h.x + 4, h.y + 4); g.moveTo(h.x + 4, h.y - 4); g.lineTo(h.x - 4, h.y + 4); g.stroke(); }
+      else { g.beginPath(); g.moveTo(h.x - 6, h.y); g.lineTo(h.x + 6, h.y); g.moveTo(h.x, h.y - 6); g.lineTo(h.x, h.y + 6); g.stroke(); }
+      g.font = '10px system-ui,sans-serif'; g.fillStyle = '#e6edf3'; g.textAlign = 'left'; g.textBaseline = 'top';
+      g.fillText(`${M.lab[0]} ${MF(h.u)}  ${M.lab[1]} ${MF(h.v)}${h.n ? '  · ' + h.n : ''}`, Math.min(h.x + 9, c.clientWidth - 170), h.y + 8);
+    }
+  }
+  g.restore();
+}
+
+/* interaction */
+function mCommit() { const c = MS.cur; if (!c) return; const { stage, ...it } = c; MS.items.push(it); MS.cur = null; mList(); mRedraw(c.cv); }
+function mFinish() {
+  const c = MS.cur; if (!c) return;
+  if (c.t === 'running' && c.p.length > 1) mCommit();
+  else if (c.t === 'area' && c.p.length > 2) mCommit();
+  else if (c.t === 'dimstring' && c.stage === 'pick' && c.p.length > 1) { c.stage = 'off'; c.off = 0; }
+  mRedraw(c.cv);
+}
+function mMove(e) {
+  const c = e.target, r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, M = c._mx, prev = MS.hov && MS.hov.cv;
+  MS.hov = { cv: c, ...mSnap(c, x, y, e.altKey) };
+  if (MS.tool === 'arcR' || MS.tool === 'arcL') MS.hov.arc = mArcAt(c, x, y);
+  const cur = MS.cur;
+  if (cur && cur.cv === c) {
+    if (cur.stage === 'off') {
+      const A = [M.X(cur.p[0][0]), M.Y(cur.p[0][1])], B = [M.X(cur.p[cur.p.length - 1][0]), M.Y(cur.p[cur.p.length - 1][1])], l = mDist(A, B) || 1;
+      cur.off = (x - A[0]) * -(B[1] - A[1]) / l + (y - A[1]) * (B[0] - A[0]) / l;
+    } else if (cur.stage === 'lab') cur.lab = [M.iu(x), M.iv(y)];
+  }
+  if (prev && prev !== c) mRedraw(prev);
+  mRedraw(c);
+}
+function mClick(e) {
+  const c = e.target; mMove(e);
+  const h = MS.hov, t = MS.tool, M = c._mx, q = [h.u, h.v];
+  if (t === 'arcR' || t === 'arcL') { if (h.arc) { MS.items.push({ t, cv: c, arc: h.arc, lab: [M.iu(h.x + 30), M.iv(h.y - 30)] }); mList(); mRedraw(c); } return; }
+  if (MS.cur && MS.cur.cv !== c) MS.cur = null;
+  if (!MS.cur) MS.cur = { t, cv: c, p: [], stage: 'pick', off: 0 };
+  const cur = MS.cur;
+  if (cur.stage !== 'pick') { mCommit(); return; }
+  const last = cur.p[cur.p.length - 1];
+  if (last && Math.hypot(M.X(last[0]) - h.x, M.Y(last[1]) - h.y) < 4) { mFinish(); return; }
+  if (t === 'area' && cur.p.length > 2 && Math.hypot(M.X(cur.p[0][0]) - h.x, M.Y(cur.p[0][1]) - h.y) < 8) { mFinish(); return; }
+  if (t === 'spotE') {   // read the level on the nearest line directly above/below the click
+    let lv = h.k ? h.v : null, nm = h.n, bd = 30;
+    if (!h.k) for (const L of M.lines) { const v = lineAt(L.p, h.u); if (v != null && Math.abs(M.Y(v) - h.y) < bd) { bd = Math.abs(M.Y(v) - h.y); lv = v; nm = L.n; } }
+    cur.p.push([h.u, lv ?? h.v]); cur.n = lv == null ? 'cursor' : nm;
+  } else cur.p.push(q);
+  const n = cur.p.length;
+  if (t === 'single' && n === 2) { cur.stage = 'off'; cur.off = 0; }
+  if ((t === 'spotC' || t === 'spotE') && n === 1 || t === 'spotS' && n === 2) { cur.stage = 'lab'; cur.lab = [M.iu(h.x + 30), M.iv(h.y - 30)]; }
+  mRedraw(c);
+}
+const mEv = e => MS.tool !== 'none' && MCV.includes(e.target) && e.target._mx;
+['mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu'].forEach(t => document.addEventListener(t, e => {
+  if (!mEv(e)) return;
+  e.stopPropagation(); e.preventDefault();
+  if (t === 'mousedown') { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (e.button === 0) mClick(e); else if (e.button === 2) mFinish(); }
+  if (t === 'dblclick') mFinish();
+}, true));
+document.addEventListener('mousemove', e => { if (mEv(e)) { e.stopPropagation(); mMove(e); } }, true);
+document.addEventListener('mouseout', e => { if (MS.hov && e.target === MS.hov.cv) { const c = MS.hov.cv; MS.hov = null; mRedraw(c); } }, true);
+window.addEventListener('keydown', e => {
+  if (MS.tool === 'none') return;
+  const tg = document.activeElement && document.activeElement.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
+  const c = MS.cur;
+  if (e.key === 'Escape') { MS.cur = null; if (c) mRedraw(c.cv); e.preventDefault(); }
+  else if (e.key === 'Enter') { mFinish(); e.preventDefault(); }
+  else if (e.key === 'Backspace' && c && c.stage === 'pick') { c.p.pop(); if (!c.p.length) MS.cur = null; mRedraw(c.cv); e.preventDefault(); }
+});
+function mAvail() {
+  const have = [S && 'section profile', RD && 'road long section', RD && 'road cross section', 'template preview (Road › Template)'].filter(Boolean);
+  $('msAvail').textContent = MS.tool === 'none' ? '' : (S || RD ? `Active on: ${have.join(', ')}.` : 'No chart yet – cut a section (Section tab) or design a road (Road tab). The template preview in Road › Template works now.');
+}
+function mList() {
+  $('msList').innerHTML = MS.items.map((it, i) => `<tr><td>${i + 1}. <b>${MS_NAME[it.t]}</b> <span style="color:#8b949e">· ${CVN(it.cv)}</span><br>${mText(it)}</td>
+    <td style="vertical-align:top"><button data-mdel="${i}" title="Delete" style="width:auto;margin:0;padding:0 6px">✕</button></td></tr>`).join('');
+}
+$('msList').addEventListener('click', e => { const b = e.target.closest('[data-mdel]'); if (!b) return; const it = MS.items.splice(+b.dataset.mdel, 1)[0]; mList(); mRedraw(it.cv); });
+$('msTool').onchange = () => {
+  MS.tool = $('msTool').value; const c = MS.cur; MS.cur = null; MS.hov = null;
+  $('msHelp').textContent = MS_HELP[MS.tool]; mAvail();
+  MCV.forEach(v => v.style.cursor = MS.tool === 'none' ? '' : 'crosshair');
+  $('msTool').blur(); mRedrawAll();
+  if (MS.tool !== 'none') status(`Measure: ${$('msTool').selectedOptions[0].text} – work on any chart canvas.`);
+};
+$('msDec').onchange = () => { MS.dec = +$('msDec').value; mList(); mRedrawAll(); };
+$('msUndo').onclick = () => { if (MS.cur) { const c = MS.cur.cv; MS.cur = null; mRedraw(c); return; } const it = MS.items.pop(); if (it) { mList(); mRedraw(it.cv); } };
+$('msClear').onclick = () => { MS.items = []; MS.cur = null; mList(); mRedrawAll(); };
+$('msCsv').onclick = () => {
+  if (!MS.items.length) { status('No measurements to export.'); return; }
+  const q = s => `"${String(s).replace(/"/g, '""')}"`;
+  const rows = MS.items.map((it, i) => [i + 1, MS_NAME[it.t], CVN(it.cv), q(mText(it)), q((it.p || it.arc.pts).map(p => p.map(v => v.toFixed(3)).join(' ')).join('; '))].join(','));
+  save(new Blob(['no,tool,chart,result,points (u v; …)\n' + rows.join('\n')], { type: 'text/csv' }), 'measurements.csv');
+};
+$('msHelp').textContent = MS_HELP.none;
+window.__ms = MS;
+
+window.__drain = { get: () => ({ H, DG }), run: () => runHydro(), pick: (lat, lon) => dgClick(L.latLng(lat, lon)), road: () => designDrainage() }; // for testing
+
+/* ───────── Bridge tab: hand the road over to ParthaBridge ───────── */
+const roadOK = () => typeof RD !== 'undefined' && RD && RD.st && RD.st.length > 1 && RD.st[0].zd != null;
+function brInfo() {
+  if (!roadOK()) { $('brRoadInfo').innerHTML = '<span class="bad">No road yet – design one in the Road tab first (or open the designer blank).</span>'; return; }
+  const a = +$('brFrom').value, b = +$('brTo').value, L = RD.A.L;
+  if ($('brFrom').value === '' || $('brTo').value === '') { $('brFrom').value = 0; $('brTo').value = L.toFixed(0); return brInfo(); }
+  const w = RD.st.filter(p => p.s >= a && p.s <= b), mx = w.reduce((m, p) => Math.max(m, p.zd - p.zg), -1e9);
+  $('brRoadInfo').innerHTML = `Road ${L.toFixed(1)} m. Bridge ${(b - a).toFixed(1)} m, ${w.length} stations` +
+    (w.length ? `, max height of deck over ground ${mx.toFixed(1)} m.` : '.');
+}
+$('brSuggest').onclick = () => {
+  if (!roadOK()) return brInfo();
+  const st = RD.st, t = num('brFill') || 6;
+  let best = null, cur = null;
+  st.forEach((p, i) => {
+    const h = p.zd - p.zg;
+    if (h >= t) { if (!cur) cur = { i0: i, i1: i, area: 0, mx: 0 }; cur.i1 = i; cur.mx = Math.max(cur.mx, h); if (i) cur.area += h * (p.s - st[i - 1].s); }
+    else if (cur) { if (!best || cur.area > best.area) best = cur; cur = null; }
+  });
+  if (cur && (!best || cur.area > best.area)) best = cur;
+  if (!best) {   // nothing over the threshold: centre 60 m on the deepest point
+    const k = st.reduce((b, p, i) => (p.zd - p.zg) > (st[b].zd - st[b].zg) ? i : b, 0);
+    best = { i0: k, i1: k };
+  }
+  let a = st[best.i0].s, b = st[best.i1].s;
+  a = Math.max(0, a - 5); b = Math.min(RD.A.L, b + 5);    // abutments sit a little back from where the fill reaches the threshold
+  if (b - a < 20) { const c = (a + b) / 2; a = Math.max(0, c - 30); b = Math.min(RD.A.L, c + 30); }
+  $('brFrom').value = a.toFixed(0); $('brTo').value = b.toFixed(0); brInfo();
+  status(`Suggested bridge: Ch ${a.toFixed(0)} – ${b.toFixed(0)} m`);
+};
+['brFrom', 'brTo'].forEach(id => $(id).oninput = brInfo);
+document.querySelector('.tabs button[data-tab="bridge"]').addEventListener('click', brInfo);
+
+function brOverlay() {
+  let ov = $('brOv');
+  if (!ov) {
+    ov = document.createElement('div'); ov.id = 'brOv';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column';
+    ov.innerHTML = '<div style="display:flex;align-items:center;gap:10px;padding:4px 8px;background:#161b22;border-bottom:1px solid #30363d">' +
+      '<button id="brBack" style="width:auto;margin:0;padding:4px 12px">◀ Back to terrain</button>' +
+      '<span id="brOvT" style="color:#8b949e;font-size:13px"></span></div>' +
+      '<iframe id="brFr" src="bridge.html" style="flex:1;border:0;width:100%"></iframe>';
+    document.body.appendChild(ov);
+    $('brBack').onclick = () => { ov.style.display = 'none'; };
+  }
+  ov.style.display = 'flex';
+  const fr = $('brFr');
+  return new Promise(res => {
+    const ready = () => fr.contentWindow && fr.contentWindow.__bridge;
+    if (ready()) return res(fr.contentWindow.__bridge);
+    const t0 = Date.now(), iv = setInterval(() => {
+      if (ready()) { clearInterval(iv); res(fr.contentWindow.__bridge); }
+      else if (Date.now() - t0 > 20000) { clearInterval(iv); res(null); }
+    }, 150);
+  });
+}
+async function brSend() {
+  if (!roadOK()) return brInfo();
+  const L = RD.A.L, a = Math.max(0, +$('brFrom').value || 0), b = Math.min(L, +$('brTo').value || L);
+  if (b - a < 10) return status('Bridge range must be at least 10 m', true);
+  const pt = s => { const q = alignAt(RD.A, s); return [RD.lat0 + q.y / RD.m.lat, RD.lon0 + q.x / RD.m.lon]; };
+  const ll = [], prof = [], n = Math.max(40, Math.ceil((b - a) / 2));
+  for (let i = 0; i <= n; i++) { const s = a + (b - a) * i / n; ll.push(pt(s)); prof.push([s - a, zDesign(s)]); }
+  const api = await brOverlay();
+  if (!api) return status('ParthaBridge did not load', true);
+  const r = await api.importRoad({ ll, prof, name: 'Road', from: a, to: b });
+  $('brOvT').textContent = `Road Ch ${a.toFixed(1)} – ${b.toFixed(1)} m imported (${(r && r.L ? r.L : b - a).toFixed(1)} m)`;
+  status(`Sent Ch ${a.toFixed(0)}–${b.toFixed(0)} to ParthaBridge`);
+}
+$('brSend').onclick = brSend;
+$('brOpen').onclick = async () => { await brOverlay(); $('brOvT').textContent = 'ParthaBridge'; };
+window.__brg = { send: brSend, open: brOverlay };
+</script>
+</body>
+</html>
