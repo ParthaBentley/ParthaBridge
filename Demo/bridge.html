@@ -21,7 +21,10 @@ button{background:#21262d;color:var(--tx);border:1px solid var(--bd);border-radi
 button:hover{border-color:var(--mu)} button:disabled{opacity:.4;cursor:default}
 button.pri{background:#238636;border-color:#2ea043} button.on{background:var(--ac);border-color:var(--ac)}
 #app{display:flex;height:calc(100% - 44px)}
-aside{width:400px;min-width:400px;display:flex;flex-direction:column;border-right:1px solid var(--bd);background:var(--pn)}
+#asideSp{flex:none;width:6px;margin-left:-3px;margin-right:-3px;cursor:col-resize;z-index:5;position:relative;background:transparent;transition:background .15s;touch-action:none}
+#asideSp:hover,#asideSp.on{background:var(--ac,#2f81f7)}
+body.asRz{cursor:col-resize;user-select:none}body.asRz iframe,body.asRz canvas{pointer-events:none}
+aside{width:400px;min-width:260px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--bd);background:var(--pn)}
 #steps{display:flex;flex-direction:column;padding:6px 8px;gap:1px;border-bottom:1px solid var(--bd)}
 #steps{gap:3px}
 #steps button{display:flex;align-items:center;gap:8px;text-align:left;background:#12325e;color:#dbe9ff;border:1px solid #1f4f8f;padding:4px 8px}
@@ -564,6 +567,7 @@ button.geob:hover{background:#13915f}
   </div>
   <div class="nav"><button id="bBack">◀ Back</button><span class="sp"></span><button id="bNext" class="pri">Next ▶</button></div>
 </aside>
+<div id="asideSp" title="Drag to resize the Bridge Design panel · double-click to reset"></div>
 <main id="vMain">
   <div class="vw" data-v="map"><div class="vwh"><b>🗺 Plan</b></div><div class="vwb"><div id="map"></div><div class="cap">Plan</div></div></div>
   <div class="vw" data-v="3d"><div class="vwh"><b>🧊 3D model</b></div><div class="dwtb" id="v3Bar">
@@ -3063,6 +3067,15 @@ document.addEventListener('click',()=>{const m=$('lyMenu');if(m)m.remove()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&LY.M&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))lyMax(LY.M)});
 addEventListener('resize',()=>{if(Object.keys(LY.F).length)lyApply()});
 new ResizeObserver(()=>{try{map.invalidateSize()}catch(_){}}).observe($('map'));
+{const A=document.querySelector('aside'),S=$('asideSp'),mx=()=>Math.max(260,innerWidth-320),set=w=>{w=clamp(w,260,mx());A.style.width=w+'px';return w};
+ const w0=+localStorage.getItem('pbAsideW');if(w0)set(w0);
+ const done=()=>{try{map.invalidateSize()}catch(_){}dispatchEvent(new Event('resize'))};
+ S.addEventListener('pointerdown',e=>{e.preventDefault();S.setPointerCapture(e.pointerId);S.classList.add('on');document.body.classList.add('asRz');const x0=e.clientX,a0=A.getBoundingClientRect().width;
+  const mv=ev=>{set(a0+ev.clientX-x0);try{map.invalidateSize()}catch(_){}},up=()=>{S.removeEventListener('pointermove',mv);S.removeEventListener('pointerup',up);S.removeEventListener('pointercancel',up);S.classList.remove('on');document.body.classList.remove('asRz');
+   localStorage.setItem('pbAsideW',Math.round(A.getBoundingClientRect().width));done()};
+  S.addEventListener('pointermove',mv);S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up)});
+ S.addEventListener('dblclick',()=>{set(400);localStorage.removeItem('pbAsideW');done()});
+ addEventListener('resize',()=>{const w=A.getBoundingClientRect().width;if(w>mx())set(w)})}
 lyApply();
 new ResizeObserver(()=>draw2D()).observe($('cvE'));new ResizeObserver(()=>draw2D()).observe($('cvS'));
 Object.assign(DEF,snapshot());
