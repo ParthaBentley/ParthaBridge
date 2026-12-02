@@ -116,6 +116,24 @@ canvas.dw{width:100%;height:100%;display:block}
 .pi{background:#f0883e;border:2px solid #fff;border-radius:50%;color:#000;font:bold 9px/14px sans-serif;text-align:center}
 .lbl{background:#0d1117cc;border:none;color:#e6edf3;font-size:10px;box-shadow:none;padding:0 3px}
 .lbl::before{display:none}
+#dwPv{margin-top:10px;border:1px solid var(--bd);border-radius:6px;overflow:hidden;cursor:zoom-in;background:#fff}
+#dwPv svg{width:100%;height:auto;display:block}
+.xl button.dwb{background:#8957e5;border-color:#a371f7;color:#fff}.xl button.dwb span{color:#e8dcff}.xl button.dwb:hover{background:#9a6bf0;border-color:#c4a5ff}
+#dwApp{position:fixed;inset:0;z-index:5000;background:#1b1f24;display:flex;flex-direction:column}
+#dwApp[hidden]{display:none}
+.dwtb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;background:#161b22;border-bottom:1px solid var(--bd)}
+.dwtb b.ttl{color:#d2b8ff;margin-right:4px;white-space:nowrap}
+.dwtb select,.dwtb input{width:auto;padding:3px 5px}.dwtb input[type=color]{width:34px;height:28px;padding:1px}
+.dwtb .tg{display:flex;flex-wrap:wrap;gap:2px;padding-left:6px;margin-left:2px;border-left:1px solid var(--bd)}
+.dwtb button{padding:3px 8px;white-space:nowrap}
+.dwtb button.on{background:#8957e5;border-color:#c4a5ff;color:#fff}
+.dwtb .dwy{background:#f2c94c;border-color:#d4a72c;color:#1b1f23;font-weight:600}
+#dwWrap{flex:1;position:relative;overflow:hidden;background:#4a5058}
+#dwSvg{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:crosshair}
+#dwSvg.t-sel{cursor:default}#dwSvg.t-sel #dwAnn [data-i]{cursor:move}#dwSvg.t-pan{cursor:grab}
+#dwTmp,#dwSelG,#dwBase{pointer-events:none}
+#dwTx{position:absolute;display:none;z-index:2;min-width:180px;min-height:32px;background:#fffbe6;color:#000;border:2px solid #8957e5;font-family:Arial,sans-serif;padding:2px 4px;line-height:1.2}
+.dwhint{padding:4px 10px;font-size:11.5px;color:#c9d1d9;background:#161b22;border-top:1px solid var(--bd)}
 </style>
 </head>
 <body>
@@ -387,6 +405,30 @@ canvas.dw{width:100%;height:100%;display:block}
 </section>
 
 <section class="step" data-s="9">
+  <h2>Step 9 · Drawings</h2>
+  <p class="d">Drawing sheets generated from the design, each with a title block: general arrangement, typical cross section, a section at every support and reinforcement details. Open the drawing app to annotate them with text, leader notes, dimensions, arrows, revision clouds, shapes, freehand sketches and revision tags.</p>
+  <div class="g">
+    <label class="full">Sheet<select id="dwSh"></select></label>
+    <label>Paper size<select id="dwPa"><option>A3</option><option>A2</option><option>A1</option></select></label>
+    <label>Elevation vertical exaggeration<select id="dwVx"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select></label>
+    <label class="full">Project<input id="dwPrj"></label>
+    <label>Client<input id="dwCli"></label>
+    <label>Drawing no. prefix<input id="dwNo"></label>
+    <label>Drawn by<input id="dwBy"></label>
+    <label>Checked by<input id="dwChk"></label>
+    <label>Revision<input id="dwRev"></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="dwRbAll"> Print includes all reinforcement sheets</label>
+  </div>
+  <div id="dwPv" title="Open in the drawing app"></div>
+  <div class="xl" style="margin-top:8px">
+    <button id="dwOpen" class="dwb"><b>✏️ Open drawing app</b><span>View, annotate and mark up the selected sheet</span></button>
+    <button id="dwPdf"><b>🖨 Print drawing set / save as PDF</b><span>All sheets with annotations, one page per sheet</span></button>
+  </div>
+  <div id="dwInfo" class="msg"></div>
+  <div class="note">Views are drawn to standard scales (1:N) to fit the paper; the elevation can be vertically exaggerated. Dimensions placed in the drawing app measure real lengths from the scale of the view they are drawn in. Annotations are kept in this browser and saved with the project (Save / Open).</div>
+</section>
+
+<section class="step" data-s="10">
   <h2>Summary</h2>
   <p class="d">All checks, quantities and an indicative cost. Edit the unit rates to suit your market.</p>
   <table class="ck" id="ck6"></table>
@@ -395,7 +437,7 @@ canvas.dw{width:100%;height:100%;display:block}
   <div class="note">Preliminary design only: AASHTO LRFD-style simplified checks (HL-93, interior girder, positive moment, no shear/fatigue/seismic, linear P–M interaction). Verify with a full analysis before use.</div>
 </section>
 
-<section class="step" data-s="10">
+<section class="step" data-s="11">
   <h2>Export</h2>
   <p class="d">Take the bridge into CAD, BIM or structural analysis. Model coordinates are metres from the first PI (x east, y north, z = level).</p>
   <div class="g">
@@ -431,6 +473,31 @@ canvas.dw{width:100%;height:100%;display:block}
   <div class="vw"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
     <div class="tools"><select id="secAt" title="Section location"></select></div></div>
 </main>
+</div>
+
+<div id="dwApp" hidden>
+  <div class="dwtb">
+    <b class="ttl">✏️ ParthaBridge Drawings</b>
+    <select id="dwSh2" title="Sheet" style="max-width:260px"></select>
+    <span class="tg" id="dwTools"></span>
+    <span class="tg">
+      <input type="color" id="dwCol" value="#d32f2f" title="Colour">
+      <select id="dwLw" title="Line weight (mm)"><option value="0.25">0.25</option><option value="0.35">0.35</option><option value="0.5" selected>0.50</option><option value="0.7">0.70</option><option value="1">1.00</option></select>
+      <select id="dwFs" title="Text height (mm)"><option value="2.5">2.5 mm</option><option value="3.5" selected>3.5 mm</option><option value="5">5 mm</option><option value="7">7 mm</option><option value="10">10 mm</option></select>
+    </span>
+    <span class="tg">
+      <button id="dwUndo" title="Undo (Ctrl+Z)">↶</button><button id="dwRedo" title="Redo (Ctrl+Y)">↷</button>
+      <button id="dwDel" title="Delete selected (Del)">🗑</button><button id="dwClr" title="Remove all annotations on this sheet">Clear</button>
+      <button id="dwFit" title="Fit sheet to window">⤢ Fit</button>
+    </span>
+    <span class="tg">
+      <button id="dwSvgB" class="dwy">SVG</button><button id="dwPngB" class="dwy">PNG</button><button id="dwPrB" class="dwy">🖨 PDF</button>
+    </span>
+    <span class="sp"></span>
+    <button id="dwX" title="Close (back to Step 9)">✕ Close</button>
+  </div>
+  <div id="dwWrap"><svg id="dwSvg" xmlns="http://www.w3.org/2000/svg"></svg><textarea id="dwTx" placeholder="Type text – Enter to place, Shift+Enter new line, Esc to cancel"></textarea></div>
+  <div class="dwhint" id="dwHint"></div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -476,7 +543,7 @@ const BAR={
 const polyArea=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}return Math.abs(a)/2};
 for(const k in BAR){const b=BAR[k];b.A=polyArea(b.p);b.wt=b.A*25+b.st;}
 const TLMIN={3:0.685,4:0.81,5:1.07};
-const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Loading','Reinforcement','Bar Bending Schedule','Summary','Export'];
+const STEPS=['Alignment','Foundation','Pier','Superstructure','Deck','Barrier','Loading','Reinforcement','Bar Bending Schedule','Drawings','Summary','Export'];
 
 // ───────────────────────── UI scaffolding ─────────────────────────
 $('pcSec').innerHTML=PCI.map((g,i)=>`<option value="${i}">${g.n} (${(g.d[0]*1000).toFixed(0)} mm)</option>`).join('');
@@ -493,13 +560,14 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
- cur=clamp(i,0,10);
+ cur=clamp(i,0,11);
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('cur',+s.dataset.s===cur));
  bdList.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));$('seNav').classList.toggle('on',cur===0);
  $('bdCur').textContent=`${cur} · ${STEPS[cur]}`;
- $('bBack').disabled=cur===0;$('bNext').disabled=cur===10;
- $('bNext').textContent=cur===7?'Bar schedule ▶':cur===8?'Summary ▶':cur===9?'Export ▶':'Next ▶';
- if(cur===10&&typeof xInfo==='function')xInfo();
+ $('bBack').disabled=cur===0;$('bNext').disabled=cur===11;
+ $('bNext').textContent=cur===7?'Bar schedule ▶':cur===8?'Drawings ▶':cur===9?'Summary ▶':cur===10?'Export ▶':'Next ▶';
+ if(cur===11&&typeof xInfo==='function')xInfo();
+ if(cur===9&&typeof dwRender==='function'){if(typeof RS!=='undefined'&&RS&&!(RB.info&&RB.info.size)&&$('rbAll'))$('rbAll').click();dwRender()}
  if(cur===8&&typeof bbRender==='function'){if(typeof RS!=='undefined'&&RS&&!(RB.info&&RB.info.size)&&$('rbAll'))$('rbAll').click();bbRender()}
  $('v3d').classList.toggle('pick',cur===7);$('v3cap').textContent=cur===7?'3D model – click an element to reinforce it · drag to rotate':'3D model – drag to rotate, scroll to zoom';
  if(cur!==7&&$('rbTip'))$('rbTip').style.display='none';
@@ -995,11 +1063,12 @@ function ckRows(list){
 }
 function renderUI(){
  for(let i=0;i<6;i++)$('ck'+i).innerHTML=RS?ckRows(RS.ck.filter(c=>c.s===i)):'';
- for(let i=0;i<11;i++){const e=$('st'+i);if(!e)continue;
+ for(let i=0;i<12;i++){const e=$('st'+i);if(!e)continue;
   if(!RS){e.textContent=i===0?'✗':'';e.className='st er';continue}
   if(i===7&&!RS.ck.some(c=>c.s===7)){e.textContent='';continue}
   if(i===8){const n=RB.info?RB.info.size:0;e.textContent=n?fx(RB.tot/1000,0)+' t':'';e.className='st ok';continue}
-  const f=i===6?0:RS.ck.filter(c=>(i===9||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
+  if(i===9){const n=typeof DW==='undefined'||!DW?0:Object.values(DW.ann).reduce((s,a)=>s+a.length,0);e.textContent=n?'✎ '+n:'';e.className='st ok';continue}
+   const f=i===6?0:RS.ck.filter(c=>(i===10||c.s===i)&&c.u>1).length;e.textContent=f?`✗${f}`:'✓';e.className='st '+(f?'er':'ok')}
  if(!RS){['fdInfo','ssInfo','dkInfo','brInfo','ldInfo'].forEach(k=>$(k).textContent='Define the alignment first (Step 0).');$('seSum').textContent='';$('seNavS').textContent='';
   ['sch1','sch2','qtyT','ldT1','ldT2','seT'].forEach(k=>$(k).innerHTML='');$('ck6').innerHTML='';return}
  const{G,SS,D,DK,BC,sups,Q,SP}=RS;
@@ -1059,12 +1128,12 @@ function shp(g,M,pts,o={}){
  g.beginPath();pts.forEach((p,i)=>{const x=M.X(p[0]),y=M.Y(p[1]);i?g.lineTo(x,y):g.moveTo(x,y)});if(o.close!==false)g.closePath();
  if(o.fill){g.fillStyle=o.fill;g.fill()}
  if(o.stroke!==null){g.strokeStyle=o.stroke||'#e6edf3';g.lineWidth=o.lw||1;g.setLineDash(o.dash||[]);g.stroke();g.setLineDash([])}
- if(DXR)DXR.push({layer:o.layer||'0',pts:pts.map(p=>[p[0]+(M.ox||0),p[1]+(M.oz||0)]),close:o.close!==false});
+ if(DXR)DXR.push({layer:o.layer||'0',pts:pts.map(p=>[p[0]+(M.ox||0),p[1]+(M.oz||0)]),close:o.close!==false,fill:o.fill||null,st:o.stroke===null?null:(o.stroke||'#e6edf3'),dash:!!o.dash});
 }
 function txt(g,M,x,y,t,o={}){
  g.font=(o.b?'bold ':'')+(o.sz||11)+'px system-ui';g.fillStyle=o.c||'#e6edf3';g.textAlign=o.al||'center';g.textBaseline=o.bl||'bottom';
  g.fillText(t,M.X(x)+(o.dx||0),M.Y(y)+(o.dy||0));
- if(DXR)DXR.push({t,x:x+(M.ox||0),y:y+(M.oz||0),h:o.h||0.6,layer:o.layer||'TEXT'});
+ if(DXR)DXR.push({t,x:x+(M.ox||0),y:y+(M.oz||0),h:o.h||0.6,layer:o.layer||'TEXT',b:!!o.b,al:o.al||'center'});
 }
 const HL='#f0883e',C_CON='#9aa0a6',C_STL='#5a7fa8',C_GRD='#3fb950',C_SOIL='#3a2f24';
 const stepCol=(st,c)=>cur===st?HL:c;
@@ -1776,6 +1845,220 @@ function drawRebar(g,W,H){
  return true;
 }
 
+// ───────────────────────── drawing app (Step 9) ─────────────────────────
+const PAPER={A3:[420,297],A2:[594,420],A1:[841,594]},DSCL=[1,2,5,10,20,25,50,75,100,125,150,200,250,300,400,500,750,1000,1250,1500,2000,2500,3000,4000,5000,7500,10000,20000];
+var DW={ann:{},tb:{prj:'Bridge – preliminary design',cli:'',no:'PB-DWG-',by:'',chk:'',rev:'P1'},paper:'A3',vx:2,key:'ga',tool:'sel',col:'#d32f2f',lw:0.5,fs:3.5,sel:-1,und:[],red:[],vps:[],vb:[0,0,420,297],P:[420,297],open:false};
+try{const j=JSON.parse(localStorage.getItem('pbDW')||'null');if(j){DW.ann=j.ann||{};Object.assign(DW.tb,j.tb||{});if(PAPER[j.paper])DW.paper=j.paper;DW.vx=j.vx||2}}catch(_){}
+function dwJson(){return{ann:DW.ann,tb:DW.tb,paper:DW.paper,vx:DW.vx}}
+function dwStore(){try{localStorage.setItem('pbDW',JSON.stringify(dwJson()))}catch(_){}}
+const dwE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f2=v=>(+v).toFixed(2),dwA=()=>DW.ann[DW.key]||(DW.ann[DW.key]=[]);
+function dwSheets(){const L=[['ga','General arrangement'],['ts','Typical deck cross section']];
+ if(RS)RS.sups.forEach((s,i)=>L.push(['sup:'+i,'Section at '+s.name]));
+ if(RB.info)for(const nm of RB.info.keys())L.push(['rb:'+nm,'Reinforcement detail – '+nm]);
+ L.push(['blank','Blank sheet']);return L}
+function dwRec(k,si){const sv=DXR,ss=selS;let r;DXR=[];
+ try{if(k==='e')drawElev();else{selS=si;drawSec()}}finally{r=DXR;DXR=sv;selS=ss;draw2D()}
+ if(k==='s'){const sp=si>=0?RS.sups[si]:null,dx=AL.L+60,dz=zd(sp?sp.s:AL.L/2);
+  r=r.filter(q=>!(q.t&&/^Deck /.test(q.t))).map(q=>q.pts?{...q,pts:q.pts.map(([x,y])=>[x-dx,y-dz])}:{...q,x:q.x-dx,y:q.y-dz});
+  r.push({pts:[[-RS.D.W/2,1.7+RS.D.br.h]],close:false,st:null})}
+ return r}
+const dwRgb=c=>{if(!c||c[0]!=='#'||c.length<7)return null;return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))},dwLum=v=>(v[0]*.3+v[1]*.59+v[2]*.11)/255;
+function dwFill(c){const v=dwRgb(c);if(!v)return'none';if(dwLum(v)<0.08)return'#fff';return`rgb(${v.map(x=>Math.round(x+(255-x)*0.55)).join(',')})`}
+function dwStk(c){const v=dwRgb(c);if(!v||dwLum(v)>0.55)return'#222';return`rgb(${v.map(x=>Math.round(x*0.8)).join(',')})`}
+function dwFit(rec,box,vx=1){let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;
+ for(const r of rec)for(const[x,y]of r.pts||[[r.x,r.y]]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(!isFinite(x0)||x1-x0<1e-6)return null;const pad=5,ah=box[3]-9,need=Math.max((x1-x0)*1000/(box[2]-2*pad),(y1-y0)*vx*1000/Math.max(ah-2*pad,5));
+ const N=DSCL.find(n=>n>=need)||Math.ceil(need/10000)*10000,s=1000/N,sv=s*vx;
+ const ox=box[0]+(box[2]-(x1-x0)*s)/2-x0*s,oy=box[1]+(ah-(y1-y0)*sv)/2+y1*sv;
+ return{X:x=>ox+x*s,Y:y=>oy-y*sv,s,sv,N,vx,yb:oy-y0*sv}}
+function dwDraw(rec,M){let o='';
+ for(const r of rec){if(r.pts){if(!r.fill&&!r.st)continue;const d=r.pts.map((p,i)=>(i?'L':'M')+f2(M.X(p[0]))+' '+f2(M.Y(p[1]))).join('')+(r.close?'Z':'');
+   o+=`<path d="${d}" fill="${r.close&&r.fill?dwFill(r.fill):'none'}" stroke="${r.st?dwStk(r.st):'none'}" stroke-width="${r.layer==='GROUND'?0.35:0.18}"${r.dash?' stroke-dasharray="1.5 1"':''} stroke-linejoin="round"/>`}
+  else o+=`<text x="${f2(M.X(r.x))}" y="${f2(M.Y(r.y)-1.2)}" font-size="${r.b?2.8:2.2}"${r.b?' font-weight="bold"':''} text-anchor="${{left:'start',right:'end'}[r.al]||'middle'}">${dwE(r.t)}</text>`}
+ return o}
+const dwHd=(a,b,y,t)=>`<path d="M${f2(a)} ${f2(y)}H${f2(b)}M${f2(a)} ${f2(y-1.6)}V${f2(y+1.6)}M${f2(b)} ${f2(y-1.6)}V${f2(y+1.6)}M${f2(a-0.8)} ${f2(y+0.8)}l1.6 -1.6M${f2(b-0.8)} ${f2(y+0.8)}l1.6 -1.6" stroke="#222" stroke-width="0.18" fill="none"/><text x="${f2((a+b)/2)}" y="${f2(y-0.8)}" font-size="2.2" text-anchor="middle">${t}</text>`;
+const dwVt=(box,t,M)=>{const x=f2(box[0]+box[2]/2),y=Math.min(box[1]+box[3],M.yb+15);return`<text x="${x}" y="${f2(y-4)}" font-size="3.5" font-weight="bold" text-anchor="middle" text-decoration="underline">${dwE(t)}</text><text x="${x}" y="${f2(y-0.6)}" font-size="2.2" text-anchor="middle">SCALE 1:${M.N}${M.vx>1?` · VERTICAL 1:${Math.round(M.N/M.vx)} (${M.vx}× exaggerated)`:''}</text>`};
+function dwSegs(M){const D=RS.D,zt=0.9+D.br.h,segs=[D.br.w];if(D.sw>0)segs.push(D.sw);segs.push(D.sh);for(let i=0;i<D.n;i++)segs.push(D.lw);segs.push(D.sh);if(D.sw>0)segs.push(D.sw);segs.push(D.br.w);
+ let y=-D.W/2,o='';const Y=M.Y(zt);for(const w of segs)if(w>0){o+=dwHd(M.X(y),M.X(y+w),Y,fx(w,2));y+=w}
+ return o+dwHd(M.X(-D.W/2),M.X(D.W/2),Y-5,'DECK WIDTH '+fx(D.W,2))}
+function dwFrame(W,H,title,no,scale){const x1=W-10,y1=H-10,tw=180,th=36,x0=x1-tw,y0=y1-th,t=DW.tb,dt=new Date().toISOString().slice(0,10);
+ const cell=(x,y,w,h,lab,val,fs=2.8,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="0.25"/><text x="${x+1}" y="${y+2.2}" font-size="1.7" fill="#666">${lab}</text><text x="${x+1.5}" y="${f2(y+h-1.6)}" font-size="${fs}"${b?' font-weight="bold"':''}>${dwE(val)}</text>`;
+ return`<rect x="20" y="10" width="${W-30}" height="${H-20}" fill="none" stroke="#000" stroke-width="0.5"/><rect x="${x0}" y="${y0}" width="${tw}" height="${th}" fill="#fff"/>`+
+  `<rect x="${x0}" y="${y0}" width="40" height="9" fill="#0b2545"/><text x="${x0+20}" y="${y0+6.2}" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">ParthaBridge</text>`+
+  cell(x0+40,y0,90,9,'PROJECT',t.prj)+cell(x0+130,y0,50,9,'CLIENT',t.cli)+cell(x0,y0+9,tw,13,'DRAWING TITLE',title.toUpperCase(),4.2,true)+
+  cell(x0,y0+22,50,7,'DRAWING NO.',no,2.6,true)+cell(x0+50,y0+22,16,7,'REV',t.rev)+cell(x0+66,y0+22,64,7,'SCALE @ '+DW.paper,scale,2.2)+cell(x0+130,y0+22,50,7,'DATE',dt)+
+  cell(x0,y0+29,45,7,'DRAWN',t.by)+cell(x0+45,y0+29,45,7,'CHECKED',t.chk)+cell(x0+90,y0+29,90,7,'STATUS','PRELIMINARY – NOT FOR CONSTRUCTION',2.2,true)}
+function dwSheet(key){const P=PAPER[DW.paper]||PAPER.A3,[W,H]=P,cx=25,cy=15,cw=W-40,ch=H-10-36-4-cy,vps=[];let b='',title='Blank sheet',scale='–';
+ const L=dwSheets(),idx=Math.max(0,L.findIndex(q=>q[0]===key)),no=DW.tb.no+String(idx+1).padStart(3,'0');
+ const view=(rec,box,vx,t,mm)=>{const M=dwFit(rec,box,vx);if(!M)return null;vps.push({box,s:M.s,sv:M.sv,mm:!!mm});b+=dwDraw(rec,M)+dwVt(box,t,M);return M};
+ const lines=(x,y,arr,fs=2.5)=>arr.filter(Boolean).map((t,k)=>`<text x="${f2(x)}" y="${f2(y+k*fs*1.7)}" font-size="${fs}"${k===0?' font-weight="bold" text-decoration="underline"':''}>${dwE(t)}</text>`).join('');
+ if(key!=='blank'&&!RS){title=L[idx]?L[idx][1]:'Drawing';b=`<text x="${W/2}" y="${H/2}" font-size="6" text-anchor="middle" fill="#888">Define an alignment (Step 0) to generate this drawing</text>`}
+ else if(key==='ga'){title='General arrangement';scale='AS SHOWN';const D=RS.D,G=RS.G,SP=RS.SP,eb=[cx,cy+14,cw,ch*0.56-14],M=view(dwRec('e'),eb,DW.vx,'ELEVATION');
+  if(M){let zt=-1/0;for(let k=0;k<=100;k++)zt=Math.max(zt,zd(AL.L*k/100));const y=M.Y(zt+D.br.h)-7;
+   SP.sp.forEach((l,i)=>b+=dwHd(M.X(SP.st[i]),M.X(SP.st[i+1]),y,fx(l,2)));
+   b+=dwHd(M.X(SP.st[0]),M.X(SP.st[SP.st.length-1]),y-6,'OVERALL '+fx(SP.st[SP.st.length-1]-SP.st[0],2))}
+  const sb=[cx,cy+ch*0.58,cw*0.55,ch*0.42],M2=view(dwRec('s',-1),sb,1,'TYPICAL DECK CROSS SECTION');if(M2)b+=dwSegs(M2);
+  b+=lines(cx+cw*0.6,cy+ch*0.62,['GENERAL NOTES','1. All dimensions and levels are in metres unless noted otherwise.',
+   `2. Bridge length ${fx(AL.L,1)} m; ${SP.sp.length} span${SP.sp.length>1?'s':''}: ${SP.sp.map(l=>fx(l,1)).join(' + ')} m.`,
+   `3. Deck ${fx(D.W,2)} m wide: ${D.n} lane${D.n>1?'s':''} × ${fx(D.lw,2)} m, shoulders ${fx(D.sh,2)} m${D.sw>0?`, sidewalks ${fx(D.sw,2)} m`:''}.`,
+   `4. ${G.ys.length} girders, ${fx(G.hT,2)} m deep incl. ${fx(D.ts*1000,0)} mm slab; barrier ${D.br.n} (TL-${D.br.tl}).`,
+   `5. ${RS.sups.length} supports – see support sections for foundations and piers.`,
+   '6. Design basis: AASHTO LRFD, HL-93 live load (preliminary checks only).','7. Not for construction – verify with a full analysis.'])}
+ else if(key==='ts'){title='Typical deck cross section';const D=RS.D,G=RS.G,box=[cx,cy,cw*0.7,ch],M=view(dwRec('s',-1),box,1,'TYPICAL DECK CROSS SECTION');
+  if(M){b+=dwSegs(M);scale='1:'+M.N}
+  b+=lines(cx+cw*0.73,cy+12,['DECK DATA',`Overall width ${fx(D.W,2)} m`,`${D.n} lane${D.n>1?'s':''} × ${fx(D.lw,2)} m`,`Shoulders ${fx(D.sh,2)} m`,D.sw>0?`Sidewalks ${fx(D.sw,2)} m`:'',
+   `Deck slab ${fx(D.ts*1000,0)} mm`,`Crossfall ${fx(D.cf*100,1)} %`,`${G.ys.length} girders${G.ys.length>1?` @ ${fx(G.ys[1]-G.ys[0],2)} m`:''}`,`Girder depth ${fx(G.h,2)} m`,`Barrier ${D.br.n} (TL-${D.br.tl})`])}
+ else if(key.startsWith('sup:')){const i=+key.slice(4),sp=RS.sups[i];
+  if(sp){title='Section at '+sp.name;const box=[cx,cy,cw*0.7,ch],M=view(dwRec('s',i),box,1,`SECTION AT ${sp.name} – CH ${fx(sp.s,2)}`);if(M){b+=dwSegs(M);scale='1:'+M.N}
+   const p=sp.pier;b+=lines(cx+cw*0.73,cy+12,[sp.name+' – SUPPORT DATA',`Chainage ${fx(sp.s,2)} m`,`Deck level ${fx(sp.zd,2)} m`,`Ground level ${fx(sp.zg,2)} m`,
+    p?`Pier: ${p.type}, column height ${fx(p.hc,2)} m`:'Abutment',p?`Pier cap ${fx(p.capL,2)} × ${fx(p.cw,2)} × ${fx(p.cd,2)} m`:'',p?`Pier utilisation ${fx(p.util*100,0)} %`:'',
+    'Foundation:',...String(sp.F.desc).match(/.{1,46}(\s|$)/g).map(s=>'  '+s.trim()),`Foundation utilisation ${fx(sp.F.util*100,0)} %`])}}
+ else if(key.startsWith('rb:')){const nm=key.slice(3),inf=RB.info&&RB.info.get(nm);title='Reinforcement – '+nm;
+  if(!inf)b=`<text x="${W/2}" y="${H/2}" font-size="6" text-anchor="middle" fill="#888">No reinforcement for ${dwE(nm)} – add it in Step 7</text>`;
+  else{const S=inf.S,fl=S.axis==='y'?-1:1,T=q=>[q[0],fl*q[1]],rec=[{pts:S.out.map(T),close:true,fill:'#9aa0a6',st:'#c9d1d9'}],box=[cx,cy,cw*0.44,ch],M=dwFit(rec,box,1);
+   if(M){vps.push({box,s:M.s,sv:M.sv,mm:true});scale='1:'+M.N;b+=dwDraw(rec,M);const pp=q=>f2(M.X(q[0]))+' '+f2(M.Y(fl*q[1]));
+    for(const l of S.loops)b+=`<path d="${l.pts.map((q,k)=>(k?'L':'M')+pp(q)).join('')}${l.cl?'Z':''}" fill="none" stroke="#c62828" stroke-width="${f2(Math.max(0.3,l.d/1000*M.s))}" stroke-linejoin="round"/>`;
+    for(const d of S.dots)for(const q of d.pts)b+=`<circle cx="${f2(M.X(q[0]))}" cy="${f2(M.Y(fl*q[1]))}" r="${f2(Math.max(0.4,d.d/2000*M.s))}" fill="#111"/>`;
+    const seen=new Set();for(const g of[...S.dots,...S.loops]){if(!g.mk||seen.has(g.mk)||!g.pts.length)continue;seen.add(g.mk);const q=g.pts[0],x=M.X(q[0]),y=M.Y(fl*q[1]);
+     b+=`<path d="M${f2(x)} ${f2(y)}l4 -4h3" stroke="#1565c0" stroke-width="0.2" fill="none"/><text x="${f2(x+7.6)}" y="${f2(y-3)}" font-size="2.6" font-weight="bold" fill="#1565c0">${dwE(g.mk)}</text>`}
+    const xs=rec[0].pts.map(q=>q[0]),ys=rec[0].pts.map(q=>q[1]),yb=M.Y(Math.min(...ys))+5;
+    b+=dwHd(M.X(Math.min(...xs)),M.X(Math.max(...xs)),yb,fm(S.su*1000))+`<text x="${f2(M.X(Math.max(...xs))+3)}" y="${f2((M.Y(Math.min(...ys))+M.Y(Math.max(...ys)))/2)}" font-size="2.2">${fm(S.sv*1000)}</text>`+dwVt(box,(S.axis==='y'?'PLAN SECTION – ':'SECTION – ')+nm,M)}
+   const tx=cx+cw*0.47,tw=cw*0.53,C=[[0,11,'MARK'],[11,30,'SHAPE'],[41,20,'BAR'],[61,16,'NO.'],[77,20,'LENGTH mm'],[97,16,'MASS kg'],[113,tw-113,'DESCRIPTION']],n=inf.sch.length,rh=Math.min(13,(ch-22)/(n+1));
+   let y=cy+4,tot=0;b+=`<text x="${f2(tx)}" y="${f2(y-0.5)}" font-size="3.2" font-weight="bold">BAR SCHEDULE – ${dwE(nm)} (${dwE(BARS[RBS].n)})</text>`;y+=1.5;
+   const row=(vals,hh,hd)=>{C.forEach(([x,w],k)=>{b+=`<rect x="${f2(tx+x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(hh)}" fill="${hd?'#eef1f5':'none'}" stroke="#000" stroke-width="0.2"/>`;
+     if(vals[k]!=null&&vals[k]!=='')b+=k===1&&!hd?vals[k]:`<text x="${f2(tx+x+(k===6?1:w/2))}" y="${f2(y+hh/2+0.8)}" font-size="${hd?1.9:2.2}"${hd||k===0?' font-weight="bold"':''} text-anchor="${k===6?'start':'middle'}">${vals[k]}</text>`});y+=hh};
+   row(C.map(c=>c[2]),6,true);
+   for(const r of inf.sch){const sh=bbShape(r,S),kg=r.n*r.l*0.006165*r.d*r.d;tot+=kg;
+    const sv=bbSvg(sh,'#000').replace(/^<svg width="\d+" height="\d+"/,`<svg x="${f2(tx+12)}" y="${f2(y+0.5)}" width="28" height="${f2(rh-1)}"`);
+    row([dwE(r.mk),sv,dwE(bl(r.d))+' '+dwE(r.g),fm(r.n),fm(Math.round(r.l*1000)),fx(kg,1),dwE(r.ds+(r.lp?` @ ${r.lp.sp}`:'')).slice(0,70)],rh)}
+   b+=`<text x="${f2(tx+tw)}" y="${f2(y+4)}" font-size="2.6" font-weight="bold" text-anchor="end">TOTAL ${fx(tot,1)} kg</text><text x="${f2(tx)}" y="${f2(y+4)}" font-size="2">Shape codes to BS 8666 · cover ${REB[nm]?REB[nm].cov:''} mm · lengths are cut lengths</text>`}}
+ return{base:`<rect width="${W}" height="${H}" fill="#fff"/>`+b+dwFrame(W,H,title,no,scale),vps,P,title,no}}
+function dwMeas(a,b,vps){const inside=(v,q)=>q[0]>=v.box[0]&&q[0]<=v.box[0]+v.box[2]&&q[1]>=v.box[1]&&q[1]<=v.box[1]+v.box[3],v=vps.find(v=>inside(v,a)&&inside(v,b));
+ if(!v)return fx(Math.hypot(b[0]-a[0],b[1]-a[1]),1)+' mm';const L=Math.hypot((b[0]-a[0])/v.s,(b[1]-a[1])/v.sv);return v.mm?fm(L*1000):fx(L,2)+' m'}
+function dwCloud(a,b){const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]),C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]];let d=`M${f2(x0)} ${f2(y0)}`;
+ for(let k=0;k<4;k++){const p=C[k],q=C[k+1],L=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.max(1,Math.round(L/5)),r=f2(L/n/2);
+  for(let j=1;j<=n;j++)d+=`A${r} ${r} 0 0 1 ${f2(p[0]+(q[0]-p[0])*j/n)} ${f2(p[1]+(q[1]-p[1])*j/n)}`}return d}
+function dwAnnSvg(a,i,vps){const c=a.c||'#d32f2f',w=a.w||0.5,p=a.p,fs=a.fs||3.5,P=q=>f2(q[0])+' '+f2(q[1]),
+  st=`stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`,hit=d=>`<path d="${d}" stroke="transparent" stroke-width="${Math.max(3,w+2.5)}" fill="none"/>`,
+  head=(a0,b0)=>{const g=Math.atan2(b0[1]-a0[1],b0[0]-a0[0]),h=Math.max(2.2,w*4);return`<path d="M${P(b0)}L${P([b0[0]-h*Math.cos(g-0.35),b0[1]-h*Math.sin(g-0.35)])}L${P([b0[0]-h*Math.cos(g+0.35),b0[1]-h*Math.sin(g+0.35)])}Z" fill="${c}"/>`},
+  txt=(x,y,s,anc,dy0)=>{const L=String(s).split('\n'),wd=Math.max(...L.map(l=>l.length))*fs*0.56,ht=L.length*fs*1.2,rx=anc==='end'?x-wd:x,ry=y+dy0-fs*0.9;
+   return`<rect x="${f2(rx-0.5)}" y="${f2(ry-0.3)}" width="${f2(wd+1)}" height="${f2(ht+0.6)}" fill="transparent"/><text x="${f2(x)}" y="${f2(y)}" font-size="${fs}" fill="${c}" text-anchor="${anc}">`+L.map((l,k)=>`<tspan x="${f2(x)}" dy="${f2(k?fs*1.2:dy0)}">${dwE(l)||' '}</tspan>`).join('')+'</text>'};
+ let s='';
+ switch(a.t){
+  case'line':case'arrow':{const d=`M${P(p[0])}L${P(p[1])}`;s=`<path d="${d}" ${st}/>`+(a.t==='arrow'?head(p[0],p[1]):'')+hit(d);break}
+  case'pen':{const d=p.map((q,k)=>(k?'L':'M')+P(q)).join('');s=`<path d="${d}" ${st}/>`+hit(d);break}
+  case'hl':{const d=p.map((q,k)=>(k?'L':'M')+P(q)).join('');s=`<path d="${d}" stroke="${c}" stroke-opacity="0.35" stroke-width="${f2(Math.max(4,w*8))}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;break}
+  case'rect':case'cloud':case'ellipse':{const x0=Math.min(p[0][0],p[1][0]),y0=Math.min(p[0][1],p[1][1]),ww=Math.abs(p[1][0]-p[0][0]),hh=Math.abs(p[1][1]-p[0][1]),
+    d=a.t==='cloud'?dwCloud(p[0],p[1]):`M${f2(x0)} ${f2(y0)}h${f2(ww)}v${f2(hh)}h${f2(-ww)}Z`;
+   s=a.t==='ellipse'?`<ellipse cx="${f2(x0+ww/2)}" cy="${f2(y0+hh/2)}" rx="${f2(ww/2)}" ry="${f2(hh/2)}" ${st}/><ellipse cx="${f2(x0+ww/2)}" cy="${f2(y0+hh/2)}" rx="${f2(ww/2)}" ry="${f2(hh/2)}" stroke="transparent" stroke-width="3" fill="none"/>`:`<path d="${d}" ${st}/>`+hit(d);
+   if(a.t==='cloud'&&a.s)s+=`<g transform="translate(${f2(x0+ww)} ${f2(y0)})">${dwRevTri(a.s,c,fs)}</g>`;break}
+  case'text':s=txt(p[0][0],p[0][1],a.s||'','start',fs*0.85);break;
+  case'leader':{const dir=p[1][0]>=p[0][0]?1:-1,e=[p[1][0]+dir*3,p[1][1]],d=`M${P(p[0])}L${P(p[1])}L${P(e)}`,nl=String(a.s||'').split('\n').length;
+   s=`<path d="${d}" ${st}/>`+head(p[1],p[0])+hit(d)+txt(e[0]+dir*1,e[1],a.s||'',dir>0?'start':'end',fs*0.35-(nl-1)*fs*0.6);break}
+  case'dim':{const g=Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0]),nx=-Math.sin(g),ny=Math.cos(g),d=`M${P(p[0])}L${P(p[1])}`,t=a.s||dwMeas(p[0],p[1],vps||[]);
+   let deg=g*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;const m=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2],tk=q=>`M${P([q[0]-nx*2,q[1]-ny*2])}L${P([q[0]+nx*2,q[1]+ny*2])}`;
+   s=`<path d="${d}${tk(p[0])}${tk(p[1])}" ${st}/>`+head(p[1],p[0])+head(p[0],p[1])+hit(d)+`<text transform="translate(${P(m)}) rotate(${f2(deg)})" y="${f2(-fs*0.35)}" font-size="${fs}" fill="${c}" text-anchor="middle" stroke="#fff" stroke-width="${f2(fs*0.25)}" paint-order="stroke">${dwE(t)}</text>`;break}
+  case'rev':s=`<g transform="translate(${P(p[0])})">${dwRevTri(a.s||'1',c,fs)}</g>`;break}
+ return`<g data-i="${i}">${s}</g>`}
+function dwRevTri(t,c,fs){const R=fs*1.3;return`<path d="M0 ${f2(-R)}L${f2(R*0.87)} ${f2(R*0.5)}L${f2(-R*0.87)} ${f2(R*0.5)}Z" fill="#fff" stroke="${c}" stroke-width="0.4"/><text y="${f2(fs*0.3)}" font-size="${f2(fs*0.75)}" font-weight="bold" fill="${c}" text-anchor="middle">${dwE(t)}</text>`}
+function dwSvgStr(key){const sh=dwSheet(key),[W,H]=sh.P;
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" font-family="Arial,Helvetica,sans-serif">${sh.base}<g>${(DW.ann[key]||[]).map((a,i)=>dwAnnSvg(a,i,sh.vps)).join('')}</g></svg>`}
+function dwOpts(){const L=dwSheets(),o=(k,n,i)=>`<option value="${k}">${String(i+1).padStart(2,'0')} · ${dwE(n)}${(DW.ann[k]||[]).length?`  ✎${DW.ann[k].length}`:''}</option>`;
+ const a=L.map((q,i)=>[q,i]).filter(([q])=>!q[0].startsWith('rb:')),r=L.map((q,i)=>[q,i]).filter(([q])=>q[0].startsWith('rb:'));
+ const h='<optgroup label="General">'+a.map(([q,i])=>o(q[0],q[1],i)).join('')+'</optgroup>'+(r.length?'<optgroup label="Reinforcement details">'+r.map(([q,i])=>o(q[0],q[1],i)).join('')+'</optgroup>':'');
+ if(!L.some(q=>q[0]===DW.key))DW.key='ga';for(const id of['dwSh','dwSh2']){$(id).innerHTML=h;$(id).value=DW.key}return L}
+const DWTB=[['dwPrj','prj'],['dwCli','cli'],['dwNo','no'],['dwBy','by'],['dwChk','chk'],['dwRev','rev']];
+function dwRender(){const L=dwOpts();for(const[id,k]of DWTB)if(document.activeElement!==$(id))$(id).value=DW.tb[k];$('dwPa').value=DW.paper;$('dwVx').value=String(DW.vx);
+ $('dwPv').innerHTML=dwSvgStr(DW.key);const n=Object.values(DW.ann).reduce((s,a)=>s+a.length,0);
+ $('dwInfo').innerHTML=`${L.length} sheets (${DW.paper}) · ${n} annotation${n===1?'':'s'} · sheet <b>${dwE(dwSheet(DW.key).no)}</b>. Click the preview or <b>Open drawing app</b> to annotate.`}
+for(const[id,k]of DWTB)$(id).addEventListener('input',()=>{DW.tb[k]=$(id).value;dwStore();clearTimeout(DW.tt);DW.tt=setTimeout(dwRender,250)});
+$('dwSh').onchange=()=>{DW.key=$('dwSh').value;dwRender()};
+$('dwPa').onchange=()=>{DW.paper=$('dwPa').value;dwStore();dwRender()};
+$('dwVx').onchange=()=>{DW.vx=+$('dwVx').value;dwStore();dwRender()};
+$('dwPv').onclick=()=>dwOpenApp();$('dwOpen').onclick=()=>dwOpenApp();
+// drawing app
+const dwSvg=$('dwSvg'),DWT=[['sel','↖ Select','Select / move: click an annotation to select, drag to move, double-click text or dimensions to edit, Del to delete. Drag empty paper to pan, wheel to zoom.'],
+ ['pan','✋ Pan','Pan: drag the sheet. Wheel to zoom.'],['text','T Text','Text: click where the text should start, type, then Enter (Shift+Enter for a new line).'],
+ ['leader','↙ Leader','Leader note: drag from the point being described to where the note goes, then type the note.'],
+ ['dim','↔ Dimension','Dimension: drag between two points – the length is measured at the scale of the view (hold Shift for horizontal/vertical). Double-click to override the text.'],
+ ['line','╱ Line','Line: drag (Shift = horizontal/vertical).'],['arrow','➝ Arrow','Arrow: drag from tail to head (Shift = horizontal/vertical).'],['rect','▭ Box','Rectangle: drag a box.'],['ellipse','◯ Ellipse','Ellipse: drag a box.'],
+ ['cloud','☁ Cloud','Revision cloud: drag around the changed area.'],['pen','✎ Pen','Freehand: draw with the mouse or pen.'],['hl','🖍 Highlight','Highlighter: paint over items to highlight them.'],['rev','△ Rev tag','Revision tag: click to place a revision triangle.']];
+$('dwTools').innerHTML=DWT.map(([k,n,h])=>`<button data-t="${k}" title="${dwE(h)}">${n}</button>`).join('');
+function dwTool(t){DW.tool=t;dwSvg.setAttribute('class','t-'+t);$('dwTools').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));dwHint()}
+$('dwTools').onclick=e=>{const b=e.target.closest('button');if(b)dwTool(b.dataset.t)};
+function dwHint(){const h=DWT.find(q=>q[0]===DW.tool),n=dwA().length;$('dwHint').innerHTML=`<b>${dwE(DW.P[0]+'×'+DW.P[1]+' mm')}</b> · ${n} annotation${n===1?'':'s'} on this sheet · ${dwE(h?h[2]:'')}`}
+function dwSetVb(){dwSvg.setAttribute('viewBox',DW.vb.map(f2).join(' '))}
+function dwLoad(key){DW.key=key;DW.sel=-1;DW.und=[];DW.red=[];const sh=dwSheet(key);DW.vps=sh.vps;DW.P=sh.P;
+ dwSvg.innerHTML=`<g id="dwBase" font-family="Arial,Helvetica,sans-serif">${sh.base}</g><g id="dwAnn" font-family="Arial,Helvetica,sans-serif"></g><g id="dwTmp" font-family="Arial,Helvetica,sans-serif"></g><g id="dwSelG"></g>`;
+ DW.vb=[-6,-6,sh.P[0]+12,sh.P[1]+12];dwSetVb();dwAnnRender();$('dwSh2').value=key;$('dwSh').value=key}
+function dwOpenApp(){if(!$('dwSh').options.length)dwOpts();DW.open=true;$('dwApp').hidden=false;dwOpts();dwLoad(DW.key);dwTool(DW.tool);status('Drawing app – annotate the sheet; Close to return.','ok')}
+function dwClose(){dwTxCommit();DW.open=false;$('dwApp').hidden=true;dwStore();renderUI();if(cur===9)dwRender()}
+function dwAnnRender(){$('dwAnn').innerHTML=dwA().map((a,i)=>dwAnnSvg(a,i,DW.vps)).join('');dwSelDraw();dwHint()}
+function dwSelDraw(){const g=$('dwSelG');g.innerHTML='';if(DW.sel<0)return;const el=dwSvg.querySelector(`#dwAnn [data-i="${DW.sel}"]`);if(!el){DW.sel=-1;return}
+ const b=el.getBBox();g.innerHTML=`<rect x="${f2(b.x-1.5)}" y="${f2(b.y-1.5)}" width="${f2(b.width+3)}" height="${f2(b.height+3)}" fill="none" stroke="#1f6feb" stroke-width="0.35" stroke-dasharray="1.5 1"/>`}
+function dwPush(){DW.und.push(JSON.stringify(dwA()));if(DW.und.length>200)DW.und.shift();DW.red=[]}
+function dwUndo(r){const from=r?DW.red:DW.und,to=r?DW.und:DW.red;if(!from.length)return;to.push(JSON.stringify(dwA()));DW.ann[DW.key]=JSON.parse(from.pop());DW.sel=-1;dwAnnRender();dwStore()}
+const dwPt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(dwSvg.getScreenCTM().inverse());return[q.x,q.y]};
+const dwK=()=>{const r=dwSvg.getBoundingClientRect();return Math.max(DW.vb[2]/r.width,DW.vb[3]/r.height)};
+const dwOrtho=(a,b)=>Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?[b[0],a[1]]:[a[0],b[1]];
+const dwNew=(t,p)=>({t,p,c:DW.col,w:DW.lw,fs:DW.fs});
+let dwDrag=null,dwTxS=null;
+function dwTxOpen(e,st){const ta=$('dwTx'),r=$('dwWrap').getBoundingClientRect(),fs=st.idx!=null?dwA()[st.idx].fs||3.5:DW.fs;
+ ta.style.display='block';ta.style.left=Math.min(e.clientX-r.left,r.width-200)+'px';ta.style.top=Math.min(e.clientY-r.top,r.height-60)+'px';ta.style.fontSize=Math.max(12,Math.min(40,fs/dwK()))+'px';
+ ta.value=st.idx!=null?dwA()[st.idx].s||'':st.t==='rev'?String(dwA().filter(a=>a.t==='rev').length+1):'';dwTxS=st;setTimeout(()=>{ta.focus();ta.select()},0)}
+function dwTxCommit(cancel){const ta=$('dwTx');if(!dwTxS)return;const S=dwTxS;dwTxS=null;ta.style.display='none';if(cancel)return;const v=ta.value.replace(/\s+$/,'');
+ if(S.idx!=null){const a=dwA()[S.idx];if(!a)return;if(v||a.t==='dim'||a.t==='cloud'){dwPush();a.s=v}else{dwPush();dwA().splice(S.idx,1);DW.sel=-1}}
+ else if(v||S.t==='leader'){dwPush();const o=S.o||dwNew(S.t,[S.p]);o.s=v;dwA().push(o);DW.sel=dwA().length-1}
+ dwAnnRender();dwStore()}
+$('dwTx').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();dwTxCommit()}else if(e.key==='Escape')dwTxCommit(true)});
+$('dwTx').addEventListener('blur',()=>dwTxCommit());
+dwSvg.addEventListener('wheel',e=>{e.preventDefault();const p=dwPt(e),f=e.deltaY>0?1.15:1/1.15,v=DW.vb;if(v[2]*f<20||v[2]*f>DW.P[0]*4)return;DW.vb=[p[0]-(p[0]-v[0])*f,p[1]-(p[1]-v[1])*f,v[2]*f,v[3]*f];dwSetVb()},{passive:false});
+dwSvg.addEventListener('pointerdown',e=>{if(dwTxS)dwTxCommit();const p=dwPt(e),t=DW.tool,hitEl=e.target.closest('#dwAnn [data-i]');
+ if(t==='text'||t==='rev'){e.preventDefault();dwTxOpen(e,{t,p});return}
+ dwSvg.setPointerCapture(e.pointerId);
+ if(e.button===1||t==='pan'||(t==='sel'&&!hitEl)){if(t==='sel'&&DW.sel>=0){DW.sel=-1;dwSelDraw()}dwDrag={m:'pan',cx:e.clientX,cy:e.clientY,vb:DW.vb.slice(),k:dwK()};return}
+ if(t==='sel'){DW.sel=+hitEl.dataset.i;dwSelDraw();dwDrag={m:'move',last:p,moved:false};return}
+ dwDrag={m:'draw',t,p0:p,pts:[p,p]}});
+dwSvg.addEventListener('pointermove',e=>{if(!dwDrag)return;const D=dwDrag;
+ if(D.m==='pan'){DW.vb=[D.vb[0]-(e.clientX-D.cx)*D.k,D.vb[1]-(e.clientY-D.cy)*D.k,D.vb[2],D.vb[3]];dwSetVb();return}
+ const p=dwPt(e);
+ if(D.m==='move'){const a=dwA()[DW.sel];if(!a)return;const dx=p[0]-D.last[0],dy=p[1]-D.last[1];if(!D.moved){dwPush();D.moved=true}a.p=a.p.map(q=>[q[0]+dx,q[1]+dy]);D.last=p;dwAnnRender();return}
+ if(D.t==='pen'||D.t==='hl'){const l=D.pts[D.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>0.4)D.pts.push(p)}
+ else D.pts=[D.p0,e.shiftKey&&/line|arrow|dim|leader/.test(D.t)?dwOrtho(D.p0,p):p];
+ $('dwTmp').innerHTML=dwAnnSvg({...dwNew(D.t,D.pts),s:D.t==='leader'?'…':''},-1,DW.vps)});
+dwSvg.addEventListener('pointerup',e=>{const D=dwDrag;dwDrag=null;if(!D)return;
+ if(D.m==='move'){if(D.moved)dwStore();return}if(D.m!=='draw')return;$('dwTmp').innerHTML='';
+ const pts=D.t==='pen'||D.t==='hl'?D.pts.slice(1):D.pts,a=pts[0],b=pts[pts.length-1];if(pts.length<2||Math.hypot(b[0]-a[0],b[1]-a[1])<1)return;
+ const o=dwNew(D.t,pts.map(q=>[+f2(q[0]),+f2(q[1])]));
+ if(D.t==='leader'){dwTxOpen(e,{t:'leader',o});return}
+ dwPush();dwA().push(o);DW.sel=dwA().length-1;dwAnnRender();dwStore()});
+dwSvg.addEventListener('dblclick',e=>{const h=e.target.closest('#dwAnn [data-i]');if(!h)return;const i=+h.dataset.i,a=dwA()[i];
+ if(a&&/text|leader|dim|rev|cloud/.test(a.t)){DW.sel=i;dwTxOpen(e,{t:a.t,idx:i});if(a.t==='dim'&&!a.s)$('dwTx').placeholder='Empty = automatic length'}});
+document.addEventListener('keydown',e=>{if(!DW.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if((e.key==='Delete'||e.key==='Backspace')&&DW.sel>=0){e.preventDefault();dwPush();dwA().splice(DW.sel,1);DW.sel=-1;dwAnnRender();dwStore()}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();dwUndo(e.shiftKey)}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();dwUndo(true)}
+ else if(e.key==='Escape'){if(DW.sel>=0){DW.sel=-1;dwSelDraw()}else dwTool('sel')}});
+const dwProp=(k,v)=>{DW[k]=v;const a=dwA()[DW.sel];if(a){dwPush();a[{col:'c',lw:'w',fs:'fs'}[k]]=v;dwAnnRender();dwStore()}};
+$('dwCol').oninput=()=>dwProp('col',$('dwCol').value);$('dwLw').onchange=()=>dwProp('lw',+$('dwLw').value);$('dwFs').onchange=()=>dwProp('fs',+$('dwFs').value);
+$('dwUndo').onclick=()=>dwUndo(false);$('dwRedo').onclick=()=>dwUndo(true);
+$('dwDel').onclick=()=>{if(DW.sel<0)return;dwPush();dwA().splice(DW.sel,1);DW.sel=-1;dwAnnRender();dwStore()};
+$('dwClr').onclick=()=>{if(!dwA().length||!confirm('Remove all annotations on this sheet?'))return;dwPush();DW.ann[DW.key]=[];DW.sel=-1;dwAnnRender();dwStore()};
+$('dwFit').onclick=()=>{DW.vb=[-6,-6,DW.P[0]+12,DW.P[1]+12];dwSetVb()};
+$('dwSh2').onchange=()=>{dwTxCommit();dwStore();dwLoad($('dwSh2').value)};
+$('dwX').onclick=dwClose;
+const dwFn=k=>(dwSheet(k).no+'-'+dwSheet(k).title).replace(/[^\w\-]+/g,'_');
+$('dwSvgB').onclick=()=>{dl(dwFn(DW.key)+'.svg',dwSvgStr(DW.key),'image/svg+xml');status('SVG drawing downloaded.','ok')};
+$('dwPngB').onclick=()=>{const[W,H]=DW.P,k=6,img=new Image(),nm=dwFn(DW.key);img.onload=()=>{const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>dl(nm+'.png',b));status('PNG drawing downloaded.','ok')};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dwSvgStr(DW.key))};
+function dwPrint(keys){const[W,H]=PAPER[DW.paper],html=`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`;
+ let f=$('dwFrame');if(f)f.remove();f=document.createElement('iframe');f.id='dwFrame';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+ f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){dl('bridge-drawings.html',html,'text/html')}};document.body.appendChild(f);f.srcdoc=html;
+ status(`Print dialog opened for ${keys.length} sheet${keys.length>1?'s':''} – choose "Save as PDF" for a PDF.`,'ok')}
+$('dwPrB').onclick=()=>dwPrint([DW.key]);
+$('dwPdf').onclick=()=>dwPrint(dwSheets().map(q=>q[0]).filter(k=>k!=='blank'&&(!k.startsWith('rb:')||$('dwRbAll').checked||(DW.ann[k]||[]).length)));
+
 // ───────────────────────── exports ─────────────────────────
 function dl(name,data,type){
  const blob=data instanceof Blob?data:new Blob([data],{type:type||'application/octet-stream'});
@@ -1787,17 +2070,17 @@ function dl(name,data,type){
   const row=document.createElement('div');row.className='xlink';row.innerHTML=`⬇ <a href="${u}" download="${name}">${name}</a> <span>${(blob.size/1024).toFixed(1)} KB – click if the download didn't start</span>`;box.prepend(row)}
  else setTimeout(()=>URL.revokeObjectURL(u),120000);
 }
-const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[id]')].filter(e=>e.type!=='file'&&!e.id.startsWith('rb'));
+const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[id]')].filter(e=>e.type!=='file'&&!/^(rb|dw)/.test(e.id));
 function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
 function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
 const DEF={},DEFR={...RATES};
-$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG},null,1),'application/json');status('Project saved.','ok')};
+$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson()},null,1),'application/json');status('Project saved.','ok')};
 $('bOpen').onclick=()=>$('fOpen').click();
 $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();
+ try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
   $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
  catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
-$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};RB.sel=null;RBS='metric';RBG='B420';rbOpts();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
+$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
@@ -2084,7 +2367,7 @@ $('xDxf2').onclick=()=>$('bDxf').click();
 $('xIfc').onclick=xRun(()=>{const r=ifcText();dl(fnBase()+'.ifc',r.text,'application/x-step');return r},r=>`IFC 4.3 exported: ${r.elements} elements in IfcBridge (georeferenced).`);
 $('xDgn').onclick=xRun(dgnBytes,r=>`DGN V7 exported: ${fm(r.elements)} elements (${fx(r.bytes/1024,0)} kB).`);
 $('xStd').onclick=xRun(()=>{const r=stdText();dl(fnBase()+'.std',r.text,'text/plain');return r},r=>`STAAD.Pro model exported: ${r.joints} joints, ${r.members} members, 6 load cases + 3 combinations.`);
-['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===10)xInfo()}));
+['xTer','xPile','xGeo'].forEach(i=>$(i).addEventListener('change',()=>{if(cur===11)xInfo()}));
 
 // ───────────────────────── road import (from the terrain app) ─────────────────────────
 function curvR(A){let r=Infinity;const w=Math.max(2,Math.round(20/A.ds));
@@ -2101,7 +2384,7 @@ async function importRoad(d){
  status(`Imported ${IMP.name}${isFinite(d.from)?` Ch ${fx(d.from,0)}–${fx(d.to,0)}`:''}: ${fx(AL?AL.L:0,1)} m bridge${IMP.prof?' on the road design profile':''}.`,'ok');
  return{L:AL?AL.L:0};
 }
-window.__bridge={importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+window.__bridge={get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
@@ -2223,7 +2506,7 @@ $('ssAuto').onclick=()=>{autoSize();recompute()};
 $('bBack').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);
 const onIn=e=>{const id=e.target.id;if(!id||e.target.type==='file')return;
  if(e.target.closest('#qtyT'))return;
- if(id.startsWith('rb')||id.startsWith('bb'))return;
+ if(/^(rb|bb|dw)/.test(id))return;
  if(id==='alR'){clearTimeout(rbT);rbT=setTimeout(rebuild,300);return}
  if(id==='vzS'||id==='vzE'||id==='vRise')levelsAuto=false;
  if(e.target.tagName==='SELECT')applyShow();
