@@ -481,7 +481,7 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
 const nav=$('steps');
 nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div>';
 const bdList=$('bdList');
-STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>go(i);bdList.appendChild(b);
+STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>{go(i);nav.classList.add('closed');$('bdHd').setAttribute('aria-expanded','false');const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'})};bdList.appendChild(b);
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
   s.onclick=()=>{go(0);const d=$('seBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s)}});
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
@@ -494,7 +494,7 @@ function go(i){
  $('bBack').disabled=cur===0;$('bNext').disabled=cur===10;
  $('bNext').textContent=cur===7?'Bar schedule ▶':cur===8?'Summary ▶':cur===9?'Export ▶':'Next ▶';
  if(cur===10&&typeof xInfo==='function')xInfo();
- if(cur===8&&typeof bbRender==='function')bbRender();
+ if(cur===8&&typeof bbRender==='function'){if(typeof RS!=='undefined'&&RS&&!(RB.info&&RB.info.size)&&$('rbAll'))$('rbAll').click();bbRender()}
  $('v3d').classList.toggle('pick',cur===7);$('v3cap').textContent=cur===7?'3D model – click an element to reinforce it · drag to rotate':'3D model – drag to rotate, scroll to zoom';
  if(cur!==7&&$('rbTip'))$('rbTip').style.display='none';
  if(typeof draw2D==='function')draw2D();
