@@ -71,6 +71,19 @@ canvas.dw{width:100%;height:100%;display:block}
 .msrch input{display:none;width:220px;border:0;border-radius:0;background:#fff;color:#111;padding:4px 8px;height:30px}
 .msrch.open input{display:block}
 .msrch span{font-size:11px;color:#b00;padding-right:6px;white-space:nowrap}
+.mtool{background:#fff;width:auto}
+.leaflet-bar a.mhd{width:auto;padding:0 10px;background:#2ea043;color:#fff;font-weight:600;font-size:13px;white-space:nowrap;border-bottom:0}
+.leaflet-bar a.mhd:hover{background:#238636;color:#fff}
+.mtool .mpn{display:none;padding:6px;width:220px;background:#0f2a17;border-top:1px solid #2ea043}
+.mtool.open .mpn{display:grid;gap:4px}
+.mpn button{text-align:left;background:#1a4d2a;border:1px solid #2ea043;color:#d2f5dc;padding:5px 8px;border-radius:4px;cursor:pointer;font-size:12px}
+.mpn button:hover{background:#238636}.mpn button.on{background:#2ea043;color:#fff;font-weight:600}
+.mpn .mclr{background:#3a1d1d;border-color:#8b3a3a;color:#ffd2d2}
+.mhint{font-size:11px;color:#9be9a8}.mout{font-size:12px;color:#fff;min-height:0}
+#map.measuring{cursor:crosshair}
+.leaflet-tooltip.mlbl{background:#0f2a17;color:#d2f5dc;border:1px solid #2ea043;font-size:11px;padding:3px 6px}
+.leaflet-tooltip.mlbl.sm{font-size:10px;padding:1px 4px;opacity:.9}
+.leaflet-tooltip.mlbl:before{display:none}
 .xl button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:7px 10px;background:#f2c94c;border-color:#d4a72c;color:#1b1f23;font-weight:600}
 .xl button:hover{background:#ffd95a;border-color:#f0b400}
 .xl button span{color:#4a3b00;font-size:11px;font-weight:400}
@@ -399,7 +412,7 @@ const toXY=(lat,lon)=>[(lon-O.lon0)*O.mx,(lat-O.lat0)*O.my];
 const toLL=(x,y)=>[O.lat0+y/O.my,O.lon0+x/O.mx];
 function buildGeom(R){
  if(PIs.length<2)return null;
- const P=PIs.map(p=>toXY(p[0],p[1])),pts=[P[0]];let rMin=Infinity;
+ const P=PIs.map(p=>toXY(p[0],p[1])),pts=[P[0]],arcs=[];let rMin=Infinity;
  for(let i=1;i<P.length-1;i++){
   const a=P[i-1],b=P[i],c=P[i+1];
   const h1=Math.atan2(b[1]-a[1],b[0]-a[0]),h2=Math.atan2(c[1]-b[1],c[0]-b[0]);
@@ -409,7 +422,7 @@ function buildGeom(R){
   const T=Math.min(R*td,0.45*l1,0.45*l2),r=T/td,sg=Math.sign(d);rMin=Math.min(rMin,r);
   const tc=[b[0]-T*Math.cos(h1),b[1]-T*Math.sin(h1)];
   const cx=tc[0]-sg*r*Math.sin(h1),cy=tc[1]+sg*r*Math.cos(h1),a0=Math.atan2(tc[1]-cy,tc[0]-cx);
-  const nA=Math.max(2,Math.ceil(r*Math.abs(d)/0.5));
+  const nA=Math.max(2,Math.ceil(r*Math.abs(d)/0.5));arcs.push({cx,cy,r,a0,d});
   for(let k=0;k<=nA;k++){const t=a0+d*k/nA;pts.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}
  }
  pts.push(P[P.length-1]);
@@ -420,7 +433,7 @@ function buildGeom(R){
  for(let i=0;i<=n;i++){const s=i*ds;while(j<cum.length-2&&cum[j+1]<s)j++;const t=clamp((s-cum[j])/((cum[j+1]-cum[j])||1),0,1);
   X[i]=pts[j][0]+t*(pts[j+1][0]-pts[j][0]);Y[i]=pts[j][1]+t*(pts[j+1][1]-pts[j][1])}
  for(let i=0;i<=n;i++){const a=Math.max(0,i-1),b=Math.min(n,i+1);H[i]=Math.atan2(Y[b]-Y[a],X[b]-X[a])}
- return{L,n,ds,X,Y,H,rMin};
+ return{L,n,ds,X,Y,H,rMin,arcs};
 }
 function at(s,A=AL){
  const{n,ds,X,Y,H,L}=A;
@@ -1475,6 +1488,88 @@ $('alQ').onkeydown=e=>{if(e.key==='Enter')$('alGo').click()};
   status(nm)};
  inp.onkeydown=e=>{if(e.key==='Enter')go();if(e.key==='Escape')d.classList.remove('open')};
  return d}});new C().addTo(map)}
+// ───────────────────────── map measurement tools ─────────────────────────
+{const MT={dist:['📏 Distance','Click points; double-click or Enter to finish'],area:['⬠ Area','Click polygon corners; double-click or Enter to close'],
+ coord:['📍 Spot Coordinate','Click a point to read lat/lon + UTM'],elev:['⛰ Spot Elevation','Click a point to read the ground level'],
+ slope:['📐 Spot Slope','Click two points to read the grade (% and 1:n)'],arcR:['◜ Arc Radius','Hover an alignment curve and click (or pick 3 points on any arc)'],
+ arcL:['◠ Arc Length','Hover an alignment curve and click (or pick 3 points: start, mid, end)']};
+ const mL=LF.layerGroup().addTo(map),tmp=LF.layerGroup().addTo(map);let tool=null,pts=[],hov=null,busy=false;
+ const lm=lat=>mpd(lat),f1=(v,n=1)=>v.toLocaleString(undefined,{minimumFractionDigits:n,maximumFractionDigits:n});
+ const loc=(a,o)=>{const m=lm(o[0]);return[(a[1]-o[1])*m.mx,(a[0]-o[0])*m.my]};
+ const dist=(a,b)=>{const[x,y]=loc(b,a);return Math.hypot(x,y)};
+ const fD=m=>m>=1000?f1(m/1000,3)+' km':f1(m,2)+' m';
+ const lbl=(ll,html,cls='')=>LF.tooltip({permanent:true,direction:'right',className:'mlbl '+cls,offset:[6,0]}).setLatLng(ll).setContent(html).addTo(mL);
+ const dot=(ll,c='#2ea043')=>LF.circleMarker(ll,{radius:4,color:'#fff',weight:1.5,fillColor:c,fillOpacity:1,interactive:false}).addTo(mL);
+ const C=LF.Control.extend({options:{position:'topleft'},onAdd(){
+  const d=LF.DomUtil.create('div','leaflet-bar mtool');
+  d.innerHTML='<a href="#" class="mhd" role="button">📐 Measure</a><div class="mpn">'+Object.entries(MT).map(([k,v])=>`<button data-t="${k}">${v[0]}</button>`).join('')+
+   '<div class="mhint">Pick a tool</div><div class="mout"></div><button class="mclr">🗑 Clear all</button></div>';
+  LF.DomEvent.disableClickPropagation(d);LF.DomEvent.disableScrollPropagation(d);
+  d.querySelector('.mhd').onclick=e=>{e.preventDefault();d.classList.toggle('open');if(!d.classList.contains('open'))setTool(null)};
+  d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTool(tool===b.dataset.t?null:b.dataset.t));
+  d.querySelector('.mclr').onclick=()=>{mL.clearLayers();reset();out('')};
+  return d}});
+ const ctl=new C().addTo(map),box=ctl.getContainer(),out=h=>box.querySelector('.mout').innerHTML=h;
+ function reset(){pts=[];tmp.clearLayers();hov=null}
+ function setTool(t){
+  if(t&&drawMode)setDraw(false);reset();tool=t;
+  box.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  box.querySelector('.mhint').textContent=t?MT[t][1]:'Pick a tool';
+  $('map').classList.toggle('measuring',!!t);t?map.doubleClickZoom.disable():map.doubleClickZoom.enable();
+ }
+ window.__mtool=setTool;window.__mmap=map;window.__marcs=()=>(AL&&AL.arcs||[]).map(a=>{const t=a.a0+a.d/2;return{r:a.r,len:a.r*Math.abs(a.d),mid:toLL(a.cx+a.r*Math.cos(t),a.cy+a.r*Math.sin(t))}});
+ const pxTol=ll=>12*40075016*Math.cos(ll[0]*Math.PI/180)/(256*2**map.getZoom());
+ // circle through 3 points (local metres) → {cx,cy,r,a0,d}
+ function arc3(A,B,Cc){const o=A,[bx,by]=loc(B,o),[cx,cy]=loc(Cc,o),D=2*(bx*cy-by*cx);if(Math.abs(D)<1e-9)return null;
+  const b2=bx*bx+by*by,c2=cx*cx+cy*cy,ux=(cy*b2-by*c2)/D,uy=(bx*c2-cx*b2)/D,r=Math.hypot(ux,uy);
+  const ang=(x,y)=>Math.atan2(y-uy,x-ux),a0=ang(0,0),am=ang(bx,by),a1=ang(cx,cy),n=v=>((v%PI2)+PI2)%PI2;
+  let d=n(a1-a0);if(n(am-a0)>d)d-=PI2;
+  const toL=(x,y)=>{const m=lm(o[0]);return[o[0]+y/m.my,o[1]+x/m.mx]};
+  return{r,d,pts:Array.from({length:61},(_,k)=>{const t=a0+d*k/60;return toL(ux+r*Math.cos(t),uy+r*Math.sin(t))})}}
+ function nearArc(ll){if(!AL||!AL.arcs||!O)return null;const[x,y]=toXY(ll[0],ll[1]),tol=pxTol(ll);let best=null;
+  for(const a of AL.arcs){const e=Math.abs(Math.hypot(x-a.cx,y-a.cy)-a.r);if(e>tol)continue;
+   let f=(Math.atan2(y-a.cy,x-a.cx)-a.a0)*Math.sign(a.d);f=((f%PI2)+PI2)%PI2;if(f>Math.abs(a.d))continue;
+   if(!best||e<best.e)best={e,r:a.r,d:a.d,pts:Array.from({length:61},(_,k)=>{const t=a.a0+a.d*k/60;return toLL(a.cx+a.r*Math.cos(t),a.cy+a.r*Math.sin(t))})}}
+  return best}
+ const arcLbl=(a,mid)=>tool==='arcR'?`<b>R = ${f1(a.r,2)} m</b>`:`<b>Arc L = ${fD(a.r*Math.abs(a.d))}</b><br>R ${f1(a.r,1)} m · Δ ${f1(Math.abs(a.d)*180/Math.PI,2)}°`;
+ function placeArc(a){LF.polyline(a.pts,{color:'#2ea043',weight:4,interactive:false}).addTo(mL);const m=a.pts[30];dot(m);lbl(m,arcLbl(a));out(arcLbl(a))}
+ function finish(){
+  if(tool==='dist'&&pts.length>1){tmp.clearLayers();LF.polyline(pts,{color:'#2ea043',weight:3,interactive:false}).addTo(mL);let s=0;
+   for(let i=1;i<pts.length;i++){const g=dist(pts[i-1],pts[i]);s+=g;if(pts.length>2)LF.tooltip({permanent:true,direction:'center',className:'mlbl sm'}).setLatLng([(pts[i-1][0]+pts[i][0])/2,(pts[i-1][1]+pts[i][1])/2]).setContent(fD(g)).addTo(mL)}
+   pts.forEach(p=>dot(p));lbl(pts[pts.length-1],`<b>${fD(s)}</b>${pts.length>2?` (${pts.length-1} segs)`:''}`);out(`Distance: <b>${fD(s)}</b>`)}
+  if(tool==='area'&&pts.length>2){tmp.clearLayers();LF.polygon(pts,{color:'#2ea043',weight:2,fillOpacity:0.2,interactive:false}).addTo(mL);
+   const o=pts[0],P=pts.map(p=>loc(p,o));let A=0,per=0;for(let i=0;i<P.length;i++){const j=(i+1)%P.length;A+=P[i][0]*P[j][1]-P[j][0]*P[i][1];per+=Math.hypot(P[j][0]-P[i][0],P[j][1]-P[i][1])}A=Math.abs(A)/2;
+   const c=[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length];
+   const h=`<b>${A>=1e4?f1(A/1e4,3)+' ha':f1(A,1)+' m²'}</b><br>${f1(A,0)} m² · perim ${fD(per)}`;LF.tooltip({permanent:true,direction:'center',className:'mlbl'}).setLatLng(c).setContent(h).addTo(mL);out('Area: '+h)}
+  reset()}
+ map.on('click',async e=>{
+  if(!tool||drawMode||busy)return;const ll=[e.latlng.lat,e.latlng.lng];
+  if(tool==='dist'||tool==='area'){const l=pts[pts.length-1];
+   if(l&&map.latLngToContainerPoint(l).distanceTo(e.containerPoint)<4){finish();return}
+   pts.push(ll);LF.circleMarker(ll,{radius:3,color:'#2ea043',fillOpacity:1,interactive:false}).addTo(tmp);return}
+  if(tool==='coord'){const z=Math.floor((ll[1]+180)/6)+1,[E,N]=toUTM(ll[0],ll[1],z);dot(ll);
+   const h=`<b>${ll[0].toFixed(6)}, ${ll[1].toFixed(6)}</b><br>UTM ${z}${ll[0]>=0?'N':'S'} E ${f1(E,2)} N ${f1(N,2)}`;lbl(ll,h);out(h);return}
+  if(tool==='elev'){busy=true;dot(ll);await ensureTiles([ll]);busy=false;const h=`<b>Z = ${f1(elev(ll[0],ll[1]),2)} m</b>`;lbl(ll,h);out('Spot elevation: '+h);return}
+  if(tool==='slope'){pts.push(ll);dot(ll);if(pts.length<2)return;const[a,b]=pts;busy=true;await ensureTiles([a,b]);busy=false;
+   const za=elev(...a),zb=elev(...b),L=dist(a,b),g=(zb-za)/L;
+   LF.polyline([a,b],{color:'#2ea043',weight:3,dashArray:'6 4',interactive:false}).addTo(mL);
+   const h=`<b>${g>=0?'▲':'▼'} ${f1(Math.abs(g)*100,2)} %</b> (1:${Math.abs(g)>1e-6?f1(1/Math.abs(g),1):'∞'})<br>Δz ${f1(zb-za,2)} m over ${fD(L)}`;
+   lbl([(a[0]+b[0])/2,(a[1]+b[1])/2],h);out('Slope: '+h);reset();return}
+  if(tool==='arcR'||tool==='arcL'){const a=!pts.length&&nearArc(ll);if(a){tmp.clearLayers();placeArc(a);return}
+   pts.push(ll);LF.circleMarker(ll,{radius:3,color:'#2ea043',fillOpacity:1,interactive:false}).addTo(tmp);
+   if(pts.length===3){const c=arc3(...pts);reset();if(c)placeArc(c);else out('Points are collinear – no arc')}}
+ });
+ map.on('mousemove',e=>{if(!tool||drawMode)return;const ll=[e.latlng.lat,e.latlng.lng];
+  if((tool==='dist'||tool==='area')&&pts.length){tmp.eachLayer(l=>{if(l._rb)tmp.removeLayer(l)});
+   const ring=tool==='area'&&pts.length>1?[...pts,ll,pts[0]]:[...pts,ll],rb=LF.polyline(ring,{color:'#2ea043',weight:2,dashArray:'5 5',interactive:false});rb._rb=1;rb.addTo(tmp);
+   if(tool==='dist'){let s=0;for(let i=1;i<pts.length;i++)s+=dist(pts[i-1],pts[i]);out(`Running: <b>${fD(s+dist(pts[pts.length-1],ll))}</b>`)}}
+  if((tool==='arcR'||tool==='arcL')&&!pts.length){const a=nearArc(ll);tmp.clearLayers();hov=a;
+   if(a){LF.polyline(a.pts,{color:'#56d364',weight:6,opacity:0.8,interactive:false}).addTo(tmp);out(arcLbl(a))}}
+ });
+ document.addEventListener('keydown',e=>{if(!tool||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='Enter')finish();else if(e.key==='Escape'){if(pts.length)reset();else setTool(null)}
+  else if(e.key==='Backspace'&&pts.length){pts.pop();tmp.clearLayers();pts.forEach(p=>LF.circleMarker(p,{radius:3,color:'#2ea043',fillOpacity:1,interactive:false}).addTo(tmp))}});
+}
 $('vAuto').onclick=()=>{if(IMP)$('vSrc').value='param';setAutoLevels();recompute()};
 $('ssAuto').onclick=()=>{autoSize();recompute()};
 $('bBack').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);
