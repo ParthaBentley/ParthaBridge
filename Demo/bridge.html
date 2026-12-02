@@ -133,6 +133,7 @@ canvas.dw{width:100%;height:100%;display:block}
 #dwSvg.t-sel{cursor:default}#dwSvg.t-sel #dwAnn [data-i]{cursor:move}#dwSvg.t-pan{cursor:grab}
 #dwTmp,#dwSelG,#dwBase{pointer-events:none}
 #dwTx{position:absolute;display:none;z-index:2;min-width:180px;min-height:32px;background:#fffbe6;color:#000;border:2px solid #8957e5;font-family:Arial,sans-serif;padding:2px 4px;line-height:1.2}
+#v3geo input{width:auto;margin:0}#v3geo{white-space:nowrap;flex-direction:row;width:auto;position:absolute;bottom:8px;right:8px;z-index:3;background:rgba(13,17,23,.85);border:1px solid #2ea043;color:#7ee787;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;display:flex;gap:5px;align-items:center}
 .dwhint{padding:4px 10px;font-size:11.5px;color:#c9d1d9;background:#161b22;border-top:1px solid var(--bd)}
 table.geot{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}
 table.geot th{color:var(--mu);font-weight:500;text-align:left;padding:2px 3px;border-bottom:1px solid var(--bd)}
@@ -522,7 +523,7 @@ button.geob:hover{background:#13915f}
 </aside>
 <main>
   <div class="vw"><div id="map"></div><div class="cap">Plan</div></div>
-  <div class="vw" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><div id="rbTip"></div></div>
+  <div class="vw" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><label id="v3geo" title="Show the 3D geology model (boreholes and strata within the ±10 m corridor) in this view"><input type="checkbox" id="geo3On" checked> 🪨 Geology</label><div id="rbTip"></div></div>
   <div class="vw"><canvas id="cvE" class="dw"></canvas><div class="cap">Elevation (unfolded along chainage) – click a support to section it</div>
     <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div>
   <div class="vw"><canvas id="cvS" class="dw"></canvas><div class="cap" id="secCap">Cross section</div>
@@ -1474,6 +1475,7 @@ function build3D(fit){
   if(F.t>0)grp[1].add(tag(boxAt(s,0,F.Bx,F.By,zt-F.t,zt,0x8a7a66),'FOOTING',F.piles.length?'pile cap':'footing'));
   F.piles.forEach((q,k)=>grp[1].add(tag(cylAt(s+q.x,q.y,q.d,sp.zfb-q.L,sp.zfb,0xc79a3a),'PILE','pile '+(k+1))));
  });
+ try{geoMain(root)}catch(e){console.warn(e)}
  scene.add(root);rbRegister();hl3D();
  if(fit){const b=new THREE.Box3().setFromObject(grp[3].children.length?grp[3]:root),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2;
   ctl.target.copy(c);const h=at(AL.L/2).h;cam.position.set(c.x+Math.sin(h)*r*1.6+Math.cos(h)*r*0.7,c.y+r*0.7,c.z+Math.cos(h)*r*1.6-Math.sin(h)*r*0.7);cam.far=Math.max(5000,r*20);cam.updateProjectionMatrix()}
@@ -1484,12 +1486,13 @@ function hl3D(){
  root.children.forEach(g=>{const k=g.userData.k;g.traverse(o=>{
   if(o.userData.rbCage){o.visible=rb;const s=o.userData.nm===RB.sel;o.children.forEach(l=>{l.material.color.setHex(s?(l.userData.main?0xffe066:0xff9a8a):(l.userData.main?0xb08a2a:0xa05050))});return}
   if(!o.isMesh)return;const m=o.material;
+  if(o.userData.geol){m.emissive&&m.emissive.setHex(0);m.opacity=rb?0.12:cur===1?0.95:0.8;m.depthWrite=m.opacity>0.5;m.needsUpdate=true;return}
   if(rb){const nm=o.userData.nm,isSel=nm===RB.sel,has=!!REB[nm]&&EL.has(nm),hov=nm===RB.hov&&EL.has(nm);
    m.emissive.setHex(isSel?0x6a4a00:hov?0x2a4a6a:0);
    m.opacity=o.userData.terrain?0.35:isSel?0.35:has?0.22:EL.has(nm)?0.75:0.25;m.depthWrite=m.opacity>0.5;m.needsUpdate=true;return}
   const focus=cur>=1&&cur<=5,isCur=k===cur,sel=o.userData.sup!=null&&o.userData.sup===selS;
   m.emissive.setHex(sel?0x8a4500:isCur?0x5a2a00:0);
-  m.opacity=o.userData.terrain?(cur===1||cur===2?0.45:0.92):(focus&&!isCur&&k>0?0.3:1);
+  m.opacity=o.userData.terrain?(cur===1||cur===2||G3ON()?0.45:0.92):(focus&&!isCur&&k>0?0.3:1);
   m.depthWrite=m.opacity>0.5;m.needsUpdate=true})});
 }
 
@@ -2672,6 +2675,34 @@ function geoLabel(t){const c=document.createElement('canvas'),g=c.getContext('2d
 function geoLegend(M){const L=$('geoLeg');if(!M){L.innerHTML='';return}
  L.innerHTML=`<b>Lithology · ${M.V.length} boreholes · ±${fx(M.hw,1)} m</b>`+M.U.map(u=>`<label><input type="checkbox" data-gu="${esc(u.c)}" ${GV.hide.has(u.c)?'':'checked'}><i style="background:${u.col}"></i>${esc(u.c)} – ${esc(u.n)}</label>`).join('')}
 $('geoLeg').addEventListener('change',e=>{const c=e.target.dataset.gu;if(c==null)return;e.target.checked?GV.hide.delete(c):GV.hide.add(c);GV.dirty=true});
+function G3ON(){const c=document.getElementById('geo3On');return !!(c&&c.checked&&GM&&GM.V&&GM.V.length)}
+// geology strata + boreholes inside the main bridge 3D model (true scale)
+function geoMain(root){
+ if(!$('geo3On').checked)return;const M=geoPrep();if(!M||!M.V.length)return;
+ const g=new THREE.Group();g.userData.k=1;root.add(g);
+ const c0=-GE/2,c1=AL.L+GE/2,hw=M.hw,n=M.n,ns=clamp(Math.round((c1-c0)/3),24,240),no=clamp(Math.round(2*hw),4,20);
+ const SS=[...Array(ns+1)].map((_,i)=>c0+(c1-c0)*i/ns),OS=[...Array(no+1)].map((_,j)=>-hw+2*hw*j/no);
+ const C=SS.map(s=>OS.map(o=>{const z=geoCol(s,o,M).slice();z[0]-=0.06;return z})),P=SS.map(s=>OS.map(o=>off(s,o)));
+ const V=(p,z)=>{const v=W3(p[0],p[1],z);return[v.x,v.y,v.z]};
+ const per=[];for(let i=0;i<=ns;i++)per.push([i,0]);for(let j=1;j<=no;j++)per.push([ns,j]);for(let i=ns-1;i>=0;i--)per.push([i,no]);for(let j=no-1;j>=0;j--)per.push([0,j]);
+ for(let u=0;u<n;u++){
+  const T=(i,j)=>C[i][j][u],B=(i,j)=>C[i][j][u+1],th=(i,j)=>T(i,j)-B(i,j),pos=[],q=(a,b,c,d)=>pos.push(...a,...b,...c,...a,...c,...d);
+  for(let i=0;i<ns;i++)for(let j=0;j<no;j++){if(Math.max(th(i,j),th(i+1,j),th(i,j+1),th(i+1,j+1))<0.02)continue;
+   q(V(P[i][j],T(i,j)),V(P[i+1][j],T(i+1,j)),V(P[i+1][j+1],T(i+1,j+1)),V(P[i][j+1],T(i,j+1)));
+   q(V(P[i][j],B(i,j)),V(P[i][j+1],B(i,j+1)),V(P[i+1][j+1],B(i+1,j+1)),V(P[i+1][j],B(i+1,j)))}
+  for(let k=0;k<per.length-1;k++){const[a,b]=per[k],[c,d]=per[k+1];if(Math.max(th(a,b),th(c,d))<0.02)continue;
+   q(V(P[a][b],T(a,b)),V(P[a][b],B(a,b)),V(P[c][d],B(c,d)),V(P[c][d],T(c,d)))}
+  if(!pos.length)continue;
+  const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gm.computeVertexNormals();
+  const m=mat(M.U[u].col);m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=1;
+  const me=new THREE.Mesh(gm,m);me.userData.geol=true;g.add(me)}
+ const mU=new Map(M.U.map((u,k)=>[u.c.toUpperCase(),k]));
+ for(const qb of M.V){const b=qb.b,p=off(b.s,b.o);let t=0;
+  for(const l of[...b.lay].sort((a,c)=>a.b-c.b)){const k=mU.get(l.l.toUpperCase()),z0=qb.zg-l.b,z1=qb.zg-t;
+   const cy=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,Math.max(0.05,z1-z0),14),mat(M.U[k].col));cy.position.copy(W3(p[0],p[1],(z0+z1)/2));cy.userData.geol=true;g.add(cy);t=l.b}
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,2,12),mat(0xe6edf3));st.position.copy(W3(p[0],p[1],qb.zg+1));st.userData.geol=true;g.add(st);
+  const sp=geoLabel(b.id);sp.position.copy(W3(p[0],p[1],qb.zg+3.6));sp.scale.set(10,2.5,1);g.add(sp)}
+}
 function geoBuild3D(){
  const{scene}=GV;if(GV.grp){scene.remove(GV.grp);GV.grp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
  const grp=new THREE.Group();GV.grp=grp;scene.add(grp);
@@ -2724,6 +2755,7 @@ function geoView(v){GV.view=v;if(!GV.box)return;const c=GV.box.getCenter(new THR
 document.querySelectorAll('#geoApp [data-gv]').forEach(b=>b.onclick=()=>geoView(b.dataset.gv));
 for(const[id,k,f]of[['geoVx','vx',v=>+v],['geoXp','xp',v=>+v],['geoOp','op',v=>+v],['geoC0','c0',v=>v/1000],['geoC1','c1',v=>v/1000],['geoOc','oc',v=>+v]])$(id).addEventListener('input',()=>{GV[k]=f($(id).value);GV.dirty=true;if(k==='vx')GV.fit=true});
 for(const[id,k]of[['geoSB','sb'],['geoSL','sl'],['geoSR','sr']])$(id).addEventListener('change',()=>{GV[k]=$(id).checked;GV.dirty=true});
+$('geo3On').addEventListener('change',()=>{build3D(false);status($('geo3On').checked?'Geology shown in the 3D model (terrain made semi-transparent).':'Geology hidden in the 3D model.','ok')});
 $('geoClose').onclick=()=>{$('geoApp').hidden=true;status('Geology viewer closed.','ok')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('geoApp').hidden&&!/INPUT|TEXTAREA/.test(e.target.tagName))$('geoClose').click()});
 $('geoPng').onclick=()=>{GV.ren.render(GV.scene,GV.cam);GV.ren.domElement.toBlob(b=>dl('geology-3d.png',b,'image/png'))};
