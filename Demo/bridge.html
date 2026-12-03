@@ -195,6 +195,15 @@ button.geob:hover{background:#13915f}
 #v3Bar label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:3px;color:#c9d1d9;white-space:nowrap;width:auto;margin:0;font-size:11.5px}
 #v3Bar input[type=range]{width:68px;padding:0}#v3Bar input[type=checkbox]{width:auto;margin:0}
 #v3Bar .gl{color:#9cc4ff;font-size:10.5px;min-width:22px}#v3Bar button{padding:2px 7px;font-size:11.5px;margin:0}
+.secPn{position:fixed;z-index:6000;width:260px;background:#111b30;border:1px solid #30456e;border-radius:8px;padding:8px;box-shadow:0 8px 24px #0009;font-size:12px;color:#c9d1d9;display:flex;flex-direction:column;gap:6px}
+.secPn[hidden]{display:none}.secPn [hidden]{display:none!important}
+.secPn label{display:flex!important;flex-direction:column!important;gap:2px;margin:0;width:auto}
+.secPn label.ck{flex-direction:row!important;align-items:center;gap:6px}
+.secPn .sr{display:flex;align-items:center;gap:6px}.secPn .sr>i{font-style:normal;width:44px;flex:none;color:#9cc4ff}
+.secPn input[type=range]{flex:1;min-width:0;padding:0}.secPn input[type=checkbox]{width:auto;margin:0}
+.secPn .seg button{flex:1;padding:3px;margin:0}.secPn .seg button.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
+.secPn button{padding:3px 8px;font-size:12px}
+button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6feb!important}
 #vGeoBar{flex:none;padding:3px 6px;gap:3px;font-size:11.5px;max-height:45%;overflow:auto;background:#0f1a33}
 #vGeoBar label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:3px;color:#c9d1d9;white-space:nowrap;width:auto;margin:0;font-size:11.5px}
 #vGeoBar input[type=range]{width:68px;padding:0}#vGeoBar input[type=checkbox]{width:auto;margin:0}
@@ -577,7 +586,7 @@ button.geob:hover{background:#13915f}
     <span class="tg"><label>Ch from<input type="range" id="m3C0" min="0" max="1000" value="0"></label><label>to<input type="range" id="m3C1" min="0" max="1000" value="1000"></label><span class="gl" id="m3CL"></span></span>
     <span class="tg"><label title="Cut the geology block at this offset from the centreline">Cut offset<input type="range" id="m3Oc" min="-10" max="10" step="0.5" value="10"></label><span class="gl" id="m3OcL">10.0 m</span></span>
     <span class="tg"><label><input type="checkbox" id="m3SB" checked>Boreholes</label><label><input type="checkbox" id="m3SL" checked>Labels</label><label><input type="checkbox" id="m3SR" checked>Bridge</label></span>
-    <span class="tg"><button data-m3v="iso">Iso</button><button data-m3v="top">Plan</button><button data-m3v="side">Side</button><button id="m3Png">⬇ PNG</button></span>
+    <span class="tg"><button id="m3Sec" title="Section tools – plane / box">✂ Section ▾</button></span><span class="tg"><button data-m3v="iso">Iso</button><button data-m3v="top">Plan</button><button data-m3v="side">Side</button><button id="m3Png">⬇ PNG</button></span>
   </div><div class="vwb" id="v3d"><div class="cap" id="v3cap">3D model – drag to rotate, scroll to zoom</div><label id="v3geo" title="Show the 3D geology model (boreholes and strata of the corridor) in this view"><input type="checkbox" id="geo3On" checked> 🪨 Geology</label><div id="rbTip"></div></div></div>
   <div class="vw" data-v="el"><div class="vwh"><b>📈 Elevation</b></div><div class="vwb"><canvas id="cvE" class="dw"></canvas><div class="cap">Elevation (unfolded along chainage) – click a support to section it</div>
     <div class="tools"><select id="elVx" title="Vertical exaggeration"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="5">5×</option></select></div></div></div>
@@ -624,7 +633,7 @@ button.geob:hover{background:#13915f}
     <span class="tg"><label>Ch from<input type="range" id="geoC0" min="0" max="1000" value="0"></label><label>to<input type="range" id="geoC1" min="0" max="1000" value="1000"></label><span class="gl" id="geoCL"></span></span>
     <span class="tg"><label>Cut offset<input type="range" id="geoOc" min="-10" max="10" step="0.5" value="10"></label><span class="gl" id="geoOcL"></span></span>
     <span class="tg"><label><input type="checkbox" id="geoSB" checked>Boreholes</label><label><input type="checkbox" id="geoSL" checked>Labels</label><label><input type="checkbox" id="geoSR" checked>Bridge</label></span>
-    <span class="tg"><button data-gv="iso">Iso</button><button data-gv="top">Plan</button><button data-gv="side">Side</button><button id="geoPng">⬇ PNG</button></span></span>
+    <span class="tg"><button id="geoSec" title="Section tools – plane / box">✂ Section ▾</button></span><span class="tg"><button data-gv="iso">Iso</button><button data-gv="top">Plan</button><button data-gv="side">Side</button><button id="geoPng">⬇ PNG</button></span></span>
     <span style="flex:1" id="geoSp"></span>
     <button id="geoClose" class="dwy">✕ Close</button>
   </div>
@@ -1465,6 +1474,7 @@ function drawMap(fit){
 }
 
 // ───────────────────────── 3D model ─────────────────────────
+const SEC={};
 const V3=$('v3d'),ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 ren.setPixelRatio(devicePixelRatio||1);ren.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';V3.appendChild(ren.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0f14);
@@ -1473,7 +1483,7 @@ const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
 scene.add(new THREE.HemisphereLight(0xdfe8f5,0x3a2f24,1.1));
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(300,500,200);scene.add(sun);
 new ResizeObserver(()=>{const w=V3.clientWidth,h=V3.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(V3);
-ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam)});
+ren.setAnimationLoop(()=>{ctl.update();if(SEC.m3)SEC.m3();ren.render(scene,cam)});
 let root=null,Z0=0;
 const W3=(x,y,z)=>new THREE.Vector3(x,z-Z0,-y);
 function mat(c,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:o.steel?0.45:0.85,metalness:o.steel?0.5:0,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:1});m.userData.base=c;return m}
@@ -2723,7 +2733,7 @@ function geoInit(){const r=new THREE.WebGLRenderer({antialias:true,preserveDrawi
  sc.add(new THREE.HemisphereLight(0xeef3ff,0x2a3a66,1.15));const d1=new THREE.DirectionalLight(0xffffff,1.4);d1.position.set(300,600,400);sc.add(d1);const d2=new THREE.DirectionalLight(0xbfd4ff,0.55);d2.position.set(-400,200,-300);sc.add(d2);
  const rs=()=>{const W=r.domElement.parentElement;if(!W)return;const w=W.clientWidth,h=W.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};
  new ResizeObserver(rs).observe($('geoWrap'));new ResizeObserver(rs).observe($('vGeo'));
- r.setAnimationLoop(()=>{if($('geoApp').hidden&&!geoPanelOn())return;if(GV.dirty){GV.dirty=false;try{geoBuild3D()}catch(e){console.error(e)}}ct.update();r.render(sc,cm)});
+ r.setAnimationLoop(()=>{if($('geoApp').hidden&&!geoPanelOn())return;if(GV.dirty){GV.dirty=false;try{geoBuild3D()}catch(e){console.error(e)}}ct.update();if(SEC.geo)SEC.geo();r.render(sc,cm)});
  Object.assign(GV,{ren:r,scene:sc,cam:cm,ctl:ct,rs});geoMount()}
 function geoPanelOn(){const e=$('vGeo');return !!e&&e.clientWidth>0&&e.clientHeight>0}
 function geoMount(){if(!GV.ren)return;const W=$('geoApp').hidden?$('vGeo'):$('geoWrap'),c=GV.ren.domElement,lg=$('geoLeg');
@@ -2756,6 +2766,51 @@ function m3View(v){if(!root||!AL)return;const b=new THREE.Box3().setFromObject(r
 document.querySelectorAll('#v3Bar [data-m3v]').forEach(b=>b.onclick=()=>m3View(b.dataset.m3v));
 $('m3Png').onclick=()=>{ren.render(scene,cam);ren.domElement.toBlob(b=>dl('bridge-3d.png',b,'image/png'))};
 function geoOcSync(id,S,hw){const e=$(id),top=S.oc>=+e.max-1e-6;e.min=-hw+0.5;e.max=hw;e.step=hw>40?1:0.5;if(top||S.oc>hw)S.oc=hw;if(S.oc<-hw+0.5)S.oc=-hw+0.5;e.value=S.oc}
+// ── section tools (plane / box) for the 3D viewers ──
+function secTool(key,btn,getR,getObj,getScene){
+ const S={m:'off',ax:'al',p:0.5,fl:false,b:[0,1,0,1,0,1],ol:true,was:false,planes:[],ext:null,line:null,t:0};
+ const pn=document.createElement('div');pn.className='secPn';pn.hidden=true;
+ pn.innerHTML=`<div class="sr"><b>✂ Section</b><span style="flex:1"></span><button data-x title="Close">✕</button></div>
+ <div class="sr seg"><button data-m="off">Off</button><button data-m="plane">▭ Plane</button><button data-m="box">⬚ Box</button></div>
+ <div data-p="plane"><label>Direction<select data-k="ax"><option value="al">Across alignment – cut at chainage</option><option value="pr">Along alignment – cut at offset</option><option value="up">Horizontal – cut at level</option></select></label>
+  <div class="sr"><i>Position</i><input type="range" data-k="p" min="0" max="1" step="0.002" value="0.5"></div><label class="ck"><input type="checkbox" data-k="fl"> Flip side</label></div>
+ <div data-p="box">${['Along','Across','Height'].map((n,i)=>`<div class="sr"><i>${n}</i><input type="range" data-b="${2*i}" min="0" max="1" step="0.002" value="0"><input type="range" data-b="${2*i+1}" min="0" max="1" step="0.002" value="1"></div>`).join('')}<button data-rs>Reset box</button></div>
+ <label class="ck"><input type="checkbox" data-k="ol" checked> Show section outline</label>`;
+ document.body.appendChild(pn);
+ const q=s=>pn.querySelector(s),ui=()=>{pn.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===S.m));q('[data-p=plane]').hidden=S.m!=='plane';q('[data-p=box]').hidden=S.m!=='box';btn.classList.toggle('secOn',S.m!=='off')};
+ const place=()=>{const r=btn.getBoundingClientRect();pn.style.left=Math.max(4,Math.min(innerWidth-268,r.left))+'px';pn.style.top=Math.min(innerHeight-60,r.bottom+4)+'px'};
+ btn.onclick=e=>{e.stopPropagation();pn.hidden=!pn.hidden;if(!pn.hidden){place();ui()}};
+ q('[data-x]').onclick=()=>pn.hidden=true;
+ pn.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;ui();upd()});
+ pn.addEventListener('input',e=>{const k=e.target.dataset.k,bi=e.target.dataset.b;
+  if(k)S[k]=e.target.type==='checkbox'?e.target.checked:e.target.type==='range'?+e.target.value:e.target.value;
+  if(bi!=null){const i=+bi,j=i^1;let v=+e.target.value;if(i%2===0)v=Math.min(v,S.b[j]-0.01);else v=Math.max(v,S.b[j]+0.01);S.b[i]=v;e.target.value=v}
+  if(S.m==='off'&&(k==='p'||k==='ax'||k==='fl'))S.m='plane';if(S.m==='off'&&bi!=null)S.m='box';ui();upd()});
+ q('[data-rs]').onclick=()=>{S.b=[0,1,0,1,0,1];pn.querySelectorAll('[data-b]').forEach(x=>x.value=S.b[+x.dataset.b]);upd()};
+ const frame=()=>{const h=AL?at(AL.L/2).h:0;return[new THREE.Vector3(Math.cos(h),0,-Math.sin(h)),new THREE.Vector3(Math.sin(h),0,Math.cos(h)),new THREE.Vector3(0,1,0)]};
+ function ext(){const o=getObj();if(!o)return null;const bx=new THREE.Box3().setFromObject(o);if(bx.isEmpty())return null;const F=frame(),mn=[1/0,1/0,1/0],mx=[-1/0,-1/0,-1/0];
+  for(let c=0;c<8;c++){const p=new THREE.Vector3(c&1?bx.max.x:bx.min.x,c&2?bx.max.y:bx.min.y,c&4?bx.max.z:bx.min.z);F.forEach((A,i)=>{const d=p.dot(A);mn[i]=Math.min(mn[i],d);mx[i]=Math.max(mx[i],d)})}
+  return{F,mn,mx}}
+ function outline(E,rg){const sc=getScene();if(S.line){sc.remove(S.line);S.line.geometry.dispose();S.line=null}if(!E||!S.ol||S.m==='off')return;
+  const[F]=[E.F],P=(a,b,c)=>F[0].clone().multiplyScalar(a).add(F[1].clone().multiplyScalar(b)).add(F[2].clone().multiplyScalar(c)),v=[];
+  const C=[];for(let c=0;c<8;c++)C.push(P(rg[0][c&1],rg[1][(c>>1)&1],rg[2][(c>>2)&1]));
+  const ed=S.m==='box'?[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]]:null;
+  if(ed)ed.forEach(([a,b])=>v.push(C[a],C[b]));else{const i=['al','pr','up'].indexOf(S.ax),o=[0,1,2].filter(k=>k!==i),cr=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>{const t=[0,0,0];t[i]=rg[i][0];t[o[0]]=rg[o[0]][a];t[o[1]]=rg[o[1]][b];return P(...t)});for(let k=0;k<4;k++)v.push(cr[k],cr[(k+1)%4])}
+  const g=new THREE.BufferGeometry().setFromPoints(v);S.line=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xf2c94c,depthTest:false,transparent:true}));S.line.renderOrder=20;S.line.userData.secOL=true;sc.add(S.line)}
+ function upd(){S.planes=[];const E=S.m==='off'?null:ext();S.ext=E;if(!E){outline(null);return}
+  const{F,mn,mx}=E,L=i=>mn[i]+(mx[i]-mn[i]),pad=i=>Math.max(0.05,(mx[i]-mn[i])*0.002);
+  if(S.m==='plane'){const i=['al','pr','up'].indexOf(S.ax),d=mn[i]+(mx[i]-mn[i])*S.p,A=F[i];
+   S.planes=[S.fl?new THREE.Plane(A.clone(),-d):new THREE.Plane(A.clone().negate(),d)];
+   const rg=[0,1,2].map(k=>k===i?[d,d]:[mn[k]-pad(k),mx[k]+pad(k)]);outline(E,rg)}
+  else{const rg=[0,1,2].map(i=>[mn[i]+(mx[i]-mn[i])*S.b[2*i],mn[i]+(mx[i]-mn[i])*S.b[2*i+1]]);
+   rg.forEach(([lo,hi],i)=>S.planes.push(new THREE.Plane(F[i].clone(),-lo),new THREE.Plane(F[i].clone().negate(),hi)));outline(E,rg)}}
+ SEC[key]=()=>{const r=getR(),sc=getScene();if(!r||!sc)return;r.localClippingEnabled=true;
+  if(S.m==='off'){if(S.was){sc.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.clippingPlanes=null)});S.was=false}return}
+  const now=performance.now();if(now-S.t>700){S.t=now;upd()}
+  const pl=S.planes;sc.traverse(o=>{if(o.material&&!o.userData.secOL)[].concat(o.material).forEach(m=>{if(m.clippingPlanes!==pl)m.clippingPlanes=pl})});S.was=true};
+ addEventListener('keydown',e=>{if(e.key==='Escape')pn.hidden=true});
+ return S}
+const SECm3=secTool('m3',$('m3Sec'),()=>ren,()=>root,()=>scene),SECgeo=secTool('geo',$('geoSec'),()=>GV.ren,()=>GV.grp,()=>GV.scene);
 function G3ON(){const c=document.getElementById('geo3On');return !!(c&&c.checked&&GM&&GM.V&&GM.V.length)}
 // geology strata + boreholes inside the main bridge 3D model (true scale)
 function geoMain(root){
