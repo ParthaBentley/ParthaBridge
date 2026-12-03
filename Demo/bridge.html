@@ -217,6 +217,7 @@ table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}tab
 #swBody{flex:1;display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:8px;padding:8px;min-height:0}
 #swBody>div{overflow:auto;background:#0f1a33;border:1px solid #30456e;border-radius:8px;padding:8px;min-height:0}
 #swR{display:flex;flex-direction:column;padding:0!important}#swTabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-bottom:1px solid #30456e;position:sticky;top:0;background:#0f1a33;z-index:2}
+#swGo{background:#238636;color:#fff;border-color:#2ea043;font-weight:600}#swGo:hover{background:#2ea043}#swGo:disabled{opacity:.7}#swC.sw3on{padding:0;overflow:hidden;display:flex;min-height:0}#sw3{flex:1;display:grid;grid-template-columns:42px minmax(0,1fr) 270px;min-height:440px;height:100%;outline:none;background:#0b1220}.sw3tb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 3px;border-right:1px solid #30456e;overflow-y:auto;background:#0f1a33}.sw3tb button{margin:0;padding:0;width:34px;min-height:29px;font-size:15px;line-height:1}.sw3tb button.on{background:#2f81f7;border-color:#79b8ff}.sw3tb hr{border:0;border-top:1px solid #30456e;margin:3px 0;width:100%}.sw3vp{position:relative;min-width:0;min-height:0;overflow:hidden}.sw3vp canvas{display:block;width:100%!important;height:100%!important;touch-action:none}.sw3top{position:absolute;left:6px;top:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;pointer-events:none;z-index:2}.sw3top>*{pointer-events:auto}.sw3top button,.sw3top select{margin:0;padding:3px 8px;font-size:12px}.sw3top select{padding:1px 2px}.sw3top label{font-size:11.5px;color:#c9d1d9;background:#0f1a33d9;border:1px solid #30456e;padding:2px 6px;border-radius:5px;display:inline-flex;gap:4px;align-items:center}.sw3hint{position:absolute;left:6px;bottom:6px;right:6px;font-size:11.5px;color:#c9d1d9;background:#0f1a33e0;border:1px solid #30456e;padding:4px 8px;border-radius:5px;pointer-events:none;z-index:2}.sw3lb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.sw3lb span{position:absolute;transform:translate(-50%,-100%);font:600 10.5px system-ui,sans-serif;color:#fff;background:#0b1530b8;padding:0 4px;border-radius:3px;white-space:nowrap}.sw3lb span.sel{background:#ffd33d;color:#000}.sw3empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#c9d1d9;background:#0b1220ee;padding:20px;z-index:3}.sw3empty[hidden]{display:none}.sw3empty .swgo,#swC .swgo{background:#238636;color:#fff;border-color:#2ea043;font-weight:600;padding:6px 14px}.sw3pp{border-left:1px solid #30456e;overflow:auto;padding:8px;font-size:12px;background:#0f1a33;min-height:0}.sw3pp h4{margin:2px 0 6px}.sw3pp table{width:100%;border-collapse:collapse;font-size:11px}.sw3pp td,.sw3pp th{padding:2px 3px;border-bottom:1px solid #1e3a6b;text-align:left}.sw3pp tr[data-id]{cursor:pointer}.sw3pp tr[data-id]:hover{background:#1e3a6b}.sw3pp a{color:#79c0ff}.sw3f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 6px;align-items:center}.sw3f input,.sw3f select{width:100%;min-width:0;margin:0;padding:2px 4px;font-size:12px;box-sizing:border-box}@container (max-width:900px){#sw3{grid-template-columns:42px minmax(0,1fr);grid-template-rows:minmax(360px,1fr) auto}.sw3pp{grid-column:1/3;border-left:0;border-top:1px solid #30456e;max-height:260px}}
 #swTabs button{margin:0;padding:4px 10px;font-size:12px}#swTabs button.on{background:#2f81f7;color:#fff;border-color:#79b8ff}
 #swC{padding:8px;overflow:auto;flex:1}#swC svg{width:100%;height:auto;display:block;margin:4px 0;border:1px solid #30456e;border-radius:6px}
 #swBody h4{margin:8px 0 4px;color:#9cc4ff;font-size:12.5px}#swBody h4 small{color:var(--mu);font-weight:400}
@@ -816,6 +817,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 <div id="swApp" hidden>
   <div class="dwtb">
     <b class="ttl" style="color:#79c0ff">💧 Partha Drainage</b>
+    <button id="swGo" title="Start modelling – analyse the terrain, design catchments / pipes / culverts and build the 3D drainage network model">🚀 Start modelling</button>
     <button id="swRun" class="dwy" title="Load the DEM, fill sinks, trace flow paths and delineate catchments">▶ Analyse terrain</button>
     <span id="swMsg" class="gl"></span>
     <span style="flex:1"></span>
@@ -3477,7 +3479,7 @@ const SWF=[
  ['Bridge waterway & scour',[['nR','River Manning n'],['Qo','Q override (m³/s, 0 = auto)'],['So','Bed slope override (%, 0 = DEM)'],['fb','Freeboard (m, −1 = IRC:5 table)'],['scm','Scour method','s',[['csu','HEC-18 / CSU'],['lacey','Lacey / IRC:78']]],['d50','Bed d50 (mm)'],['K1','Pier nose','s',[['1','Round / circular'],['1.1','Square'],['0.9','Sharp']]],['qf','Scour discharge factor']]],
  ['Detention / OSD',[['Cpre','C pre-development'],['Cpost','C post-development'],['tpre','Pre-dev Tc (min)'],['Hd','Tank depth (m)'],['Cd','Orifice Cd']]]
 ];
-const SWTABS=[['catch','Catchments'],['rain','Rainfall'],['deck','Deck drainage'],['pipe','Pipe network'],['chan','Channels & culverts'],['river','Waterway & scour'],['osd','Detention'],['sum','Summary']];
+const SWTABS=[['m3','🧊 3D modeller'],['catch','Catchments'],['rain','Rainfall'],['deck','Deck drainage'],['pipe','Pipe network'],['chan','Channels & culverts'],['river','Waterway & scour'],['osd','Detention'],['sum','Summary']];
 const sv=k=>{const x=+SW.v[k];return isFinite(x)?x:0};
 const swSs=v=>isFinite(v)?fx(v,1):'–';
 function swPreset(k){const p=SW_STD[k]||SW_STD.MSMA;SW.v.std=SW_STD[k]?k:'MSMA';for(const q of SW_PK)SW.v[q]=p[q]}
@@ -3798,8 +3800,9 @@ const SWTF={
 };
 function swRender(){if(!$('swApp')||$('swApp').hidden)return;
  $('swTabs').innerHTML=SWTABS.map(([k,n])=>`<button data-t="${k}" class="${k===swTab?'on':''}">${n}</button>`).join('');
+ $('swC').classList.toggle('sw3on',swTab==='m3');if(swTab==='m3'){try{sw3Mount()}catch(e){console.error(e);$('swC').innerHTML='<p class="swer">3D modeller error: '+esc(e.message)+'</p>'}return}
  const R=SWR;let h;
- if(!(RS&&AL)&&!SW.v.site&&!(SW.v.pts||[]).length)h='<p class="swnote">Define the alignment and bridge first (Steps 0–4) – or use <b>📍 Pick site on map</b> / <b>➕ Pick design points</b> (left panel) to run a stand-alone catchment and culvert design anywhere on the map.</p>';
+ if(!(RS&&AL)&&!SW.v.site&&!(SW.v.pts||[]).length)h='<p class="swnote">Define the alignment and bridge first (Steps 0–4) – or use <b>📍 Pick site on map</b> / <b>➕ Pick design points</b> (left panel) to run a stand-alone catchment and culvert design anywhere on the map.</p><p><button class="swgo">🚀 Start modelling</button> <span class="swnote">picks a site, analyses the terrain and builds the 3D drainage model</span></p>';
  else if(!R)h='<p class="swnote">Calculating…</p>';else try{h=SWTF[swTab](R,true)}catch(e){console.error(e);h='<p class="swer">Render error: '+esc(e.message)+'</p>'}
  if(!h&&R&&!(RS&&AL))h='<p class="swnote">Stand-alone site design – deck drainage and bridge detention need a bridge (Steps 0–4). See <b>Catchments</b> and <b>Channels &amp; culverts</b> for the design points.</p>';
  $('swC').innerHTML=h}
@@ -3811,7 +3814,7 @@ function swPickMarks(){const v=SW.v,R=SWR;
  (v.pts||[]).forEach((p,i)=>{const x=R&&R.X.find(q=>q.pn===i),c=x&&R.cul.find(q=>q.x===x);
   if(x&&SWD)LF.polyline([[p.lat,p.lon],swLL(x.x,x.y)],{color:'#a371f7',weight:2,dashArray:'3 3',interactive:false}).addTo(swLayer);
   LF.marker([p.lat,p.lon],{draggable:true,icon:LF.divIcon({className:'swpt',html:'<span>'+esc(p.nm)+'</span>',iconSize:[0,0]})}).bindTooltip(x?`<b>${esc(p.nm)}</b> · ${fx(x.Aha,1)} ha · Q${x.T} ${fx(x.Q,2)} m³/s${c?'<br>'+c.lab+' · HW '+fx(c.HW,2)+' m':''}`:esc(p.nm)+' – analyse terrain',{direction:'top',offset:[0,-10]}).on('dragend',e=>{const q=e.target.getLatLng();p.lat=+q.lat.toFixed(7);p.lon=+q.lng.toFixed(7);swPtsChanged()}).addTo(swLayer)})}
-function swMap(){if(!swLayer)return;swLayer.clearLayers();if(!SW.on)return;try{swPickMarks()}catch(e){console.warn(e)}if(SW.v.map===false||!SWR)return;const R=SWR,full=!!(AL&&O&&RS),D=full?RS.D:null,ll=swLL,LL=a=>toLL(a[0],a[1]);
+function swMap(){if(!swLayer)return;swLayer.clearLayers();if(!SW.on)return;try{swPickMarks()}catch(e){console.warn(e)}try{sw3Map()}catch(e){console.warn(e)}if(SW.v.map===false||!SWR)return;const R=SWR,full=!!(AL&&O&&RS),D=full?RS.D:null,ll=swLL,LL=a=>toLL(a[0],a[1]);
  if(SWD&&SWD.ov&&!R.stale){const b=SWD.bb;LF.imageOverlay(SWD.ov,[ll(b[0],b[1]),ll(b[2],b[3])],{opacity:0.85,interactive:false}).addTo(swLayer)}
  for(const c of R.cul)if(c.x.loc==='point')LF.circleMarker(ll(c.x.x,c.x.y),{radius:9,color:c.st==='er'?'#f85149':'#d29922',weight:3,fill:false}).bindTooltip(`${c.id}: ${c.lab} · Q ${fx(c.Q,2)} m³/s · HW ${fx(c.HW,2)} m`).addTo(swLayer);
  for(const x of R.X)if(x.loc!=='point')LF.circleMarker(ll(x.x,x.y),{radius:6,color:'#fff',weight:1,fillColor:'#1f6feb',fillOpacity:1}).bindTooltip(`${x.id} · ${fx(x.Aha,1)} ha · Q${x.T} ${fx(x.Q,2)} m³/s`,{permanent:true,direction:'right',className:'lbl'}).addTo(swLayer);
@@ -3877,7 +3880,7 @@ function swDxf(){const R=SWR;if(!R){status('Nothing to export yet.','wn');return
  if(SWD&&!R.stale){const{nx,ny,c,x0,y0,acc,dir}=SWD,thr=sv('thr')*1e4/(c*c);for(let k=0;k<nx*ny;k++)if(acc[k]>=thr&&dir[k]>=0)PL('SW_STREAM',[[x0+(k%nx)*c,y0+((k/nx)|0)*c],[x0+(dir[k]%nx)*c,y0+((dir[k]/nx)|0)*c]]);
   for(const x of R.X){CI('SW_CATCHMENT',x.x,x.y,3);TX('SW_CATCHMENT',x.x+4,x.y,4,`${x.id} A=${fx(x.Aha,2)}ha Q=${fx(x.Q,3)}m3/s`)}}
  o.push('0','ENDSEC','0','EOF');dl('drainage.dxf',o.join('\r\n'),'application/dxf');status('Drainage DXF exported (local metres: plan, streams, network and long sections).','ok')}
-function swReport(){const R=SWR;if(!R)return null;let b='';swPal=SWP_L;try{for(const[k,n]of SWTABS)b+=`<h2>${n}</h2>`+SWTF[k](R,false)}finally{swPal=SWP_D}const st=SW_STD[SW.v.std];
+function swReport(){const R=SWR;if(!R)return null;let b='';swPal=SWP_L;try{for(const[k,n]of SWTABS)if(k!=='m3')b+=`<h2>${n}</h2>`+SWTF[k](R,false);const nm=sw3Rep();if(nm)b+='<h2>Drainage network model (3D modeller)</h2>'+nm}finally{swPal=SWP_D}const st=SW_STD[SW.v.std];
  return`<!doctype html><html><head><meta charset="utf-8"><title>Stormwater drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h4{font-size:12.5px;margin:10px 0 4px}h4 small{color:#57606a;font-weight:400}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto;border:1px solid #d0d7de;margin:4px 0}img{max-width:100%;max-height:520px}.swok{color:#1a7f37}.swwn{color:#9a6700}.swer{color:#cf222e}.swnote{color:#57606a;font-size:11px;margin:4px 0}.swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{border:1px solid #d0d7de;border-radius:4px;padding:4px 8px;min-width:120px}.swg b{display:block;font-size:13px}.swg span{font-size:10px;color:#57606a}h2{break-after:avoid}svg,img,tr{break-inside:avoid}</style></head><body>
 <h1>Stormwater drainage – design calculations</h1><div class="swnote">ParthaBridge · ${new Date().toLocaleString()} · ${esc(st.n)} · ${AL&&RS?`bridge ${fx(AL.L,1)} m × ${fx(RS.D.W,2)} m · approaches ${sv('appL')} m each end`:'stand-alone site design'}${SW.v.site?` · site ${SW.v.site.lat.toFixed(5)}, ${SW.v.site.lon.toFixed(5)}`:''}${(SW.v.pts||[]).length?` · ${SW.v.pts.length} design point(s)`:''}</div>${b}</body></html>`}
 function swPrint(){const html=swReport();if(!html){status('Nothing to report yet.','wn');return}const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
@@ -3904,7 +3907,7 @@ function swPickSet(m){if(swPick===m)m=null;
  swPick=m;$('map').classList.toggle('draw',!!m||drawMode);
  try{const s=pwS('swApp');if(m&&!swPickPrev&&!(PWP&&PWP.id==='swApp')&&s.m==='full'){swPickPrev='full';pwSet('swApp','r')}else if(!m&&swPickPrev){const p=swPickPrev;swPickPrev=null;pwSet('swApp',p)}}catch(_){}
  swLocUI();if(m)swMsg(m==='site'?'Click the map to place the drainage site (Esc to cancel).':'Click the map to add design points – ✓ Done adding (or Esc) when finished.','ok')}
-function swSetSite(p){SW.v.site=p?{lat:+(+p.lat).toFixed(7),lon:+(+(p.lon!=null?p.lon:p.lng)).toFixed(7)}:null;swSave();swLocUI();
+function swSetSite(p){SW.v.site=p?{lat:+(+p.lat).toFixed(7),lon:+(+(p.lon!=null?p.lon:p.lng)).toFixed(7)}:null;swSave();swLocUI();if(swGoP&&SW.v.site)setTimeout(swGo,0);
  if(SW.v.site||AL||SW.v.pts.length)swAnalyse();else{SWD=null;swUpd()}}
 function swInDem(p){if(!SWD)return false;const[x,y]=swXY(p.lat,p.lon),b=SWD.bb,m=3*SWD.c;return x>b[0]+m&&x<b[2]-m&&y>b[1]+m&&y<b[3]-m}
 function swPtsChanged(){swSave();swLocUI();const v=SW.v;
@@ -3922,12 +3925,285 @@ $('swL').addEventListener('change',e=>{if(!e.target.classList.contains('swpn'))r
 swForm();
 $('swL').addEventListener('change',swInp);$('swL').addEventListener('input',e=>{if(e.target.tagName==='INPUT')swInp(e)});
 $('swTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;swTab=b.dataset.t;swRender()});
-$('swRun').onclick=()=>{SWD=null;swAnalyse()};$('swClose').onclick=()=>{swPickSet(null);$('swApp').hidden=true};$('swOpenB').onclick=swOpen;$('bPD').onclick=swOpen;
+$('swRun').onclick=()=>{SWD=null;swAnalyse()};$('swGo').onclick=swGo;$('swC').addEventListener('click',e=>{if(e.target.closest('.swgo'))swGo()});$('swClose').onclick=()=>{swPickSet(null);$('swApp').hidden=true};$('swOpenB').onclick=swOpen;$('bPD').onclick=swOpen;
 $('swShowM').onchange=()=>{SW.v.map=$('swShowM').checked;swSave();swMap()};$('swShow3').onchange=()=>{SW.v.s3=$('swShow3').checked;swSave();swRe3()};
 $('swRep').onclick=swPrint;$('swHtml').onclick=()=>{const h=swReport();if(h)dl('drainage-report.html',h,'text/html')};$('swCsv').onclick=swCsv;$('swXls').onclick=swXls;$('swDxf').onclick=swDxf;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&swPick){swPickSet(null);swMsg('');return}if(e.key==='Escape'&&!$('swApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('swApp').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&swPick){swGoP=false;swPickSet(null);swMsg('');return}if(e.key==='Escape'&&!$('swApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('swApp').hidden=true});
 try{swSetV(JSON.parse(localStorage.getItem('pbSW')||'null'))}catch(_){swSetV(null)}
 if(SW.on&&RS)swUpd();
+
+// ───── Partha Drainage – 🚀 start modelling + 🧊 3D drainage modeller
+const SW3NT={mh:['Manhole','⭕','MH',0xd0d7de,1.5],in:['Inlet / gully','🟩','IN',0x3fb950,1.0],jn:['Junction / ditch node','🔹','J',0x56d4dd,0.3],hw:['Headwall','🟧','HW',0xf0883e,0.3],out:['Outfall','🔻','OF',0xf85149,0.3],pond:['Detention pond','🟪','PD',0xbc8cff,1.5]};
+const SW3LT={pipe:['Pipe','═','P',0x58a6ff,'mh'],chan:['Open channel / ditch','〰','CH',0x2fbfd0,'jn'],cul:['Culvert','▭','CV',0xe3b341,'hw']};
+const SW3PD=[0.3,0.375,0.45,0.525,0.6,0.675,0.75,0.9,1.05,1.2,1.35,1.5,1.8,2.1,2.4],SW3CB=[0.5,0.75,1,1.5,2,2.5,3,4,5,6,8,10,12,15];
+const SW3S={tool:'orbit',sel:null,chain:null,und:[],ve:1,lab:true,ov:true,xr:false};
+let SW3=null,swGoP=false;
+function sw3M(){let m=SW.v.m3;if(!m||!Array.isArray(m.n)||!Array.isArray(m.l))m=SW.v.m3={n:[],l:[]};return m}
+const sw3N=id=>sw3M().n.find(n=>n.id===id),sw3Lk=id=>sw3M().l.find(l=>l.id===id);
+const sw3Id=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function sw3Nm(pf){const m=sw3M(),u=new Set([...m.n,...m.l].map(e=>e.nm));let i=1;while(u.has(pf+i))i++;return pf+i}
+function sw3Z(x,y){const d=SWD;if(!d)return 0;const fi=clamp((x-d.x0)/d.c,0,d.nx-1),fj=clamp((y-d.y0)/d.c,0,d.ny-1),i=Math.min(d.nx-2,Math.floor(fi)),j=Math.min(d.ny-2,Math.floor(fj)),a=fi-i,b=fj-j,Z=d.Z,n=d.nx;
+ return Z[j*n+i]*(1-a)*(1-b)+Z[j*n+i+1]*a*(1-b)+Z[(j+1)*n+i]*(1-a)*b+Z[(j+1)*n+i+1]*a*b}
+function sw3Cell(x,y){const d=SWD,i=clamp(Math.round((x-d.x0)/d.c),0,d.nx-1),j=clamp(Math.round((y-d.y0)/d.c),0,d.ny-1);return j*d.nx+i}
+const sw3CX=k=>SWD.x0+(k%SWD.nx)*SWD.c,sw3CY=k=>SWD.y0+((k/SWD.nx)|0)*SWD.c;
+function sw3Area(x,y){const d=SWD;if(!d)return 0;const k0=sw3Cell(x,y),i0=k0%d.nx,j0=(k0/d.nx)|0;let a=1;
+ for(let j=j0-1;j<=j0+1;j++)for(let i=i0-1;i<=i0+1;i++)if(i>=0&&j>=0&&i<d.nx&&j<d.ny)a=Math.max(a,d.acc[j*d.nx+i]);return a*d.c*d.c/1e4}
+function sw3Trace(x,y,L,up){const d=SWD;let k=sw3Cell(x,y),s=0;
+ for(let t=0;t<2000&&s<L;t++){let m=-1;if(up){for(let ch=d.head[k];ch>=0;ch=d.nxt[ch])if(m<0||d.acc[ch]>d.acc[m])m=ch}else m=d.dir[k];if(m<0)break;s+=Math.hypot(sw3CX(m)-sw3CX(k),sw3CY(m)-sw3CY(k));k=m}
+ return[sw3CX(k),sw3CY(k),s]}
+function sw3AddN(t,x,y,o={}){const n={id:sw3Id(),t,nm:sw3Nm(SW3NT[t][2]),x:+(+x).toFixed(2),y:+(+y).toFixed(2),d:SW3NT[t][4],...o};if(t==='pond'&&!n.A)n.A=400;sw3M().n.push(n);return n}
+function sw3Def(l){if(l.t==='pipe'){if(!(l.D>0))l.D=0.45}else if(l.t==='chan'){if(!(l.bw>0))l.bw=1;if(!(l.z>=0))l.z=1.5;if(!(l.h>0))l.h=1}else{if(!l.sh)l.sh='box';if(!(l.nb>0))l.nb=1;if(!(l.B>0))l.B=1.5;if(!(l.H>0))l.H=1.5}return l}
+function sw3AddL(t,a,b,o={}){const l=sw3Def({id:sw3Id(),t,nm:sw3Nm(SW3LT[t][2]),a:a.id,b:b.id,...o});sw3M().l.push(l);return l}
+function sw3Snap(){SW3S.und.push(JSON.stringify(sw3M()));if(SW3S.und.length>60)SW3S.und.shift()}
+function sw3Undo(){const s=SW3S.und.pop();if(!s){swMsg('Nothing to undo.','wn');return}SW.v.m3=JSON.parse(s);SW3S.sel=null;SW3S.chain=null;sw3Changed()}
+
+// ── network hydraulics (rational Q from DEM flow accumulation, Manning capacity)
+function sw3Calc(){const m=sw3M(),N=new Map(m.n.map(n=>[n.id,n])),C=sv('Cc')||0.5,T=sv('Tp')||10,vmin=sv('vmin')||0.6,vmax=sv('vmax')||4,cov=sv('cov')||0.6;
+ for(const n of m.n){n.zg=SWD?sw3Z(n.x,n.y):0;n.zi=n.iv!=null&&n.iv!==''&&isFinite(+n.iv)?+n.iv:n.zg-(+n.d||0)}
+ for(const l of m.l){const a=N.get(l.a),b=N.get(l.b);l.msg=[];if(!a||!b){l.st='er';l.msg.push('missing node');continue}sw3Def(l);
+  l.L=Math.max(0.1,Math.hypot(b.x-a.x,b.y-a.y));l.za=l.ia!=null&&l.ia!==''&&isFinite(+l.ia)?+l.ia:a.zi;l.zb=l.ib!=null&&l.ib!==''&&isFinite(+l.ib)?+l.ib:b.zi;
+  const S=(l.za-l.zb)/l.L;l.S=S;const A=sw3Area(a.x,a.y),S0=Math.max(Math.abs(S),0.005),Lf=Math.max(30,1.5*Math.sqrt(A*1e4));
+  l.A=A;l.tc=swTc(Lf,S0,Lf*S0,A/100);l.i=swI(T,l.tc);l.Qd=C*l.i*A/360;const Q=l.Q=l.q>0?+l.q:l.Qd,Sp=Math.max(S,1e-6);let cap=0,V=NaN,vx=vmax;
+  if(l.t==='pipe'){const n=sv('nP')||0.013,f=pipeFull(l.D,n,Sp);cap=f.Q;if(S>0&&Q>0)V=pipeYn(Q,l.D,n,S).V;const c=Math.min(a.zg-l.za,b.zg-l.zb)-l.D;l.cov=c;if(c<cov-0.01)l.msg.push(`cover ${fx(c,2)} m < ${fx(cov,2)} m`)}
+  else if(l.t==='chan'){const n=sv('nD')||0.03,Ac=(l.bw+l.z*l.h)*l.h,P=l.bw+2*l.h*Math.sqrt(1+l.z*l.z);cap=manQ(n,Ac,Ac/P,Sp);if(S>0&&Q>0)V=trapYn(Q,l.bw,l.z,n,S).V;vx=sv('dv')||1.8}
+  else{const n=sv('nC')||0.013,nb=l.nb||1;if(l.sh==='pipe'){const f=pipeFull(l.B,n,Sp);cap=nb*f.Q;if(S>0&&Q>0)V=pipeYn(Q/nb,l.B,n,S).V}else{const Ab=l.B*l.H;cap=nb*manQ(n,Ab,Ab/(2*(l.B+l.H)),Sp);if(S>0&&Q>0)V=Math.min(trapYn(Q/nb,l.B,0,n,S).V,1e3)}}
+  l.cap=S>0?cap:0;l.V=V;l.r=l.cap>0?Q/l.cap:Infinity;
+  if(!(S>0))l.msg.push(S===0?'flat – no fall':'adverse slope (flows uphill) – adjust inverts or ⇄ reverse');
+  else{if(l.r>1.001)l.msg.push(`over capacity ${fx(l.r*100,0)} %`);else if(l.r>0.85)l.msg.push(`${fx(l.r*100,0)} % full`);
+   if(Q>0&&V<vmin*0.999)l.msg.push(`V ${fx(V,2)} < ${fx(vmin,2)} m/s (silting)`);if(V>vx*1.001)l.msg.push(`V ${fx(V,2)} > ${fx(vx,2)} m/s (scour)`)}
+  l.st=!(S>0)||l.r>1.001?'er':l.msg.length?'wn':'ok'}}
+function sw3Size(l){if(!(l.S>0)||!(l.Q>0))return false;const S=l.S;
+ if(l.t==='pipe'){const n=sv('nP')||0.013;for(const D of SW3PD)if(pipeFull(D,n,S).Q*0.85>=l.Q){l.D=D;return true}l.D=SW3PD[SW3PD.length-1];return true}
+ if(l.t==='chan'){const n=sv('nD')||0.03;for(const b of SW3CB){const y=trapYn(l.Q,b,l.z,n,S).y;if(y<=Math.max(0.6,b*0.8)){l.bw=b;l.h=Math.ceil((y+0.3)*10)/10;return true}}return false}
+ const n=sv('nC')||0.013,nb=l.nb||1;if(l.sh==='pipe'){for(const D of SW3PD)if(nb*pipeFull(D,n,S).Q*0.85>=l.Q){l.B=D;return true}return false}
+ for(const B of[1,1.5,2,2.5,3,3.5,4,5])for(const H of[1,1.5,2,2.5,3])if(H<=B*1.5&&nb*manQ(n,B*H,B*H/(2*(B+H)),S)*0.85>=l.Q){l.B=B;l.H=H;return true}return false}
+
+// ── auto-generate the network from the drainage design (culverts, channels, approach pipes, OSD)
+function sw3Auto(){const R=SWR,d=SWD;if(!R||!d)return 0;sw3Snap();const m=sw3M(),keep=new Set(m.n.filter(n=>!n.au).map(n=>n.id));
+ m.l=m.l.filter(l=>!l.au&&keep.has(l.a)&&keep.has(l.b));m.n=m.n.filter(n=>!n.au);SW3S.sel=null;SW3S.chain=null;
+ const AN=(t,x,y,o)=>sw3AddN(t,x,y,{au:1,...o}),AK=(t,a,b,o)=>sw3AddL(t,a,b,{au:1,...o}),sz=[];
+ for(const c of R.cul){const x=c.x;let ux,uy;
+  if(x.loc==='culvert'&&AL&&isFinite(c.s)){const p=at(c.s);ux=Math.sin(p.h);uy=-Math.cos(p.h)}
+  else{const u=sw3Trace(x.x,x.y,3*d.c,true),w=sw3Trace(x.x,x.y,3*d.c,false);ux=w[0]-u[0];uy=w[1]-u[1]}
+  let L=Math.hypot(ux,uy);if(!(L>0)){ux=1;uy=0;L=1}ux/=L;uy/=L;const h=Math.max(c.Lc||15,2)/2;
+  if(sw3Z(x.x+ux*(h+d.c),x.y+uy*(h+d.c))>sw3Z(x.x-ux*(h+d.c),x.y-uy*(h+d.c))){ux=-ux;uy=-uy}
+  const fall=Math.max(c.S0||0.005,0.002)*2*h,bed=isFinite(c.bed)?c.bed:sw3Z(x.x,x.y);
+  const a=AN('hw',x.x-ux*h,x.y-uy*h,{iv:+(bed+fall/2).toFixed(2)}),b=AN('hw',x.x+ux*h,x.y+uy*h,{iv:+(bed-fall/2).toFixed(2)});
+  AK('cul',a,b,{sh:c.type==='pipe'?'pipe':'box',nb:c.nb||1,B:c.B,H:c.H,q:+(+c.Q).toFixed(3),nm:sw3Nm(String(c.id||'CV').replace(/[^\w-]/g,'')+'-')});
+  const up=sw3Trace(a.x,a.y,60,true);if(up[2]>=d.c){const j=AN('jn',up[0],up[1]);sz.push(AK('chan',j,a,{q:+(+c.Q).toFixed(3)}))}
+  const dn=sw3Trace(b.x,b.y,100,false);if(dn[2]>=d.c){const o=AN('out',dn[0],dn[1],{d:0.2});sz.push(AK('chan',b,o,{q:+(+c.Q).toFixed(3)}))}}
+ if(RS&&AL&&O&&R.app){const D=RS.D,yP=-(D.Wr/2+sv('verge')/2);
+  for(const ap of R.app.filter(Boolean)){
+   if(SW.v.dtype==='pipe'&&ap.pipes&&ap.pipes.length){let prev=null;
+    ap.pipes.forEach((p,k)=>{const q0=off(p.s0,yP),q1=off(p.s1,yP);const a=prev||AN(k?'mh':'in',q0[0],q0[1],{iv:+p.invU.toFixed(2)}),last=k===ap.pipes.length-1;
+     const b=AN(last?'out':'mh',q1[0],q1[1],{iv:+p.invD.toFixed(2)});AK('pipe',a,b,{D:p.D,q:+p.Q.toFixed(4),ia:+p.invU.toFixed(3),ib:+p.invD.toFixed(3),nm:sw3Nm(String(p.id).replace(/[^\w-]/g,'')+'-')});prev=b})}
+   else if(ap.dit)for(const dt of ap.dit){const y=dt.sd*(D.Wr/2+sv('verge')+0.8),q0=off(ap.sAt(0),y),q1=off(ap.sAt(ap.Lp),y);let a=AN('jn',q0[0],q0[1]),b=AN('out',q1[0],q1[1]);
+    if(ap.toBr){a.t='out';b.t='jn';[a,b]=[b,a]}AK('chan',a,b,{bw:sv('db')||0.5,z:sv('dz')||1.5,h:+(dt.Dt||0.6).toFixed(2),q:+dt.Q.toFixed(4)})}}
+  const o=R.osd;if(o&&o.ap&&o.Smax>0){const q=off(o.ap.out.s,-(D.Wr/2+sv('verge')+3+o.B/2));AN('pond',q[0],q[1],{A:+(o.Lt*o.B).toFixed(0),d:sv('Hd')||1.5})}}
+ if(!m.n.some(n=>n.au)){let k=-1;const g=3;for(let j=g;j<d.ny-g;j++)for(let i=g;i<d.nx-g;i++){const q=j*d.nx+i;if(k<0||d.acc[q]>d.acc[k])k=q}
+  if(k>=0){const P=[[sw3CX(k),sw3CY(k)]];for(let s=0;s<4;s++){const u=sw3Trace(P[0][0],P[0][1],150,true);if(u[2]<d.c)break;P.unshift([u[0],u[1]])}
+   let prev=null;if(P.length>1)P.forEach((p,i)=>{const n=AN(i===P.length-1?'out':'jn',p[0],p[1]);if(prev)sz.push(AK('chan',prev,n));prev=n})}}
+ sw3Calc();for(const l of sz)sw3Size(l);sw3Calc();return m.n.filter(n=>n.au).length}
+
+// ── viewer
+const sw3P=(x,y,z)=>{const o=SW3.o;return new THREE.Vector3(x-o.xc,(z-o.zc)*SW3S.ve,-(y-o.yc))};
+function sw3Free(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});g.clear()}
+function sw3El(){if(SW3)return SW3.el;
+ const el=document.createElement('div');el.id='sw3';el.tabIndex=0;
+ const tb=(k,i,t)=>`<button data-k="${k}" title="${t}">${i}</button>`;
+ el.innerHTML=`<div class="sw3tb">${tb('orbit','🔄','Orbit – left-drag rotates · right-drag pans · wheel zooms')}${tb('pan','✋','Pan – left-drag moves the view')}${tb('zoom','🔍','Zoom – left-drag up / down zooms in / out')}${tb('sel','👆','Select / drag – click an element to edit it; drag a node to move it over the terrain')}
+<button data-a="zin" title="Zoom in">➕</button><button data-a="zout" title="Zoom out">➖</button><button data-a="fit" title="Fit all">⛶</button><button data-a="top" title="Plan (top) view">⬆</button><button data-a="iso" title="3D iso view">🧊</button><hr>
+${Object.entries(SW3NT).map(([k,v])=>tb('n:'+k,v[1],'Place '+v[0]+' – click on the terrain')).join('')}<hr>
+${Object.entries(SW3LT).map(([k,v])=>tb('l:'+k,v[1],'Draw '+v[0]+' – click nodes / terrain point by point in the flow direction; double-click, right-click or Esc to finish')).join('')}<hr>
+<button data-a="undo" title="Undo (Ctrl+Z)">↶</button><button data-a="del" title="Delete the selected element (Del)">🗑</button></div>
+<div class="sw3vp"><div class="sw3lb"></div><div class="sw3top"><button data-a="auto" title="Create culverts, headwalls, channels, outfalls, approach pipes and OSD from the drainage design">🤖 Auto-generate from design</button><label title="Vertical exaggeration">VE <select data-o="ve"><option>1</option><option>2</option><option>3</option><option>5</option></select></label><label><input type="checkbox" data-o="ov" checked> Catchments</label><label><input type="checkbox" data-o="lab" checked> Labels</label><label title="See-through ground – draws pipes and culverts at their invert levels"><input type="checkbox" data-o="xr"> X-ray / inverts</label><button data-a="png" title="Save the view as PNG">📷</button><button data-a="clr" title="Delete the whole network model">✕ Clear</button></div><div class="sw3hint"></div><div class="sw3empty" hidden></div></div>
+<div class="sw3pp"></div>`;
+ const vp=el.querySelector('.sw3vp'),ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));vp.prepend(ren.domElement);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x0b1220);sc.add(new THREE.HemisphereLight(0xffffff,0x3a4a5a,1.7));const L1=new THREE.DirectionalLight(0xffffff,1.4);L1.position.set(-0.5,1,0.6);sc.add(L1);
+ const cam=new THREE.PerspectiveCamera(45,1,0.5,100000),ct=new OrbitControls(cam,ren.domElement);ct.enableDamping=true;ct.dampingFactor=0.2;ct.screenSpacePanning=true;ct.maxPolarAngle=Math.PI*0.495;ct.zoomToCursor=true;
+ const gT=new THREE.Group(),gE=new THREE.Group(),gH=new THREE.Group();sc.add(gT,gE,gH);
+ SW3={el,vp,ren,sc,cam,ct,gT,gE,gH,rc:new THREE.Raycaster(),lab:[],dirty:true,w:0,h:0,o:null,ext:1000,r:3};
+ ct.addEventListener('change',()=>{SW3.dirty=true});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;if(b.dataset.k){sw3Tool(b.dataset.k);return}const a=b.dataset.a;if(!a)return;
+  if(a==='zin')sw3Zoom(0.7);else if(a==='zout')sw3Zoom(1/0.7);else if(a==='fit'||a==='top'||a==='iso')sw3View(a);else if(a==='undo')sw3Undo();else if(a==='del')sw3Del();
+  else if(a==='auto'){if(!SWD){swGo();return}const n=sw3Auto();sw3Changed(true);sw3View('fit');swMsg(n?`🤖 Generated ${n} nodes and ${sw3M().l.filter(l=>l.au).length} links from the design (your own elements kept).`:'Nothing to generate – add design points or a bridge alignment.',n?'ok':'wn')}
+  else if(a==='png'){SW3.ren.render(SW3.sc,SW3.cam);const q=document.createElement('a');q.href=SW3.ren.domElement.toDataURL('image/png');q.download='drainage-3d.png';q.click()}
+  else if(a==='clr'){const m=sw3M();if(m.n.length&&confirm(`Delete all ${m.n.length} nodes and ${m.l.length} links?`)){sw3Snap();m.n=[];m.l=[];SW3S.sel=null;SW3S.chain=null;sw3Changed(true)}}});
+ el.addEventListener('change',e=>{const t=e.target,o=t.dataset.o;if(o){SW3S[o]=o==='ve'?+t.value:t.checked;sw3Sync();return}
+  const f=t.dataset.f;if(!f)return;const s=SW3S.sel,x=s&&(s.k==='n'?sw3N(s.id):sw3Lk(s.id));if(!x)return;sw3Snap();let v=t.value;
+  if(['iv','q','ia','ib'].includes(f)){if(v===''||!isFinite(+v))delete x[f];else x[f]=+v}else if(f==='nm'){v=v.trim().slice(0,20);if(v)x.nm=v}else if(f==='t'||f==='sh')x[f]=v;else if(isFinite(+v)&&+v>=0)x[f]=+v;
+  if(f==='t'&&s.k==='l')sw3Def(x);sw3Changed(true)});
+ el.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;
+  if(k==='Escape'){e.preventDefault();e.stopPropagation();if(SW3S.chain){sw3End();return}if(SW3S.tool!=='sel'&&SW3S.tool!=='orbit'){sw3Tool('sel');return}SW3S.sel=null;sw3Draw();sw3Props()}
+  else if(k==='Delete'||k==='Backspace'){e.preventDefault();e.stopPropagation();sw3Del()}else if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){e.preventDefault();e.stopPropagation();sw3Undo()}});
+ el.querySelector('.sw3pp').addEventListener('click',e=>{const r=e.target.closest('[data-id]'),b=e.target.closest('button[data-p]');
+  if(b){const p=b.dataset.p,s=SW3S.sel,x=s&&(s.k==='n'?sw3N(s.id):sw3Lk(s.id));
+   if(p==='del')sw3Del();else if(p==='zm'&&x)sw3Focus(x);else if(p==='back'){SW3S.sel=null;sw3Draw();sw3Props()}
+   else if(p==='rev'&&x){sw3Snap();[x.a,x.b]=[x.b,x.a];const ia=x.ia;x.ia=x.ib;x.ib=ia;if(x.ia==null)delete x.ia;if(x.ib==null)delete x.ib;sw3Changed(true)}
+   else if(p==='size'&&x){sw3Snap();sw3Calc();if(sw3Size(x)){sw3Changed(true);swMsg(`📐 ${x.nm} resized.`,'ok')}else{SW3S.und.pop();swMsg('Cannot size – needs a positive slope and flow.','wn')}}
+   else if(p==='sizeall'){sw3Snap();sw3Calc();let n=0;for(const l of sw3M().l)if(sw3Size(l))n++;sw3Changed(true);swMsg(`📐 ${n} links sized for their design flow.`,'ok')}
+   else if(p==='auto')el.querySelector('[data-a=auto]').click();return}
+  if(r){const id=r.dataset.id,k=sw3N(id)?'n':'l';SW3S.sel={k,id};sw3Draw();sw3Props();sw3Focus(k==='n'?sw3N(id):sw3Lk(id))}});
+ // pointer: capture phase so a node drag pre-empts OrbitControls
+ vp.addEventListener('pointerdown',e=>{if(e.target.closest('.sw3top'))return;el.focus({preventScroll:true});if(e.button!==0)return;SW3.dn={x:e.clientX,y:e.clientY};
+  if(SW3S.tool==='sel'){const h=sw3HitE(e);if(h&&h.k==='n'){sw3Snap();SW3S.sel={k:'n',id:h.id};SW3.drag={id:h.id,mv:false};ct.enabled=false;try{vp.setPointerCapture(e.pointerId)}catch(_){}e.stopPropagation();sw3Draw();sw3Props()}}},true);
+ vp.addEventListener('pointermove',e=>{SW3.mv=e},true);
+ vp.addEventListener('pointerup',e=>{const S=SW3;if(S.drag){const g=S.drag;ct.enabled=true;try{vp.releasePointerCapture(e.pointerId)}catch(_){}const mv=g.mv||(S.dn&&Math.hypot(e.clientX-S.dn.x,e.clientY-S.dn.y)>3);S.mv=null;if(mv)sw3Move(e);S.drag=null;S.dn=null;if(mv)sw3Changed(true);else SW3S.und.pop();return}
+  if(e.button!==0||!S.dn||Math.hypot(e.clientX-S.dn.x,e.clientY-S.dn.y)>5||e.target.closest('.sw3top'))return;S.dn=null;sw3Click(e)},true);
+ vp.addEventListener('dblclick',e=>{if(SW3S.chain){e.preventDefault();sw3End()}});
+ vp.addEventListener('contextmenu',e=>{if(SW3S.chain){e.preventDefault();sw3End()}});
+ vp.addEventListener('pointerleave',()=>{if(SW3S.chain){SW3.hov=null;sw3DrawH()}});
+ sw3Tool(SW3S.tool);return el}
+function sw3Ray(e,objs){const S=SW3,rc=S.ren.domElement.getBoundingClientRect();if(!rc.width)return[];S.rc.setFromCamera(new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),S.cam);return S.rc.intersectObjects(objs,true)}
+function sw3HitE(e){const S=SW3,rc=S.ren.domElement.getBoundingClientRect();let best=null,bd=14;
+ for(const n of sw3M().n){const z=isFinite(n.zg)?n.zg:sw3Z(n.x,n.y);if(!isFinite(z))continue;const v=sw3P(n.x,n.y,z).project(S.cam);if(v.z>1)continue;const d=Math.hypot(rc.left+(v.x+1)/2*rc.width-e.clientX,rc.top+(1-v.y)/2*rc.height-e.clientY);if(d<bd){bd=d;best=n}}
+ if(best)return{k:'n',id:best.id};const hs=sw3Ray(e,S.gE.children).filter(h=>h.object.userData&&h.object.userData.k);return(hs.find(h=>h.object.userData.k==='n')||hs[0]||{object:{userData:null}}).object.userData}
+function sw3HitT(e){if(!SW3.tm)return null;const h=sw3Ray(e,[SW3.tm])[0];if(!h)return null;const o=SW3.o;return[h.point.x+o.xc,-h.point.z+o.yc]}
+function sw3Tool(t){SW3S.tool=t;SW3S.chain=null;const S=SW3;if(!S)return;const M=THREE.MOUSE;
+ S.ct.mouseButtons={LEFT:t==='pan'?M.PAN:t==='zoom'?M.DOLLY:M.ROTATE,MIDDLE:M.DOLLY,RIGHT:t==='pan'?M.ROTATE:M.PAN};
+ S.el.querySelectorAll('.sw3tb button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===t));
+ S.vp.style.cursor=/^[nl]:/.test(t)?'crosshair':t==='pan'?'grab':t==='zoom'?'ns-resize':t==='sel'?'pointer':'default';sw3DrawH();sw3Hint()}
+function sw3Hint(){const S=SW3;if(!S)return;const t=SW3S.tool,e=S.el.querySelector('.sw3hint');let h;
+ if(t.startsWith('n:'))h=`<b>${SW3NT[t.slice(2)][1]} ${SW3NT[t.slice(2)][0]}</b> – click on the terrain to place it (left-drag still orbits). Esc = stop placing.`;
+ else if(t.startsWith('l:')){const L=SW3LT[t.slice(2)];h=SW3S.chain?`<b>${L[1]} ${L[0]}</b> from <b>${esc((sw3N(SW3S.chain)||{}).nm||'')}</b> – click the next node or terrain point (downstream). Double-click / right-click / Esc to finish.`:`<b>${L[1]} ${L[0]}</b> – click an existing node or the terrain to start (a ${SW3NT[L[4]][0].toLowerCase()} is created where there is no node). Work in the flow direction.`}
+ else h={orbit:'🔄 Orbit: left-drag rotate · right-drag pan · wheel zoom (towards the cursor).',pan:'✋ Pan: left-drag moves the view · right-drag rotates · wheel zooms.',zoom:'🔍 Zoom: left-drag up / down · wheel zooms towards the cursor.',sel:'👆 Select: click a node / link to edit it · drag a node to move it over the terrain · Del deletes · Ctrl+Z undo.'}[t]||'';
+ e.innerHTML=h}
+function sw3Click(e){const t=SW3S.tool,m=sw3M();
+ if(t==='sel'||t==='orbit'||t==='pan'||t==='zoom'){const h=sw3HitE(e);if(t!=='sel'&&!h)return;SW3S.sel=h?{k:h.k,id:h.id}:null;sw3Draw();sw3Props();return}
+ if(!SWD)return;
+ if(t.startsWith('n:')){const p=sw3HitT(e);if(!p)return;sw3Snap();const n=sw3AddN(t.slice(2),p[0],p[1]);SW3S.sel={k:'n',id:n.id};sw3Changed(true);return}
+ if(t.startsWith('l:')){const lt=t.slice(2),h=sw3HitE(e);let n=h&&h.k==='n'?sw3N(h.id):null;
+  if(!n){const p=sw3HitT(e);if(!p)return;sw3Snap();n=sw3AddN(SW3LT[lt][4],p[0],p[1])}else sw3Snap();
+  const c=SW3S.chain&&sw3N(SW3S.chain);
+  if(c&&c.id!==n.id){if(!m.l.some(l=>(l.a===c.id&&l.b===n.id)||(l.a===n.id&&l.b===c.id))){const l=sw3AddL(lt,c,n);SW3S.sel={k:'l',id:l.id}}}
+  else if(!c)SW3S.sel={k:'n',id:n.id};
+  SW3S.chain=n.id;sw3Changed(true);sw3Hint()}}
+function sw3End(){SW3S.chain=null;SW3.hov=null;sw3DrawH();sw3Hint()}
+function sw3Move(e){const S=SW3;if(S.drag){const n=sw3N(S.drag.id),p=sw3HitT(e);if(n&&p){n.x=+p[0].toFixed(2);n.y=+p[1].toFixed(2);S.drag.mv=true;sw3Calc();sw3Draw();sw3Props()}return}
+ if(SW3S.chain&&SW3S.tool.startsWith('l:')){S.hov=sw3HitT(e);sw3DrawH()}}
+function sw3Del(){const s=SW3S.sel;if(!s){swMsg('Select an element first (👆).','wn');return}const m=sw3M();sw3Snap();
+ if(s.k==='n'){m.n=m.n.filter(n=>n.id!==s.id);m.l=m.l.filter(l=>l.a!==s.id&&l.b!==s.id);if(SW3S.chain===s.id)SW3S.chain=null}else m.l=m.l.filter(l=>l.id!==s.id);SW3S.sel=null;sw3Changed(true)}
+function sw3Changed(save){sw3Calc();sw3Draw();sw3Props();if(save){swSave();try{swMap()}catch(_){}}}
+function sw3Ter(){const S=SW3,d=SWD;sw3Free(S.gT);S.tm=null;S.tD=d;S.tve=SW3S.ve;S.tov=SW3S.ov;S.txr=SW3S.xr;if(!d)return;
+ const b=d.bb;S.o={xc:(b[0]+b[2])/2,yc:(b[1]+b[3])/2,zc:d.zmin};S.ext=Math.max(b[2]-b[0],b[3]-b[1]);S.r=clamp(S.ext/220,1.2,15);
+ const st=Math.max(1,Math.ceil(Math.max(d.nx,d.ny)/320)),I=[],J=[];for(let i=0;i<d.nx;i+=st)I.push(i);if(I[I.length-1]!==d.nx-1)I.push(d.nx-1);for(let j=0;j<d.ny;j+=st)J.push(j);if(J[J.length-1]!==d.ny-1)J.push(d.ny-1);
+ const W=I.length,H=J.length,pos=new Float32Array(W*H*3),uv=new Float32Array(W*H*2),col=new Float32Array(W*H*3),ix=[],zr=Math.max(1,d.zmax-d.zmin);
+ J.forEach((j,q2)=>I.forEach((i,q1)=>{const k=j*d.nx+i,q=q2*W+q1,p=sw3P(d.x0+i*d.c,d.y0+j*d.c,d.Z[k]);pos[3*q]=p.x;pos[3*q+1]=p.y;pos[3*q+2]=p.z;uv[2*q]=(i+0.5)/d.nx;uv[2*q+1]=(j+0.5)/d.ny;
+  const t=(d.Z[k]-d.zmin)/zr,h=d.hs[k]/255;col[3*q]=(0.32+0.5*t)*h;col[3*q+1]=(0.52-0.1*t)*h;col[3*q+2]=(0.28+0.12*t)*h}));
+ for(let q2=0;q2<H-1;q2++)for(let q1=0;q1<W-1;q1++){const q=q2*W+q1;ix.push(q,q+1,q+W,q+1,q+W+1,q+W)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();
+ const mt=new THREE.MeshStandardMaterial({roughness:0.95,metalness:0,side:THREE.DoubleSide,vertexColors:!(SW3S.ov&&d.img)});
+ if(SW3S.ov&&d.img){const tx=new THREE.TextureLoader().load(d.img,()=>{S.dirty=true});tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;mt.map=tx}
+ if(SW3S.xr){mt.transparent=true;mt.opacity=0.35;mt.depthWrite=false}
+ S.tm=new THREE.Mesh(g,mt);S.gT.add(S.tm);
+ if(!(SW3S.ov&&d.img)){const thr=Math.max(1,sv('thr')*1e4/(d.c*d.c)),v=[];for(let k=0;k<d.nx*d.ny;k++)if(d.acc[k]>=thr&&d.dir[k]>=0){const a=sw3P(sw3CX(k),sw3CY(k),d.Z[k]+0.3),c=sw3P(sw3CX(d.dir[k]),sw3CY(d.dir[k]),d.Z[d.dir[k]]+0.3);v.push(a.x,a.y,a.z,c.x,c.y,c.z)}
+  if(v.length){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(v,3));S.gT.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x1f8fff})))}}
+ S.dirty=true}
+function sw3Draw(){const S=SW3;if(!S)return;sw3Free(S.gE);S.lab=[];const lb=S.el.querySelector('.sw3lb');lb.innerHTML='';S.dirty=true;if(!SWD||!S.o)return;
+ const m=sw3M(),r=S.r,ve=SW3S.ve,sel=SW3S.sel,xr=SW3S.xr,N=new Map(m.n.map(n=>[n.id,n])),V3=THREE.Vector3;
+ const M=(c,op)=>new THREE.MeshStandardMaterial({color:c,roughness:0.55,metalness:0.1,transparent:op<1,opacity:op||1});
+ const isS=(k,id)=>sel&&sel.k===k&&sel.id===id,lab=(t,p,s)=>S.lab.push({t,p,s});
+ for(const n of m.n){const s=isS('n',n.id),c=s?0xffd33d:SW3NT[n.t][3],top=sw3P(n.x,n.y,n.zg),ud={k:'n',id:n.id};let ms;
+  if(n.t==='pond'){const a=Math.sqrt(Math.max(+n.A||400,1)),h=Math.max(+n.d||1,0.3)*ve;ms=new THREE.Mesh(new THREE.BoxGeometry(a,h,a),M(c,0.6));ms.position.copy(top).add(new V3(0,-h/2+r*0.25,0))}
+  else if(n.t==='out'){ms=new THREE.Mesh(new THREE.ConeGeometry(r*0.75,r*1.6,4),M(c));ms.rotation.x=Math.PI;ms.position.copy(top).add(new V3(0,r*0.8,0))}
+  else if(n.t==='jn'){ms=new THREE.Mesh(new THREE.SphereGeometry(r*0.5,14,10),M(c));ms.position.copy(top).add(new V3(0,r*0.3,0))}
+  else if(n.t==='in'){ms=new THREE.Mesh(new THREE.BoxGeometry(r*1.1,r*0.6,r*1.1),M(c));ms.position.copy(top).add(new V3(0,r*0.3,0))}
+  else if(n.t==='hw'){ms=new THREE.Mesh(new THREE.BoxGeometry(r*1.4,r*0.9,r*0.7),M(c));ms.position.copy(top).add(new V3(0,r*0.45,0))}
+  else{const yb=sw3P(n.x,n.y,n.zi).y,hh=Math.max(top.y-yb,0)+r*0.6;ms=new THREE.Mesh(new THREE.CylinderGeometry(r*0.45,r*0.45,hh,16),M(c));ms.position.set(top.x,yb+hh/2,top.z)}
+  ms.userData=ud;S.gE.add(ms);if(s){const rg=new THREE.Mesh(new THREE.TorusGeometry(r*1.1,r*0.12,8,28),M(0xffd33d));rg.rotation.x=Math.PI/2;rg.position.copy(top).add(new V3(0,r*0.2,0));rg.userData=ud;S.gE.add(rg)}
+  lab(n.nm,top.clone().add(new V3(0,r*1.9,0)),s)}
+ for(const l of m.l){const a=N.get(l.a),b=N.get(l.b);if(!a||!b)continue;const s=isS('l',l.id),c=s?0xffd33d:l.st==='er'?0xf85149:l.st==='wn'?0xffa657:SW3LT[l.t][3];
+  const rad=l.t==='pipe'?Math.max(l.D/2,r*0.22):l.t==='cul'?Math.max(l.B*(l.nb||1)/2,r*0.3):Math.max(l.bw/2,r*0.26),ud={k:'l',id:l.id},pts=[],L=Math.hypot(b.x-a.x,b.y-a.y);
+  const ns=xr?1:Math.max(1,Math.min(80,Math.ceil(L/Math.max(SWD.c/2,2))));
+  for(let i=0;i<=ns;i++){const t=i/ns,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;
+   pts.push(xr?sw3P(x,y,l.za+(l.zb-l.za)*t).add(new V3(0,rad,0)):sw3P(x,y,sw3Z(x,y)).add(new V3(0,rad*0.9+r*0.12,0)))}
+  const cv=pts.length===2?new THREE.LineCurve3(pts[0],pts[1]):new THREE.CatmullRomCurve3(pts,false,'centripetal');
+  const tu=new THREE.Mesh(new THREE.TubeGeometry(cv,Math.max(2,pts.length*2),rad,l.t==='cul'?4:10,false),M(c));tu.userData=ud;S.gE.add(tu);
+  const p0=cv.getPointAt(0.5),tg=cv.getTangentAt(0.5).normalize(),co=new THREE.Mesh(new THREE.ConeGeometry(rad*1.6+r*0.2,rad*2.5+r*0.7,12),M(c));co.position.copy(p0);co.quaternion.setFromUnitVectors(new V3(0,1,0),tg);co.userData=ud;S.gE.add(co);
+  lab(l.nm,p0.clone().add(new V3(0,rad+r*1.1,0)),s)}
+ if(SW3S.lab){const doc=S.el.ownerDocument;S.lab=S.lab.slice(0,400);for(const q of S.lab){const sp=doc.createElement('span');sp.textContent=q.t;if(q.s)sp.className='sel';lb.appendChild(sp);q.e=sp}}else S.lab=[];
+ sw3DrawH()}
+function sw3DrawH(){const S=SW3;if(!S)return;sw3Free(S.gH);S.dirty=true;const c=SW3S.chain&&sw3N(SW3S.chain);if(!c||!S.hov||!S.o)return;
+ const r=S.r,a=sw3P(c.x,c.y,c.zg).add(new THREE.Vector3(0,r*0.5,0)),b=sw3P(S.hov[0],S.hov[1],sw3Z(S.hov[0],S.hov[1])).add(new THREE.Vector3(0,r*0.5,0));
+ const g=new THREE.BufferGeometry().setFromPoints([a,b]);S.gH.add(new THREE.Line(g,new THREE.LineDashedMaterial({color:0xffd33d,dashSize:r*1.5,gapSize:r,depthTest:false})));S.gH.children[0].computeLineDistances();
+ const L=Math.hypot(S.hov[0]-c.x,S.hov[1]-c.y),dz=c.zg-sw3Z(S.hov[0],S.hov[1]);sw3Hint();S.el.querySelector('.sw3hint').innerHTML+=` <span style="color:#ffd33d">· L ${fx(L,1)} m · ground fall ${fx(dz,2)} m (${fx(dz/Math.max(L,0.1)*100,2)} %)</span>`}
+function sw3Labs(){const S=SW3;if(!S.lab.length)return;const w=S.w,h=S.h,v=new THREE.Vector3();
+ for(const q of S.lab){v.copy(q.p).project(S.cam);if(v.z>1||v.x<-1.1||v.x>1.1||v.y<-1.1||v.y>1.1){q.e.style.display='none';continue}q.e.style.display='';q.e.style.left=((v.x+1)/2*w).toFixed(1)+'px';q.e.style.top=((1-v.y)/2*h).toFixed(1)+'px'}}
+function sw3View(md){const S=SW3;if(!S||!S.o||!SWD)return;const e=S.ext,ct=S.ct,zm=((SWD.zmax+SWD.zmin)/2-S.o.zc)*SW3S.ve;ct.target.set(0,zm,0);
+ if(md==='top')S.cam.position.set(0,zm+e*1.2,0.01);
+ else if(md==='fit'){const d=S.cam.position.clone().sub(ct.target);if(d.lengthSq()<1e-6)d.set(0.55,0.65,0.75);S.cam.position.copy(ct.target).add(d.normalize().multiplyScalar(e*1.15))}
+ else S.cam.position.set(e*0.5,zm+e*0.6,e*0.75);
+ S.cam.near=Math.max(0.2,e/3000);S.cam.far=e*30;S.cam.updateProjectionMatrix();ct.update();S.dirty=true}
+function sw3Zoom(f){const S=SW3;if(!S)return;const ct=S.ct,v=S.cam.position.clone().sub(ct.target).multiplyScalar(f);S.cam.position.copy(ct.target).add(v);ct.update();S.dirty=true}
+function sw3Focus(x){const S=SW3;if(!S||!S.o||!x)return;let p;if(x.a){const a=sw3N(x.a),b=sw3N(x.b);if(!a||!b)return;p=[(a.x+b.x)/2,(a.y+b.y)/2]}else p=[x.x,x.y];
+ const t=sw3P(p[0],p[1],sw3Z(p[0],p[1])),d=S.cam.position.clone().sub(S.ct.target),D=Math.min(d.length(),Math.max(S.r*45,(x.L||0)*1.6));S.ct.target.copy(t);S.cam.position.copy(t).add(d.normalize().multiplyScalar(D));S.ct.update();S.dirty=true}
+function sw3Props(){const S=SW3;if(!S)return;const pp=S.el.querySelector('.sw3pp'),m=sw3M(),s=SW3S.sel,x=s&&(s.k==='n'?sw3N(s.id):sw3Lk(s.id)),st=c=>`<span class="sw${c}">${c==='ok'?'✔ OK':c==='wn'?'⚠ check':'✖ fail'}</span>`;
+ const num=(f,v,stp,ph)=>`<input data-f="${f}" type="number" step="${stp}" value="${v??''}"${ph?` placeholder="${ph}"`:''}>`,sz=l=>l.t==='pipe'?`Ø${fm(l.D*1000)}`:l.t==='chan'?`b ${fx(l.bw,1)} · h ${fx(l.h,1)} m`:l.sh==='pipe'?`${l.nb}×Ø${fm(l.B*1000)}`:`${l.nb}×${fx(l.B,1)}×${fx(l.H,1)}`;let h='';
+ if(x&&s.k==='n'){const T=SW3NT[x.t],ll=swLL(x.x,x.y),cn=m.l.filter(l=>l.a===x.id||l.b===x.id);
+  h=`<h4>${T[1]} ${esc(x.nm)} <small>· ${T[0]}${x.au?' · auto':''}</small></h4><div class="sw3f"><span>Name</span><input data-f="nm" value="${esc(x.nm)}" maxlength="20">
+<span>Type</span><select data-f="t">${Object.entries(SW3NT).map(([k,v])=>`<option value="${k}"${k===x.t?' selected':''}>${v[0]}</option>`).join('')}</select>
+<span>Ground level</span><b>${fx(x.zg,2)} m</b><span>Depth (m)</span>${num('d',x.d,0.1)}<span>Invert override</span>${num('iv',x.iv,0.01,'auto '+fx(x.zg-(+x.d||0),2))}<span>Invert level</span><b>${fx(x.zi,2)} m</b>
+${x.t==='pond'?`<span>Plan area (m²)</span>${num('A',x.A,10)}<span>Storage</span><b>${fm((+x.A||0)*(+x.d||0))} m³</b>`:''}
+<span>Local E / N</span><span>${fx(x.x,1)} / ${fx(x.y,1)} m</span><span>Lat / Lon</span><span>${ll[0].toFixed(6)}, ${ll[1].toFixed(6)}</span><span>Catchment</span><span>${fx(sw3Area(x.x,x.y),2)} ha</span>
+<span>Links</span><span>${cn.map(l=>`<a href="#" data-id="${l.id}">${esc(l.nm)}</a>`).join(', ')||'–'}</span></div>
+<div class="swloc" style="margin-top:8px"><button data-p="zm">🔍 Zoom to</button><button data-p="del">🗑 Delete</button><button data-p="back">☰ List</button></div><div class="swnote">Drag the node in 👆 Select mode to move it – it follows the terrain.</div>`}
+ else if(x){const T=SW3LT[x.t],a=sw3N(x.a),b=sw3N(x.b);
+  h=`<h4>${T[1]} ${esc(x.nm)} <small>· ${T[0]}${x.au?' · auto':''}</small></h4><div class="sw3f"><span>Name</span><input data-f="nm" value="${esc(x.nm)}" maxlength="20">
+<span>Type</span><select data-f="t">${Object.entries(SW3LT).map(([k,v])=>`<option value="${k}"${k===x.t?' selected':''}>${v[0]}</option>`).join('')}</select>
+<span>From → to</span><span>${esc(a?a.nm:'?')} → ${esc(b?b.nm:'?')}</span>
+${x.t==='pipe'?`<span>Diameter (m)</span>${num('D',x.D,0.075)}`:x.t==='chan'?`<span>Base width (m)</span>${num('bw',x.bw,0.1)}<span>Side slope 1:z</span>${num('z',x.z,0.25)}<span>Depth (m)</span>${num('h',x.h,0.1)}`:
+`<span>Shape</span><select data-f="sh"><option value="box"${x.sh!=='pipe'?' selected':''}>Box</option><option value="pipe"${x.sh==='pipe'?' selected':''}>Pipe</option></select><span>Barrels</span>${num('nb',x.nb,1)}<span>${x.sh==='pipe'?'Diameter':'Span B'} (m)</span>${num('B',x.B,0.1)}${x.sh==='pipe'?'':`<span>Rise H (m)</span>${num('H',x.H,0.1)}`}`}
+<span>Invert up / down</span><span style="display:flex;gap:3px">${num('ia',x.ia,0.01,fx(a&&a.zi,2))}${num('ib',x.ib,0.01,fx(b&&b.zi,2))}</span>
+<span>Flow Q override</span>${num('q',x.q,0.001,'auto '+fx(x.Qd,3))}</div>
+<table style="margin-top:6px"><tr><td>Length</td><td>${fx(x.L,1)} m</td></tr><tr><td>Slope</td><td>${fx(x.S*100,2)} %</td></tr><tr><td>Catchment (upstream end)</td><td>${fx(x.A,2)} ha · Tc ${fx(x.tc,0)} min</td></tr>
+<tr><td>Design flow Q${sv('Tp')}</td><td><b>${fx(x.Q,3)} m³/s</b>${x.q>0?' (override)':''}</td></tr><tr><td>Full capacity</td><td>${fx(x.cap,3)} m³/s · ${isFinite(x.r)?fx(x.r*100,0)+' %':'–'}</td></tr>
+<tr><td>Velocity</td><td>${fx(x.V,2)} m/s</td></tr>${x.t==='pipe'?`<tr><td>Min cover</td><td>${fx(x.cov,2)} m</td></tr>`:''}<tr><td>Status</td><td>${st(x.st)}</td></tr></table>${x.msg.length?`<div class="swnote">${x.msg.map(esc).join(' · ')}</div>`:''}
+<div class="swloc" style="margin-top:8px"><button data-p="size" title="Pick the smallest standard size for the design flow (≤ 85 % full)">📐 Auto-size</button><button data-p="rev" title="Swap the flow direction">⇄ Reverse</button></div>
+<div class="swloc"><button data-p="zm">🔍 Zoom to</button><button data-p="del">🗑 Delete</button><button data-p="back">☰ List</button></div>`}
+ else{const ne=m.l.filter(l=>l.st==='er').length,nw=m.l.filter(l=>l.st==='wn').length,cnt={};m.n.forEach(n=>cnt[n.t]=(cnt[n.t]||0)+1);
+  h=`<h4>🧊 Drainage network model</h4>`+(m.n.length?`<div class="swnote">${Object.entries(cnt).map(([k,v])=>`${SW3NT[k][1]} ${v} ${SW3NT[k][0].toLowerCase()}${v>1?'s':''}`).join(' · ')}<br>${m.l.length} links · ${fm(m.l.reduce((s,l)=>s+(l.L||0),0))} m · ${ne?`<span class="swer">${ne} failing</span>`:''}${nw?` <span class="swwn">${nw} to check</span>`:''}${!ne&&!nw&&m.l.length?'<span class="swok">all OK</span>':''}</div>
+<div class="swloc" style="margin:6px 0"><button data-p="sizeall" title="Auto-size every link for its design flow">📐 Size all</button><button data-p="auto" title="Re-generate the auto elements from the design">🤖 Re-generate</button></div>
+<table><tr><th>Link</th><th>Size</th><th>Q m³/s</th><th>%</th><th></th></tr>${m.l.map(l=>`<tr data-id="${l.id}"><td>${SW3LT[l.t][1]} ${esc(l.nm)}</td><td>${sz(l)}</td><td>${fx(l.Q,3)}</td><td>${isFinite(l.r)?fx(l.r*100,0):'–'}</td><td>${st(l.st)}</td></tr>`).join('')}</table>
+<table style="margin-top:6px"><tr><th>Node</th><th>Ground</th><th>Invert</th></tr>${m.n.map(n=>`<tr data-id="${n.id}"><td>${SW3NT[n.t][1]} ${esc(n.nm)}</td><td>${fx(n.zg,2)}</td><td>${fx(n.zi,2)}</td></tr>`).join('')}</table>`
+  :`<div class="swnote"><b>How to model:</b><br>1. <b>🚀 Start modelling</b> (title bar) analyses the terrain and auto-generates culverts, headwalls, channels and outfalls from the design.<br>2. Pick a node tool (⭕ 🟩 🔹 🟧 🔻 🟪) and click on the terrain to place drainage structures.<br>3. Pick a link tool (═ pipe, 〰 channel, ▭ culvert) and click node to node in the flow direction.<br>4. 👆 Select to edit sizes / inverts, drag nodes to move them, Del to delete.<br>Links are checked live: Manning capacity vs rational design flow from the DEM catchment.</div><div class="swloc" style="margin-top:6px"><button data-p="auto">🤖 Auto-generate from design</button></div>`)}
+ pp.innerHTML=h}
+function sw3Sync(){const S=SW3;if(!S)return;const emp=S.el.querySelector('.sw3empty'),has=AL||SW.v.site||(SW.v.pts||[]).length;
+ if(!SWD){emp.hidden=false;emp.innerHTML=swBusy?'<div style="font-size:34px">⏳</div><b>Analysing terrain…</b>':`<div style="font-size:40px">🧊</div><b>3D drainage modeller</b><p class="swnote">${has?'The terrain has not been analysed yet.':'No design location yet – Start modelling lets you pick a site on the map (or draw the bridge alignment first).'}</p><button class="swgo">🚀 Start modelling</button>`}else emp.hidden=true;
+ if(S.tD!==SWD||S.tve!==SW3S.ve||S.tov!==SW3S.ov||S.txr!==SW3S.xr){const k=SWD?SWD.bb.join(','):'',fit=k!==S.tbb||S.tve!==SW3S.ve;S.tbb=k;sw3Ter();if(fit&&SWD)sw3View(S.w?'iso':'iso')}
+ S.el.querySelector('[data-o=ve]').value=String(SW3S.ve);for(const o of['ov','lab','xr'])S.el.querySelector(`[data-o=${o}]`).checked=!!SW3S[o];
+ sw3Calc();sw3Draw();sw3Props();sw3Hint()}
+function sw3Loop(){const S=SW3;if(!S||S.run)return;S.run=true;
+ const f=()=>{if(!S.el.isConnected||swTab!=='m3'||!$('swApp')||$('swApp').hidden){S.run=false;return}
+  const w=S.vp.clientWidth,h=S.vp.clientHeight;if(w&&h&&(w!==S.w||h!==S.h)){S.w=w;S.h=h;S.ren.setSize(w,h,false);S.cam.aspect=w/h;S.cam.updateProjectionMatrix();S.dirty=true}
+  if(S.mv){const e=S.mv;S.mv=null;sw3Move(e)}
+  if(S.ct.update())S.dirty=true;
+  if(S.dirty&&w&&h){S.dirty=false;S.ren.render(S.sc,S.cam);sw3Labs()}
+  (S.el.ownerDocument.defaultView||window).requestAnimationFrame(f)};f()}
+function sw3Mount(){const c=$('swC'),el=sw3El();if(el.parentNode!==c){c.innerHTML='';c.appendChild(el)}sw3Sync();sw3Loop()}
+function sw3Map(){if(SW.v.map===false)return;const m=sw3M();if(!m.n.length)return;const N=new Map(m.n.map(n=>[n.id,n]));
+ for(const l of m.l){const a=N.get(l.a),b=N.get(l.b);if(!a||!b)continue;LF.polyline([swLL(a.x,a.y),swLL(b.x,b.y)],{color:l.st==='er'?'#f85149':l.st==='wn'?'#ffa657':'#'+SW3LT[l.t][3].toString(16).padStart(6,'0'),weight:l.t==='cul'?6:4,dashArray:l.t==='chan'?'6 4':null}).bindTooltip(`${SW3LT[l.t][0]} ${esc(l.nm)} · Q ${fx(l.Q,3)} m³/s · ${isFinite(l.r)?fx(l.r*100,0)+' % full':'no fall'}`).addTo(swLayer)}
+ for(const n of m.n)LF.circleMarker(swLL(n.x,n.y),{radius:n.t==='pond'?7:4,color:'#0b1530',weight:1,fillColor:'#'+SW3NT[n.t][3].toString(16).padStart(6,'0'),fillOpacity:1}).bindTooltip(`${SW3NT[n.t][0]} ${esc(n.nm)} · GL ${fx(n.zg,2)} · IL ${fx(n.zi,2)}`).addTo(swLayer)}
+function sw3Rep(){const m=sw3M();if(!m.l.length&&!m.n.length)return'';sw3Calc();const sz=l=>l.t==='pipe'?`Ø${fm(l.D*1000)} mm`:l.t==='chan'?`b ${fx(l.bw,2)} m, 1:${fx(l.z,2)}, h ${fx(l.h,2)} m`:l.sh==='pipe'?`${l.nb} × Ø${fm(l.B*1000)} mm`:`${l.nb} × ${fx(l.B,2)} × ${fx(l.H,2)} m`;
+ return swTbl(['Node','Type','Ground (m)','Invert (m)','Depth (m)'],m.n.map(n=>[esc(n.nm),SW3NT[n.t][0]+(n.t==='pond'?` (${fm(n.A)} m², ${fm(n.A*n.d)} m³)`:''),fx(n.zg,2),fx(n.zi,2),fx(n.zg-n.zi,2)]))+
+  swTbl(['Link','Type','From → to','Size','L (m)','S (%)','A (ha)','Q (m³/s)','Cap (m³/s)','V (m/s)','Result'],m.l.map(l=>{const a=sw3N(l.a),b=sw3N(l.b);return[esc(l.nm),SW3LT[l.t][0],`${esc(a?a.nm:'?')} → ${esc(b?b.nm:'?')}`,sz(l),fx(l.L,1),fx(l.S*100,2),fx(l.A,2),fx(l.Q,3),fx(l.cap,3),fx(l.V,2),swSt(l.st)+(l.msg.length?' '+esc(l.msg.join('; ')):'')]}))}
+// ── 🚀 Start modelling: location → terrain analysis → design → 3D network model
+const sw3Sleep=t=>new Promise(r=>setTimeout(r,t));
+async function swGo(){SW.on=true;swSave();const v=SW.v;if($('swApp').hidden)swOpen();
+ if(!AL&&!v.site&&!(v.pts||[]).length){swGoP=true;if(swPick!=='site')swPickSet('site');swMsg('🚀 Click the map to choose where to model the drainage (Esc to cancel)…','ok');return}
+ swGoP=false;const b=$('swGo');if(b){if(b.disabled)return;b.disabled=true;b.textContent='⏳ Modelling…'}
+ try{swMsg('🚀 Step 1/3 – loading and analysing the terrain…');
+  for(let t=0;swBusy&&t<600;t++)await sw3Sleep(200);
+  if(!SWD||SWD.sig!==swSig())await swAnalyse();for(let t=0;swBusy&&t<600;t++)await sw3Sleep(200);
+  if(!SWD){swMsg('Terrain analysis failed – check the location / internet connection and try again.','er');return}
+  swMsg('🚀 Step 2/3 – catchments, flows, pipes and culverts…');await sw3Sleep(20);swUpd();
+  swMsg('🚀 Step 3/3 – building the 3D drainage model…');await sw3Sleep(20);
+  const m=sw3M();let n=0;if(!m.n.length||m.n.every(q=>q.au))n=sw3Auto();swSave();
+  swTab='m3';swRender();try{swMap()}catch(_){}sw3View('iso');
+  const ne=m.l.filter(l=>l.st==='er').length;
+  swMsg(`✔ Model ready – ${m.n.length} nodes, ${m.l.length} links${n?' auto-generated from the design':''}${ne?` (${ne} need attention)`:''}. Use the toolbar to place / drag drainage elements.`,ne?'wn':'ok')}
+ catch(e){console.error(e);swMsg('Modelling failed: '+e.message,'er')}
+ finally{if(b){b.disabled=false;b.textContent='🚀 Start modelling'}}}
+setTimeout(()=>{try{Object.assign(window.__bridge||(window.__bridge={}),{swGo,sw3M,sw3Auto,sw3Calc,sw3Tool,sw3View,SW3S,swOpen,sw3:()=>SW3,swd:()=>SWD,sw:()=>SW,swTab:t=>{swTab=t;swRender()}})}catch(_){}},0);
 
 // ───────────────────────── Partha 4D simulation ─────────────────────────
 const FD_DAY=864e5,FD_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
