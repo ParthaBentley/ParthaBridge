@@ -217,6 +217,24 @@ table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}tab
 .swok{color:#3fb950}.swwn{color:#f0b429}.swer{color:#f85149}table.swtb{margin:4px 0 8px}table.swtb td{white-space:nowrap}
 .swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{background:#13254a;border:1px solid #30456e;border-radius:6px;padding:5px 9px;min-width:120px}.swg b{display:block;font-size:14px;color:#e6edf3}.swg span{font-size:10.5px;color:var(--mu)}
 @media(max-width:900px){#swBody{grid-template-columns:1fr;overflow:auto}#swBody>div{max-height:none}}
+#fdApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#fdApp[hidden]{display:none}
+#fdApp label.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto;margin:0;color:#c9d1d9;white-space:nowrap;font-size:12px}#fdApp label.ck input{width:auto;margin:0}
+#fdTabs{display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px 0;background:#161b22;border-bottom:1px solid #30363d}#fdTabs button{border-radius:6px 6px 0 0;border-bottom:none;background:#0d1117;color:#c9d1d9;padding:6px 14px}#fdTabs button.on{background:#8957e5;border-color:#a371f7;color:#fff;font-weight:600}
+#fdBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,40%) 1fr}#fdBody.full{grid-template-columns:1fr}#fdBody.full #fdMain{display:none}
+#fdSide{overflow:auto;padding:8px;border-right:1px solid #30363d;min-width:0}
+#fdMain{display:flex;flex-direction:column;min-width:0;min-height:0}#fdV{position:relative;flex:1;min-height:200px;background:#0b0f14}#fdGantt{height:34%;min-height:120px;overflow:auto;border-top:1px solid #30363d;background:#0d1117}#fdGantt[hidden]{display:none}
+#fdHud{position:absolute;left:10px;top:10px;max-width:min(460px,70%);background:rgba(13,17,23,.78);border:1px solid #30363d;border-radius:8px;padding:8px 10px;pointer-events:none;font-size:12px;color:#e6edf3;z-index:1}#fdHud:empty{display:none}
+.fdhd1{font-weight:700;font-size:14px}.fdhd2{color:#ffe066;font-size:12px;margin:2px 0}
+.fdprog{height:8px;background:#30363d;border-radius:4px;overflow:hidden;margin:4px 0}.fdprog i{display:block;height:100%;width:0;background:#f0883e}.fdprog[hidden]{display:none}
+.fdip{color:#f0b37e;font-size:11.5px;margin-top:4px}.fdleg{font-size:11px;color:#c9d1d9;margin-top:5px}.fdleg i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 6px}
+.fdbar{margin:-8px -8px 8px;position:sticky;top:-8px;z-index:2}
+.swf.fdset{grid-template-columns:1fr 220px;max-width:600px;margin:6px 0}
+.fdtw{overflow:auto;max-height:calc(100vh - 340px);border:1px solid #30363d;border-radius:6px;margin:6px 0}
+table.fdt{border-collapse:collapse;width:100%;font-size:11.5px}table.fdt th{position:sticky;top:0;background:#161b22;text-align:left;padding:4px 6px;border-bottom:1px solid #30363d;z-index:1}table.fdt td{padding:2px 6px;border-bottom:1px solid #21262d;vertical-align:top}table.fdt tr.sel td{background:#2d2a12}table.fdt tr[data-e]{cursor:pointer}table.fdt input{margin:0;padding:1px 4px;font-size:11.5px;width:100%}table.fdt input.fdad{width:60px}table.fdt input[type=checkbox]{width:auto}
+.fdman{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;margin:6px 0;font-size:12px}.fdrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px}.fdrow select,.fdrow #fdQ{width:100%;margin:0}
+.fdm{display:inline-block;padding:0 6px;border-radius:9px;font-size:10.5px;color:#0d1117;font-weight:600}.fdm-manual{background:#3fb950}.fdm-auto{background:#58a6ff}.fdm-ai{background:#bc8cff}.fdm-gen{background:#d29922}.fdm-imp{background:#f0883e}
+.fddl{display:inline-block;margin-top:6px;color:#58a6ff}
+#steps button.pdhd.fdhd{background:#2a1650;border:1px solid #8957e5;color:#fff;font-weight:700;font-size:14px;padding:7px 10px;margin-top:6px}#steps button.fdhd:hover{background:#3c1f73}#bFD{background:#3c1f73;border-color:#8957e5;white-space:nowrap;flex-shrink:0}
 #geoApp{position:fixed;inset:0;z-index:5000;background:#0b1530;display:flex;flex-direction:column}
 #geoApp[hidden]{display:none}
 #v3Bar{flex:none;padding:3px 6px;gap:3px;font-size:11.5px;max-height:45%;overflow:auto;background:#0f1a33}
@@ -260,6 +278,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   <button id="bDxf" title="Elevation + cross-section drawing">DXF</button>
   <button id="bPng" title="Drawings as image">PNG</button>
   <button id="bPD" title="Partha Drainage – stormwater drainage tool">💧 Partha Drainage</button>
+  <button id="bFD" title="Partha 4D Simulation – schedule, linking, simulation and MP4 video">🎬 Partha 4D</button>
   <button id="bLay" title="Arrange the 4 viewers – dock, float, enlarge, hide">🪟 Layout</button>
 </header>
 <div id="app">
@@ -717,6 +736,12 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   </div>
 </div>
 
+<div id="fdApp" hidden>
+  <div class="dwtb"><b class="ttl" style="color:#d2a8ff">🎬 Partha 4D Simulation</b><span id="fdMsg" class="gl"></span><span style="flex:1"></span><button id="fdClose" class="dwy">✕ Close</button></div>
+  <div id="fdTabs"><button data-t="sch">📅 1 · Schedule (P6 / MS Project XML)</button><button data-t="map">🔗 2 · Link to 3D (manual / auto / AI)</button><button data-t="sim">▶ 3 · 4D Simulation</button><button data-t="vid">🎥 4 · 4D Video (.MP4)</button></div>
+  <div id="fdBody"><div id="fdSide"></div><div id="fdMain"><div id="fdV"><div id="fdHud"></div></div><div id="fdGantt" hidden></div></div></div>
+  <input type="file" id="fdFile" accept=".xml,application/xml,text/xml" hidden>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -769,7 +794,7 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
  const pt=p=>p.map(([y,z])=>`${(8+y*40).toFixed(1)},${(38-z*32).toFixed(1)}`).join(' ');
  return `<div class="card" data-v="${k}"><svg viewBox="0 0 60 40"><rect x="0" y="38" width="60" height="2" fill="#8b949e"/><polygon points="${pt(b.p)}" fill="#b8bcc2"/>${b.sp.map(s=>`<polygon points="${pt(s)}" fill="#5a7fa8"/>`).join('')}</svg><b>${b.n}</b><span>TL-${b.tl} · ${b.h.toFixed(2)} m · ${b.wt.toFixed(1)} kN/m</span></div>`}).join('');
 const nav=$('steps');
-nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button>';
+nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button><button id="fdHd" class="fdhd" title="4D construction simulation: Primavera P6 / MS Project XML, manual / auto / AI linking, MP4 video"><span>🎬 Partha 4D Simulation</span><span id="fdS" class="bdcur"></span></button>';
 const bdList=$('bdList');
 STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>{go(i);nav.classList.add('closed');$('bdHd').setAttribute('aria-expanded','false');const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'})};bdList.appendChild(b);
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
@@ -778,7 +803,7 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
   s.onclick=()=>{go(1);const d=$('geoBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s);
   const s2=document.createElement('button');s2.className='sub';s2.id='siNav';s2.innerHTML='↳ Borehole import (SI)<span class="st" id="siNavS"></span>';s2.onclick=()=>{go(1);siOpen()};bdList.appendChild(s2)}
  if(i===4){const s=document.createElement('button');s.className='sub';s.id='swNav';s.innerHTML='↳ 🌧 Stormwater drainage<span class="st" id="swNavS"></span>';s.onclick=()=>{go(4);swOpen()};bdList.appendChild(s)}});
-$('pdHd').onclick=()=>swOpen();
+$('pdHd').onclick=()=>swOpen();$('fdHd').onclick=()=>fdOpen();
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
@@ -2309,14 +2334,14 @@ const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[i
 function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
 function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
 const DEF={},DEFR={...RATES};
-$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO,SW:{...SW.v,on:SW.on}},null,1),'application/json');status('Project saved.','ok')};
+$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO,SW:{...SW.v,on:SW.on},FD:fdJson()},null,1),'application/json');status('Project saved.','ok')};
 $('bOpen').onclick=()=>$('fOpen').click();
 $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
-  GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);if(j.SW){swSetV(j.SW);swSave()}SWD=null;
+  GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);if(j.SW){swSetV(j.SW);swSave()}SWD=null;if(!$('fdApp').hidden)fdClose();FD=fdNorm(j.FD);FDS={};FDW=null;fdStore();fdNav();
   $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
  catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
-$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
+$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;if(!$('fdApp').hidden)fdClose();FD=fdNorm(null);FDS={};FDW=null;fdStore();fdNav();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
@@ -3652,7 +3677,457 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('swApp').hidden&&!/INPUT|
 try{swSetV(JSON.parse(localStorage.getItem('pbSW')||'null'))}catch(_){swSetV(null)}
 if(SW.on&&RS)swUpd();
 
-window.__bridge={SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+// ───────────────────────── Partha 4D simulation ─────────────────────────
+const FD_DAY=864e5,FD_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fdE=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fdCl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fdP2=n=>String(n).padStart(2,'0');
+const fdD0=ms=>{const d=new Date(ms);d.setHours(0,0,0,0);return d.getTime()};
+const fdAddD=(ms,n)=>{const d=new Date(ms);d.setDate(d.getDate()+n);return d.getTime()};
+const fdIso=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${fdP2(d.getMonth()+1)}-${fdP2(d.getDate())}`};
+const fdDT=s=>{if(!s)return null;s=String(s).trim();const t=new Date(s.length<=10?s+'T00:00:00':s).getTime();return isFinite(t)?t:null};
+const fdNice=ms=>{const d=new Date(ms);return `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]} ${d.getDate()} ${FD_MON[d.getMonth()]} ${d.getFullYear()}`};
+function fdWorkDay(ms){const w=new Date(ms).getDay(),c=FD.cal;return c>=7||(c===6?w!==0:w!==0&&w!==6)}
+function fdNextW(ms){let d=fdD0(ms),g=0;while(!fdWorkDay(d)&&g++<10)d=fdAddD(d,1);return d}
+function fdAddW(s,n){s=fdNextW(s);if(!(n>0))return s;let d=s,c=0,g=0;while(g++<40000){if(fdWorkDay(d))c++;d=fdAddD(d,1);if(c>=n)return d}return d}
+function fdWD(s,f){let c=0,d=fdD0(s),g=0;while(d<f&&g++<40000){if(fdWorkDay(d))c++;d=fdAddD(d,1)}return c}
+
+const FD_OPT={ns:'ghost',um:'ghost',grow:true,col:'status',geo:false,ter:true,spd:7,loop:false};
+const FD_VID={res:'1920x1080',fps:30,sec:20,cam:'orbit',q:'high',title:'',t0:'',t1:'',ov:{title:true,date:true,bar:true,acts:true,leg:true,wm:true}};
+function fdNorm(j){j=j||{};const v=j.vid||{};return{name:j.name||'Bridge construction',start:j.start||fdIso(fdD0(Date.now())),cal:[5,6,7].includes(+j.cal)?+j.cal:6,src:j.src||'',
+ acts:Array.isArray(j.acts)?j.acts.filter(a=>a&&a.id!=null).map(a=>({id:String(a.id),code:a.code||String(a.id),name:a.name||'',wbs:a.wbs||'',s:+a.s||0,f:+a.f||0,dur:+a.dur||0,pred:Array.isArray(a.pred)?a.pred.map(String):[],c:a.c?+a.c:undefined,bs:a.bs?+a.bs:undefined,bf:a.bf?+a.bf:undefined,as:a.as?+a.as:undefined,af:a.af?+a.af:undefined})):[],
+ map:j.map&&typeof j.map==='object'?j.map:{},opt:{...FD_OPT,...(j.opt||{})},vid:{...FD_VID,...v,ov:{...FD_VID.ov,...(v.ov||{})}},t:+j.t||0,ai:+j.ai||0.5}}
+let FD=fdNorm(null);
+try{FD=fdNorm(JSON.parse(localStorage.getItem('pbFD')||'null'))}catch(_){}
+let FDW=null,FDE=null,FDroot=null,FDtouch=null,FDS={};const FDM=new WeakMap(),FDsel=new Set();
+const fdJson=()=>({name:FD.name,start:FD.start,cal:FD.cal,src:FD.src,acts:FD.acts,map:FD.map,opt:FD.opt,vid:FD.vid,t:FD.t,ai:FD.ai});
+function fdStore(){try{localStorage.setItem('pbFD',JSON.stringify(fdJson()))}catch(_){}}
+function fdDirty(){FDW=null;fdStore();fdNav()}
+function fdNav(){const e=$('fdS');if(e)e.textContent=FD.acts.length?FD.acts.length+' act':''}
+function fdMsg(t,c){const e=$('fdMsg');if(e){e.textContent=t||'';e.className='gl '+(c==='er'?'swer':c==='wn'?'swwn':'swok')}}
+function fdRange(){if(!FD.acts.length)return null;let a=Infinity,b=-Infinity;for(const x of FD.acts){if(x.s<a)a=x.s;if(x.f>b)b=x.f}return[a,Math.max(b,a+FD_DAY)]}
+function fdWin(){const A=new Map(FD.acts.map(a=>[a.id,a]));FDW=new Map();
+ for(const[nm,m]of Object.entries(FD.map)){const L=(m&&m.a||[]).map(i=>A.get(i)).filter(Boolean);if(!L.length)continue;
+  const s=Math.min(...L.map(a=>a.s)),f=Math.max(...L.map(a=>a.f));const bf=L.every(a=>a.bf)?Math.max(...L.map(a=>a.bf)):null;FDW.set(nm,{s,f:Math.max(f,s),bf,L})}}
+
+// 3D elements of the bridge model (grouped by element name)
+const FDC={PILE:['Pile',0],FOOTING:['Pile cap / footing',1],ABUTMENT:['Abutment',2],WING:['Wing wall',2],COLUMN:['Pier column',2],PIERCAP:['Pier cap',3],BEARING:['Bearing',4],GIRDER:['Girder',5],DECK:['Deck slab',6],SIDEWALK:['Sidewalk',7],BARRIER:['Barrier',7],RAIL:['Railing',7],DRAIN:['Drainage',8]};
+function fdEls(){if(FDE&&FDroot===root)return FDE;FDE=[];FDroot=root;FDtouch=null;if(!root)return FDE;const M=new Map();
+ root.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;let nm,cls,sup=null;
+  if(o.userData.swd){nm='Stormwater drainage';cls='DRAIN'}
+  else{if(o.userData.terrain||o.userData.geol||!o.userData.cls||!o.userData.nm||!FDC[o.userData.cls])return;nm=o.userData.nm;cls=o.userData.cls;sup=o.userData.sup??null}
+  let e=M.get(nm);if(!e){const sp=sup!=null&&RS&&RS.sups[sup]?RS.sups[sup]:null,m=/span (\d+)/i.exec(nm);
+   e={nm,cls,sup,sn:sp?sp.name:'',s:sp?sp.s:null,span:m?+m[1]:null,side:/left/i.test(nm)?'L':/right/i.test(nm)?'R':'',ms:[]};
+   if(e.s==null&&e.span&&RS&&RS.SP&&RS.SP.st)e.s=(RS.SP.st[e.span-1]+RS.SP.st[e.span])/2;if(e.s==null)e.s=AL?AL.L/2:0;M.set(nm,e)}
+  e.ms.push(o);FDM.set(o,e)});
+ FDE=[...M.values()].sort((a,b)=>(a.sup??99)-(b.sup??99)||FDC[a.cls][1]-FDC[b.cls][1]||a.nm.localeCompare(b.nm,undefined,{numeric:true}));return FDE}
+
+// CPM forward pass (respects start constraints c and predecessors)
+function fdCPM(){const A=new Map(FD.acts.map(a=>[a.id,a])),P0=fdNextW(fdDT(FD.start)||Date.now());let cyc=false;const st=new Map();
+ const go=a=>{const v=st.get(a.id);if(v===2)return;if(v===1){cyc=true;return}st.set(a.id,1);let s=Math.max(P0,a.c||0);
+  for(const p of a.pred){const q=A.get(p);if(q&&q!==a){go(q);if(st.get(q.id)===2)s=Math.max(s,q.f)}}
+  a.s=fdNextW(s);a.f=fdAddW(a.s,a.dur);st.set(a.id,2)};
+ FD.acts.forEach(go);if(cyc)fdMsg('Circular predecessor links ignored.','wn')}
+
+// generate a construction schedule from the current 3D model
+function fdGen(){const E=fdEls();if(!E.length||!RS){fdMsg('Build the bridge model first (Steps 0–5).','er');return false}
+ FD.acts=[];FD.map={};FDS={};let n=0;const W={};
+ const add=(name,wbs,dur,pred,els)=>{const id='A'+(1000+(n+=10));FD.acts.push({id,code:id,name,wbs,dur,pred:pred.filter(Boolean)});els.forEach(e=>FD.map[e.nm]={a:[id],m:'gen',c:1});return id};
+ const by=(i,c,f)=>E.filter(e=>e.sup===i&&c.includes(e.cls)&&(!f||f(e)));
+ const mob=add('Mobilisation & site set-up','General',10,[],[]);let pc=mob;const fin=[];
+ RS.sups.forEach((sp,i)=>{const w='Substructure / '+sp.name;let l=mob;
+  const pl=by(i,['PILE']);if(pl.length){l=add(`${sp.name} piling (${pl.length} piles)`,w,Math.max(2,Math.ceil(pl.length/2)),[pc,l],pl);pc=l}
+  const ft=by(i,['FOOTING']);if(ft.length)l=add(`${sp.name} ${sp.abut?'abutment footing':'pile cap'}`,w,7,[l],ft);
+  if(sp.abut){const s1=by(i,['ABUTMENT'],e=>/stem/.test(e.nm)),s2=by(i,['ABUTMENT'],e=>!/stem/.test(e.nm)),wg=by(i,['WING']);
+   if(s1.length)l=add(`${sp.name} abutment stem`,w,12,[l],s1);if(wg.length)l=add(`${sp.name} wing walls`,w,8,[l],wg);if(s2.length)l=add(`${sp.name} backwall`,w,5,[l],s2)}
+  else{const c=by(i,['COLUMN']),k=by(i,['PIERCAP']);if(c.length)l=add(`${sp.name} pier column${c.length>1?'s':''}`,w,10,[l],c);if(k.length)l=add(`${sp.name} pier cap`,w,10,[l],k)}
+  const b=by(i,['BEARING']);if(b.length)l=add(`${sp.name} bearings`,w,2,[l],b);fin[i]=l});
+ const G=E.filter(e=>e.cls==='GIRDER'),spans=[...new Set(G.map(e=>e.span).filter(Boolean))].sort((a,b)=>a-b);const gl=[];
+ if(spans.length){let pg=null;spans.forEach(k=>{const g=G.filter(e=>e.span===k);pg=add(`Span ${k} girder erection`,'Superstructure',Math.max(3,Math.ceil(g.length/2)),[fin[k-1],fin[k],pg],g);gl.push(pg)})}
+ else if(G.length)gl.push(add('Girder erection','Superstructure',Math.max(5,Math.ceil(G.length/2)),fin,G));
+ const L=AL?AL.L:100,D=E.filter(e=>e.cls==='DECK');const dk=D.length?add('Deck slab casting','Superstructure',Math.max(10,Math.ceil(L/15)),gl.length?gl:fin,D):gl[gl.length-1];
+ const sw=E.filter(e=>e.cls==='SIDEWALK'),br=E.filter(e=>e.cls==='BARRIER'),rl=E.filter(e=>e.cls==='RAIL'),dr=E.filter(e=>e.cls==='DRAIN');const fz=[];
+ if(br.length)fz.push(add('Barriers / parapets','Finishes',Math.max(6,Math.ceil(L/25)),[dk],br));
+ if(sw.length)fz.push(add('Sidewalks','Finishes',Math.max(5,Math.ceil(L/30)),[dk],sw));
+ if(rl.length)fz.push(add('Railings','Finishes',Math.max(4,Math.ceil(L/40)),[fz[0]||dk],rl));
+ if(dr.length)fz.push(add('Deck drainage & stormwater','Finishes',Math.max(6,Math.ceil(L/30)),[dk],dr));
+ add('Bridge completion / handover','Milestones',0,fz.length?fz:[dk],[]);
+ FD.src='gen';fdCPM();FD.t=fdRange()[0];fdDirty();return true}
+
+// ── Primavera P6 (PMXML) and MS Project (MSPDI) XML import / export ──
+const fdKids=(e,n)=>e?[...e.children].filter(c=>c.localName===n):[];
+const fdK=(e,n)=>{const c=e?[...e.children].find(c=>c.localName===n):null;return c?c.textContent.trim():''};
+const FD_T1='188743731',FD_T2='188743734';
+function fdDayEnd(ms){return fdD0(ms)+(new Date(ms).getHours()<=8&&new Date(ms).getMinutes()===0&&fdD0(ms)!==ms?0:FD_DAY)}
+function fdMkAct(o){let s=fdD0(o.s),f=o.mile?s:Math.max(s,fdD0(o.f)+FD_DAY);if(o.f&&new Date(o.f).getHours()<8&&!o.mile)f=Math.max(s,fdD0(o.f));
+ return{id:o.id,code:o.code||o.id,name:o.name,wbs:o.wbs||'',s,f,dur:o.mile?0:Math.max(1,fdWD(s,f)),pred:o.pred||[],c:s,bs:o.bs?fdD0(o.bs):undefined,bf:o.bf?fdD0(o.bf)+FD_DAY:undefined,as:o.as?fdD0(o.as):undefined,af:o.af?fdD0(o.af)+FD_DAY:undefined}}
+function fdParseMSP(doc){const R=doc.documentElement,acts=[],map={},stack=[];const T=fdKids(fdKids(R,'Tasks')[0],'Task');
+ for(const t of T){const uid=fdK(t,'UID'),lvl=+fdK(t,'OutlineLevel')||1,nm=fdK(t,'Name');if(!uid||uid==='0'||fdK(t,'IsNull')==='1')continue;
+  stack.length=Math.max(0,lvl-1);if(fdK(t,'Summary')==='1'){stack[lvl-1]=nm;continue}
+  const s=fdDT(fdK(t,'Start')),f=fdDT(fdK(t,'Finish'));if(!s)continue;
+  const ex={};fdKids(t,'ExtendedAttribute').forEach(x=>ex[fdK(x,'FieldID')]=fdK(x,'Value'));
+  const bl=fdKids(t,'Baseline').find(b=>fdK(b,'Number')==='0');
+  const a=fdMkAct({id:uid,code:ex[FD_T2]||fdK(t,'WBS')||fdK(t,'ID')||uid,name:nm||('Task '+uid),wbs:stack.filter(Boolean).join(' / '),s,f:f||s,mile:fdK(t,'Milestone')==='1'||/^PT0H0M0S$/.test(fdK(t,'Duration')),
+   pred:fdKids(t,'PredecessorLink').map(p=>fdK(p,'PredecessorUID')).filter(Boolean),bs:bl&&fdDT(fdK(bl,'Start')),bf:bl&&fdDT(fdK(bl,'Finish')),as:fdDT(fdK(t,'ActualStart')),af:fdDT(fdK(t,'ActualFinish'))});
+  acts.push(a);const els=ex[FD_T1]||(/^4D:/.test(fdK(t,'Notes'))?fdK(t,'Notes').slice(3):'');
+  els.split(';').map(x=>x.trim()).filter(Boolean).forEach(n=>{(map[n]=map[n]||{a:[],m:'imp',c:1}).a.push(a.id)})}
+ return{name:fdK(R,'Title')||fdK(R,'Name').replace(/\.xml$/i,'')||'MS Project schedule',acts,map,src:'msp'}}
+function fdParseP6(doc){const R=doc.documentElement,P=fdKids(R,'Project');if(!P.length)throw new Error('No <Project> in the P6 XML');const pj=P[0];
+ const W=new Map(fdKids(pj,'WBS').concat(fdKids(R,'WBS')).map(w=>[fdK(w,'ObjectId'),{n:fdK(w,'Name'),p:fdK(w,'ParentObjectId')}]));
+ const wp=id=>{const r=[];let k=id,g=0;while(k&&W.has(k)&&g++<50){r.unshift(W.get(k).n);k=W.get(k).p}return r.join(' / ')};
+ const pred={};fdKids(pj,'Relationship').concat(fdKids(R,'Relationship')).forEach(r=>{const s=fdK(r,'SuccessorActivityObjectId'),p=fdK(r,'PredecessorActivityObjectId');if(s&&p)(pred[s]=pred[s]||[]).push(p)});
+ const acts=fdKids(pj,'Activity').map(a=>{const id=fdK(a,'ObjectId')||fdK(a,'Id'),s=fdDT(fdK(a,'StartDate'))||fdDT(fdK(a,'PlannedStartDate')),f=fdDT(fdK(a,'FinishDate'))||fdDT(fdK(a,'PlannedFinishDate'));if(!s)return null;
+  return fdMkAct({id,code:fdK(a,'Id')||id,name:fdK(a,'Name')||fdK(a,'Id'),wbs:wp(fdK(a,'WBSObjectId')),s,f:f||s,mile:/Milestone/i.test(fdK(a,'Type')),pred:pred[id]||[],
+   bs:fdDT(fdK(a,'PlannedStartDate')),bf:fdDT(fdK(a,'PlannedFinishDate')),as:fdDT(fdK(a,'ActualStartDate')),af:fdDT(fdK(a,'ActualFinishDate'))})}).filter(Boolean);
+ return{name:fdK(pj,'Name')||fdK(pj,'Id')||'P6 schedule',acts,map:{},src:'p6'}}
+async function fdImport(file){try{const txt=await file.text(),doc=new DOMParser().parseFromString(txt,'application/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('Not a valid XML file');
+  const r=doc.documentElement.localName,ns=doc.documentElement.namespaceURI||'';
+  const J=r==='APIBusinessObjects'||/primavera/i.test(ns)?fdParseP6(doc):r==='Project'?fdParseMSP(doc):null;
+  if(!J)throw new Error('Unrecognised XML – expected Primavera P6 PMXML (APIBusinessObjects) or MS Project XML (Project)');
+  if(!J.acts.length)throw new Error('No activities with dates were found');
+  const ids=new Set(J.acts.map(a=>a.id));J.acts.forEach(a=>a.pred=a.pred.filter(p=>ids.has(p)));
+  FD.name=J.name;FD.acts=J.acts;FD.src=J.src;FD.start=fdIso(Math.min(...J.acts.map(a=>a.s)));FDS={};
+  const E=new Set(fdEls().map(e=>e.nm));FD.map={};for(const[k,v]of Object.entries(J.map))if(E.has(k))FD.map[k]=v;
+  FD.t=fdRange()[0];fdDirty();const nl=Object.keys(FD.map).length;
+  fdMsg(`Imported ${J.acts.length} activities from ${J.src==='p6'?'Primavera P6':'MS Project'} (${file.name})${nl?` · ${nl} element links restored`:' · now match them to the 3D model (tab 2)'}.`,'ok');fdRender()}
+ catch(e){fdMsg('Import failed: '+e.message,'er')}}
+const fdXT=(ms,h)=>`${fdIso(ms)}T${fdP2(h)}:00:00`;
+const fdEnd=a=>a.f>a.s?fdAddD(a.f,-1):a.s;
+function fdLinks(){const r={};for(const[nm,m]of Object.entries(FD.map))(m.a||[]).forEach(id=>(r[id]=r[id]||[]).push(nm));return r}
+function fdExpMSP(){if(!FD.acts.length){fdMsg('No schedule to export.','er');return}const A=[...FD.acts].sort((a,b)=>a.s-b.s),L=fdLinks(),R=fdRange();
+ const groups=[];const gm=new Map();A.forEach(a=>{const k=a.wbs||'';if(!gm.has(k)){gm.set(k,[]);groups.push(k)}gm.get(k).push(a)});
+ let uid=0,id=0;const U=new Map();const rows=[];
+ groups.forEach(g=>{if(g){rows.push({sum:true,g,u:++uid,i:++id});}gm.get(g).forEach(a=>{U.set(a.id,++uid);rows.push({a,u:uid,i:++id,lvl:g?2:1,g})})});
+ let on=0,sub=0;const x=fdE;
+ const tasks=rows.map(r=>{if(r.sum){on++;sub=0;const L2=gm.get(r.g);const s=Math.min(...L2.map(a=>a.s)),f=Math.max(...L2.map(a=>fdEnd(a)));
+   return `<Task><UID>${r.u}</UID><ID>${r.i}</ID><Name>${x(r.g)}</Name><Type>1</Type><IsNull>0</IsNull><WBS>${on}</WBS><OutlineNumber>${on}</OutlineNumber><OutlineLevel>1</OutlineLevel><Start>${fdXT(s,8)}</Start><Finish>${fdXT(f,17)}</Finish><Summary>1</Summary></Task>`}
+  const a=r.a;let o;if(r.lvl===2){sub++;o=`${on}.${sub}`}else{on++;o=`${on}`}const m=a.dur===0;
+  return `<Task><UID>${r.u}</UID><ID>${r.i}</ID><Name>${x(a.name)}</Name><Type>0</Type><IsNull>0</IsNull><WBS>${o}</WBS><OutlineNumber>${o}</OutlineNumber><OutlineLevel>${r.lvl}</OutlineLevel>`+
+   `<Start>${fdXT(a.s,8)}</Start><Finish>${m?fdXT(a.s,8):fdXT(fdEnd(a),17)}</Finish><Duration>PT${a.dur*8}H0M0S</Duration><DurationFormat>7</DurationFormat><Milestone>${m?1:0}</Milestone><Summary>0</Summary>`+
+   `<ConstraintType>4</ConstraintType><ConstraintDate>${fdXT(a.s,8)}</ConstraintDate>`+
+   a.pred.filter(p=>U.has(p)).map(p=>`<PredecessorLink><PredecessorUID>${U.get(p)}</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>`).join('')+
+   `<ExtendedAttribute><FieldID>${FD_T1}</FieldID><Value>${x((L[a.id]||[]).join('; '))}</Value></ExtendedAttribute><ExtendedAttribute><FieldID>${FD_T2}</FieldID><Value>${x(a.code)}</Value></ExtendedAttribute></Task>`});
+ const wd=[1,2,3,4,5,6,7].map(d=>{const w=FD.cal>=7||(FD.cal===6?d!==1:d!==1&&d!==7);return `<WeekDay><DayType>${d}</DayType><DayWorking>${w?1:0}</DayWorking>${w?'<WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes>':''}</WeekDay>`}).join('');
+ const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Project xmlns="http://schemas.microsoft.com/project"><SaveVersion>14</SaveVersion><Name>${x(FD.name)}.xml</Name><Title>${x(FD.name)}</Title><ScheduleFromStart>1</ScheduleFromStart><StartDate>${fdXT(R[0],8)}</StartDate><FinishDate>${fdXT(fdAddD(R[1],-1),17)}</FinishDate><CalendarUID>1</CalendarUID><DefaultStartTime>08:00:00</DefaultStartTime><DefaultFinishTime>17:00:00</DefaultFinishTime><MinutesPerDay>480</MinutesPerDay><MinutesPerWeek>${FD.cal*480}</MinutesPerWeek><DaysPerMonth>${FD.cal===7?30:FD.cal===6?26:20}</DaysPerMonth>`+
+  `<ExtendedAttributes><ExtendedAttribute><FieldID>${FD_T1}</FieldID><FieldName>Text1</FieldName><Alias>4D Elements</Alias></ExtendedAttribute><ExtendedAttribute><FieldID>${FD_T2}</FieldID><FieldName>Text2</FieldName><Alias>Activity Code</Alias></ExtendedAttribute></ExtendedAttributes>`+
+  `<Calendars><Calendar><UID>1</UID><Name>Standard</Name><IsBaseCalendar>1</IsBaseCalendar><BaseCalendarUID>-1</BaseCalendarUID><WeekDays>${wd}</WeekDays></Calendar></Calendars><Tasks>${tasks.join('\n')}</Tasks></Project>`;
+ dl('bridge-4d-msproject.xml',xml,'application/xml');fdMsg('MS Project XML exported (4D element links in Text1 “4D Elements”).','ok')}
+function fdExpP6(){if(!FD.acts.length){fdMsg('No schedule to export.','er');return}const A=FD.acts,R=fdRange(),x=fdE;
+ const groups=[...new Set(A.map(a=>a.wbs||'General'))];const WO=new Map(groups.map((g,i)=>[g,2000+i]));const AO=new Map(A.map((a,i)=>[a.id,10000+i]));
+ const P='<ProjectObjectId>1</ProjectObjectId>';
+ const wbs=groups.map((g,i)=>`<WBS><Code>W${i+1}</Code><Name>${x(g)}</Name><ObjectId>${WO.get(g)}</ObjectId>${P}<SequenceNumber>${i+1}</SequenceNumber></WBS>`).join('\n');
+ const acts=A.map(a=>{const m=a.dur===0,s=fdXT(a.s,8),f=m?s:fdXT(fdEnd(a),17);return `<Activity><DurationType>Fixed Duration and Units</DurationType><FinishDate>${f}</FinishDate><Id>${x(a.code)}</Id><Name>${x(a.name)}</Name><ObjectId>${AO.get(a.id)}</ObjectId><PercentCompleteType>Duration</PercentCompleteType><PlannedDuration>${a.dur*8}</PlannedDuration><PlannedFinishDate>${f}</PlannedFinishDate><PlannedStartDate>${s}</PlannedStartDate>${P}<StartDate>${s}</StartDate><Status>Not Started</Status><Type>${m?'Finish Milestone':'Task Dependent'}</Type><WBSObjectId>${WO.get(a.wbs||'General')}</WBSObjectId></Activity>`}).join('\n');
+ let ro=50000;const rel=A.flatMap(a=>a.pred.filter(p=>AO.has(p)).map(p=>`<Relationship><Lag>0</Lag><ObjectId>${++ro}</ObjectId><PredecessorActivityObjectId>${AO.get(p)}</PredecessorActivityObjectId><PredecessorProjectObjectId>1</PredecessorProjectObjectId><SuccessorActivityObjectId>${AO.get(a.id)}</SuccessorActivityObjectId><SuccessorProjectObjectId>1</SuccessorProjectObjectId><Type>Finish to Start</Type></Relationship>`)).join('\n');
+ const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<APIBusinessObjects xmlns="http://xmlns.oracle.com/Primavera/P6/V8.3/API/BusinessObjects" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n<Project><Id>PB-4D</Id><Name>${x(FD.name)}</Name><ObjectId>1</ObjectId><PlannedStartDate>${fdXT(R[0],8)}</PlannedStartDate><Status>Active</Status>\n${wbs}\n${acts}\n${rel}\n</Project>\n</APIBusinessObjects>`;
+ dl('bridge-4d-primavera-p6.xml',xml,'application/xml');fdMsg('Primavera P6 XML exported – import in P6 via File › Import › XML.','ok')}
+function fdExpCSV(){const L=fdLinks(),q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const a=['Activity ID,Activity,WBS,Start,Finish,Duration (d),Predecessors,4D elements'].concat(FD.acts.map(a=>[a.code,a.name,a.wbs,fdIso(a.s),fdIso(fdEnd(a)),a.dur,a.pred.map(p=>(FD.acts.find(b=>b.id===p)||{}).code||p).join(' '),(L[a.id]||[]).join('; ')].map(q).join(',')));
+ const b=['','Element,Type,Support,Linked activities,Method,Confidence'].concat(fdEls().map(e=>{const m=FD.map[e.nm];return[e.nm,FDC[e.cls][0],e.sn,m?(m.a||[]).map(i=>(FD.acts.find(x=>x.id===i)||{}).code||i).join(' '):'',m?m.m:'',m&&m.c!=null?(+m.c).toFixed(2):''].map(q).join(',')}));
+ dl('bridge-4d-schedule-links.csv','\ufeff'+a.concat(b).join('\r\n'),'text/csv');fdMsg('Schedule and 4D links exported as CSV.','ok')}
+
+// ── matching activities ↔ 3D elements: rules, on-device AI, manual ──
+const FD_KW=[['FOOTING',/pile\s*caps?|footings?|foundation\s*(slab|raft)|raft|spread\s*foot\w*/],
+ ['PIERCAP',/pier\s*(caps?|heads?)|cross\s*-?\s*heads?|headstocks?|cap\s*beams?|bent\s*caps?|hammer\s*heads?/],
+ ['PILE',/\bpil(e|es|ing)\b|bored\s*piles?|caissons?|drilled\s*shafts?/],
+ ['BEARING',/bearings?|elastomeric|pot\s*bearings?/],
+ ['WING',/wing\s*-?\s*walls?|return\s*walls?/],
+ ['COLUMN',/(pier|column)\s*(shafts?|stems?)|columns?/],
+ ['GIRDER',/girders?|\bbeams?\b|stringers?|erect\w*|launch\w*/],
+ ['DECK',/\bdeck\b|slab|topping|surfacing|wearing\s*course|asphalt/],
+ ['SIDEWALK',/side\s*-?\s*walks?|foot\s*(path|way)s?|walkways?|kerbs?|curbs?/],
+ ['BARRIER',/barriers?|parapets?|new\s*jersey/],
+ ['RAIL',/rail(ing)?s?\b|hand\s*rails?|guard\s*rails?|fenc\w*/],
+ ['DRAIN',/drain\w*|storm\s*water|gull(e)?ys?|scuppers?|down\s*pipes?|catch\s*pits?|manholes?|culverts?/]];
+const FD_SYN=[[/cabezal(es)? de pila|viga cabezal|kepala tiang|rasuk silang|x-?head/g,'pier cap'],[/encepados?|cabezal(es)? de pilotes|tetopi cerucuk|penutup cerucuk|\bpc\b/g,'pile cap'],
+ [/tiang jambatan/g,'pier'],[/muros? de ala|aletas?|dinding sayap|\bww\b/g,'wing wall'],[/muro de respaldo|espaldar|\bbw\b/g,'backwall'],[/laluan pejalan kaki|kaki lima|aceras?|banquetas?/g,'sidewalk'],
+ [/tembok pengadang|penghadang|barreras?|pretil(es)?/g,'barrier'],[/susur tangan|barandas?|barandillas?|pasamanos|pagar/g,'railing'],[/pilotes?|pilotaje|cerucuk|tiang asas/g,'piles'],
+ [/zapatas?|\btapak\b|\basas\b/g,'footing'],[/estribos?|abutmen\b|kepala jambatan|\babt\b|\babut\b/g,'abutment'],[/\bpilas?\b|\bpilares?\b/g,'pier'],[/columnas?|\btiang\b/g,'column'],
+ [/\bvigas?\b|\brasuk\b|\bgdr\b/g,'girder'],[/\blosa\b|tablero|\bpapak\b|\bdek\b/g,'deck slab'],[/\bapoyos?\b|neoprenos?|\bgalas\b|\bbrg\b/g,'bearing'],
+ [/drenaje|alcantarill\w*|saliran|longkang|\bparit\b/g,'drainage'],[/\bvanos?\b|rentang/g,'span'],[/izquierd\w*|\bkiri\b/g,'left'],[/derech\w*|\bkanan\b/g,'right']];
+const FD_VOC=['pile','piles','piling','cap','caps','footing','footings','foundation','abutment','abutments','pier','piers','column','columns','barriers','parapets','railings','sidewalks','crossheads','shaft','stem','backwall','wing','wall','bearing','bearings','girder','girders','beam','beams','deck','slab','sidewalk','footpath','barrier','parapet','railing','handrail','drainage','stormwater','erection','span','left','right','crosshead','headstock'];
+const FD_STOP=new Set(['and','the','of','to','for','in','on','at','with','works','work','construction','construct','install','installation','cast','casting','pour','concrete','phase','stage','de','la','el','dan']);
+function fdLev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];let lo=i;for(let j=1;j<=b.length;j++){q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));lo=Math.min(lo,q[j])}if(lo>m)return m+1;p=q}return p[b.length]}
+const fdTok=s=>s.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w&&!FD_STOP.has(w));
+function fdTri(s){const m=new Map();s=' '+s.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';for(let i=0;i<s.length-2;i++){const k=s.substr(i,3);m.set(k,(m.get(k)||0)+1)}return m}
+function fdCos(a,b){let d=0,x=0,y=0;a.forEach((v,k)=>{x+=v*v;d+=v*(b.get(k)||0)});b.forEach(v=>y+=v*v);return x&&y?d/Math.sqrt(x*y):0}
+function fdNormAI(s){const why=[];let t=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ for(const[r,w]of FD_SYN)t=t.replace(r,m=>{why.push(`“${m.trim()}”→${w}`);return' '+w+' '});
+ t=t.replace(/[a-z]{4,}/g,w=>{if(FD_VOC.includes(w))return w;let b=null,bd=9;for(const v of FD_VOC){const m=v.length>=7?2:1,d=fdLev(w,v,m);if(d<=m&&d<bd){bd=d;b=v}}if(b){why.push(`“${w}”≈${b}`);return b}return w});
+ return{t:t.replace(/\s+/g,' ').trim(),why}}
+function fdParse(raw){const s0=raw.toLowerCase();let s=s0;const cls=new Set();let sub='';
+ if(/backwall|ballast\s*wall/.test(s)){cls.add('ABUTMENT');sub='back';s=s.replace(/backwall|ballast\s*wall/g,' ')}
+ if(/abutment\s*(stem|wall)|breast\s*wall/.test(s)){cls.add('ABUTMENT');sub='stem';s=s.replace(/abutment\s*(stem|wall)|breast\s*wall/g,' abutment ')}
+ for(const[c,r]of FD_KW){const g=new RegExp(r.source,'g');if(g.test(s)){cls.add(c);s=s.replace(g,' ')}}
+ if(!cls.size){if(/\babutments?\b/.test(s)){cls.add('ABUTMENT');cls.add('WING')}else if(/\bpiers?\b/.test(s)){cls.add('COLUMN');cls.add('PIERCAP')}else if(/superstructure/.test(s)){cls.add('GIRDER');cls.add('DECK')}else if(/substructure/.test(s))['PILE','FOOTING','ABUTMENT','WING','COLUMN','PIERCAP'].forEach(c=>cls.add(c))}
+ const N=RS?RS.sups.map(x=>x.name):[],ix=n=>N.indexOf(n);let sups=null,spans=null;const addS=n=>{if(ix(n)>=0)(sups=sups||new Set()).add(n)};
+ const nm=(p,d)=>(/^a/.test(p)?'A':'P')+(+d);
+ s0.replace(/\b(abutment|abut|pier|a|p)\s*-?\s*(\d+)\s*(?:-|–|to|~|&|and|,)\s*(?:(abutment|abut|pier|a|p)\s*-?\s*)?(\d+)\b/g,(m,p1,d1,p2,d2)=>{const i=ix(nm(p1,d1)),j=ix(nm(p2||p1,d2));if(i>=0&&j>=0)for(let k=Math.min(i,j);k<=Math.max(i,j);k++)addS(N[k]);return m});
+ s0.replace(/\b(abutment|abut|pier|a|p)\s*-?\s*(\d+)\b/g,(m,p,d)=>{addS(nm(p,d));return m});
+ s0.replace(/\bspans?\s*(\d+)(?:\s*(?:-|–|to|&|and|,)\s*(\d+))?/g,(m,a,b)=>{for(let k=+a;k<=+(b||a);k++)(spans=spans||new Set()).add(k);return m});
+ let ord=null;if(!sups&&!spans){const m=/(?:#|no\.?\s*|\s)(\d{1,2})\b(?!\s*(m|mm|t|kn|days?|%))/.exec(' '+s0.replace(/\b(19|20)\d\d\b/g,''));if(m)ord=+m[1]}
+ const side=/\b(left|lhs|lh)\b/.test(s0)?'L':/\b(right|rhs|rh)\b/.test(s0)?'R':'';
+ return{cls,sub,sups,spans,side,ord,toks:new Set(fdTok(raw))}}
+function fdScore(P,e,ai){let c=P.cls.has(e.cls)?0.5:0;if(!c&&P.lc===e.cls)c=P.lw;if(!c)return 0;
+ if(e.cls==='ABUTMENT'&&P.sub&&P.sub!==(/backwall/i.test(e.nm)?'back':'stem'))return 0;
+ const N=RS?RS.sups.map(x=>x.name):[];let l;const glob=!e.sn&&!e.span;
+ if(P.sups){if(e.sn)l=P.sups.has(e.sn)?0.4:-1;else if(e.span)l=P.sups.has(N[e.span-1])&&P.sups.has(N[e.span])?0.35:-1;else l=0.25}
+ else if(P.spans){if(e.span)l=P.spans.has(e.span)?0.4:-1;else if(e.sup!=null)l=[...P.spans].some(k=>e.sup===k-1||e.sup===k)?0.2:-1;else l=0.25}
+ else l=glob?0.4:0.1;if(l<0)return 0;
+ if(P.side&&e.side){if(P.side!==e.side)return 0;l+=0.05}
+ const et=new Set(fdTok(e.nm));let ov=0;P.toks.forEach(t=>{if(et.has(t))ov++});let sc=c+l+0.05*ov/Math.max(1,et.size);
+ if(ai&&P.tri)sc+=0.08*fdCos(P.tri,e.tri||(e.tri=fdTri(e.nm+' '+FDC[e.cls][0])));return sc}
+function fdApplyMatch(PS,mode,thr,why){const E=fdEls();let n=0,sug=[];
+ for(const e of E){const cur=FD.map[e.nm];if(cur&&cur.m==='manual')continue;let best=0,ids=[];
+  PS.forEach(([a,P])=>{const s=fdScore(P,e,mode==='ai');if(s>best+0.02){best=s;ids=[a.id]}else if(s>=best-0.02&&s>0){if(s>best)best=s;ids.push(a.id)}});
+  ids=ids.filter(id=>{const P=PS.find(x=>x[0].id===id)[1];return fdScore(P,e,mode==='ai')>=best-0.02});
+  const c=fdCl(mode==='ai'?best/1.05:best,0,1);
+  if(best>=0.55&&c>=thr){FD.map[e.nm]={a:ids,m:mode,c:+c.toFixed(2),why:why?ids.map(i=>why[i]).filter(Boolean).join(' | '):''};n++}
+  else if(mode==='ai'&&best>=0.45&&ids.length)sug.push({nm:e.nm,a:ids,c:+c.toFixed(2),why:ids.map(i=>why[i]).filter(Boolean).join(' | ')})}
+ return{n,sug}}
+function fdClearAuto(){for(const k of Object.keys(FD.map))if(FD.map[k].m!=='manual')delete FD.map[k]}
+function fdAuto(){if(!FD.acts.length||!fdEls().length){fdMsg('Need a schedule and a 3D model.','er');return 0}fdClearAuto();
+ const r=fdApplyMatch(FD.acts.map(a=>[a,fdParse(a.name+' '+(a.wbs||''))]),'auto',0);FDS={};fdDirty();
+ fdMsg(`Rule matching linked ${r.n} of ${fdEls().length} elements.`,r.n?'ok':'wn');return r.n}
+function fdLearn(){const L={},A=new Map(FD.acts.map(a=>[a.id,a])),E=new Map(fdEls().map(e=>[e.nm,e]));
+ for(const[nm,m]of Object.entries(FD.map)){if(m.m!=='manual'||!E.has(nm))continue;(m.a||[]).forEach(i=>{const a=A.get(i);if(a)fdTok(fdNormAI(a.name).t).filter(t=>t.length>2&&!/^\d+$/.test(t)).forEach(t=>{const o=L[t]=L[t]||{};o[E.get(nm).cls]=(o[E.get(nm).cls]||0)+1})})}return L}
+function fdAI(){if(!FD.acts.length||!fdEls().length){fdMsg('Need a schedule and a 3D model.','er');return 0}fdClearAuto();
+ const E=fdEls(),L=fdLearn(),why={},PS=[];
+ for(const a of FD.acts){const z=fdNormAI(a.name+' '+(a.wbs||'')),P=fdParse(z.t),w=[...z.why];P.tri=fdTri(z.t);
+  if(!P.cls.size){let b=null,bc=0;fdTok(z.t).forEach(t=>{const o=L[t];if(o)for(const[c,k]of Object.entries(o))if(k>bc){bc=k;b=c}});if(b){P.lc=b;P.lw=0.45;w.push(`learned from your manual links → ${FDC[b][0]}`)}}
+  if(P.cls.size)w.unshift('class: '+[...P.cls].map(c=>FDC[c][0]).join('/'));if(P.sups)w.push('location '+[...P.sups].join(','));if(P.spans)w.push('span '+[...P.spans].join(','));
+  why[a.id]=w;PS.push([a,P])}
+ // construction direction from located activities, then ordinal alignment of location-less repeats
+ const N=RS.sups,LOC=PS.filter(([a,P])=>P.sups&&P.sups.size===1).map(([a,P])=>[a.s,N.find(x=>x.name===[...P.sups][0]).s,P]);
+ const dirOf=cs=>{let L=LOC.filter(x=>[...x[2].cls].some(c=>cs.has(c)));if(L.length<2)L=LOC;let cv=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)cv+=Math.sign(L[j][0]-L[i][0])*Math.sign(L[j][1]-L[i][1]);return cv<0?-1:1};
+ const G=new Map();PS.forEach(([a,P])=>{if(!P.sups&&!P.spans&&(P.cls.size||P.lc)){const k=[...P.cls].sort().join()||P.lc;(G.get(k)||G.set(k,[]).get(k)).push([a,P])}});
+ G.forEach((g,k)=>{const cs=new Set(k.split(',')),dir=dirOf(cs),taken=new Set(LOC.filter(x=>[...x[2].cls].some(c=>cs.has(c))).map(x=>[...x[2].sups][0]));
+  let cand=[...new Set(E.filter(e=>cs.has(e.cls)&&e.sup!=null).map(e=>e.sup))];const free=cand.filter(i=>!taken.has(N[i].name));if(!g.every(([a,P])=>P.ord)&&free.length===g.length)cand=free;cand.sort((x,y)=>dir*(N[x].s-N[y].s));
+  const spn=[...new Set(E.filter(e=>cs.has(e.cls)&&e.span).map(e=>e.span))].sort((x,y)=>dir*(x-y));
+  const ordOK=g.every(([a,P])=>P.ord);const seq=ordOK?g:[...g].sort((x,y)=>x[0].s-y[0].s||x[0].id.localeCompare(y[0].id));
+  if(g.length<2&&!ordOK)return;
+  const byCh=[...cand].sort((x,y)=>N[x].s-N[y].s);
+  if(cand.length&&(ordOK||g.length===cand.length))seq.forEach(([a,P],i)=>{const s2=ordOK?byCh[P.ord-1]:cand[i];
+   if(s2!=null){P.sups=new Set([N[s2].name]);why[a.id].push(ordOK?`number ${P.ord} → ${N[s2].name}`:`ordinal ${i+1}/${g.length} by date → ${N[s2].name} (${dir>0?'A1→':'←A1'} direction)`)}});
+  else if(spn.length&&(ordOK||g.length===spn.length))seq.forEach(([a,P],i)=>{const k2=ordOK?P.ord:[...spn][i];if(k2){P.spans=new Set([k2]);why[a.id].push(`${ordOK?'number':'ordinal'} → span ${k2}`)}})});
+ const W={};for(const k in why)W[k]=why[k].join('; ');
+ const r=fdApplyMatch(PS,'ai',FD.ai,W);FDS={sug:r.sug};fdDirty();
+ fdMsg(`AI matching linked ${r.n} of ${E.length} elements (confidence ≥ ${FD.ai})${r.sug.length?` · ${r.sug.length} low-confidence suggestions to review`:''}.`,r.n?'ok':'wn');return r.n}
+function fdAcceptSug(i){const L=FDS.sug||[],go=x=>{FD.map[x.nm]={a:x.a,m:'ai',c:x.c,why:x.why}};if(i==null)L.forEach(go);else if(L[i])go(L[i]);FDS.sug=i==null?[]:L.filter((_,j)=>j!==i);fdDirty();fdRender()}
+function fdLink(names,ids,add){names.forEach(n=>{const m=FD.map[n];const a=add&&m?[...new Set([...(m.a||[]),...ids])]:[...ids];if(a.length)FD.map[n]={a,m:'manual',c:1};else delete FD.map[n]});fdDirty()}
+function fdUnlink(names){names.forEach(n=>delete FD.map[n]);fdDirty()}
+
+// ── 4D viewport, simulation state, Gantt ──
+let FDR=null,FDcam=null,FDctl=null,FDtab='sch',FDplay=false,FDlast=0,FDrec=null,FDact=null,FDgT=0;
+const FDcol={manual:0x3fb950,auto:0x58a6ff,ai:0xbc8cff,gen:0xd29922,imp:0xf0883e,none:0xf85149,sel:0xffe066,ip:0xf0883e,ghost:0x8b949e,late:0xf85149,early:0x3fb950};
+function fdTouch(){if(!root)return[];if(FDtouch)return FDtouch;FDtouch=[];
+ root.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;
+  const g=o.geometry;o.userData.fd0={mat:o.material,v:o.visible,sy:o.scale.y,py:o.position.y,dc:g.drawRange.count};o.material=o.material.clone();FDtouch.push(o)});return FDtouch}
+function fdRestore(){if(!FDtouch)return;for(const o of FDtouch){const z=o.userData.fd0;if(!z)continue;if(o.material!==z.mat){o.material.dispose();o.material=z.mat}
+ o.visible=z.v;o.scale.y=z.sy;o.position.y=z.py;o.geometry.setDrawRange(0,z.dc);delete o.userData.fd0}FDtouch=null;try{hl3D()}catch(_){}}
+function fdGrow(o,p){const z=o.userData.fd0,G=o.userData.geo;if(!z)return;p=fdCl(p,0,1);
+ if(G&&G.t==='sw'){const np=G.pts.length,n=Math.round(o.geometry.attributes.position.count/np)-1;const k=Math.max(1,Math.ceil(p*n));o.geometry.setDrawRange(0,p>=1?Infinity:k*np*6);o.scale.y=z.sy;o.position.y=z.py;return}
+ o.geometry.setDrawRange(0,z.dc);if(G&&(G.t==='box'||G.t==='cyl')){const h=Math.max(G.h,0.01),q=Math.max(p,0.02),dn=o.userData.cls==='PILE'?1:-1;o.scale.y=z.sy*q;o.position.y=z.py+dn*(1-q)*h/2}else{o.scale.y=z.sy;o.position.y=z.py}}
+function fdPaint(o,c,op,em){const m=o.material;m.color.setHex(c);if(m.emissive)m.emissive.setHex(em||0);m.opacity=op;m.depthWrite=op>0.5;m.transparent=op<1;m.needsUpdate=true}
+function fdStateAt(nm,t){if(!FDW)fdWin();const w=FDW.get(nm);if(!w)return{st:'none'};if(t<w.s)return{st:'ns',w};if(t>=w.f)return{st:'done',w,p:1};return{st:'ip',w,p:(t-w.s)/Math.max(FD_DAY,w.f-w.s)}}
+function fdApply(){const T=fdTouch();if(!T.length)return;fdEls();const map=FDtab==='map'||FDtab==='sch',t=FD.t,O=FD.opt;
+ for(const o of T){const z=o.userData.fd0,base=z.mat.userData.base??z.mat.color.getHex();
+  if(o.userData.terrain){o.visible=O.ter;fdPaint(o,base,0.85);continue}
+  if(o.userData.geol){o.visible=O.geo;fdPaint(o,base,0.35);continue}
+  const e=FDM.get(o);if(!e){o.visible=z.v;continue}o.visible=true;
+  if(map){fdGrow(o,1);const m=FD.map[e.nm];const s=FDsel.has(e.nm)||(FDact&&m&&m.a.includes(FDact));
+   fdPaint(o,s?FDcol.sel:m?FDcol[m.m]||FDcol.auto:FDcol.none,s?1:0.9,s?0x554400:0);continue}
+  const S=fdStateAt(e.nm,t);
+  if(S.st==='none'){if(O.um==='hide')o.visible=false;else if(O.um==='ghost')fdPaint(o,FDcol.ghost,0.12);else fdPaint(o,base,1);fdGrow(o,1);continue}
+  if(S.st==='ns'){if(O.ns==='hide')o.visible=false;else fdPaint(o,FDcol.ghost,0.12);fdGrow(o,1);continue}
+  let c=base,em=0;const late=S.w.bf&&S.w.f>S.w.bf+FD_DAY/2;
+  if(S.st==='ip'){if(O.col!=='real'){c=O.col==='var'&&late?FDcol.late:FDcol.ip;em=0x331a00}fdGrow(o,O.grow?S.p:1)}
+  else{fdGrow(o,1);if(O.col==='var'&&S.w.bf)c=late?FDcol.late:FDcol.early}
+  fdPaint(o,c,1,FDsel.has(e.nm)?0x554400:em)}}
+function fdActive(t){return FD.acts.filter(a=>t>=a.s&&t<(a.f>a.s?a.f:a.s+FD_DAY)).sort((a,b)=>a.s-b.s)}
+function fdHud(){const h=$('fdHud');if(!h)return;const R=fdRange();if(!R||FDtab==='map'||FDtab==='sch'){h.innerHTML=FDtab==='map'?fdLegMap():'';return}
+ const t=FD.t,p=fdCl((t-R[0])/(R[1]-R[0]),0,1),A=fdActive(t);
+ h.innerHTML=`<div class="fdhd1">${fdE(FD.name)}</div><div class="fdhd2">${fdNice(t)} · day ${Math.max(0,Math.round((t-R[0])/FD_DAY))+1} of ${Math.round((R[1]-R[0])/FD_DAY)}</div><div class="fdprog"><i style="width:${(p*100).toFixed(1)}%"></i></div>`+
+  (A.length?`<div class="fdip">${A.slice(0,6).map(a=>`▸ ${fdE(a.name)}`).join('<br>')}${A.length>6?`<br>+${A.length-6} more`:''}</div>`:'')+
+  `<div class="fdleg"><i style="background:#f0883e"></i>In progress <i style="background:#8b949e;opacity:.5"></i>Not started <i style="background:#b8bcc2"></i>Complete${FD.opt.col==='var'?' <i style="background:#f85149"></i>Late <i style="background:#3fb950"></i>On time':''}</div>`}
+function fdLegMap(){return `<div class="fdleg">${[['manual','Manual'],['auto','Rules'],['ai','AI'],['gen','Generated'],['imp','Imported'],['none','Unlinked'],['sel','Selected']].map(([k,n])=>`<i style="background:#${FDcol[k].toString(16).padStart(6,'0')}"></i>${n}`).join(' ')}</div>`}
+function fdGantt(force){const g=$('fdGantt');if(!g||g.hidden)return;const now=performance.now();if(!force&&now-FDgT<150)return;FDgT=now;const R=fdRange();if(!R){g.innerHTML='';return}
+ const A=[...FD.acts].sort((a,b)=>a.s-b.s||a.f-b.f),W=Math.max(400,g.clientWidth-4),LW=Math.min(260,W*0.32),rh=16,H=A.length*rh+22,sx=t=>LW+(t-R[0])/(R[1]-R[0])*(W-LW-8);
+ let s=`<svg width="${W}" height="${H}" style="display:block;font:10px system-ui">`;
+ const span=Math.max(1,(R[1]-R[0])/FD_DAY),ppd=(W-LW-8)/span,step=[1,7,14,30,61,91,182,365,730].find(k=>k*ppd>=52)||1095;for(let d=R[0];d<=R[1];d=fdAddD(d,step)){const x=sx(d);s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#21262d"/><text x="${x+2}" y="10" fill="#8b949e">${new Date(d).getDate()} ${FD_MON[new Date(d).getMonth()]}${step>=30?' '+String(new Date(d).getFullYear()).slice(2):''}</text>`}
+ A.forEach((a,i)=>{const y=16+i*rh,st=FD.t>=a.f&&a.f>a.s?'#3fb950':FD.t>=a.s&&(FD.t<a.f||a.f===a.s)?'#f0883e':'#58a6ff',sel=a.id===FDact;
+  s+=`<g data-a="${fdE(a.id)}" style="cursor:pointer"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="${sel?'#2d2a12':i%2?'#0d1117':'#10151c'}"/><text x="4" y="${y+11}" fill="${sel?'#ffe066':'#c9d1d9'}">${fdE((a.code+' '+a.name).slice(0,Math.floor(LW/5.6)))}</text>`;
+  if(a.bs&&a.bf)s+=`<rect x="${sx(a.bs)}" y="${y+11}" width="${Math.max(2,sx(a.bf)-sx(a.bs))}" height="3" fill="#6e7681"/>`;
+  s+=a.f>a.s?`<rect x="${sx(a.s)}" y="${y+3}" width="${Math.max(2,sx(a.f)-sx(a.s))}" height="${a.bs?8:10}" rx="2" fill="${st}"/>`:`<path d="M${sx(a.s)} ${y+3}l5 5-5 5-5-5z" fill="#d2a8ff"/>`;s+='</g>'});
+ const cx=sx(FD.t);s+=`<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="#ff7b72" stroke-width="2"/></svg>`;g.innerHTML=s;
+ g.querySelector('svg').onclick=ev=>{const r=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-r.left,row=ev.target.closest('g[data-a]');
+  if(x>LW){FD.t=fdCl(R[0]+(x-LW)/(W-LW-8)*(R[1]-R[0]),R[0],R[1]);fdSyncT()}else if(row){FDact=row.dataset.a===FDact?null:row.dataset.a;fdGantt(true)}}}
+function fdSyncT(){const R=fdRange(),s=$('fdT');if(R&&s){s.min=0;s.max=Math.max(1,Math.round((R[1]-R[0])/36e5));s.value=Math.round((FD.t-R[0])/36e5)}const d=$('fdTd');if(d)d.textContent=R?fdNice(FD.t):'';fdApply();fdHud();fdGantt()}
+function fdView(){const V=$('fdV');if(!V)return;
+ if(!FDR){FDR=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});FDR.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';
+  FDcam=new THREE.PerspectiveCamera(45,1,0.5,20000);FDctl=new OrbitControls(FDcam,FDR.domElement);FDctl.enableDamping=true;
+  let dn=null;FDR.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+  FDR.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return;fdPick(e)})}
+ if(FDR.domElement.parentNode!==V)V.prepend(FDR.domElement);FDcam.position.copy(cam.position);FDcam.far=cam.far;FDctl.target.copy(ctl.target);FDcam.updateProjectionMatrix();
+ if(!FDloop.on){FDloop.on=true;requestAnimationFrame(FDloop)}}
+function FDloop(ts){if($('fdApp').hidden){FDloop.on=false;return}requestAnimationFrame(FDloop);if(FDrec)return;
+ const V=$('fdV'),w=V.clientWidth,h=V.clientHeight;if(!w||!h)return;const pr=Math.min(2,devicePixelRatio||1);
+ if(FDR.getPixelRatio()!==pr)FDR.setPixelRatio(pr);const sz=FDR.getSize(new THREE.Vector2());if(sz.x!==w||sz.y!==h){FDR.setSize(w,h,false);FDcam.aspect=w/h;FDcam.updateProjectionMatrix()}
+ if(FDplay&&FDlast){const R=fdRange();if(R){FD.t+=(ts-FDlast)/1000*FD.opt.spd*FD_DAY;if(FD.t>=R[1]){if(FD.opt.loop)FD.t=R[0];else{FD.t=R[1];fdPlay(false)}}fdSyncT()}}
+ FDlast=ts;FDctl.update();FDR.render(scene,FDcam)}
+function fdPlay(on){FDplay=on??!FDplay;const R=fdRange();if(FDplay&&R&&FD.t>=R[1])FD.t=R[0];const b=$('fdPlayB');if(b)b.textContent=FDplay?'⏸ Pause':'▶ Play';if(!FDplay)fdStore()}
+function fdPick(ev){if(FDtab!=='map')return;const r=FDR.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();
+ rc.setFromCamera(new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),FDcam);
+ const hit=rc.intersectObjects(fdTouch().filter(o=>o.visible&&FDM.has(o)),false)[0];
+ if(!hit){if(!ev.shiftKey&&!ev.ctrlKey)FDsel.clear()}else{const n=FDM.get(hit.object).nm;if(ev.shiftKey||ev.ctrlKey){FDsel.has(n)?FDsel.delete(n):FDsel.add(n)}else{FDsel.clear();FDsel.add(n)}}
+ fdApply();fdRender()}
+
+// ── UI: tabs ──
+function fdOpt(id,v,opts){return `<select id="${id}">${opts.map(([k,n])=>`<option value="${k}"${String(v)===String(k)?' selected':''}>${n}</option>`).join('')}</select>`}
+function fdStats(){const E=fdEls(),L=E.filter(e=>FD.map[e.nm]),c={};L.forEach(e=>c[FD.map[e.nm].m]=(c[FD.map[e.nm].m]||0)+1);
+ const used=new Set();Object.values(FD.map).forEach(m=>(m.a||[]).forEach(i=>used.add(i)));const R=fdRange();
+ return `<div class="swg"><div><b>${FD.acts.length}</b><span>activities</span></div><div><b>${L.length} / ${E.length}</b><span>3D elements linked</span></div><div><b>${FD.acts.filter(a=>used.has(a.id)).length}</b><span>activities with elements</span></div>${R?`<div><b>${Math.round((R[1]-R[0])/FD_DAY)} d</b><span>${fdIso(R[0])} → ${fdIso(fdEnd({s:R[0],f:R[1]}))}</span></div>`:''}</div>`+
+  (L.length?`<div class="swnote">${Object.entries(c).map(([k,n])=>`<span class="fdm fdm-${k}">${{manual:'manual',auto:'rules',ai:'AI',gen:'generated',imp:'imported'}[k]||k}</span> ${n}`).join(' &nbsp; ')}</div>`:'')}
+function fdRender(){const S=$('fdSide');if(!S)return;document.querySelectorAll('#fdTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===FDtab));
+ $('fdBody').classList.toggle('full',FDtab==='sch');$('fdGantt').hidden=FDtab!=='sim';const A=new Map(FD.acts.map(a=>[a.id,a]));
+ if(FDtab==='sch'){const L=fdLinks();
+  S.innerHTML=`<div class="dwtb fdbar"><button id="fdGenB" class="dwy" title="Create a construction sequence (piling → caps → stems/columns → caps → bearings → girders → deck → finishes) from the current 3D model and link every element">⚙ Generate from 3D model</button>
+   <button id="fdImpB" title="Primavera P6 PMXML (.xml) or MS Project XML (.xml)">📥 Import XML (P6 / MS Project)</button><button id="fdExMB">📤 Export MS Project XML</button><button id="fdExPB">📤 Export Primavera P6 XML</button><button id="fdExCB">⬇ CSV</button></div>
+   <div class="swf fdset"><span>Project name</span><input id="fdNm" value="${fdE(FD.name)}"><span>Project start</span><input id="fdSt" type="date" value="${FD.start}"><span>Working week</span>${fdOpt('fdCal',FD.cal,[[5,'5 days (Mon–Fri)'],[6,'6 days (Mon–Sat)'],[7,'7 days']])}<span></span><button id="fdCPMB" title="Recalculate dates from durations and predecessors (forward pass)">↻ Re-schedule (CPM)</button></div>
+   ${fdStats()}<div class="swnote">Source: ${{gen:'generated from the 3D model',msp:'MS Project XML',p6:'Primavera P6 XML'}[FD.src]||'—'}. Edit durations / predecessors below then Re-schedule. Exports carry the 4D element links (MS Project: custom field Text1 “4D Elements”), so a round-trip keeps the links.</div>
+   <div class="fdtw"><table class="fdt"><tr><th>ID</th><th>Activity</th><th>WBS</th><th>Start</th><th>Finish</th><th>Dur (d)</th><th>Predecessors</th><th>3D elements</th><th></th></tr>${[...FD.acts].sort((a,b)=>a.s-b.s).map(a=>`<tr data-a="${fdE(a.id)}"><td>${fdE(a.code)}</td><td><input class="fdan" value="${fdE(a.name)}"></td><td>${fdE(a.wbs)}</td><td>${fdIso(a.s)}</td><td>${fdIso(fdEnd(a))}</td><td><input class="fdad" type="number" min="0" step="1" value="${a.dur}"></td><td><input class="fdap" value="${fdE(a.pred.map(p=>(A.get(p)||{}).code||p).join(' '))}"></td><td title="${fdE((L[a.id]||[]).join('\n'))}">${(L[a.id]||[]).length||'<span class="swer">0</span>'}</td><td><button class="fdx" title="Delete activity">✕</button></td></tr>`).join('')}</table></div>
+   <button id="fdAddB">+ Add activity</button>`;
+  $('fdGenB').onclick=()=>{if(FD.acts.length&&!confirm('Replace the current schedule and links with a generated one?'))return;if(fdGen()){fdMsg(`Generated ${FD.acts.length} activities and linked ${Object.keys(FD.map).length} elements.`,'ok');fdRender();fdSyncT()}};
+  $('fdImpB').onclick=()=>$('fdFile').click();$('fdExMB').onclick=fdExpMSP;$('fdExPB').onclick=fdExpP6;$('fdExCB').onclick=fdExpCSV;
+  $('fdNm').onchange=e=>{FD.name=e.target.value;fdStore()};$('fdSt').onchange=e=>{FD.start=e.target.value;fdCPM();fdDirty();fdRender()};
+  $('fdCal').onchange=e=>{FD.cal=+e.target.value;fdCPM();fdDirty();fdRender()};$('fdCPMB').onclick=()=>{FD.acts.forEach(a=>a.c=undefined);fdCPM();fdDirty();fdRender();fdMsg('Re-scheduled from durations and links.','ok')};
+  $('fdAddB').onclick=()=>{let k=1;while(FD.acts.some(a=>a.id==='N'+k))k++;const R=fdRange();FD.acts.push({id:'N'+k,code:'N'+k,name:'New activity',wbs:'',dur:5,pred:[],c:R?R[0]:undefined,s:0,f:0});fdCPM();fdDirty();fdRender()};
+  S.querySelectorAll('tr[data-a]').forEach(tr=>{const a=A.get(tr.dataset.a);
+   tr.querySelector('.fdan').onchange=e=>{a.name=e.target.value;fdStore()};
+   tr.querySelector('.fdad').onchange=e=>{a.dur=Math.max(0,Math.round(+e.target.value||0));fdCPM();fdDirty();fdRender()};
+   tr.querySelector('.fdap').onchange=e=>{const C=new Map(FD.acts.map(x=>[x.code.toLowerCase(),x.id]));a.pred=e.target.value.split(/[\s,;]+/).map(x=>C.get(x.toLowerCase())||(A.has(x)?x:null)).filter(x=>x&&x!==a.id);fdCPM();fdDirty();fdRender()};
+   tr.querySelector('.fdx').onclick=()=>{FD.acts=FD.acts.filter(x=>x!==a);FD.acts.forEach(x=>x.pred=x.pred.filter(p=>p!==a.id));for(const k in FD.map){FD.map[k].a=FD.map[k].a.filter(i=>i!==a.id);if(!FD.map[k].a.length)delete FD.map[k]}fdCPM();fdDirty();fdRender()}})}
+ else if(FDtab==='map'){const E=fdEls(),sel=[...FDsel],q=(FDS.q||'').toLowerCase(),acts=[...FD.acts].sort((a,b)=>a.s-b.s).filter(a=>!q||(a.code+' '+a.name+' '+a.wbs).toLowerCase().includes(q));
+  S.innerHTML=`<div class="dwtb fdbar"><button id="fdAutoB" title="Keyword + location rules (A1/P2/Abutment 1/Pier 2, spans, left/right)">⚡ Auto-match (rules)</button><button id="fdAIB" class="dwy" title="On-device AI: synonyms (incl. Spanish/Malay), typo tolerance, text similarity, learns from your manual links, ordinal/chainage alignment">🤖 AI auto-match</button>
+   <label class="ck" title="Minimum confidence for AI links">conf ≥ <input id="fdThr" type="number" min="0.3" max="0.95" step="0.05" value="${FD.ai}" style="width:52px"></label><button id="fdClrA" title="Remove rule/AI/generated/imported links, keep manual">Clear auto links</button><button id="fdClrM">Clear all</button></div>
+   ${fdStats()}
+   <div class="fdman"><b>Manual linking</b> — click elements in the 3D view (Shift/Ctrl-click to add) or tick rows, pick an activity, then assign.
+    <div class="fdrow"><input id="fdQ" placeholder="Filter activities…" value="${fdE(FDS.q||'')}"><select id="fdActS" size="6">${acts.map(a=>`<option value="${fdE(a.id)}"${a.id===FDact?' selected':''}>${fdE(a.code)} · ${fdE(a.name)} (${fdIso(a.s)})</option>`).join('')}</select></div>
+    <div class="fdrow"><span><b>${sel.length}</b> element(s) selected</span><button id="fdAsg" class="dwy">Assign (replace)</button><button id="fdAdd">Add link</button><button id="fdUnl">Unlink</button><button id="fdSelA" title="Select all elements linked to the chosen activity">Select linked</button><button id="fdSelU">Select unlinked</button><button id="fdSelN">Clear selection</button></div></div>
+   ${(FDS.sug||[]).length?`<div class="fdman"><b>AI suggestions below the confidence threshold</b> <button id="fdSugA">Accept all</button><div class="fdtw" style="max-height:150px"><table class="fdt">${FDS.sug.map((s,i)=>`<tr><td>${fdE(s.nm)}</td><td>${s.a.map(i=>fdE((A.get(i)||{}).name||i)).join('<br>')}</td><td>${s.c}</td><td title="${fdE(s.why)}">ⓘ</td><td><button data-sug="${i}">Accept</button></td></tr>`).join('')}</table></div></div>`:''}
+   <div class="fdtw"><table class="fdt"><tr><th><input type="checkbox" id="fdAllC"></th><th>3D element</th><th>Type</th><th>Linked activity</th><th>Method</th><th>Conf.</th></tr>${E.map(e=>{const m=FD.map[e.nm];return `<tr data-e="${fdE(e.nm)}" class="${FDsel.has(e.nm)?'sel':''}"><td><input type="checkbox"${FDsel.has(e.nm)?' checked':''}></td><td>${fdE(e.nm)}</td><td>${FDC[e.cls][0]}</td><td>${m?m.a.map(i=>fdE(((A.get(i)||{}).code||i)+' '+((A.get(i)||{}).name||''))).join('<br>'):'<span class="swer">— unlinked —</span>'}</td><td>${m?`<span class="fdm fdm-${m.m}" title="${fdE(m.why||'')}">${{manual:'manual',auto:'rules',ai:'AI',gen:'generated',imp:'imported'}[m.m]||m.m}</span>`:''}</td><td>${m&&m.c!=null?(+m.c).toFixed(2):''}</td></tr>`}).join('')}</table></div>`;
+  const re=()=>{fdApply();fdRender()};
+  $('fdAutoB').onclick=()=>{fdAuto();re()};$('fdAIB').onclick=()=>{fdAI();re()};$('fdThr').onchange=e=>{FD.ai=fdCl(+e.target.value||0.5,0.3,0.95);fdStore()};
+  $('fdClrA').onclick=()=>{fdClearAuto();FDS.sug=[];fdDirty();re()};$('fdClrM').onclick=()=>{if(confirm('Remove all element links (including manual)?')){FD.map={};FDS.sug=[];fdDirty();re()}};
+  $('fdQ').oninput=e=>{FDS.q=e.target.value;const p=e.target.selectionStart;fdRender();const n=$('fdQ');n.focus();n.setSelectionRange(p,p)};
+  $('fdActS').onchange=e=>{FDact=e.target.value;fdApply()};
+  const need=()=>{if(!FDact){fdMsg('Pick an activity first.','wn');return false}if(!FDsel.size){fdMsg('Select one or more 3D elements first.','wn');return false}return true};
+  $('fdAsg').onclick=()=>{if(need()){fdLink([...FDsel],[FDact],false);re()}};$('fdAdd').onclick=()=>{if(need()){fdLink([...FDsel],[FDact],true);re()}};
+  $('fdUnl').onclick=()=>{if(!FDsel.size)return;if(FDact&&[...FDsel].some(n=>FD.map[n]&&FD.map[n].a.includes(FDact))){[...FDsel].forEach(n=>{const m=FD.map[n];if(m){m.a=m.a.filter(i=>i!==FDact);if(!m.a.length)delete FD.map[n]}});fdDirty()}else fdUnlink([...FDsel]);re()};
+  $('fdSelA').onclick=()=>{if(!FDact)return;FDsel.clear();E.forEach(e=>{const m=FD.map[e.nm];if(m&&m.a.includes(FDact))FDsel.add(e.nm)});re()};
+  $('fdSelU').onclick=()=>{FDsel.clear();E.forEach(e=>{if(!FD.map[e.nm])FDsel.add(e.nm)});re()};$('fdSelN').onclick=()=>{FDsel.clear();re()};
+  if($('fdSugA'))$('fdSugA').onclick=()=>{fdAcceptSug();fdApply()};S.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{fdAcceptSug(+b.dataset.sug);fdApply()});
+  $('fdAllC').onchange=e=>{FDsel.clear();if(e.target.checked)E.forEach(x=>FDsel.add(x.nm));re()};
+  S.querySelectorAll('tr[data-e]').forEach(tr=>tr.onclick=ev=>{const n=tr.dataset.e;if(ev.target.type==='checkbox'||ev.shiftKey||ev.ctrlKey){FDsel.has(n)?FDsel.delete(n):FDsel.add(n)}else{const on=FDsel.size===1&&FDsel.has(n);FDsel.clear();if(!on)FDsel.add(n);const m=FD.map[n];if(m&&m.a[0])FDact=m.a[0]}re()})}
+ else if(FDtab==='sim'){const O=FD.opt;
+  S.innerHTML=`<div class="fdman"><div class="fdrow"><button id="fdPlayB" class="dwy">${FDplay?'⏸ Pause':'▶ Play'}</button><button id="fdBeg" title="Go to start">⏮</button><button id="fdBk" title="-1 week">⏪</button><button id="fdFw" title="+1 week">⏩</button><button id="fdEndB" title="Go to finish">⏭</button></div>
+   <input id="fdT" type="range" step="1" style="width:100%"><div id="fdTd" class="fdhd2"></div></div>
+   <div class="swf fdset"><span>Speed (days / second)</span><input id="fdSpd" type="number" min="0.5" max="365" step="0.5" value="${O.spd}">
+    <span>Not-started elements</span>${fdOpt('fdNs',O.ns,[['ghost','Ghost (transparent)'],['hide','Hidden']])}
+    <span>Unlinked elements</span>${fdOpt('fdUm',O.um,[['ghost','Ghost'],['show','Always shown'],['hide','Hidden']])}
+    <span>Colouring</span>${fdOpt('fdCol',O.col,[['status','Status (in progress = orange)'],['real','Realistic'],['var','Variance vs baseline']])}</div>
+   <div class="fdrow"><label class="ck"><input type="checkbox" id="fdGrow"${O.grow?' checked':''}>Grow elements during construction</label><label class="ck"><input type="checkbox" id="fdTer"${O.ter?' checked':''}>Terrain</label><label class="ck"><input type="checkbox" id="fdGeo"${O.geo?' checked':''}>Geology</label><label class="ck"><input type="checkbox" id="fdLoop"${O.loop?' checked':''}>Loop</label></div>
+   ${fdStats()}<div class="swnote">Click a Gantt bar label to highlight its activity, or click the Gantt time area to jump to a date. Variance colouring needs baseline dates (imported from P6 planned dates / MS Project baseline).</div>`;
+  const R=fdRange(),stp=d=>{if(R){FD.t=fdCl(FD.t+d*FD_DAY,R[0],R[1]);fdSyncT()}};
+  $('fdPlayB').onclick=()=>fdPlay();$('fdBeg').onclick=()=>{if(R){FD.t=R[0];fdSyncT()}};$('fdEndB').onclick=()=>{if(R){FD.t=R[1];fdSyncT()}};$('fdBk').onclick=()=>stp(-7);$('fdFw').onclick=()=>stp(7);
+  $('fdT').oninput=e=>{const R=fdRange();if(R)FD.t=R[0]+(+e.target.value)*36e5;fdSyncT()};$('fdSpd').onchange=e=>{O.spd=fdCl(+e.target.value||7,0.5,365);fdStore()};
+  [['fdNs','ns'],['fdUm','um'],['fdCol','col']].forEach(([i,k])=>$(i).onchange=e=>{O[k]=e.target.value;fdStore();fdSyncT()});
+  [['fdGrow','grow'],['fdTer','ter'],['fdGeo','geo'],['fdLoop','loop']].forEach(([i,k])=>$(i).onchange=e=>{O[k]=e.target.checked;fdStore();fdSyncT()})}
+ else{const V=FD.vid,R=fdRange();
+  S.innerHTML=`<div class="swf fdset"><span>Resolution</span>${fdOpt('fdRes',V.res,[['1280x720','720p HD (1280×720)'],['1920x1080','1080p Full HD'],['2560x1440','1440p QHD'],['3840x2160','4K UHD']])}
+   <span>Frame rate</span>${fdOpt('fdFps',V.fps,[[24,'24 fps'],[25,'25 fps'],[30,'30 fps'],[60,'60 fps']])}
+   <span>Video length (s)</span><input id="fdSec" type="number" min="3" max="600" step="1" value="${V.sec}">
+   <span>Camera</span>${fdOpt('fdCam',V.cam,[['orbit','Orbit 360°'],['rise','Rise & orbit'],['fly','Fly-through along alignment'],['cur','Fixed – current 4D view']])}
+   <span>Quality</span>${fdOpt('fdQ2',V.q,[['high','High'],['std','Standard (smaller file)']])}
+   <span>Title</span><input id="fdTit" value="${fdE(V.title||FD.name)}">
+   <span>From date</span><input id="fdT0" type="date" value="${V.t0||(R?fdIso(R[0]):'')}"><span>To date</span><input id="fdT1" type="date" value="${V.t1||(R?fdIso(R[1]):'')}"></div>
+   <div class="fdrow">${[['title','Title'],['date','Date / day'],['bar','Progress bar'],['acts','Current activities'],['leg','Legend'],['wm','Watermark']].map(([k,n])=>`<label class="ck"><input type="checkbox" data-ov="${k}"${V.ov[k]?' checked':''}>${n}</label>`).join('')}</div>
+   <div class="fdrow"><button id="fdRecB" class="dwy">🎬 Render MP4</button><button id="fdRecX" hidden>✕ Cancel</button></div>
+   <div id="fdRecP" class="fdprog" hidden><i></i></div><div id="fdRecM" class="swnote">Uses the Simulation-tab display options. Rendering is done in this browser (WebCodecs H.264 → .mp4); nothing is uploaded.</div><div id="fdOut"></div>`;
+  const sv=()=>{Object.assign(V,{res:$('fdRes').value,fps:+$('fdFps').value,sec:fdCl(+$('fdSec').value||20,3,600),cam:$('fdCam').value,q:$('fdQ2').value,title:$('fdTit').value,t0:$('fdT0').value,t1:$('fdT1').value});S.querySelectorAll('[data-ov]').forEach(c=>V.ov[c.dataset.ov]=c.checked);fdStore()};
+  S.querySelectorAll('input,select').forEach(i=>i.onchange=sv);$('fdRecB').onclick=()=>{sv();fdRecord()};$('fdRecX').onclick=()=>{if(FDrec)FDrec.cancel=true}}
+ fdSyncT()}
+function fdTabGo(t){FDtab=t;if(t!=='sim')fdPlay(false);fdRender();fdApply();fdHud();setTimeout(()=>fdGantt(true),0)}
+function fdOpen(tab){if(!root){status('Build the bridge 3D model first (Steps 0–5), then open Partha 4D.','er');}
+ $('fdApp').hidden=false;fdEls();fdView();if(!FD.acts.length&&tab==null)tab='sch';fdTabGo(tab||FDtab);
+ if(!FD.acts.length)fdMsg('Start by generating a schedule from the 3D model, or import a Primavera P6 / MS Project XML.','wn');else fdMsg('')}
+function fdClose(){if(FDrec)FDrec.cancel=true;fdPlay(false);$('fdApp').hidden=true;fdRestore();fdStore()}
+
+// ── 4D video → MP4 (WebCodecs H.264 + mp4-muxer, MediaRecorder fallback) ──
+function fdBounds(){const b=new THREE.Box3();fdEls().forEach(e=>e.ms.forEach(o=>b.expandByObject(o)));if(b.isEmpty()&&root)b.setFromObject(root);
+ const c=b.getCenter(new THREE.Vector3()),r=Math.max(10,b.getSize(new THREE.Vector3()).length()/2);return{c,r}}
+function fdCamAt(mode,u,B,c0,t0){const{c,r}=B;
+ if(mode==='cur'){FDcam.position.copy(c0);FDcam.lookAt(t0);return}
+ if(mode==='fly'&&AL&&root){const s=fdCl(AL.L*(0.02+0.9*u),0,AL.L),W=(RS&&RS.D&&RS.D.W)||12,p=off(s,-W*2.2),q=at(fdCl(s+Math.max(20,AL.L*0.12),0,AL.L));
+  const P=root.localToWorld(W3(p[0],p[1],zd(s)+W*0.9)),T=root.localToWorld(W3(q.x,q.y,zd(s)-W*0.3));FDcam.position.copy(P);FDcam.lookAt(T);return}
+ const v=c0.clone().sub(t0);const a0=Math.atan2(v.x,v.z);let a,el,d;
+ if(mode==='rise'){a=a0+Math.PI*u;el=0.08+0.55*u;d=r*(1.5+0.4*u)}else{a=a0+2*Math.PI*u;el=0.42;d=r*1.7}
+ FDcam.position.set(c.x+Math.sin(a)*Math.cos(el)*d,c.y+Math.sin(el)*d,c.z+Math.cos(a)*Math.cos(el)*d);FDcam.lookAt(c)}
+function fdOverlay(x,W,H,t,R,ov,title){const k=H/1080,f=n=>`${Math.round(n*k)}px system-ui,Segoe UI,Arial`;x.textBaseline='top';
+ const box=(X,Y,w,h)=>{x.fillStyle='rgba(13,17,23,0.72)';x.fillRect(X,Y,w,h)};const P=24*k;
+ if(ov.title||ov.date||ov.bar){const w=640*k;box(P,P,w,(ov.title?52:0)*k+(ov.date?40:0)*k+(ov.bar?30:0)*k+16*k);let y=P+10*k;
+  if(ov.title){x.fillStyle='#e6edf3';x.font='700 '+f(38);x.fillText(String(title).slice(0,40),P+14*k,y);y+=52*k}
+  if(ov.date){x.fillStyle='#ffe066';x.font='600 '+f(28);x.fillText(`${fdNice(t)}  ·  Day ${Math.max(0,Math.round((t-R[0])/FD_DAY))+1} / ${Math.round((R[1]-R[0])/FD_DAY)}`,P+14*k,y);y+=40*k}
+  if(ov.bar){const p=fdCl((t-R[0])/(R[1]-R[0]),0,1);x.fillStyle='#30363d';x.fillRect(P+14*k,y+4*k,w-28*k,14*k);x.fillStyle='#f0883e';x.fillRect(P+14*k,y+4*k,(w-28*k)*p,14*k);
+   x.fillStyle='#e6edf3';x.font='600 '+f(18);x.textAlign='right';x.fillText(Math.round(p*100)+'%',P+w-14*k,y-20*k);x.textAlign='left'}}
+ if(ov.acts){const A=fdActive(t).slice(0,7);if(A.length){const w=560*k,h=(44+A.length*30)*k,X=W-P-w;box(X,P,w,h);x.fillStyle='#f0883e';x.font='700 '+f(22);x.fillText('In progress',X+14*k,P+10*k);
+  x.fillStyle='#e6edf3';x.font=f(21);A.forEach((a,i)=>x.fillText('▸ '+a.name.slice(0,44),X+14*k,P+(42+i*30)*k))}}
+ if(ov.leg){const L=[['#f0883e','In progress'],['#b8bcc2','Complete'],['rgba(139,148,158,.6)','Not started']].concat(FD.opt.col==='var'?[['#f85149','Late'],['#3fb950','On time']]:[]);
+  const w=(L.length*170+20)*k;box(P,H-P-46*k,w,46*k);x.font=f(20);L.forEach(([c,n],i)=>{const X=P+(14+i*170)*k;x.fillStyle=c;x.fillRect(X,H-P-33*k,22*k,20*k);x.fillStyle='#e6edf3';x.fillText(n,X+30*k,H-P-33*k)})}
+ if(ov.wm){x.font='600 '+f(20);x.fillStyle='rgba(230,237,243,0.75)';x.textAlign='right';x.fillText('ParthaBridge 4D',W-P,H-P-26*k);x.textAlign='left'}}
+const fdSleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function fdRecord(o){if(FDrec)return null;const R0=fdRange();if(!R0){fdMsg('No schedule – generate or import one first.','er');return null}if(!root){fdMsg('No 3D model.','er');return null}
+ const V={...FD.vid,...(o||{})};V.ov={...FD.vid.ov,...((o||{}).ov||{})};let[W,H]=V.res.split('x').map(Number);W&=~1;H&=~1;const fps=+V.fps||30,N=Math.max(2,Math.round((+V.sec||20)*fps));
+ const t0=fdDT(V.t0)||R0[0],t1=Math.max(t0+FD_DAY,(fdDT(V.t1)||R0[1])),R=[R0[0],R0[1]];
+ const ui=k=>$(k),bar=ui('fdRecP'),msg=t=>{if(ui('fdRecM'))ui('fdRecM').textContent=t};const rec=FDrec={cancel:false};
+ if(ui('fdRecB'))ui('fdRecB').disabled=true;if(ui('fdRecX'))ui('fdRecX').hidden=false;if(bar)bar.hidden=false;
+ const wasPlay=FDplay;fdPlay(false);const tab0=FDtab;if(FDtab==='map'||FDtab==='sch')FDtab='sim';
+ const c0=FDcam.position.clone(),tg0=FDctl.target.clone(),pr0=FDR.getPixelRatio(),B=fdBounds(),tS=FD.t;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ FDR.setPixelRatio(1);FDR.setSize(W,H,false);FDcam.aspect=W/H;FDcam.updateProjectionMatrix();
+ const frame=i=>{const u=i/(N-1),ut=fdCl((u-0.04)/0.88,0,1);FD.t=t0+ut*(t1-t0);fdApply();fdCamAt(V.cam,u,B,c0,tg0);FDR.render(scene,FDcam);x.drawImage(FDR.domElement,0,0,W,H);fdOverlay(x,W,H,FD.t,R,V.ov,V.title||FD.name)};
+ let blob=null,ext='mp4',err=null;
+ try{if('VideoEncoder' in window){const{Muxer,ArrayBufferTarget}=await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/+esm');
+   const br=Math.round(W*H*fps*(V.q==='high'?0.2:0.1));let codec=null;
+   for(const c of['avc1.640034','avc1.640033','avc1.640028','avc1.4d0028','avc1.42E01F']){try{const s=await VideoEncoder.isConfigSupported({codec:c,width:W,height:H,bitrate:br,framerate:fps});if(s.supported){codec=c;break}}catch(_){}}
+   if(!codec)throw new Error('H.264 encoder not available for '+W+'×'+H);
+   const mux=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:fps},fastStart:'in-memory'});
+   const enc=new VideoEncoder({output:(ch,meta)=>mux.addVideoChunk(ch,meta),error:e=>err=e});enc.configure({codec,width:W,height:H,bitrate:br,framerate:fps,avc:{format:'avc'}});
+   for(let i=0;i<N;i++){if(rec.cancel||err)break;frame(i);const vf=new VideoFrame(cv,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(vf,{keyFrame:i%(fps*2)===0});vf.close();
+    while(enc.encodeQueueSize>6)await fdSleep(4);if(i%3===0){if(bar)bar.firstChild.style.width=(i/N*100).toFixed(1)+'%';msg(`Rendering frame ${i+1} / ${N} (${codec}, ${W}×${H} @ ${fps} fps)…`);await fdSleep(0)}}
+   if(err)throw err;if(!rec.cancel){await enc.flush();mux.finalize();blob=new Blob([mux.target.buffer],{type:'video/mp4'})}try{enc.close()}catch(_){}}
+  else throw new Error('noWC')}
+ catch(e){if(e.message!=='noWC')console.warn('WebCodecs path failed',e);
+  if(!rec.cancel&&window.MediaRecorder&&cv.captureStream){const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));ext=/mp4/.test(mt)?'mp4':'webm';
+   const st=cv.captureStream(fps),mr=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:Math.round(W*H*fps*0.15)}),parts=[];mr.ondataavailable=ev=>ev.data.size&&parts.push(ev.data);
+   const done=new Promise(r=>mr.onstop=r);mr.start(500);msg('Recording in real time (MediaRecorder fallback)…');
+   for(let i=0;i<N&&!rec.cancel;i++){const t=performance.now();frame(i);if(bar)bar.firstChild.style.width=(i/N*100).toFixed(1)+'%';await fdSleep(Math.max(0,1000/fps-(performance.now()-t)))}
+   mr.stop();await done;if(!rec.cancel)blob=new Blob(parts,{type:mt.split(';')[0]})}
+  else if(!rec.cancel)msg('Video encoding is not supported in this browser – use Edge or Chrome.')}
+ FDR.setPixelRatio(pr0);FDcam.position.copy(c0);FDctl.target.copy(tg0);FDcam.lookAt(tg0);const V2=$('fdV');if(V2&&V2.clientWidth){FDR.setSize(V2.clientWidth,V2.clientHeight,false);FDcam.aspect=V2.clientWidth/V2.clientHeight;FDcam.updateProjectionMatrix()}
+ FDtab=tab0;FD.t=tS;FDrec=null;fdSyncT();if(wasPlay)fdPlay(true);
+ if(ui('fdRecB'))ui('fdRecB').disabled=false;if(ui('fdRecX'))ui('fdRecX').hidden=true;if(bar)bar.hidden=true;
+ if(rec.cancel){msg('Cancelled.');return null}
+ if(blob){const url=URL.createObjectURL(blob),fn='bridge-4d.'+ext,mb=(blob.size/1048576).toFixed(1);
+  if(ui('fdOut'))ui('fdOut').innerHTML=`<video src="${url}" controls style="width:100%;max-height:300px;background:#000;border-radius:6px;margin-top:6px"></video><a class="fddl" href="${url}" download="${fn}">⬇ Download ${fn} (${mb} MB)</a>`;
+  msg(`Done – ${fn}, ${mb} MB, ${N} frames.${ext!=='mp4'?' (This browser could not encode MP4, saved WebM.)':''}`);dl(fn,blob);fdMsg(`4D video saved: ${fn} (${mb} MB).`,ext==='mp4'?'ok':'wn')}
+ return blob}
+
+async function fdImportText(txt,name){return fdImport(new File([txt],name||'schedule.xml',{type:'application/xml'}))}
+document.querySelectorAll('#fdTabs button').forEach(b=>b.onclick=()=>fdTabGo(b.dataset.t));
+$('fdClose').onclick=fdClose;$('fdFile').onchange=e=>{const f=e.target.files[0];if(f)fdImport(f);e.target.value=''};
+$('bFD').onclick=()=>fdOpen();addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fdApp').hidden&&!FDrec&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))fdClose()});fdNav();
+window.__bridge={get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
