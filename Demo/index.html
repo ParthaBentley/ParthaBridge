@@ -246,6 +246,7 @@ table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}tab
 #pwHint{position:fixed;z-index:9000;background:#1f6feb2e;border:2px solid #58a6ff;border-radius:6px;pointer-events:none;display:none;transition:all .1s}
 body.pwDrag{user-select:none}body.pwDrag iframe,body.pwDrag canvas{pointer-events:none}
 @container (max-width:780px){#swBody{grid-template-columns:1fr;overflow:auto}#swBody>div{max-height:none}#fdBody{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) 1fr}#fdSide{border-right:0;border-bottom:1px solid #30363d}}
+#rdApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#rdApp[hidden]{display:none}#rdApp .rdsc{flex:1;overflow:auto;padding:10px 14px;font-size:13px}#rdApp #rdTabs{margin:0}#rdApp #rdTabs button{padding:5px 12px;font-size:13px}#rdApp .rdgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#rdApp .rdpv{max-width:1100px}#dwApp{z-index:9000}
 #fdApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#fdApp[hidden]{display:none}
 #fdApp label.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto;margin:0;color:#c9d1d9;white-space:nowrap;font-size:12px}#fdApp label.ck input{width:auto;margin:0}
 #fdTabs{display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px 0;background:#161b22;border-bottom:1px solid #30363d}#fdTabs button{border-radius:6px 6px 0 0;border-bottom:none;background:#0d1117;color:#c9d1d9;padding:6px 14px}#fdTabs button.on{background:#8957e5;border-color:#a371f7;color:#fff;font-weight:600}
@@ -567,12 +568,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   <div id="rbTot" class="msg">No reinforcement yet – touch an element in the 3D view.</div>
   <table class="sc" id="rbT"></table>
   <div class="xl" style="margin-top:8px"><button id="rbCsv"><b>Bar schedule (CSV)</b><span>Bar marks, diameters, numbers, lengths and mass per element</span></button></div>
-  <details id="rdBox" class="sedd">
-    <summary>📐 Reinforcement drawings <span id="rdSum" style="font-weight:400;font-size:11px;color:#9cc4ff"></span><span class="car">▾</span></summary>
-    <p class="d">Drawing sheets for every reinforced element. <b>1 · AI Labelling</b> writes bar-mark callouts, level tags, notes and titles; <b>2 · AI Sheet Nos</b> numbers the set by series; <b>3 · Generate drawings</b> produces the sheets (preview, PDF, HTML set, drawing register).</p>
-    <div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div>
-    <div id="rdBody"></div>
-  </details>
+  <div class="xl" id="rdBox" style="margin-top:8px"><button id="rdOpen"><b>📐 Reinforcement drawings <span id="rdSum" style="font-weight:400;font-size:11px;color:#9cc4ff"></span></b><span>Opens in a movable, dockable window – 🏷 AI Labelling · 🔢 AI Sheet Nos · 📄 Generate drawings</span></button></div>
   <div class="note">Bar areas from the selected standard; fy from each bar's grade. Changing the standard moves every bar to the nearest size and adjusts count/spacing to keep the steel area. Checks: AASHTO LRFD minimum/maximum ρ, shrinkage &amp; temperature steel (5.10.6), deck design steel (Step 4), cap and footing flexure, minimum shear links and spacing limits. Bar ends: L-bars (BS 8666 code 11) and U-bars (code 21) add bent legs of the given length (default 12d) – e.g. column/wall starters into the footing, footing mats and pier-cap top bars. Stirrups/ties include two hooks (135°: max(6d, 75 mm) + 3d each; 90°: 6d or 12d for bars over 16 mm, + 3d each). 4-leg pier-cap stirrups add an inner closed link. Laps are handled in the Bar Bending Schedule.</div>
 </section>
 
@@ -754,6 +750,10 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   </div>
 </div>
 
+<div id="rdApp" hidden>
+  <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
+  <div class="rdsc"><p class="note" style="margin:0 0 6px">Drawing sheets for every reinforced element. <b>1 · AI Labelling</b> writes bar-mark callouts, level tags, notes and titles; <b>2 · AI Sheet Nos</b> numbers the set by series; <b>3 · Generate drawings</b> produces the sheets (preview, PDF, HTML set, drawing register).</p><div id="rdBody"></div></div>
+</div>
 <div id="swApp" hidden>
   <div class="dwtb">
     <b class="ttl" style="color:#79c0ff">💧 Partha Drainage</b>
@@ -2395,11 +2395,12 @@ function rdAiNo(){const sn=DW.rd.sn,prj=(sn.prj||String(DW.tb.no).replace(/[-_\s
  rdGridH='';dwStore();status(`AI sheet numbering: ${it.length} sheets numbered in ${Object.keys(cnt).length} series.`,'ok');return it.length}
 function rdTitle(k,n){if(k.startsWith('rb:')){const t=((DW.rd.L[k.slice(3)]||[]).find(q=>q.ty==='ti'&&q.on));if(t)return t.t}return n}
 function rdKeys(){const R=DW.rd;return dwSheets().filter(q=>q[0]!=='blank'&&(q[0].startsWith('rb:')?R.sel[q[0]]!==false:R.inclG&&R.sel[q[0]]!==false)).map(q=>q[0])}
-function rdShow(t){go(7);const d=$('rdBox');d.open=true;if(t)DW.rd.tab=t;rdRender();d.scrollIntoView({block:'start',behavior:'smooth'})}
+function rdShow(t){$('rdApp').hidden=false;if(t)DW.rd.tab=t;rdRender()}
+function rdClose(){$('rdApp').hidden=true;rdRender()}
 function rdHtmlSet(keys){const[W,H]=PAPER[DW.paper];return`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge reinforcement drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`}
 function rdRender(){if(typeof DW==='undefined'||!DW.rd||!$('rdBody'))return;const R=DW.rd,box=$('rdBody'),rb=rdRb(),E=dwE;
  $('rdTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===R.tab));
- document.querySelectorAll('#steps button[data-rd]').forEach(b=>b.classList.toggle('on',cur===7&&$('rdBox').open&&b.dataset.rd===R.tab));
+ document.querySelectorAll('#steps button[data-rd]').forEach(b=>b.classList.toggle('on',!$('rdApp').hidden&&b.dataset.rd===R.tab));
  const nl=rb.filter(n=>(R.L[n]||[]).length).length,nn=rb.filter(n=>R.no['rb:'+n]).length;
  $('rdSum').textContent=rb.length?`· ${rb.length} sheet${rb.length>1?'s':''} · ${nl} labelled · ${nn} numbered`:'';if($('rdNavS'))$('rdNavS').textContent=rb.length?' '+rb.length:'';
  if(!rb.length){box.innerHTML='<div class="msg">No reinforcement yet – click <b>⚡ Reinforce all elements</b> above (or touch elements in the 3D view), then come back here.</div>';return}
@@ -2434,7 +2435,7 @@ function rdGen(){const R=DW.rd,ks=rdKeys();if(!ks.length){status('Select at leas
  rdGridH=`<div class="rdgrid">${ks.map(k=>{const sh=dwSheet(k);return`<figure data-k="${dwE(k)}" title="Open ${dwE(sh.no)} in the drawing app">${dwSvgStr(k)}<figcaption><b>${dwE(sh.no)}</b> · ${dwE(sh.title)}</figcaption></figure>`}).join('')}</div>`;
  rdRender();status(`Generated ${ks.length} drawing sheet${ks.length>1?'s':''} (${DW.paper}) – click a sheet to open it, or Print / save as PDF.`,'ok')}
 $('rdTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;DW.rd.tab=b.dataset.t;dwStore();rdRender()});
-$('rdBox').addEventListener('toggle',()=>rdRender());
+$('rdOpen').onclick=()=>rdShow();$('rdClose').onclick=rdClose;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rdApp').hidden&&$('dwApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))rdClose()});
 $('rdBody').addEventListener('click',e=>{const R=DW.rd,f=e.target.closest('figure[data-k]');if(f){DW.key=f.dataset.k;dwOpenApp();return}
  if(e.target.closest('#rdPv')){DW.key='rb:'+R.le;dwOpenApp();return}
  const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,ks=dwSheets().map(q=>q[0]).filter(k=>k!=='blank');
@@ -4319,7 +4320,7 @@ $('fdClose').onclick=fdClose;$('fdFile').onchange=e=>{const f=e.target.files[0];
 $('bFD').onclick=()=>fdOpen();addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fdApp').hidden&&!FDrec&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))fdClose()});fdNav();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
-const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation'};
+const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings'};
 function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
 function pwSave(){try{localStorage.pbWin=JSON.stringify(PWS)}catch(_){}}
 function pwFloatDef(s){const W=innerWidth,H=innerHeight;if(!(s.w>0)){s.w=Math.round(W*.62);s.h=Math.round(H*.72);s.x=Math.round((W-s.w)/2);s.y=Math.round((H-s.h)/2)}}
@@ -4374,8 +4375,8 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  el.querySelector('.pwbar button[data-pop]').onclick=()=>pwPop(id);
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
-['swApp','fdApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
-window.__bridge={pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+['swApp','fdApp','rdApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
+window.__bridge={pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
