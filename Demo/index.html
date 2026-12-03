@@ -362,7 +362,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 #ribH span{flex:1}#ribH button{padding:2px 8px;font-size:12px}#ribH .ribdd{flex:1;display:flex;align-items:center;gap:6px;padding:4px 6px;font-size:14px;font-weight:700;background:none;border:1px solid transparent;color:#e6edf3;text-align:left;cursor:pointer}#ribH .ribdd:hover{background:#21262d;border-color:#30363d}#ribH .ribdd small{font-weight:400;color:#8b949e;font-size:12px}#ribH .ribdd b{font-size:12px;color:#8b949e}
 #ribSub button.sub{margin-left:0;text-align:left}
 #ribSub button.sub.on{background:#12305a;border-color:#2f81f7}
-aside>#panel,aside>.nav{display:none!important}#app.nopn #steps{flex:1;overflow:auto;border-bottom:0}#ribH button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
+#app.nopn #steps{flex:1;overflow:auto;border-bottom:0}#ribH button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
 </style>
 </head>
 <body>
@@ -5867,7 +5867,7 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
 ['swApp','fdApp','caApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
 document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
-$('app').classList.add('nopn');ribRender();
+$('app').classList.remove('nopn');localStorage.pbNoPn='0';ribRender();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
 const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation'};
