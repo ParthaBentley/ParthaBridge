@@ -41,6 +41,7 @@ aside{width:400px;min-width:260px;flex:none;display:flex;flex-direction:column;b
 .bdhd .car{transition:transform .15s;margin-left:auto}#steps.closed .car{transform:rotate(-90deg);margin-left:6px}
 .bdlist{display:flex;flex-direction:column;gap:3px;padding-left:10px;border-left:2px solid #2f81f7;margin-left:6px}
 #steps.closed .bdlist{display:none}
+#steps button.pdhd{background:#06302a;border:1px solid #2ea043;color:#fff;font-weight:700;font-size:14px;padding:7px 10px;margin-top:6px}#steps button.pdhd:hover{background:#0b4a3d}#bPD{background:#0b4a3d;border-color:#2ea043;white-space:nowrap;flex-shrink:0}
 #steps button.sub{margin-left:26px;padding:2px 8px;font-size:12px;background:#0f2a4f;border-style:dashed}
 #steps button.sub.on{border-color:#79b8ff;border-style:solid;color:#fff}
 .bbw{overflow-x:auto}#bbT td{vertical-align:middle}#bbT td:first-child{text-align:center;font-weight:600;color:#f2c94c}
@@ -258,6 +259,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   <button id="bCsv" title="Schedules, checks and quantities">CSV</button>
   <button id="bDxf" title="Elevation + cross-section drawing">DXF</button>
   <button id="bPng" title="Drawings as image">PNG</button>
+  <button id="bPD" title="Partha Drainage – stormwater drainage tool">💧 Partha Drainage</button>
   <button id="bLay" title="Arrange the 4 viewers – dock, float, enlarge, hide">🪟 Layout</button>
 </header>
 <div id="app">
@@ -436,7 +438,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
     <label class="full">Deck construction<select id="dkType"><option value="cip">Cast-in-place on removable forms</option><option value="sip">Cast-in-place on stay-in-place metal forms</option><option value="pcp">Precast panels + CIP topping</option></select></label>
   </div>
   <div id="dkInfo" class="msg"></div>
-  <button id="swOpenB" class="geob" style="width:100%;margin-top:6px" title="Deck scuppers, approach pipes, ditches, culverts, waterway, scour and detention">🌧 Stormwater drainage tool…</button>
+  <button id="swOpenB" class="geob" style="width:100%;margin-top:6px" title="Deck scuppers, approach pipes, ditches, culverts, waterway, scour and detention">💧 Open Partha Drainage…</button>
   <table class="ck" id="ck4"></table>
 </section>
 
@@ -700,7 +702,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 
 <div id="swApp" hidden>
   <div class="dwtb">
-    <b class="ttl" style="color:#79c0ff">🌧 Stormwater drainage</b>
+    <b class="ttl" style="color:#79c0ff">💧 Partha Drainage</b>
     <button id="swRun" class="dwy" title="Load the DEM, fill sinks, trace flow paths and delineate catchments">▶ Analyse terrain</button>
     <span id="swMsg" class="gl"></span>
     <span style="flex:1"></span>
@@ -767,7 +769,7 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
  const pt=p=>p.map(([y,z])=>`${(8+y*40).toFixed(1)},${(38-z*32).toFixed(1)}`).join(' ');
  return `<div class="card" data-v="${k}"><svg viewBox="0 0 60 40"><rect x="0" y="38" width="60" height="2" fill="#8b949e"/><polygon points="${pt(b.p)}" fill="#b8bcc2"/>${b.sp.map(s=>`<polygon points="${pt(s)}" fill="#5a7fa8"/>`).join('')}</svg><b>${b.n}</b><span>TL-${b.tl} · ${b.h.toFixed(2)} m · ${b.wt.toFixed(1)} kN/m</span></div>`}).join('');
 const nav=$('steps');
-nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div>';
+nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button>';
 const bdList=$('bdList');
 STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>{go(i);nav.classList.add('closed');$('bdHd').setAttribute('aria-expanded','false');const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'})};bdList.appendChild(b);
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
@@ -776,6 +778,7 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
   s.onclick=()=>{go(1);const d=$('geoBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s);
   const s2=document.createElement('button');s2.className='sub';s2.id='siNav';s2.innerHTML='↳ Borehole import (SI)<span class="st" id="siNavS"></span>';s2.onclick=()=>{go(1);siOpen()};bdList.appendChild(s2)}
  if(i===4){const s=document.createElement('button');s.className='sub';s.id='swNav';s.innerHTML='↳ 🌧 Stormwater drainage<span class="st" id="swNavS"></span>';s.onclick=()=>{go(4);swOpen()};bdList.appendChild(s)}});
+$('pdHd').onclick=()=>swOpen();
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
@@ -3452,7 +3455,7 @@ function swCalc(){
  const R={ck:[],X:[],stale:false},std=SW_STD[SW.v.std]||SW_STD.MSMA;
  if(SWD){if(SWD.sig!==swSig())R.stale=true;else try{R.X=swCross().map(x=>{const T=x.loc==='bridge'?sv('Tb'):sv('Tcv'),tc=swTc(x.L,x.S,x.H,x.Aha/100),i=swI(T,tc),C=sv('Cc');return{...x,T,tc,i,C,Q:C*i*x.Aha/360,big:x.Aha>std.rl}})}catch(e){console.warn(e)}}
  R.br=swBridge(R);R.deck=swDeck(R);R.app=[0,1].map(e=>swAppr(R,e));R.cul=SWD&&!R.stale?swCulv(R):[];R.osd=swOSD(R);swChecks(R);SWR=R;
- const nb=R.ck.filter(c=>c.st!=='ok').length;if($('swNavS')){$('swNavS').textContent=nb?nb+' ⚠':'OK';$('swNavS').className='st'+(nb?'':' ok')}
+ const nb=R.ck.filter(c=>c.st!=='ok').length;if($('swNavS')){$('swNavS').textContent=nb?nb+' ⚠':'OK';$('swNavS').className='st'+(nb?'':' ok')}if($('pdS'))$('pdS').textContent=nb?nb+' ⚠':'OK';
  return R}
 
 // ── rendering
@@ -3642,7 +3645,7 @@ function swOpen(){SW.on=true;swSave();$('swApp').hidden=false;if(!AL){swMsg('Dra
 swForm();
 $('swL').addEventListener('change',swInp);$('swL').addEventListener('input',e=>{if(e.target.tagName==='INPUT')swInp(e)});
 $('swTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;swTab=b.dataset.t;swRender()});
-$('swRun').onclick=()=>{SWD=null;swAnalyse()};$('swClose').onclick=()=>$('swApp').hidden=true;$('swOpenB').onclick=swOpen;
+$('swRun').onclick=()=>{SWD=null;swAnalyse()};$('swClose').onclick=()=>$('swApp').hidden=true;$('swOpenB').onclick=swOpen;$('bPD').onclick=swOpen;
 $('swShowM').onchange=()=>{SW.v.map=$('swShowM').checked;swSave();swMap()};$('swShow3').onchange=()=>{SW.v.s3=$('swShow3').checked;swSave();swRe3()};
 $('swRep').onclick=swPrint;$('swHtml').onclick=()=>{const h=swReport();if(h)dl('drainage-report.html',h,'text/html')};$('swCsv').onclick=swCsv;$('swXls').onclick=swXls;$('swDxf').onclick=swDxf;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('swApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('swApp').hidden=true});
