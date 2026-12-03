@@ -203,6 +203,19 @@ table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}tab
 #siLog svg{display:block;width:100%;height:auto;background:#0d1b3d;border-radius:6px}
 #siRaw{width:100%;font:11px monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px}
 #siRawD summary{cursor:pointer;color:#9cc4ff;font-size:12px;margin:8px 0 4px}
+#swApp{position:fixed;inset:0;z-index:5000;background:#0b1530;display:flex;flex-direction:column}#swApp[hidden]{display:none}
+#swApp label.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto;margin:0;color:#c9d1d9;white-space:nowrap;font-size:12px}#swApp label.ck input{width:auto;margin:0}
+#swBody{flex:1;display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:8px;padding:8px;min-height:0}
+#swBody>div{overflow:auto;background:#0f1a33;border:1px solid #30456e;border-radius:8px;padding:8px;min-height:0}
+#swR{display:flex;flex-direction:column;padding:0!important}#swTabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-bottom:1px solid #30456e;position:sticky;top:0;background:#0f1a33;z-index:2}
+#swTabs button{margin:0;padding:4px 10px;font-size:12px}#swTabs button.on{background:#2f81f7;color:#fff;border-color:#79b8ff}
+#swC{padding:8px;overflow:auto;flex:1}#swC svg{width:100%;height:auto;display:block;margin:4px 0;border:1px solid #30456e;border-radius:6px}
+#swBody h4{margin:8px 0 4px;color:#9cc4ff;font-size:12.5px}#swBody h4 small{color:var(--mu);font-weight:400}
+.swf{display:grid;grid-template-columns:1fr 92px;gap:3px 6px;align-items:center;font-size:11.5px}.swf span{color:#c9d1d9}.swf input,.swf select{width:100%;margin:0;padding:2px 4px;font-size:11.5px}
+.swnote{color:var(--mu);font-size:11px;margin:4px 0;line-height:1.45}.swimg{max-width:100%;max-height:560px;display:block;margin:6px 0;border:1px solid #30456e;border-radius:6px;image-rendering:pixelated}
+.swok{color:#3fb950}.swwn{color:#f0b429}.swer{color:#f85149}table.swtb{margin:4px 0 8px}table.swtb td{white-space:nowrap}
+.swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{background:#13254a;border:1px solid #30456e;border-radius:6px;padding:5px 9px;min-width:120px}.swg b{display:block;font-size:14px;color:#e6edf3}.swg span{font-size:10.5px;color:var(--mu)}
+@media(max-width:900px){#swBody{grid-template-columns:1fr;overflow:auto}#swBody>div{max-height:none}}
 #geoApp{position:fixed;inset:0;z-index:5000;background:#0b1530;display:flex;flex-direction:column}
 #geoApp[hidden]{display:none}
 #v3Bar{flex:none;padding:3px 6px;gap:3px;font-size:11.5px;max-height:45%;overflow:auto;background:#0f1a33}
@@ -423,6 +436,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
     <label class="full">Deck construction<select id="dkType"><option value="cip">Cast-in-place on removable forms</option><option value="sip">Cast-in-place on stay-in-place metal forms</option><option value="pcp">Precast panels + CIP topping</option></select></label>
   </div>
   <div id="dkInfo" class="msg"></div>
+  <button id="swOpenB" class="geob" style="width:100%;margin-top:6px" title="Deck scuppers, approach pipes, ditches, culverts, waterway, scour and detention">🌧 Stormwater drainage tool…</button>
   <table class="ck" id="ck4"></table>
 </section>
 
@@ -684,6 +698,23 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   </div>
 </div>
 
+<div id="swApp" hidden>
+  <div class="dwtb">
+    <b class="ttl" style="color:#79c0ff">🌧 Stormwater drainage</b>
+    <button id="swRun" class="dwy" title="Load the DEM, fill sinks, trace flow paths and delineate catchments">▶ Analyse terrain</button>
+    <span id="swMsg" class="gl"></span>
+    <span style="flex:1"></span>
+    <label class="ck"><input type="checkbox" id="swShowM" checked>Show on map</label>
+    <label class="ck"><input type="checkbox" id="swShow3" checked>Show in 3D</label>
+    <button id="swRep" title="Print / save the calculation report as PDF">🖨 Report / PDF</button><button id="swHtml">⬇ HTML</button><button id="swCsv">⬇ CSV</button><button id="swXls">⬇ Excel</button><button id="swDxf">⬇ DXF</button>
+    <button id="swClose" class="dwy">✕ Close</button>
+  </div>
+  <div id="swBody">
+    <div id="swL"></div>
+    <div id="swR"><div id="swTabs"></div><div id="swC"></div></div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -743,7 +774,8 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
   s.onclick=()=>{go(0);const d=$('seBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s)}
  if(i===1){const s=document.createElement('button');s.className='sub';s.id='geoNav';s.innerHTML='↳ Geology model<span class="st ok" id="geoNavS"></span>';
   s.onclick=()=>{go(1);const d=$('geoBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s);
-  const s2=document.createElement('button');s2.className='sub';s2.id='siNav';s2.innerHTML='↳ Borehole import (SI)<span class="st" id="siNavS"></span>';s2.onclick=()=>{go(1);siOpen()};bdList.appendChild(s2)}});
+  const s2=document.createElement('button');s2.className='sub';s2.id='siNav';s2.innerHTML='↳ Borehole import (SI)<span class="st" id="siNavS"></span>';s2.onclick=()=>{go(1);siOpen()};bdList.appendChild(s2)}
+ if(i===4){const s=document.createElement('button');s.className='sub';s.id='swNav';s.innerHTML='↳ 🌧 Stormwater drainage<span class="st" id="swNavS"></span>';s.onclick=()=>{go(4);swOpen()};bdList.appendChild(s)}});
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
@@ -1466,6 +1498,7 @@ let rq=0,rqFit=false;
 function recompute(fit){rqFit=rqFit||!!fit;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const f=rqFit;rqFit=false;doRecompute(f)})}
 function doRecompute(fit){
  try{RS=AL?compute():null}catch(e){console.error(e);RS=null;status('Calculation error: '+e.message,'er')}
+ try{if(SW&&SW.on)swCalc()}catch(e){console.warn(e)}
  if(RS&&selS>=RS.sups.length)selS=-1;
  renderUI();drawMap(fit);draw2D();build3D(fit);rbAfter();if(cur===7)drawSec();
  geoPanel();
@@ -1498,7 +1531,7 @@ function onPIedit(){
 }
 map.on('click',e=>{if(!drawMode)return;PIs.push([e.latlng.lat,e.latlng.lng]);onPIedit()});
 function drawMap(fit){
- alLayer.clearLayers();geoMap();if(!AL)return;
+ alLayer.clearLayers();geoMap();try{swMap()}catch(_){}if(!AL)return;
  const ll=(x,y)=>toLL(x,y),cl=[],le=[],re=[],W=RS?RS.D.W:10;
  for(let s=0;s<=AL.L+1e-6;s+=Math.max(1,AL.L/300)){const p=at(s);cl.push(ll(p.x,p.y));le.push(ll(...off(s,-W/2)));re.push(ll(...off(s,W/2)))}
  const e=at(AL.L);cl.push(ll(e.x,e.y));le.push(ll(...off(AL.L,-W/2)));re.push(ll(...off(AL.L,W/2)));
@@ -1585,6 +1618,7 @@ function build3D(fit){queueMicrotask(()=>{try{geoDockSync()}catch(_){}});
   F.piles.forEach((q,k)=>grp[1].add(tag(cylAt(s+q.x,q.y,q.d,sp.zfb-q.L,sp.zfb,0xc79a3a),'PILE','pile '+(k+1))));
  });
  try{geoMain(root)}catch(e){console.warn(e)}
+ try{swMain(root)}catch(e){console.warn(e)}
  root.scale.y=M3.vx;scene.add(root);rbRegister();hl3D();
  if(fit){const b=new THREE.Box3().setFromObject(grp[3].children.length?grp[3]:root),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2;
   ctl.target.copy(c);const h=at(AL.L/2).h;cam.position.set(c.x+Math.sin(h)*r*1.6+Math.cos(h)*r*0.7,c.y+r*0.7,c.z+Math.cos(h)*r*1.6-Math.sin(h)*r*0.7);cam.far=Math.max(5000,r*20);cam.updateProjectionMatrix()}
@@ -1594,7 +1628,7 @@ function hl3D(){
  const rb=cur===7;
  root.children.forEach(g=>{const k=g.userData.k;g.traverse(o=>{
   if(o.userData.rbCage){o.visible=rb;const s=o.userData.nm===RB.sel;o.children.forEach(l=>{l.material.color.setHex(s?(l.userData.main?0xffe066:0xff9a8a):(l.userData.main?0xb08a2a:0xa05050))});return}
-  if(!o.isMesh)return;const m=o.material;if(o.userData.cls&&!o.userData.terrain)o.visible=M3.sr;
+  if(!o.isMesh||o.userData.swd)return;const m=o.material;if(o.userData.cls&&!o.userData.terrain)o.visible=M3.sr;
   if(o.userData.geol){m.emissive&&m.emissive.setHex(0);m.opacity=rb?0.12:M3.op;m.depthWrite=m.opacity>0.5;m.needsUpdate=true;return}
   if(rb){const nm=o.userData.nm,isSel=nm===RB.sel,has=!!REB[nm]&&EL.has(nm),hov=nm===RB.hov&&EL.has(nm);
    m.emissive.setHex(isSel?0x6a4a00:hov?0x2a4a6a:0);
@@ -2272,14 +2306,14 @@ const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[i
 function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
 function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
 const DEF={},DEFR={...RATES};
-$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO},null,1),'application/json');status('Project saved.','ok')};
+$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO,SW:{...SW.v,on:SW.on}},null,1),'application/json');status('Project saved.','ok')};
 $('bOpen').onclick=()=>$('fOpen').click();
 $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
-  GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);
+  GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);if(j.SW){swSetV(j.SW);swSave()}SWD=null;
   $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
  catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
-$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
+$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
@@ -3179,7 +3213,443 @@ $('siBT').addEventListener('change',e=>{const r=e.target.closest('tr[data-b]'),f
 $('siReparse').onclick=()=>{const f=SI.files.find(f=>f.name===$('siRaw').dataset.f);if(!f)return;f.text=$('siRaw').value;f.list=siText(f.text.split('\f'),f.name);siRebuild();status(`${f.name}: re-parsed – ${f.list.length} borehole(s).`,'ok')};
 $('siGo').onclick=siApply;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('siApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('siApp').hidden=true});
-window.__bridge={SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+// ───────────────────────── stormwater drainage ─────────────────────────
+var SW={on:false,v:{}},SWR=null,SWD=null,swLayer=LF.layerGroup().addTo(map),swBusy=false,swTab='catch',swTm=0;
+const G9=9.81;
+const SW_STD={
+ MSMA:{n:'MSMA 2nd Ed. – Malaysia (DID 2012)',lam:61.976,kap:0.145,the:0.122,eta:0.818,cc:1,Td:10,Tp:10,Tcv:50,Tb:100,spr:2,nG:0.016,nP:0.013,vmin:0.6,vmax:4,dmin:300,cov:0.6,mh:100,fb:1,tcm:'bw',scm:'csu',qf:1,rl:80,
+  ref:'MSMA 2nd Ed. (DID 2012): Ch.2 design rainfall (Sherman IDF) and Rational method (≤ 80 ha), Ch.14 roadside drains, Ch.16 culverts · FHWA HEC-21 deck inlets · HEC-18 pier scour.',
+  idf:'Coefficients for Kuala Lumpur – replace λ, κ, θ, η with the nearest station from MSMA Table 2.B1.'},
+ PUB:{n:'PUB Code of Practice – Singapore',lam:58,kap:0.16,the:0.12,eta:0.8,cc:1,Td:10,Tp:10,Tcv:50,Tb:100,spr:1.5,nG:0.015,nP:0.013,vmin:0.9,vmax:3,dmin:300,cov:0.6,mh:50,fb:1,tcm:'kir',scm:'csu',qf:1,rl:100,
+  ref:'PUB Code of Practice on Surface Water Drainage: roadside drains 10-yr, major drains & culverts 50-yr, 100-yr for critical infrastructure; Rational method · HEC-21 / HEC-18.',
+  idf:'Approximate Singapore IDF – replace with the current PUB IDF curve.'},
+ ARR:{n:'ARR 2019 / Austroads – Australia',lam:30,kap:0.2,the:0.1,eta:0.75,cc:1,Td:10,Tp:10,Tcv:50,Tb:100,spr:2.5,nG:0.016,nP:0.013,vmin:0.6,vmax:6,dmin:375,cov:0.6,mh:100,fb:0.6,tcm:'bw',scm:'csu',qf:1,rl:1000,
+  ref:'Australian Rainfall & Runoff 2019; Austroads Guide to Road Design Part 5/5A/5B (drainage, culverts, bridge waterways); Bransby-Williams Tc · HEC-18 scour.',
+  idf:'Representative coastal NSW IFD – replace with BoM 2016 IFD data for the site.'},
+ FHWA:{n:'FHWA HEC-21 / HEC-22 / HDS-5 – USA',lam:35,kap:0.2,the:0.12,eta:0.78,cc:1,Td:10,Tp:10,Tcv:50,Tb:100,spr:3,nG:0.016,nP:0.013,vmin:0.9,vmax:4.5,dmin:375,cov:0.9,mh:120,fb:0.6,tcm:'kir',scm:'csu',qf:1,rl:80,
+  ref:'FHWA HEC-21 (bridge deck drainage), HEC-22 (urban drainage, inlets, HGL), HDS-5 (culverts), HEC-18 (scour), AASHTO Drainage Manual.',
+  idf:'Representative mid-Atlantic IDF – replace with NOAA Atlas 14 values for the site.'},
+ IND:{n:'India – IRC SP-13 / IRC:5 / IRC:78 / CPHEEO',lam:50,kap:0.18,the:0.15,eta:0.8,cc:1,Td:25,Tp:25,Tcv:50,Tb:100,spr:1.5,nG:0.016,nP:0.013,vmin:0.6,vmax:3,dmin:300,cov:0.9,mh:60,fb:-1,tcm:'cal',scm:'lacey',qf:1.3,rl:2500,
+  ref:'IRC SP-13 (Rational method, California Tc), IRC:5 (100-yr design flood, clearance by discharge), IRC:78 (Lacey scour on 1.3 Q, 2.0 dsm at piers, 1.27 dsm at abutments), IRC SP-42 / SP-50, CPHEEO Storm Water Drainage Manual (2019).',
+  idf:'Representative coefficients – replace with the CWC/IMD sub-zone report or local IDF.'},
+ UK:{n:'UK – DMRB CG 501 / CD 526 / CD 529 / CD 356 / FEH',lam:14,kap:0.25,the:0.1,eta:0.72,cc:1.2,Td:5,Tp:5,Tcv:100,Tb:200,spr:1.5,nG:0.015,nP:0.012,vmin:1,vmax:3,dmin:225,cov:1.2,mh:90,fb:0.6,tcm:'bw',scm:'csu',qf:1,rl:150,
+  ref:'DMRB CG 501 (1-in-1 no surcharge, 1-in-5 no flooding), CD 526 (gully spacing, 1.5 m flood width), CD 529 (culverts 1-in-100 + climate change), CD 356 (1-in-200 & 600 mm freeboard), FEH rainfall, BS EN 752.',
+  idf:'Representative lowland FEH depth-duration – replace with FEH22 values for the catchment.'}
+};
+const SW_DEF={std:'MSMA',box:'2000',cell:'20',thr:5,lu:'0.35',Cc:0.35,Cdk:0.95,gL:0.45,gW:0.3,clog:50,smax:0,out:'coll',appL:150,verge:2,dtype:'pipe',te:5,kmh:0.5,tw:'hfl',db:0.6,dz:1.5,nD:0.03,dv:1.8,ext:15,ctype:'auto',nbx:3,hwd:1.2,nC:0.013,nR:0.035,Qo:0,So:0,d50:0.5,K1:'1',Cpre:0.35,Cpost:0.9,tpre:15,Hd:1.5,Cd:0.6,map:true,s3:true};
+const SW_PK=['lam','kap','the','eta','cc','Td','Tp','Tcv','Tb','spr','nG','nP','vmin','vmax','dmin','cov','mh','fb','tcm','scm','qf'];
+const TCN={kir:'Kirpich',bw:'Bransby-Williams',cal:'California (IRC SP-13)'};
+const SWF=[
+ ['Rainfall – Sherman IDF  i = λ·T^κ / (t+θ)^η  (t h, i mm/h)',[['lam','λ'],['kap','κ'],['the','θ (h)'],['eta','η'],['cc','Climate change factor'],['Td','Deck / gutter T (yr)'],['Tp','Pipes & ditches T (yr)'],['Tcv','Culverts T (yr)'],['Tb','Bridge waterway T (yr)']]],
+ ['Catchments from terrain',[['box','DEM box','s',[['1000','1 × 1 km'],['2000','2 × 2 km'],['3000','3 × 3 km'],['4000','4 × 4 km']]],['cell','Cell size','s',[['10','10 m'],['15','15 m'],['20','20 m'],['30','30 m']]],['thr','Stream threshold (ha)'],['lu','Land use','s',[['0.20','Forest'],['0.35','Rural / pasture'],['0.50','Suburban'],['0.70','Urban'],['0.90','Paved']]],['Cc','Runoff coefficient C'],['tcm','Tc method','s',[['kir','Kirpich'],['bw','Bransby-Williams'],['cal','California (IRC SP-13)']]]]],
+ ['Deck drainage – HEC-21',[['Cdk','C deck / road'],['spr','Allowable spread T (m)'],['nG','Gutter Manning n'],['gL','Scupper grate length (m)'],['gW','Scupper grate width (m)'],['clog','Clogging (%)'],['smax','Max scupper spacing (m, 0 = none)'],['out','Outlet','s',[['coll','Collector → downpipes'],['free','Free-fall scuppers']]]]],
+ ['Approach drainage',[['appL','Approach length each end (m)'],['verge','Verge width (m)'],['dtype','System','s',[['pipe','Pipes + manholes'],['ditch','Roadside ditches']]],['te','Inlet time (min)'],['nP','Pipe Manning n'],['dmin','Min pipe Ø (mm)'],['cov','Min cover (m)'],['mh','Max manhole spacing (m)'],['vmin','Min velocity (m/s)'],['vmax','Max velocity (m/s)'],['kmh','Manhole loss K'],['tw','Outfall tailwater','s',[['free','Free outfall'],['hfl','River HFL if higher']]]]],
+ ['Open channels / ditches',[['db','Base width (m)'],['dz','Side slope (H:1V)'],['nD','Manning n'],['dv','Max velocity (m/s)'],['ext','External strip draining in (m)']]],
+ ['Culverts – HDS-5',[['ctype','Type','s',[['auto','Auto (pipe / box)'],['pipe','Pipe'],['box','Box']]],['nbx','Max barrels'],['hwd','Max HW/D'],['nC','Barrel Manning n']]],
+ ['Bridge waterway & scour',[['nR','River Manning n'],['Qo','Q override (m³/s, 0 = auto)'],['So','Bed slope override (%, 0 = DEM)'],['fb','Freeboard (m, −1 = IRC:5 table)'],['scm','Scour method','s',[['csu','HEC-18 / CSU'],['lacey','Lacey / IRC:78']]],['d50','Bed d50 (mm)'],['K1','Pier nose','s',[['1','Round / circular'],['1.1','Square'],['0.9','Sharp']]],['qf','Scour discharge factor']]],
+ ['Detention / OSD',[['Cpre','C pre-development'],['Cpost','C post-development'],['tpre','Pre-dev Tc (min)'],['Hd','Tank depth (m)'],['Cd','Orifice Cd']]]
+];
+const SWTABS=[['catch','Catchments'],['rain','Rainfall'],['deck','Deck drainage'],['pipe','Pipe network'],['chan','Channels & culverts'],['river','Waterway & scour'],['osd','Detention'],['sum','Summary']];
+const sv=k=>{const x=+SW.v[k];return isFinite(x)?x:0};
+function swPreset(k){const p=SW_STD[k]||SW_STD.MSMA;SW.v.std=SW_STD[k]?k:'MSMA';for(const q of SW_PK)SW.v[q]=p[q]}
+function swSetV(o){SW.v={...SW_DEF};swPreset((o&&o.std)||'MSMA');if(o){const{on,...r}=o;Object.assign(SW.v,r);SW.on=!!on}else SW.on=false;swFill()}
+function swSave(){try{localStorage.setItem('pbSW',JSON.stringify({...SW.v,on:SW.on}))}catch(_){}}
+function swMsg(t,c){const e=$('swMsg');if(e){e.textContent=t||'';e.className='gl'+(c?' sw'+c:'')}}
+
+// ── hydraulics helpers
+const swI=(T,t)=>sv('lam')*Math.max(T,1)**sv('kap')/((t/60+sv('the'))**sv('eta'))*sv('cc');
+function swTc(L,S,H,Akm){const m=SW.v.tcm;S=Math.max(S,0.0005);
+ const t=m==='bw'?58.5*(L/1000)/(Math.max(Akm,0.01)**0.1*(S*1000)**0.2):m==='cal'?60*(0.87*(L/1000)**3/Math.max(H,0.1))**0.385:0.0195*L**0.77*S**-0.385;
+ return Math.max(5,t)}
+function circ(D,y){y=clamp(y,1e-6,D*0.9999);const th=2*Math.acos(1-2*y/D),A=D*D/8*(th-Math.sin(th)),P=D*th/2;return{A,P,R:A/P,T:Math.max(D*Math.sin(th/2),1e-6)}}
+const manQ=(n,A,R,S)=>A*R**(2/3)*Math.sqrt(Math.max(S,0))/n;
+const pipeFull=(D,n,S)=>{const A=Math.PI*D*D/4;return{Q:manQ(n,A,D/4,S),V:(D/4)**(2/3)*Math.sqrt(Math.max(S,0))/n,A}};
+function pipeYn(Q,D,n,S){const f=pipeFull(D,n,S);if(Q>=f.Q*1.07)return{y:D,V:Q/f.A,sur:true};
+ let a=1e-4*D,b=0.938*D;for(let k=0;k<50;k++){const m=(a+b)/2,c=circ(D,m);manQ(n,c.A,c.R,S)<Q?a=m:b=m}return{y:a,V:Q/circ(D,a).A}}
+function pipeYc(Q,D){let a=1e-4*D,b=0.99*D;for(let k=0;k<50;k++){const m=(a+b)/2,c=circ(D,m);c.A**3/c.T<Q*Q/G9?a=m:b=m}return a}
+function trapYn(Q,b,z,n,S){let lo=1e-4,hi=30;for(let k=0;k<60;k++){const y=(lo+hi)/2,A=(b+z*y)*y,P=b+2*y*Math.sqrt(1+z*z);manQ(n,A,A/P,S)<Q?lo=y:hi=y}const y=lo,A=(b+z*y)*y;return{y,V:Q/Math.max(A,1e-9),A,T:b+2*z*y}}
+function swGrate(Q,Sx,SL,n,Lg,Wg){const T=(Q*n/(0.376*Sx**1.67*SL**0.5))**(1/2.67),Eo=1-(1-Math.min(Wg/T,1))**2.67,V=Q/(0.5*Sx*T*T),Vo=0.3+1.8*Lg;
+ const Rf=V>Vo?clamp(1-0.295*(V-Vo),0,1):1,Rs=1/(1+0.0828*V**1.8/(Sx*Lg**2.3)),E=clamp(Rf*Eo+Rs*(1-Eo),0,1);return{Q,T,V,E,Qi:E*Q,qb:(1-E)*Q}}
+function swG(s){if(!AL)return 0;if(s>-GE+1&&s<AL.L+GE-1)return gz(s);if(SWD){const p=at(s),[la,lo]=toLL(p.x,p.y),z=elev(la,lo);if(z)return z}return gz(s)}
+const swIRCfb=Q=>Q<0.3?0.15:Q<3?0.45:Q<30?0.6:Q<300?0.9:Q<3000?1.2:1.5;
+
+// ── terrain analysis: DEM box → sink fill → D8 → accumulation
+function swSig(){return JSON.stringify(PIs)+'|'+num('alR')+'|'+SW.v.box+'|'+SW.v.cell+'|'+Math.ceil(sv('appL')/100)}
+async function swAnalyse(){
+ if(!AL||!O){swMsg('Draw the alignment first (Step 0).','wn');return}
+ if(swBusy)return;swBusy=true;swRender();const sig=swSig();
+ try{
+  const c0=sv('cell')||20,B=sv('box')||2000,ext=Math.ceil(sv('appL')/100)*100,sA=-ext,sB=AL.L+ext;
+  let xa=Infinity,xb=-Infinity,ya=Infinity,yb=-Infinity;
+  for(let s=sA;s<=sB;s+=5){const p=at(s);xa=Math.min(xa,p.x);xb=Math.max(xb,p.x);ya=Math.min(ya,p.y);yb=Math.max(yb,p.y)}
+  const Bx=Math.max(B,xb-xa+600),By=Math.max(B,yb-ya+600);let c=c0;while((Bx/c+1)*(By/c+1)>200000)c*=1.25;
+  const nx=Math.round(Bx/c)+1,ny=Math.round(By/c)+1,x0=(xa+xb)/2-(nx-1)*c/2,y0=(ya+yb)/2-(ny-1)*c/2,N=nx*ny;
+  swMsg(`Loading terrain ${fx(Bx/1000,1)} × ${fx(By/1000,1)} km…`);
+  const lls=new Array(N);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)lls[j*nx+i]=toLL(x0+i*c,y0+j*c);
+  await ensureTiles(lls);
+  swMsg('Filling sinks and tracing flow paths…');await new Promise(r=>setTimeout(r,20));
+  const Z=new Float32Array(N);for(let k=0;k<N;k++)Z[k]=elev(lls[k][0],lls[k][1]);
+  const DX=[1,1,0,-1,-1,-1,0,1],DY=[0,1,1,1,0,-1,-1,-1],DL=DX.map((x,k)=>Math.hypot(x,DY[k])*c);
+  const F=Float64Array.from(Z),done=new Uint8Array(N),hk=[],hv=[];
+  const push=(k,v)=>{let i=hk.length;hk.push(k);hv.push(v);while(i>0){const p=(i-1)>>1;if(hk[p]<=k)break;hk[i]=hk[p];hv[i]=hv[p];i=p}hk[i]=k;hv[i]=v};
+  const pop=()=>{const v=hv[0],lk=hk.pop(),lv=hv.pop(),n=hk.length;if(n){let i=0;for(;;){let l=2*i+1;if(l>=n)break;if(l+1<n&&hk[l+1]<hk[l])l++;if(hk[l]>=lk)break;hk[i]=hk[l];hv[i]=hv[l];i=l}hk[i]=lk;hv[i]=lv}return v};
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(!i||!j||i===nx-1||j===ny-1){const k=j*nx+i;done[k]=1;push(F[k],k)}
+  while(hk.length){const k=pop(),i=k%nx,j=(k/nx)|0;for(let d=0;d<8;d++){const a=i+DX[d],b=j+DY[d];if(a<0||b<0||a>=nx||b>=ny)continue;const m=b*nx+a;if(done[m])continue;done[m]=1;if(F[m]<=F[k])F[m]=F[k]+1e-4;push(F[m],m)}}
+  const dir=new Int32Array(N).fill(-1);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;let bd=0,bm=-1;for(let d=0;d<8;d++){const a=i+DX[d],b=j+DY[d];if(a<0||b<0||a>=nx||b>=ny)continue;const m=b*nx+a,g=(F[k]-F[m])/DL[d];if(g>bd){bd=g;bm=m}}dir[k]=bm}
+  const ord=Uint32Array.from({length:N},(_,k)=>k).sort((a,b)=>F[b]-F[a]),acc=new Float32Array(N).fill(1);
+  for(const k of ord)if(dir[k]>=0)acc[dir[k]]+=acc[k];
+  const head=new Int32Array(N).fill(-1),nxt=new Int32Array(N).fill(-1);for(let k=0;k<N;k++){const d=dir[k];if(d>=0){nxt[k]=head[d];head[d]=k}}
+  const hs=new Uint8ClampedArray(N);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i,zx=(Z[j*nx+Math.min(nx-1,i+1)]-Z[j*nx+Math.max(0,i-1)])/(2*c),zy=(Z[Math.min(ny-1,j+1)*nx+i]-Z[Math.max(0,j-1)*nx+i])/(2*c);
+   const L=Math.hypot(-zx*2,-zy*2,1);hs[k]=clamp(255*((zx*2*0.5+(-zy*2)*-0.5)*-1+0.7)/L,30,255)}
+  SWD={sig,x0,y0,c,nx,ny,Z,F,dir,acc,head,nxt,hs,bb:[x0-c/2,y0-c/2,x0+(nx-0.5)*c,y0+(ny-0.5)*c],zmin:Math.min(...Z),zmax:Math.max(...Z)};
+  swMsg(`Terrain analysed: ${nx}×${ny} cells @ ${fx(c,0)} m.`,'ok');
+ }catch(e){console.error(e);swMsg('Terrain analysis failed: '+e.message,'er')}
+ swBusy=false;swUpd(true);
+}
+function segX(ax,ay,bx,by,px,py,qx,qy){const rx=bx-ax,ry=by-ay,sx=qx-px,sy=qy-py,den=rx*sy-ry*sx;if(Math.abs(den)<1e-12)return null;
+ const t=((px-ax)*sy-(py-ay)*sx)/den,u=((px-ax)*ry-(py-ay)*rx)/den;return t>=0&&t<1&&u>=0&&u<=1?u:null}
+function swCross(){
+ const d=SWD,key=d.sig+'|'+SW.v.thr+'|'+SW.v.appL;if(d.xk===key)return d.X;
+ const{nx,ny,c,x0,y0,acc,dir,Z,head,nxt}=d,N=nx*ny,thrC=Math.max(1,sv('thr')*1e4/(c*c)),sA=-sv('appL'),sB=AL.L+sv('appL');
+ const P=[];let xa=Infinity,xb=-Infinity,ya=Infinity,yb=-Infinity;
+ for(let s=sA;s<=sB+1e-6;s+=c/2){const p=at(s);P.push([p.x,p.y,s]);xa=Math.min(xa,p.x);xb=Math.max(xb,p.x);ya=Math.min(ya,p.y);yb=Math.max(yb,p.y)}
+ const cx=k=>x0+(k%nx)*c,cy=k=>y0+((k/nx)|0)*c,hits=[];
+ for(let k=0;k<N;k++){if(acc[k]<thrC||dir[k]<0)continue;const ax=cx(k),ay=cy(k);if(ax<xa-2*c||ax>xb+2*c||ay<ya-2*c||ay>yb+2*c)continue;const bx=cx(dir[k]),by=cy(dir[k]);
+  for(let m=0;m<P.length-1;m++){const p=P[m],q=P[m+1],u=segX(ax,ay,bx,by,p[0],p[1],q[0],q[1]);if(u!=null)hits.push({s:p[2]+u*(q[2]-p[2]),k,a:acc[k]})}}
+ hits.sort((a,b)=>a.s-b.s);const grp=[];for(const h of hits){const g=grp[grp.length-1];if(g&&h.s-g.e<3*c){g.e=h.s;if(h.a>g.a){g.a=h.a;g.k=h.k;g.s=h.s}}else grp.push({...h,e:h.s})}
+ if(!grp.some(g=>g.s>=0&&g.s<=AL.L)){let best=null;for(let s=0;s<=AL.L;s+=c/2){const p=at(s),i=Math.round((p.x-x0)/c),j=Math.round((p.y-y0)/c);if(i<0||j<0||i>=nx||j>=ny)continue;const k=j*nx+i;if(!best||acc[k]>best.a)best={s,k,a:acc[k],weak:true}}if(best&&best.a>2)grp.push(best)}
+ grp.sort((a,b)=>a.s-b.s);
+ const lab=new Int16Array(N),X=grp.map(g=>{const cells=[g.k],dist=new Float32Array(1);let q=[g.k],dm=new Map([[g.k,0]]),top=g.k,Lm=0;
+   for(let h=0;h<q.length;h++){const k=q[h],dk=dm.get(k);for(let ch=head[k];ch>=0;ch=nxt[ch]){const dd=dk+Math.hypot(cx(ch)-cx(k),cy(ch)-cy(k));dm.set(ch,dd);q.push(ch);if(dd>Lm){Lm=dd;top=ch}}}
+   let dn=g.k,up=g.k,L0=0;for(let t=0;t<15&&dir[dn]>=0;t++){L0+=Math.hypot(cx(dir[dn])-cx(dn),cy(dir[dn])-cy(dn));dn=dir[dn]}
+   for(let t=0;t<15;t++){let bc=-1;for(let ch=head[up];ch>=0;ch=nxt[ch])if(bc<0||acc[ch]>acc[bc])bc=ch;if(bc<0)break;L0+=Math.hypot(cx(bc)-cx(up),cy(bc)-cy(up));up=bc}
+   const L=Lm+c/2,H=Math.max(0.1,Z[top]-Z[g.k]);
+   return{k:g.k,s:g.s,weak:!!g.weak,cells:q,Aha:q.length*c*c/1e4,L,H,S:H/L,S0:Math.max(0.0005,L0>0?(Z[up]-Z[dn])/L0:0.002),bed:Z[g.k],x:cx(g.k),y:cy(g.k),loc:g.s>=0&&g.s<=AL.L?'bridge':'culvert'}});
+ X.forEach((x,i)=>x.id='C'+(i+1));
+ [...X].sort((a,b)=>b.Aha-a.Aha).forEach(x=>{const n=X.indexOf(x)+1;for(const k of x.cells)lab[k]=n});
+ // overlay images
+ const pal=X.map((_,i)=>{const h=(i*137.5)%360;return`hsl(${h},75%,55%)`}),rgb=pal.map(s=>{const t=document.createElement('canvas').getContext('2d');t.fillStyle=s;t.fillRect(0,0,1,1);return t.getImageData(0,0,1,1).data});
+ const kp=Math.max(1,Math.min(4,Math.floor(1000/Math.max(nx,ny))));
+ const mk=bg=>{const a=document.createElement('canvas');a.width=nx;a.height=ny;const g=a.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i,p=4*((ny-1-j)*nx+i),l=lab[k];
+   if(bg){const h=d.hs[k];if(l){const r=rgb[l-1];im.data[p]=h*0.45+r[0]*0.55;im.data[p+1]=h*0.45+r[1]*0.55;im.data[p+2]=h*0.45+r[2]*0.55}else{im.data[p]=im.data[p+1]=im.data[p+2]=h}im.data[p+3]=255}
+   else if(l){const r=rgb[l-1];im.data[p]=r[0];im.data[p+1]=r[1];im.data[p+2]=r[2];im.data[p+3]=95}}
+  g.putImageData(im,0,0);const b=document.createElement('canvas');b.width=nx*kp;b.height=ny*kp;const G=b.getContext('2d');G.imageSmoothingEnabled=false;G.drawImage(a,0,0,b.width,b.height);
+  const PX=k=>((k%nx)+0.5)*kp,PY=k=>(ny-1-((k/nx)|0)+0.5)*kp;G.strokeStyle='#1f8fff';G.lineCap='round';
+  for(let k=0;k<N;k++)if(acc[k]>=thrC&&dir[k]>=0){G.lineWidth=Math.max(1,Math.min(5,Math.log10(acc[k]/thrC+1)*3))*kp/2+0.5;G.beginPath();G.moveTo(PX(k),PY(k));G.lineTo(PX(dir[k]),PY(dir[k]));G.stroke()}
+  if(bg){G.strokeStyle='#f0883e';G.lineWidth=Math.max(2,kp);G.beginPath();P.forEach((p,m)=>{const x=((p[0]-x0)/c+0.5)*kp,y=(ny-1-(p[1]-y0)/c+0.5)*kp;m?G.lineTo(x,y):G.moveTo(x,y)});G.stroke();
+   G.font=`bold ${10+3*kp}px system-ui`;G.textAlign='center';X.forEach(x=>{const px=PX(x.k),py=PY(x.k);G.fillStyle='#0b1530';G.beginPath();G.arc(px,py,4+kp,0,PI2);G.fill();G.fillStyle='#fff';G.fillText(x.id,px,py-8-kp)})}
+  return b.toDataURL()};
+ d.ov=mk(false);d.img=mk(true);d.xk=key;d.X=X;return X}
+
+// ── calculations
+function swBridge(R){
+ const L=AL.L,G=RS.G,bx=R.X.filter(x=>x.loc==='bridge').sort((a,b)=>b.Q-a.Q)[0]||null,Q=sv('Qo')>0?sv('Qo'):bx?bx.Q:0;
+ if(!(Q>0))return{none:true};
+ const S0=sv('So')>0?sv('So')/100:bx?bx.S0:0.002,n=sv('nR')||0.035,ds=Math.max(0.5,L/400),st=[];for(let s=ds/2;s<L;s+=ds)st.push({s,z:gz(s)});
+ const zmin=Math.min(...st.map(p=>p.z)),conv=WL=>{let K=0,A=0,T=0;for(const p of st){const d=WL-p.z;if(d>0){K+=d**(5/3)*ds/n;A+=d*ds;T+=ds}}return{K,A,T}};
+ let a=zmin,b=zmin+60;for(let k=0;k<70;k++){const m=(a+b)/2;conv(m).K*Math.sqrt(S0)<Q?a=m:b=m}
+ const WL=b,cv=conv(WL),piers=RS.sups.filter(p=>!p.abut).map(p=>({p,b:Math.max(...p.pier.cols.map(c=>c.cl)),z:gz(p.s)}));
+ const Ab=sum(piers.map(q=>q.b*Math.max(0,WL-q.z))),a2=Math.max(cv.A-Ab,cv.A*0.2),V0=Q/cv.A,Vb=Q/a2,dm=cv.A/Math.max(cv.T,1e-6),Fr=Vb/Math.sqrt(G9*dm);
+ const aff=Math.max(0,(V0*V0/17.88+0.0152)*((cv.A/a2)**2-1)),HFL=WL+aff;
+ let sof=Infinity;for(const p of st)if(WL-p.z>0)sof=Math.min(sof,zd(p.s)-G.hT);
+ const fbReq=sv('fb')>=0?sv('fb'):swIRCfb(Q),fbAct=sof-HFL,Wl=4.8*Math.sqrt(Q),wet=piers.filter(q=>WL>q.z),Weff=Math.max(cv.T-sum(wet.map(q=>q.b)),1);
+ const f=1.76*Math.sqrt(Math.max(sv('d50'),0.01)),Qs=Q*(sv('qf')||1),dsm=Weff>=Wl?0.473*(Qs/f)**(1/3):1.338*((Qs/Weff)**2/f)**(1/3),K1=+SW.v.K1||1,lac=SW.v.scm==='lacey';
+ const sc=wet.map(q=>{const y1=WL-q.z,V1=Vb*(y1/dm)**(2/3),Fr1=V1/Math.sqrt(G9*y1);let ys=2*K1*1.1*q.b**0.65*y1**0.35*Fr1**0.43;ys=Math.min(ys,(Fr1<=0.8?2.4:3)*q.b);
+  const zc=q.z-ys,zl=HFL-2*dsm,zs=lac?zl:zc,sp=q.p,pl=sp.F.piles||[],tip=pl.length?sp.zfb-Math.max(...pl.map(x=>x.L)):null;
+  const st=sp.zfb<=zs?'ok':pl.length&&tip<zs-3?'wn':'er';return{name:sp.name,s:sp.s,b:q.b,z:q.z,y1,V1,Fr1,ys,zc,zl,zs,zfb:sp.zfb,tip,st}});
+ const ab=RS.sups.filter(p=>p.abut).map(p=>({name:p.name,s:p.s,zg:gz(p.s),wet:HFL>gz(p.s),zl:HFL-1.27*dsm,zfb:p.zfb}));
+ return{Q,src:sv('Qo')>0?'user override':bx?`Rational ${bx.id}${bx.weak?' (weak channel)':''}`:'–',x:bx,S0,n,st,ds,WL,A:cv.A,T:cv.T,a2,V0,Vb,dm,Fr,aff,HFL,sof,fbReq,fbAct,Wl,Weff,f,Qs,dsm,sc,ab,lac,
+  sa:Math.min(...st.filter(p=>WL>p.z).map(p=>p.s)),sb:Math.max(...st.filter(p=>WL>p.z).map(p=>p.s))}}
+function swDeck(R){
+ const D=RS.D,L=AL.L,SE=RS.SE,i5=swI(sv('Td'),5),C=sv('Cdk'),nG=sv('nG')||0.016,Tsp=sv('spr')||1.5,Lg=Math.max(0.05,sv('gL')*(1-sv('clog')/100)),Wg=sv('gW')||0.3,hw=D.Wr/2,ds=0.5,smax=sv('smax');
+ const wid=(s,e)=>{const q=SE.sl(s),a=e<0?q.L:q.R,b=e<0?q.R:q.L;return(a>1e-6?hw:a>-1e-6?hw/2:0)+(b<-1e-6?hw:0)+D.sw};
+ const sxf=(s,e)=>{const q=SE.sl(s);return Math.max(Math.abs(e<0?q.L:q.R),0.01)};
+ const zones=RS.sups.filter(p=>!p.abut).map(p=>[p.s-p.pier.cw/2-1,p.s+p.pier.cw/2+1]);
+ const br=[0];let pg=0;for(let s=ds;s<L-ds/2;s+=ds){const g=gradeAt(s);if(Math.abs(g)>1e-5){if(pg&&Math.sign(g)!==Math.sign(pg))br.push(s);pg=g}}br.push(L);
+ let gmin=Infinity;for(let s=0;s<=L;s+=Math.max(1,L/200))gmin=Math.min(gmin,Math.abs(gradeAt(s)));
+ const inl=[],sag=new Map();
+ for(const e of[-1,1])for(let k=0;k<br.length-1;k++){const a=br[k],b=br[k+1],gm=gradeAt((a+b)/2),dir=gm>0?-1:1,st=dir>0?a:b,en=dir>0?b:a;
+  let Q=0,last=st,s=st,np=0;
+  while(dir>0?s+ds<=en+1e-9:s-ds>=en-1e-9){const dq=C*i5*wid(s+dir*ds,e)*ds/3.6e6;
+   const SL=Math.max(Math.abs(gradeAt(s+dir*ds)),0.003),Sx=sxf(s+dir*ds,e),Qc=0.376/nG*Sx**1.67*SL**0.5*Tsp**2.67;
+   if(!(Q>1e-9&&(Q+dq>=Qc||(smax>0&&Math.abs(s-last)>=smax)))){s+=dir*ds;Q+=dq;continue}
+   {let sp=s;const z=zones.find(z=>sp>z[0]&&sp<z[1]);if(z)sp=dir>0?z[0]:z[1];
+    if(!(np&&Math.abs(sp-last)<1.5)&&!(dir>0?sp<st:sp>st)){const r=swGrate(Q,Sx,SL,nG,Lg,Wg);inl.push({e,s:sp,ty:'grade',dir,...r});Q=r.qb;last=sp;np++}
+    s+=dir*ds;Q+=dq}}
+  if(Q>1e-6){const endD=en<=1e-6||en>=L-1e-6;
+   if(endD){const sp=en<=1e-6?Math.min(1.5,L/2):Math.max(L-1.5,L/2),SL=Math.max(Math.abs(gradeAt(sp)),0.003),Sx=sxf(sp,e),r=swGrate(Q,Sx,SL,nG,Lg,Wg);inl.push({e,s:sp,ty:'end',dir,...r})}
+   else{const key=e+'|'+en.toFixed(1);const o=sag.get(key)||{e,s:en,ty:'sag',Q:0,dir:0};o.Q+=Q;sag.set(key,o)}}}
+ for(const o of sag.values()){const Sx=sxf(o.s,o.e),P=(2*Lg+Wg),d=(o.Q/(1.66*P))**(2/3);Object.assign(o,{T:d/Sx,E:1,Qi:o.Q,qb:0,V:0,d});inl.push(o)}
+ inl.sort((a,b)=>a.e-b.e||a.s-b.s);inl.forEach((x,i)=>{x.id=(x.e<0?'L':'R')+String(inl.filter((y,j)=>j<=i&&y.e===x.e).length).padStart(2,'0');x.ok=x.T<=Tsp+0.05})
+ const dps=[];const coll=SW.v.out==='coll';
+ if(coll)for(const e of[-1,1])RS.sups.forEach(sp=>dps.push({e,sp,s:sp.abut?(sp.s<1?Math.min(1,L/4):Math.max(L-1,L*0.75)):sp.s+sp.pier.cw/2+0.25,Q:0,n:0,inl:[]}));
+ if(coll)for(const x of inl){const c=dps.filter(d=>d.e===x.e);let best=null;for(const d of c){const ds_=(d.s-x.s)*(x.dir||1),sc=ds_>=-0.5?ds_:1e6+Math.abs(ds_);if(!best||sc<best.sc)best={d,sc}}if(best){best.d.Q+=x.Qi;best.d.n++;best.d.inl.push(x);x.dp=best.d}}
+ const CD=[0.15,0.2,0.225,0.25,0.3,0.375,0.45,0.525,0.6],DD=[0.1,0.15,0.2,0.25,0.3,0.375];
+ for(const d of dps){const S=Math.max(gmin,0.005);d.Dc=CD.find(D=>pipeFull(D,0.012,S).Q>=d.Q)||0.6;d.Dd=DD.find(D=>0.6*Math.PI*D*D/4*Math.sqrt(2*G9*0.15)>=d.Q)||0.375;d.abut=!!d.sp.abut}
+ return{i5,C,nG,Tsp,Lg,Wg,gmin,inl,dps:dps.filter(d=>d.n),coll,q:C*i5*hw/3.6e6,br}}
+function swAppr(R,e){
+ const D=RS.D,Lp=sv('appL');if(Lp<10)return null;
+ const s0=e?AL.L:0,sg=e?1:-1,sAt=u=>s0+sg*u,zEnd=zd(s0),gE=gradeAt(e?AL.L-0.01:0.01),za=u=>Math.max(zEnd+gE*sg*u,swG(sAt(u))+0.5);
+ const toBr=za(Lp)>za(0)+1e-3,n=Math.max(1,Math.ceil(Lp/Math.max(10,sv('mh')))),Lpi=Lp/n,us=[...Array(n+1)].map((_,k)=>toBr?Lp-k*Lpi:k*Lpi);
+ const vg=sv('verge'),Wd=D.Wr+2*vg,Cw=(D.Wr*sv('Cdk')+2*vg*0.35)/Wd,nP=sv('nP')||0.013,cov=sv('cov'),vmin=sv('vmin'),vmax=sv('vmax')||4;
+ const dk=R.deck,dpQ=dk?sum(dk.dps.filter(d=>d.abut&&(e?d.s>AL.L/2:d.s<AL.L/2)).map(d=>d.Q))+sum(dk.inl.filter(x=>x.ty==='end'&&(e?x.s>AL.L/2:x.s<AL.L/2)).map(x=>x.qb))+(dk.coll?0:0):0;
+ const DIA=[150,225,300,375,450,525,600,675,750,825,900,1050,1200,1350,1500,1800,2100,2400].filter(d=>d>=(sv('dmin')||300));
+ const pipes=[];let A=0,tt=0,prev=null;
+ for(let k=0;k<n;k++){const uu=us[k],ud=us[k+1],zu=za(uu),zdn=za(ud),Sg=(zu-zdn)/Lpi;A+=Wd*Lpi;const tc=sv('te')+tt,i=swI(sv('Tp'),tc),Q=Cw*i*A/3.6e6+(toBr?0:dpQ);
+  let Dd=DIA[DIA.length-1]/1000,S=0.005;
+  for(const dm of DIA){const d=dm/1000,R4=(d/4)**(2/3),Smn=(vmin*nP/R4)**2,Smx=(vmax*nP/R4)**2,s=Math.min(Math.max(Sg,Smn,0.001),Math.max(Smx,Smn));if(pipeFull(d,nP,s).Q>=Q){Dd=d;S=s;break}Dd=d;S=s}
+  let invU=zu-cov-Dd,drop=0;if(prev){const cm=prev.invD+prev.D-Dd;if(cm<invU)invU=cm}let invD=invU-S*Lpi;if(invD>zdn-cov-Dd){invD=zdn-cov-Dd;const iu=invD+S*Lpi;if(invU-iu<=1.5){drop=invU-iu;invU=iu}else S=(invU-invD)/Lpi}
+  const f=pipeFull(Dd,nP,S),yn=pipeYn(Q,Dd,nP,S);tt+=Lpi/Math.max(yn.V,0.3)/60;
+  const p={id:`${e?'A2':'A1'}-P${k+1}`,drop,u0:uu,u1:ud,s0:sAt(uu),s1:sAt(ud),L:Lpi,A,C:Cw,tc,i,Q,D:Dd,S,Qf:f.Q,Vf:f.V,yn:yn.y,Va:yn.V,invU,invD,zu,zdn,cu:zu-invU-Dd,cd:zdn-invD-Dd,gu:swG(sAt(uu)),gd:swG(sAt(ud))};pipes.push(p);prev=p}
+ const last=pipes[n-1];let TW=last.invD+last.yn;const hfl=SW.v.tw==='hfl'&&R.br&&R.br.HFL&&toBr;if(hfl)TW=Math.max(TW,R.br.HFL);
+ for(let k=n-1;k>=0;k--){const p=pipes[k],Kf=pipeFull(p.D,nP,1).Q,Sf=(p.Q/Kf)**2;p.hD=Math.max(TW,p.invD+p.yn);p.hU=Math.max(p.hD+Sf*p.L,p.invU+p.yn);const V=p.Q/(Math.PI*p.D*p.D/4);p.hM=p.hU+sv('kmh')*V*V/(2*G9);p.fb=p.zu-p.hM;
+  p.steep=p.Va>vmax*1.001;p.st=p.Q>p.Qf*1.001||p.fb<0?'er':p.Va<vmin*0.999||p.Va>vmax*1.001||p.fb<0.3||Math.min(p.cu,p.cd)<cov-0.01?'wn':'ok';TW=p.hM}
+ const ou=us[n],out={u:ou,s:sAt(ou),inv:last.invD,gl:swG(sAt(ou)),Q:last.Q+(toBr?dpQ:0),hfl};
+ const dit=[-1,1].map(sd=>{const Ab=(D.Wr/2+vg+sv('ext'))*Lp,C=(D.Wr/2*sv('Cdk')+vg*0.35+sv('ext')*sv('Cc'))/(D.Wr/2+vg+sv('ext')),tc=sv('te')+Lp/60,i=swI(sv('Tp'),tc),Q=C*i*Ab/3.6e6,S=Math.max(Math.abs(za(Lp)-za(0))/Lp,0.002),t=trapYn(Q,sv('db')||0.5,sv('dz'),sv('nD')||0.03,S);
+  return{sd,A:Ab,C,tc,i,Q,S,y:t.y,V:t.V,Dt:t.y+0.15,T:(sv('db')||0.5)+2*sv('dz')*(t.y+0.15),st:t.V>sv('dv')?'wn':t.V<0.3?'wn':'ok'}});
+ return{e,name:e?'A2 approach':'A1 approach',s0,sg,sAt,Lp,za,toBr,n,pipes,out,dit,dpQ,Cw}}
+function swCulv(R){
+ const D=RS.D,out=[],PC=[0.6,0.75,0.9,1.05,1.2,1.35,1.5,1.8,2.1,2.4],BB=[1,1.5,2,2.5,3,3.5,4,5],BH=[1,1.5,2,2.5,3,3.5,4],n=sv('nC')||0.013,ty=SW.v.ctype;
+ for(const x of R.X){if(x.loc!=='culvert')continue;const e=x.s<0?0:1,ap=R.app[e];if(!ap)continue;const u=e?x.s-AL.L:-x.s;if(u>ap.Lp)continue;
+  const road=ap.za(u),bed=Math.min(x.bed,road-0.6),Hf=road-bed,Lc=D.Wr+2*sv('verge')+2*1.5*Math.max(Hf-0.5,0),S0=Math.max(x.S0,0.002),HWa=Math.max(0.5,Hf-0.3);
+  const hw=(box,B,Dr,nb)=>{const q=x.Q/nb,A=box?B*Dr:Math.PI*Dr*Dr/4,X=1.811*q/(A*Math.sqrt(Dr));let yc,Hc;
+   if(box){yc=Math.min(((q/B)**2/G9)**(1/3),Dr);Hc=1.5*yc}else{yc=pipeYc(q,Dr);const c=circ(Dr,yc);Hc=yc+c.A/(2*c.T)}
+   const un=box?Hc/Dr+0.026*X-0.5*S0:Hc/Dr+0.0098*X*X-0.5*S0,sb=box?0.0347*X*X+0.81-0.5*S0:0.0398*X*X+0.67-0.5*S0,hd=X<=3.5?un:X>=4?sb:un+(sb-un)*(X-3.5)/0.5,HWi=hd*Dr;
+   const Rh=box?B*Dr/(2*(B+Dr)):Dr/4,V=q/A,HWo=(yc+Dr)/2+(1+(box?0.4:0.5)+2*G9*n*n*Lc/Rh**(4/3))*V*V/(2*G9)-S0*Lc,HW=Math.max(HWi,HWo);
+   const Vo=box?q/(B*Math.min(trapYn(q,B,0,n,S0).y,Dr)):pipeYn(q,Dr,n,S0).V;return{HWi,HWo,HW,Vo,ctl:HWi>=HWo?'inlet':'outlet',area:A*nb}};
+  const cand=[];
+  for(let nb=1;nb<=Math.max(1,sv('nbx'));nb++){
+   if(ty!=='box')for(const d of PC){const r=hw(false,d,d,nb);cand.push({type:'pipe',nb,B:d,H:d,...r,lab:`${nb} × Ø${fm(d*1000)} pipe`})}
+   if(ty!=='pipe')for(const B of BB)for(const H of BH){const r=hw(true,B,H,nb);cand.push({type:'box',nb,B,H,...r,lab:`${nb} × ${fx(B,1)} × ${fx(H,1)} m box`})}}
+  const okc=c=>c.HW<=Math.min(sv('hwd')*c.H,HWa)&&c.H<=Math.max(Hf-0.3,0.6);
+  const good=cand.filter(okc).sort((a,b)=>a.area*(1+0.15*(a.nb-1))-b.area*(1+0.15*(b.nb-1)));
+  const c=good[0]||cand.filter(c=>c.H<=Math.max(Hf-0.3,0.6)).sort((a,b)=>a.HW-b.HW)[0]||cand[0];
+  out.push({id:x.id+'-CV',x,s:x.s,Q:x.Q,T:x.T,road,bed,Hf,Lc,S0,HWa,...c,st:good.length?(c.Vo>sv('vmax')?'wn':'ok'):'er'})}
+ return out}
+function swOSD(R){
+ const D=RS.D,A=((D.Wr+2*sv('verge'))*2*sv('appL')+D.W*AL.L)/1e4,T=sv('Tp'),tp=sv('tpre')||15,PSD=sv('Cpre')*swI(T,tp)*A/360,ds=[5,10,15,20,30,45,60,90,120,180,240,360];
+ const rows=ds.map(d=>{const Qin=sv('Cpost')*swI(T,d)*A/360;return{d,Qin,S:Math.max(0,(Qin*d-PSD*(d+tp)/2)*60)}}),mx=rows.reduce((a,b)=>b.S>a.S?b:a,rows[0]);
+ const H=sv('Hd')||1.5,A0=PSD/((sv('Cd')||0.6)*Math.sqrt(2*G9*H)),plan=mx.S/H,B=clamp(Math.sqrt(plan),2,8),Lt=plan/B;
+ const ap=R.app.filter(Boolean).sort((a,b)=>b.out.Q-a.out.Q)[0];
+ return{A,T,tp,PSD,rows,Smax:mx.S,dcrit:mx.d,Qpost:sv('Cpost')*swI(T,tp)*A/360,H,A0,dor:Math.sqrt(4*A0/Math.PI),plan,B,Lt,ap}}
+function swChecks(R){const ck=R.ck,add=(n,d,st)=>ck.push({n,d,st});
+ for(const x of R.X)if(x.big)add(`Catchment ${x.id}`,`${fx(x.Aha,1)} ha exceeds the Rational limit (${SW_STD[SW.v.std].rl} ha) – confirm with a hydrograph method`,'wn');
+ if(R.stale)add('Catchments','Alignment or DEM settings changed – press Analyse terrain','wn');
+ if(!SWD)add('Catchments','Terrain not analysed yet – culverts and waterway use overrides only','wn');
+ const d=R.deck;if(d){add('Deck longitudinal grade',`min ${fx(d.gmin*100,2)} % (HEC-21 recommends ≥ 0.5 %)`,d.gmin>=0.005?'ok':'wn');
+  const bad=d.inl.filter(x=>!x.ok);add('Deck gutter spread',`${d.inl.length} scuppers · max spread ${fx(Math.max(0,...d.inl.map(x=>x.T)),2)} m ≤ ${fx(d.Tsp,2)} m`,bad.length?'wn':'ok')}
+ for(const a of R.app.filter(Boolean)){if(SW.v.dtype==='pipe'){const er=a.pipes.filter(p=>p.st==='er').length,wn=a.pipes.filter(p=>p.st==='wn').length;add(`${a.name} pipe network`,`${a.pipes.length} pipes, outfall Q ${fx(a.out.Q,3)} m³/s · ${er} fail / ${wn} to check`,er?'er':wn?'wn':'ok')}
+  else for(const t of a.dit)add(`${a.name} ditch ${t.sd<0?'left':'right'}`,`Q ${fx(t.Q,3)} m³/s, depth ${fx(t.Dt,2)} m, V ${fx(t.V,2)} m/s`,t.st)}
+ for(const c of R.cul)add(`Culvert ${c.id}`,`${c.lab}: HW ${fx(c.HW,2)} m (allow ${fx(Math.min(sv('hwd')*c.H,c.HWa),2)}), V out ${fx(c.Vo,2)} m/s`,c.st);
+ const b=R.br;if(b&&!b.none){add('Bridge freeboard',`soffit ${fx(b.sof,2)} − HFL ${fx(b.HFL,2)} = ${fx(b.fbAct,2)} m ≥ ${fx(b.fbReq,2)} m`,b.fbAct>=b.fbReq?'ok':b.fbAct>0?'wn':'er');
+  for(const a of b.ab)if(a.wet)add(`${a.name} in flood`,`HFL ${fx(b.HFL,2)} above ground ${fx(a.zg,2)} – protect abutment / check waterway`,'wn');
+  for(const s of b.sc)add(`${s.name} scour`,`scour level ${fx(s.zs,2)} vs foundation base ${fx(s.zfb,2)}${s.tip!=null?` (pile tip ${fx(s.tip,2)})`:''}`,s.st)}
+ else add('Bridge waterway','No watercourse / design discharge under the bridge','wn')}
+function swCalc(){
+ SWR=null;if(!SW.on||!RS||!AL)return null;
+ const R={ck:[],X:[],stale:false},std=SW_STD[SW.v.std]||SW_STD.MSMA;
+ if(SWD){if(SWD.sig!==swSig())R.stale=true;else try{R.X=swCross().map(x=>{const T=x.loc==='bridge'?sv('Tb'):sv('Tcv'),tc=swTc(x.L,x.S,x.H,x.Aha/100),i=swI(T,tc),C=sv('Cc');return{...x,T,tc,i,C,Q:C*i*x.Aha/360,big:x.Aha>std.rl}})}catch(e){console.warn(e)}}
+ R.br=swBridge(R);R.deck=swDeck(R);R.app=[0,1].map(e=>swAppr(R,e));R.cul=SWD&&!R.stale?swCulv(R):[];R.osd=swOSD(R);swChecks(R);SWR=R;
+ const nb=R.ck.filter(c=>c.st!=='ok').length;if($('swNavS')){$('swNavS').textContent=nb?nb+' ⚠':'OK';$('swNavS').className='st'+(nb?'':' ok')}
+ return R}
+
+// ── rendering
+const SWP_D={bg:'#0d1b3d',gr:'#1e3a6b',tx:'#8b949e',t2:'#c9d1d9',gnd:'#a07b52',gf:'#3a2f24',road:'#f0883e',pipe:'#58a6ff',hgl:'#56d4dd',wl:'#2f81f7',hfl:'#79c0ff',sof:'#d0d7de',sc:'#f85149',pier:'#9aa0a6',ok:'#3fb950',wn:'#d29922'};
+const SWP_L={bg:'#ffffff',gr:'#e1e4e8',tx:'#57606a',t2:'#24292f',gnd:'#8a6d4b',gf:'#efe4d3',road:'#d1700f',pipe:'#0969da',hgl:'#1b9aaa',wl:'#0969da',hfl:'#54aeff',sof:'#57606a',sc:'#cf222e',pier:'#8c959f',ok:'#1a7f37',wn:'#9a6700'};
+let swPal=SWP_D;
+const swNice=r=>{if(!(r>0))return 1;const p=10**Math.floor(Math.log10(r)),f=r/p;return(f<1.5?1:f<3?2:f<7?5:10)*p};
+function swFr(W,H,x0,x1,y0,y1,o={}){const P=swPal,ml=o.ml||52,mr=12,mt=14,mb=32,lx=!!o.logx,tf=v=>lx?Math.log10(v):v,a=tf(x0),b=tf(x1);
+ const X=v=>ml+(tf(v)-a)/((b-a)||1)*(W-ml-mr),Y=v=>mt+(y1-v)/((y1-y0)||1)*(H-mt-mb);
+ let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif" font-size="10"><rect width="${W}" height="${H}" fill="${P.bg}"/>`;
+ const ys=swNice((y1-y0)/5);for(let v=Math.ceil(y0/ys)*ys;v<=y1+1e-9;v+=ys)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${P.gr}"/><text x="${ml-4}" y="${(Y(v)+3).toFixed(1)}" fill="${P.tx}" text-anchor="end">${+v.toFixed(3)}</text>`;
+ const xt=lx?[5,10,15,30,60,120,180,360].filter(v=>v>=x0&&v<=x1):(()=>{const st=swNice((x1-x0)/8),r=[];for(let v=Math.ceil(x0/st)*st;v<=x1+1e-9;v+=st)r.push(+v.toFixed(6));return r})();
+ for(const v of xt)s+=`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${mt}" y2="${H-mb}" stroke="${P.gr}"/><text x="${X(v).toFixed(1)}" y="${H-mb+12}" fill="${P.tx}" text-anchor="middle">${v}</text>`;
+ if(o.xl)s+=`<text x="${(ml+W-mr)/2}" y="${H-5}" fill="${P.tx}" text-anchor="middle">${o.xl}</text>`;
+ if(o.yl)s+=`<text transform="translate(11 ${(mt+H-mb)/2}) rotate(-90)" fill="${P.tx}" text-anchor="middle">${o.yl}</text>`;
+ return{X,Y,s,W,H,ml,mr,mt,mb}}
+const swPl=(F,pts,c,w=1.5,da='')=>`<polyline fill="none" stroke="${c}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:''} points="${pts.map(([x,y])=>F.X(x).toFixed(1)+','+F.Y(y).toFixed(1)).join(' ')}"/>`;
+const swTx=(x,y,t,c,a='start',sz=10)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" fill="${c}" text-anchor="${a}" font-size="${sz}">${t}</text>`;
+const swTbl=(h,rows)=>`<table class="sit swtb"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??''}</td>`).join('')}</tr>`).join('')}</table>`;
+const swSt=st=>`<span class="sw${st}">${st==='ok'?'✓ OK':st==='wn'?'⚠ Check':'✗ Fail'}</span>`;
+const swCards=a=>`<div class="swg">${a.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const swRng=(a,p=0.08)=>{let lo=Math.min(...a),hi=Math.max(...a);if(hi-lo<1)hi=lo+1;const d=(hi-lo)*p;return[lo-d,hi+d]};
+function swDeckSvg(d){const D=RS.D,L=AL.L,P=swPal,hw=D.W/2+1,F=swFr(900,190,0,L,-hw,hw,{xl:'Chainage (m)',yl:'Offset (m)'});let s=F.s;const Y=y=>F.Y(-y);
+ s+=`<rect x="${F.X(0)}" y="${Y(-D.W/2)}" width="${F.X(L)-F.X(0)}" height="${Y(D.W/2)-Y(-D.W/2)}" fill="${P.sof}" fill-opacity="0.18" stroke="${P.sof}"/>`;
+ for(const y of[-D.Wr/2,D.Wr/2])s+=`<line x1="${F.X(0)}" x2="${F.X(L)}" y1="${Y(y)}" y2="${Y(y)}" stroke="${P.tx}" stroke-dasharray="4 3"/>`;
+ for(const sp of RS.sups)if(!sp.abut)s+=`<rect x="${F.X(sp.s-sp.pier.cw/2)}" y="${Y(-D.W/2)}" width="${Math.max(2,F.X(sp.pier.cw)-F.X(0))}" height="${Y(D.W/2)-Y(-D.W/2)}" fill="${P.pier}" fill-opacity="0.45"/>`+swTx(F.X(sp.s),F.mt-2,sp.name,P.t2,'middle');
+ for(let k=0;k<d.br.length-1;k++){const m=(d.br[k]+d.br[k+1])/2;s+=swTx(F.X(m),Y(0)+4,(gradeAt(m)>0?'◀':'▶')+` ${fx(Math.abs(gradeAt(m))*100,2)} %`,P.hfl,'middle')}
+ for(const x of d.inl){const c=x.ty==='sag'?P.wl:x.ty==='end'?P.road:x.ok?P.ok:P.sc;s+=`<circle cx="${F.X(x.s).toFixed(1)}" cy="${Y(x.e*D.Wr/2).toFixed(1)}" r="3.5" fill="${c}"><title>${x.id} ch ${fx(x.s,1)} – ${fx(x.Q*1000,1)} L/s</title></circle>`}
+ for(const p of d.dps)s+=`<rect x="${F.X(p.s)-4}" y="${Y(p.e*(D.W/2-0.4))-4}" width="8" height="8" fill="#a371f7"><title>Downpipe ${fx(p.Q*1000,1)} L/s</title></rect>`;
+ return s+'</svg>'}
+function swLsSvg(a){const P=swPal,ps=a.pipes,us=[a.pipes[0].u0,...ps.map(p=>p.u1)],lo=Math.min(...ps.map(p=>p.invD),...ps.map(p=>p.invU))-0.5,hi=Math.max(...ps.map(p=>Math.max(p.zu,p.gu,p.hM)))+0.5;
+ const F=swFr(900,260,0,a.Lp,lo,hi,{xl:`Distance from ${a.e?'A2':'A1'} (m)`,yl:'Level (m)'});let s=F.s;
+ const gl=[];for(let u=0;u<=a.Lp;u+=Math.max(1,a.Lp/120))gl.push([u,swG(a.sAt(u))]);s+=swPl(F,gl,P.gnd,1.5);
+ const rd=[];for(let u=0;u<=a.Lp+1e-6;u+=Math.max(1,a.Lp/120))rd.push([u,a.za(u)]);s+=swPl(F,rd,P.road,2);
+ for(const p of ps){s+=swPl(F,[[p.u0,p.invU],[p.u1,p.invD]],P.pipe,1.6)+swPl(F,[[p.u0,p.invU+p.D],[p.u1,p.invD+p.D]],P.pipe,1)+swPl(F,[[p.u0,p.hU],[p.u1,p.hD]],P.hgl,1.2,'5 3');
+  s+=swTx(F.X((p.u0+p.u1)/2),F.Y(p.invD+p.D)-6,`Ø${fm(p.D*1000)} @ ${fx(p.S*100,2)}%`,P.t2,'middle',9)}
+ us.forEach((u,k)=>{const p=ps[Math.min(k,ps.length-1)],inv=k<ps.length?p.invU:p.invD,z=a.za(u);s+=`<line x1="${F.X(u)}" x2="${F.X(u)}" y1="${F.Y(z)}" y2="${F.Y(inv)}" stroke="${P.t2}" stroke-width="3" stroke-opacity="0.6"/>`+swTx(F.X(u),F.Y(z)-4,k<ps.length?'MH'+(k+1):'Outfall',P.t2,'middle',9)});
+ s+=swTx(F.W-F.mr-4,F.mt+10,'— ground',P.gnd,'end')+swTx(F.W-F.mr-4,F.mt+22,'— road',P.road,'end')+swTx(F.W-F.mr-4,F.mt+34,'— pipe',P.pipe,'end')+swTx(F.W-F.mr-4,F.mt+46,'- - HGL',P.hgl,'end');
+ return s+'</svg>'}
+function swRivSvg(b){const P=swPal,L=AL.L,zs=b.st.map(p=>p.z),lo=Math.min(...zs,...b.sc.map(s=>s.zs),...b.sc.map(s=>s.zfb))-1,hi=Math.max(...RS.sups.map(s=>s.zd))+1;
+ const F=swFr(900,300,-L*0.05,L*1.05,lo,hi,{xl:'Chainage (m)',yl:'Level (m)'});let s=F.s;
+ s+=`<polygon fill="${P.gf}" stroke="${P.gnd}" points="${[[b.st[0].s,lo],...b.st.map(p=>[p.s,p.z]),[b.st[b.st.length-1].s,lo]].map(([x,y])=>F.X(x).toFixed(1)+','+F.Y(y).toFixed(1)).join(' ')}"/>`;
+ const wet=b.st.filter(p=>b.WL>p.z);if(wet.length)s+=`<rect x="${F.X(b.sa-b.ds/2)}" y="${F.Y(b.WL)}" width="${F.X(b.sb+b.ds/2)-F.X(b.sa-b.ds/2)}" height="${Math.max(0,F.Y(Math.min(...wet.map(p=>p.z)))-F.Y(b.WL))}" fill="${P.wl}" fill-opacity="0.25"/>`;
+ const dk=[],sf=[];for(let x=0;x<=L;x+=Math.max(0.5,L/200)){dk.push([x,zd(x)]);sf.push([x,zd(x)-RS.G.hT])}s+=swPl(F,dk,P.sof,2)+swPl(F,sf,P.sof,1,'3 2');
+ for(const sp of RS.sups)if(!sp.abut){const w=Math.max(...sp.pier.cols.map(c=>c.cl));s+=`<rect x="${F.X(sp.s-w/2)}" y="${F.Y(sp.zcap)}" width="${Math.max(2,F.X(w)-F.X(0))}" height="${F.Y(sp.zfb)-F.Y(sp.zcap)}" fill="${P.pier}" fill-opacity="0.6"/>`}
+ s+=swPl(F,[[b.sa,b.WL],[b.sb,b.WL]],P.wl,1.5)+swPl(F,[[0,b.HFL],[L,b.HFL]],P.hfl,1.5,'6 3')+swTx(F.X(L)+4,F.Y(b.HFL)+3,'HFL '+fx(b.HFL,2),P.hfl);
+ for(const c of b.sc)s+=swPl(F,[[c.s-6,c.zs],[c.s+6,c.zs]],P.sc,2,'4 2')+swTx(F.X(c.s),F.Y(c.zs)+12,'scour '+fx(c.zs,1),P.sc,'middle',9);
+ return s+'</svg>'}
+const SWTF={
+ catch:(R,ui)=>{let h='';
+  if(!SWD)h+=`<p class="swnote">${swBusy?'⏳ Analysing terrain…':'Press <b>▶ Analyse terrain</b> to load a DEM around the alignment, fill sinks, trace D8 flow paths and delineate the catchment of every watercourse crossing the bridge and approaches.'}</p>`;
+  else{if(R.stale)h+='<p class="swnote swwn">⚠ Alignment or DEM settings changed – press ▶ Analyse terrain to refresh.</p>';
+   h+=`<div class="swnote">DEM ${SWD.nx} × ${SWD.ny} cells @ ${fx(SWD.c,0)} m (${fx((SWD.nx-1)*SWD.c/1000,1)} × ${fx((SWD.ny-1)*SWD.c/1000,1)} km) · sinks filled (priority-flood) · D8 flow directions · streams ≥ ${fx(sv('thr'),1)} ha · Tc by ${TCN[SW.v.tcm]}.</div>`;
+   if(SWD.img&&!R.stale)h+=`<img class="swimg" src="${SWD.img}" alt="catchments">`}
+  h+=`<h4>Watercourse crossings <small>· Rational Q = C·i·A / 360 (A ha, i mm/h)</small></h4>`;
+  h+=R.X.length?swTbl(['ID','Chainage','Location','Area (ha)','Flow path (m)','Fall (m)','Slope %','Tc (min)','T (yr)','C','i (mm/h)','Q (m³/s)','Note'],R.X.map(x=>[x.id,fx(x.s,1),x.loc==='bridge'?'Under bridge':'Approach '+(x.s<0?'A1':'A2'),fx(x.Aha,2),fm(x.L),fx(x.H,1),fx(x.S*100,2),fx(x.tc,1),x.T,fx(x.C,2),fx(x.i,1),fx(x.Q,3),(x.big?'<span class="swwn">area above Rational limit</span> ':'')+(x.weak?'<span class="swwn">no defined channel – lowest path</span>':'')])):'<p class="swnote">No crossings found – lower the stream threshold or enlarge the DEM box.</p>';
+  return h},
+ rain:R=>{const P=swPal,Ts=[2,5,10,25,50,100,200],cols=['#8b949e','#3fb950','#58a6ff','#d29922','#f0883e','#f85149','#bc8cff'],ds=[5,10,15,30,60,120,180,360],im=swI(200,5);
+  const F=swFr(900,300,5,360,0,swNice(im/5)*Math.ceil(im/swNice(im/5)),{logx:true,xl:'Duration (min)',yl:'Intensity (mm/h)'});let s=F.s;
+  Ts.forEach((T,k)=>{const p=[];for(let d=5;d<=360.01;d*=1.08)p.push([d,swI(T,d)]);s+=swPl(F,p,cols[k],1.6)+swTx(F.W-F.mr-4,F.mt+12+k*12,T+'-yr',cols[k],'end')});s+='</svg>';
+  const Tb=sv('Tb'),mx=R.X.filter(x=>x.loc==='bridge').sort((a,b)=>b.Q-a.Q)[0],dur=Math.max(60,Math.ceil((mx?mx.tc:30)*2/10)*10),dt=5,nb=dur/dt,Pd=k=>swI(Tb,k*dt)*k*dt/60,inc=[];for(let k=1;k<=nb;k++)inc.push(Pd(k)-Pd(k-1));
+  const arr=new Array(nb).fill(0),c=Math.floor((nb-1)/2);inc.forEach((v,k)=>{const o=k===0?0:k%2?(k+1)/2:-k/2;arr[clamp(c+o,0,nb-1)]=v});
+  const mxv=Math.max(...arr),F2=swFr(900,220,0,dur,0,mxv*1.15,{xl:'Time (min)',yl:'Rain per 5 min (mm)'});let s2=F2.s;
+  arr.forEach((v,k)=>s2+=`<rect x="${F2.X(k*dt)+1}" y="${F2.Y(v)}" width="${F2.X(dt)-F2.X(0)-2}" height="${F2.Y(0)-F2.Y(v)}" fill="${P.wl}"/>`);s2+='</svg>';
+  return `<div class="swnote">${SW_STD[SW.v.std].idf} Climate change factor ${fx(sv('cc'),2)} applied.</div><h4>Intensity–duration–frequency</h4>${s}`+swTbl(['T (yr)',...ds.map(d=>d+' min')],Ts.map(T=>[T,...ds.map(d=>fx(swI(T,d),1))]))+
+   `<h4>Design storm – alternating block <small>· ${Tb}-yr, ${dur} min, total ${fx(sum(arr),1)} mm</small></h4>${s2}`},
+ deck:R=>{const d=R.deck;if(!d)return'';const D=RS.D;
+  return swCards([[fx(d.i5,1)+' mm/h',`i (${sv('Td')}-yr, 5 min)`],[fx(d.q*1e6,2)+' mL/s/m',"runoff per m (half deck)"],[d.inl.length,'scuppers'],[fx(d.gmin*100,2)+' %','min grade'],[fx(d.Tsp,2)+' m','allowable spread'],[d.coll?d.dps.length:'free fall','downpipes']])+
+  `<div class="swnote">HEC-21: gutter capacity Q = (0.376/n)·Sx^1.67·SL^0.5·T^2.67, grate efficiency E = Rf·Eo + Rs·(1−Eo) with ${fx(sv('clog'),0)} % clogging (effective length ${fx(d.Lg,2)} m). Scuppers kept ≥ 1 m clear of pier caps; an end inlet is placed upstream of each expansion joint. Water drains to the low side on superelevated sections.</div>`+swDeckSvg(d)+
+  '<h4>Scuppers</h4>'+swTbl(['ID','Side','Chainage','Type','Q to inlet (L/s)','Spread (m)','Gutter V (m/s)','Efficiency','Intercepted (L/s)','Bypass (L/s)','Check'],d.inl.map(x=>[x.id,x.e<0?'Left':'Right',fx(x.s,2),x.ty==='grade'?'On grade':x.ty==='sag'?'Sag':'End (joint)',fx(x.Q*1000,2),fx(x.T,2),fx(x.V,2),fx(x.E*100,0)+' %',fx(x.Qi*1000,2),fx(x.qb*1000,2),swSt(x.ok?'ok':'wn')]))+
+  (d.coll?'<h4>Collector pipes and downpipes</h4>'+swTbl(['Support','Side','Chainage','Scuppers','Q (L/s)','Collector Ø (mm)','Downpipe Ø (mm)','Discharge'],d.dps.map(p=>[p.sp.name,p.e<0?'Left':'Right',fx(p.s,1),p.n,fx(p.Q*1000,2),fm(p.Dc*1000),fm(p.Dd*1000),p.abut?'Approach network':'Pier drain / outfall'])):'<p class="swnote">Free-fall scuppers: check that no outlet discharges over traffic, railways or within 3 m of a pier.</p>')},
+ pipe:R=>{let h='';for(const a of R.app.filter(Boolean)){
+   h+=`<h4>${a.name} <small>· ${a.Lp} m, flows ${a.toBr?'towards the bridge':'away from the bridge'} · C ${fx(a.Cw,2)}${a.dpQ?` · deck inflow ${fx(a.dpQ*1000,1)} L/s`:''}</small></h4>`;
+   if(SW.v.dtype!=='pipe'){h+='<p class="swnote">Roadside ditches selected – see Channels & culverts. Pipe design shown for comparison.</p>'}
+   h+=swLsSvg(a)+swTbl(['Pipe','From–to ch','L (m)','A (m²)','Tc (min)','i (mm/h)','Q (L/s)','Ø (mm)','Slope %','Qfull (L/s)','V (m/s)','Inv up','Inv dn','Backdrop (m)','Cover min','HGL MH','Freeboard','Check'],a.pipes.map(p=>[p.id,`${fx(p.s0,0)}–${fx(p.s1,0)}`,fx(p.L,1),fm(p.A),fx(p.tc,1),fx(p.i,1),fx(p.Q*1000,1),fm(p.D*1000),fx(p.S*100,2),fx(p.Qf*1000,1),fx(p.Va,2)+(p.steep?' <span class="swwn">dissipator</span>':''),fx(p.invU,2),fx(p.invD,2),p.drop>0.005?fx(p.drop,2):'?',fx(Math.min(p.cu,p.cd),2),fx(p.hM,2),fx(p.fb,2),swSt(p.st)]))+
+    `<div class="swnote">Outfall at ch ${fx(a.out.s,1)}: invert ${fx(a.out.inv,2)} m, ground ${fx(a.out.gl,2)} m, Q ${fx(a.out.Q*1000,1)} L/s${a.out.hfl?` · tailwater = river HFL ${fx(R.br.HFL,2)}`:''}${a.out.inv<a.out.gl-0.3?' · outlet channel / headwall needed':''}.</div>`}
+  return h+'<div class="swnote">Manning full-bore sizing; slopes kept between self-cleansing and maximum velocity; crowns matched at manholes; HGL from the outfall upstream with friction plus manhole losses (HEC-22). Approach road level continues the deck end grade on embankment (min. 0.5 m above ground); backdrop manholes are used where the ground falls faster than the maximum-velocity pipe slope.</div>'},
+ chan:R=>{let h='<h4>Roadside ditches <small>· trapezoidal, Manning</small></h4>'+swTbl(['Approach','Side','Area (m²)','C','Tc (min)','i (mm/h)','Q (L/s)','Slope %','Flow depth (m)','Ditch depth (m)','Top width (m)','V (m/s)','Check'],R.app.filter(Boolean).flatMap(a=>a.dit.map(t=>[a.name,t.sd<0?'Left':'Right',fm(t.A),fx(t.C,2),fx(t.tc,1),fx(t.i,1),fx(t.Q*1000,1),fx(t.S*100,2),fx(t.y,2),fx(t.Dt,2),fx(t.T,2),fx(t.V,2),swSt(t.st)])));
+  h+=`<div class="swnote">Base ${fx(sv('db'),2)} m, side slopes ${fx(sv('dz'),1)}H:1V, n ${sv('nD')}, 150 mm freeboard. V above ${fx(sv('dv'),1)} m/s → line the ditch or add check dams; below 0.3 m/s → silting risk.</div>`;
+  h+='<h4>Culverts under the approaches <small>· FHWA HDS-5 inlet & outlet control</small></h4>';
+  h+=R.cul.length?swTbl(['ID','Chainage','Q (m³/s)','T (yr)','Fill (m)','Length (m)','Slope %','Selected','HW inlet','HW outlet','HW (m)','Allow (m)','Control','V out (m/s)','Check'],R.cul.map(c=>[c.id,fx(c.s,1),fx(c.Q,3),c.T,fx(c.Hf,2),fx(c.Lc,1),fx(c.S0*100,2),c.lab,fx(c.HWi,2),fx(c.HWo,2),fx(c.HW,2),fx(Math.min(sv('hwd')*c.H,c.HWa),2),c.ctl,fx(c.Vo,2),swSt(c.st)+(c.Vo>sv('vmax')?' <span class="swwn">rip-rap apron</span>':'')]))
+   :`<p class="swnote">${SWD?'No watercourse crosses the approaches within '+sv('appL')+' m.':'Analyse the terrain to locate approach crossings.'}</p>`;
+  return h},
+ river:R=>{const b=R.br;if(!b||b.none)return'<p class="swnote">No design discharge under the bridge yet – analyse the terrain or enter a Q override.</p>';
+  return swCards([[fx(b.Q,2)+' m³/s',`Q${sv('Tb')} (${b.src})`],[fx(b.WL,2)+' m','normal water level'],[fx(b.aff*1000,0)+' mm','afflux (Molesworth)'],[fx(b.HFL,2)+' m','HFL'],[fx(b.Vb,2)+' m/s','velocity at bridge'],[fx(b.fbAct,2)+' m','freeboard (req '+fx(b.fbReq,2)+')']])+swRivSvg(b)+
+  swTbl(['Item','Value'],[['Bed slope S0',fx(b.S0*100,3)+' %'],['Manning n',b.n],['Flow area / top width',`${fx(b.A,1)} m² / ${fx(b.T,1)} m`],['Hydraulic mean depth',fx(b.dm,2)+' m'],['Froude number',fx(b.Fr,2)],['Net area after piers',fx(b.a2,1)+' m²'],['Lowest soffit over flow',fx(b.sof,2)+' m'],['Lacey regime width 4.8√Q',fx(b.Wl,1)+' m'],['Effective waterway',fx(b.Weff,1)+' m'],['Silt factor f = 1.76√d50',fx(b.f,2)],['Lacey normal scour depth dsm',fx(b.dsm,2)+` m (Q × ${fx(sv('qf'),2)})`]])+
+  '<h4>Pier scour</h4>'+swTbl(['Pier','Chainage','Width a (m)','Depth y1','V1 (m/s)','Fr1','CSU ys (m)','CSU level','Lacey 2dsm level','Design level','Foundation base','Pile tip','Check'],b.sc.map(c=>[c.name,fx(c.s,1),fx(c.b,2),fx(c.y1,2),fx(c.V1,2),fx(c.Fr1,2),fx(c.ys,2),fx(c.zc,2),fx(c.zl,2),'<b>'+fx(c.zs,2)+'</b>',fx(c.zfb,2),c.tip!=null?fx(c.tip,2):'–',swSt(c.st)]))+
+  swTbl(['Abutment','Ground','In flood','Lacey 1.27dsm level','Foundation base'],b.ab.map(a=>[a.name,fx(a.zg,2),a.wet?'<span class="swwn">yes</span>':'no',fx(a.zl,2),fx(a.zfb,2)]))+
+  `<div class="swnote">Normal depth by Manning over the ground section under the bridge (1-D, uniform flow). HEC-18 CSU: ys = 2.0·K1·K2·K3·a^0.65·y1^0.35·Fr^0.43 (K1 ${SW.v.K1}, K2 1.0, K3 1.1). Lacey / IRC:78: dsm from Q × ${fx(sv('qf'),2)}, 2.0 dsm below HFL at piers. ${b.lac?'Lacey':'CSU'} governs. Contraction and abutment scour (HEC-18 Froehlich) should be added for final design.</div>`},
+ osd:R=>{const o=R.osd;if(!o)return'';const P=swPal,F=swFr(900,220,0,360,0,Math.max(...o.rows.map(r=>r.S))*1.15||1,{xl:'Storm duration (min)',yl:'Storage (m³)'});
+  const s=F.s+swPl(F,o.rows.map(r=>[r.d,r.S]),P.wl,2)+`<circle cx="${F.X(o.dcrit)}" cy="${F.Y(o.Smax)}" r="4" fill="${P.sc}"/>`+'</svg>';
+  return swCards([[fx(o.A,3)+' ha','developed area'],[fx(o.PSD*1000,1)+' L/s','permissible discharge (pre-dev)'],[fx(o.Qpost*1000,1)+' L/s','post-dev peak'],[fm(o.Smax)+' m³',`storage (critical ${o.dcrit} min)`],[`Ø ${fm(o.dor*1000)} mm`,'orifice'],[`${fx(o.Lt,1)} × ${fx(o.B,1)} × ${fx(o.H,1)} m`,'tank L × B × H']])+s+
+   swTbl(['Duration (min)','Inflow peak (L/s)','Storage (m³)'],o.rows.map(r=>[r.d,fx(r.Qin*1000,1),fm(r.S)]))+
+   `<div class="swnote">Modified Rational: S = Qpost(d)·d − PSD·(d + Tc)/2, ${o.T}-yr, C ${fx(sv('Cpre'),2)} → ${fx(sv('Cpost'),2)}. Orifice A = PSD / (Cd·√(2gH)). Tank located at the ${o.ap?o.ap.name+' outfall':'outfall'}.</div>`},
+ sum:R=>{const st=SW_STD[SW.v.std],n=R.ck.filter(c=>c.st!=='ok').length;
+  return swCards([[st.n.split(' – ')[0],'design standard'],[R.X.length,'catchments'],[R.deck?R.deck.inl.length:0,'scuppers'],[sum(R.app.filter(Boolean).map(a=>a.pipes.length)),'approach pipes'],[R.cul.length,'culverts'],[n?n+' to check':'all OK','checks']])+
+  '<h4>Design checks</h4>'+swTbl(['Item','Detail','Result'],R.ck.map(c=>[c.n,c.d,swSt(c.st)]))+
+  `<h4>Basis of design</h4><div class="swnote">${st.ref}<br>Return periods: deck ${sv('Td')}-yr · pipes/ditches ${sv('Tp')}-yr · culverts ${sv('Tcv')}-yr · bridge ${sv('Tb')}-yr · climate factor ${fx(sv('cc'),2)}.<br>Terrain: Terrarium global DEM (≈ 30 m source) – replace with survey for detailed design. All results are preliminary and must be verified by a qualified drainage engineer.</div>`}
+};
+function swRender(){if(!$('swApp')||$('swApp').hidden)return;
+ $('swTabs').innerHTML=SWTABS.map(([k,n])=>`<button data-t="${k}" class="${k===swTab?'on':''}">${n}</button>`).join('');
+ const R=SWR;let h;
+ if(!RS||!AL)h='<p class="swnote">Define the alignment and bridge first (Steps 0–4), then open this tool again.</p>';
+ else if(!R)h='<p class="swnote">Calculating…</p>';else try{h=SWTF[swTab](R,true)}catch(e){console.error(e);h='<p class="swer">Render error: '+esc(e.message)+'</p>'}
+ $('swC').innerHTML=h}
+
+// ── map & 3D
+function swMap(){if(!swLayer)return;swLayer.clearLayers();if(!SW.on||SW.v.map===false||!SWR||!AL||!O||!RS)return;const R=SWR,D=RS.D,ll=(x,y)=>toLL(x,y),LL=a=>toLL(a[0],a[1]);
+ if(SWD&&SWD.ov&&!R.stale){const b=SWD.bb;LF.imageOverlay(SWD.ov,[ll(b[0],b[1]),ll(b[2],b[3])],{opacity:0.85,interactive:false}).addTo(swLayer)}
+ for(const x of R.X)LF.circleMarker(ll(x.x,x.y),{radius:6,color:'#fff',weight:1,fillColor:'#1f6feb',fillOpacity:1}).bindTooltip(`${x.id} · ${fx(x.Aha,1)} ha · Q${x.T} ${fx(x.Q,2)} m³/s`,{permanent:true,direction:'right',className:'lbl'}).addTo(swLayer);
+ if(R.deck){for(const x of R.deck.inl)LF.circleMarker(LL(off(x.s,x.e*D.Wr/2)),{radius:3,weight:0,fillColor:x.ty==='sag'?'#2f81f7':x.ty==='end'?'#f0883e':'#3fb950',fillOpacity:1}).bindTooltip(`Scupper ${x.id} ch ${fx(x.s,1)} · ${fx(x.Q*1000,1)} L/s`).addTo(swLayer);
+  for(const p of R.deck.dps)LF.circleMarker(LL(off(p.s,p.e*(D.W/2-0.4))),{radius:4,color:'#fff',weight:1,fillColor:'#a371f7',fillOpacity:1}).bindTooltip(`Downpipe ${p.sp.name} · ${fx(p.Q*1000,1)} L/s · Ø${fm(p.Dd*1000)}`).addTo(swLayer)}
+ const yP=-(D.Wr/2+sv('verge')/2);
+ for(const a of R.app.filter(Boolean)){
+  if(SW.v.dtype==='pipe'){for(const p of a.pipes)LF.polyline([LL(off(p.s0,yP)),LL(off(p.s1,yP))],{color:p.st==='er'?'#f85149':'#58a6ff',weight:4}).bindTooltip(`${p.id} Ø${fm(p.D*1000)} @ ${fx(p.S*100,2)} % · ${fx(p.Q*1000,1)} L/s`).addTo(swLayer);
+   a.pipes.forEach((p,k)=>LF.circleMarker(LL(off(p.s0,yP)),{radius:4,color:'#0b1530',weight:1,fillColor:'#fff',fillOpacity:1}).bindTooltip(`MH${k+1} · inv ${fx(p.invU,2)}`).addTo(swLayer));
+   LF.circleMarker(LL(off(a.out.s,yP)),{radius:6,color:'#fff',weight:1,fillColor:'#f85149',fillOpacity:1}).bindTooltip(`${a.name} outfall · ${fx(a.out.Q*1000,1)} L/s`).addTo(swLayer)}
+  else for(const sd of[-1,1]){const y=sd*(D.Wr/2+sv('verge')+0.8),pts=[];for(let u=0;u<=a.Lp;u+=5)pts.push(LL(off(a.sAt(u),y)));LF.polyline(pts,{color:'#56d4dd',weight:3,dashArray:'6 4'}).addTo(swLayer)}}
+ for(const c of R.cul){const a=LL(off(c.s,-c.Lc/2)),b=LL(off(c.s,c.Lc/2));LF.polyline([a,b],{color:c.st==='er'?'#f85149':'#d29922',weight:6}).bindTooltip(`${c.id}: ${c.lab} · Q ${fx(c.Q,2)} m³/s · HW ${fx(c.HW,2)} m`).addTo(swLayer)}
+ const o=R.osd;if(o&&o.ap&&o.Smax>0){const s=o.ap.out.s,y=-(D.Wr/2+sv('verge')+3+o.B/2);LF.polygon([[s-o.Lt/2,y-o.B/2],[s+o.Lt/2,y-o.B/2],[s+o.Lt/2,y+o.B/2],[s-o.Lt/2,y+o.B/2]].map(([a,b])=>LL(off(a,b))),{color:'#bc8cff',weight:2,fillOpacity:0.3}).bindTooltip(`OSD tank ${fm(o.Smax)} m³`).addTo(swLayer)}}
+function swMain(root){if(!SW.on||SW.v.s3===false||!SWR||!RS||!AL)return;const R=SWR,D=RS.D,G=RS.G,g=new THREE.Group();g.userData.swd=true;
+ const P3=(s,y,z)=>{const[x,yy]=off(s,y);return W3(x,yy,z)};
+ const seg=(a,b,d,c)=>{const v=new THREE.Vector3().subVectors(b,a),L=v.length(),m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,Math.max(L,0.01),12),mat(c));m.position.copy(a).addScaledVector(v,0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());g.add(m);return m};
+ if(R.deck){for(const x of R.deck.inl){const y=x.e*(D.Wr/2-0.15),z=zd(x.s)+xz(x.s,y);g.add(cylAt(x.s,y,0.2,z-D.ts-0.3,z+0.02,0x3fb950))}
+  for(const p of R.deck.dps){const y=p.e*(D.W/2-0.4),zt=zd(p.s)-G.hT;g.add(cylAt(p.s,y,Math.max(p.Dd,0.15),Math.min(gz(p.s),zt-0.5),zt,0xa371f7));
+   for(const x of p.inl){const a=Math.min(x.s,p.s),b=Math.max(x.s,p.s);for(let s=a;s<b;s+=5){const s2=Math.min(b,s+5),zz=t=>zd(t)-D.ts-0.35;seg(P3(s,y,zz(s)),P3(s2,y,zz(s2)),Math.max(p.Dc,0.15),0x8957e5)}}}}
+ const yP=-(D.Wr/2+sv('verge')/2);
+ for(const a of R.app.filter(Boolean)){if(SW.v.dtype==='pipe'){for(const p of a.pipes){seg(P3(p.s0,yP,p.invU+p.D/2),P3(p.s1,yP,p.invD+p.D/2),p.D,p.st==='er'?0xf85149:0x58a6ff);g.add(cylAt(p.s0,yP,1.2,p.invU-0.2,p.zu,0xd0d7de))}
+   g.add(boxAt(a.out.s,yP,1.5,1.5,a.out.inv-0.2,a.out.inv+0.8,0xf85149))}
+  else for(const sd of[-1,1]){const pts=[];for(let u=0;u<=a.Lp;u+=4){const s=a.sAt(u),[x,y]=off(s,sd*(D.Wr/2+sv('verge')+0.8));pts.push(W3(x,y,a.za(u)-0.6))}g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x56d4dd})))}}
+ for(const c of R.cul)for(let j=0;j<c.nb;j++){const s=c.s+(j-(c.nb-1)/2)*(c.B+0.3);if(c.type==='box')g.add(boxAt(s,0,c.B,c.Lc,c.bed,c.bed+c.H,0xd29922));else seg(P3(s,-c.Lc/2,c.bed+c.H/2),P3(s,c.Lc/2,c.bed+c.H/2),c.H,0xd29922)}
+ const b=R.br;if(b&&!b.none&&isFinite(b.sa)){const pos=[],idx=[],s0=b.sa-2,s1=b.sb+2,n=Math.max(2,Math.ceil((s1-s0)/3));
+  for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;for(const o of[-60,60]){const v=P3(s,o,b.HFL);pos.push(v.x,v.y,v.z)}}for(let i=0;i<n;i++){const a=2*i;idx.push(a,a+2,a+1,a+1,a+2,a+3)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();const m=mat(0x2f81f7);m.opacity=0.45;m.depthWrite=false;g.add(new THREE.Mesh(geo,m))}
+ const o=R.osd;if(o&&o.ap&&o.Smax>0){const s=o.ap.out.s,y=-(D.Wr/2+sv('verge')+3+o.B/2),z=swG(s);g.add(boxAt(s,y,o.Lt,o.B,z-o.H,z,0xbc8cff))}
+ g.traverse(x=>x.userData.swd=true);root.add(g)}
+function swRe3(){if(typeof root==='undefined'||!root)return;root.children.filter(c=>c.userData.swd).forEach(c=>{root.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})});try{swMain(root)}catch(e){console.warn(e)}}
+function swUpd(full){try{swCalc()}catch(e){console.error(e);swMsg('Calculation error: '+e.message,'er')}swRender();try{swMap()}catch(e){console.warn(e)}swRe3()}
+
+// ── exports
+function swSheets(){const R=SWR;if(!R)return[];const S=[];
+ S.push(['Catchments',['ID','Chainage','Location','Area ha','Flow path m','Fall m','Slope %','Tc min','T yr','C','i mm/h','Q m3/s'],R.X.map(x=>[x.id,+fx(x.s,1),x.loc,+fx(x.Aha,3),+fx(x.L,0),+fx(x.H,2),+fx(x.S*100,3),+fx(x.tc,1),x.T,x.C,+fx(x.i,1),+fx(x.Q,4)])]);
+ if(R.deck)S.push(['Scuppers',['ID','Side','Chainage','Type','Q L/s','Spread m','Efficiency %','Intercepted L/s','Bypass L/s'],R.deck.inl.map(x=>[x.id,x.e<0?'L':'R',+fx(x.s,2),x.ty,+fx(x.Q*1000,2),+fx(x.T,2),+fx(x.E*100,0),+fx(x.Qi*1000,2),+fx(x.qb*1000,2)])],
+  ['Downpipes',['Support','Side','Chainage','Scuppers','Q L/s','Collector mm','Downpipe mm'],R.deck.dps.map(p=>[p.sp.name,p.e<0?'L':'R',+fx(p.s,1),p.n,+fx(p.Q*1000,2),p.Dc*1000,p.Dd*1000])]);
+ S.push(['Pipes',['Pipe','Ch from','Ch to','L m','A m2','Tc min','i mm/h','Q L/s','Dia mm','Slope %','Qfull L/s','V m/s','Inv up','Inv dn','Cover min','HGL MH','Check'],R.app.filter(Boolean).flatMap(a=>a.pipes.map(p=>[p.id,+fx(p.s0,1),+fx(p.s1,1),+fx(p.L,1),+fx(p.A,0),+fx(p.tc,1),+fx(p.i,1),+fx(p.Q*1000,1),p.D*1000,+fx(p.S*100,3),+fx(p.Qf*1000,1),+fx(p.Va,2),+fx(p.invU,3),+fx(p.invD,3),+fx(Math.min(p.cu,p.cd),2),+fx(p.hM,3),p.st])) ]);
+ S.push(['Ditches',['Approach','Side','Q L/s','Slope %','Flow depth m','Ditch depth m','Top width m','V m/s','Check'],R.app.filter(Boolean).flatMap(a=>a.dit.map(t=>[a.name,t.sd<0?'L':'R',+fx(t.Q*1000,1),+fx(t.S*100,2),+fx(t.y,3),+fx(t.Dt,2),+fx(t.T,2),+fx(t.V,2),t.st]))]);
+ S.push(['Culverts',['ID','Chainage','Q m3/s','T yr','Fill m','Length m','Selection','HW m','Control','V out m/s','Check'],R.cul.map(c=>[c.id,+fx(c.s,1),+fx(c.Q,3),c.T,+fx(c.Hf,2),+fx(c.Lc,1),c.lab,+fx(c.HW,2),c.ctl,+fx(c.Vo,2),c.st])]);
+ const b=R.br;if(b&&!b.none)S.push(['Waterway',['Item','Value'],[['Q m3/s',+fx(b.Q,3)],['Source',b.src],['WL m',+fx(b.WL,3)],['Afflux m',+fx(b.aff,3)],['HFL m',+fx(b.HFL,3)],['Velocity m/s',+fx(b.Vb,2)],['Soffit m',+fx(b.sof,3)],['Freeboard m',+fx(b.fbAct,3)],['Required m',b.fbReq],['Lacey dsm m',+fx(b.dsm,2)],...b.sc.map(c=>[c.name+' scour level m',+fx(c.zs,2)])]]);
+ const o=R.osd;if(o)S.push(['Detention',['Item','Value'],[['Area ha',+fx(o.A,3)],['PSD L/s',+fx(o.PSD*1000,1)],['Storage m3',Math.round(o.Smax)],['Critical duration min',o.dcrit],['Orifice mm',Math.round(o.dor*1000)],['Tank L x B x H m',`${fx(o.Lt,1)} x ${fx(o.B,1)} x ${fx(o.H,1)}`]]]);
+ S.push(['Checks',['Item','Detail','Result'],R.ck.map(c=>[c.n,c.d,c.st])]);return S}
+function swCsv(){const S=swSheets();if(!S.length){status('Nothing to export – open the drainage tool first.','wn');return}const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+ dl('drainage-schedule.csv',['ParthaBridge stormwater drainage',`Standard,${q(SW_STD[SW.v.std].n)}`,''].concat(S.flatMap(([n,h,r])=>[n.toUpperCase(),h.map(q).join(','),...r.map(x=>x.map(q).join(',')),''])).join('\r\n'),'text/csv');status('Drainage CSV exported.','ok')}
+async function swXls(){const S=swSheets();if(!S.length)return;try{const X=await siXL(),wb=X.utils.book_new();for(const[n,h,r]of S)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([h,...r]),n.slice(0,31));
+ dl('drainage-schedule.xlsx',new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));status('Drainage Excel schedule exported.','ok')}catch(e){status('Excel export failed: '+e.message,'er')}}
+function swDxf(){const R=SWR;if(!R){status('Nothing to export yet.','wn');return}const o=['0','SECTION','2','ENTITIES'],D=RS.D;
+ const PL=(ly,pts,cl)=>{o.push('0','POLYLINE','8',ly,'66','1','70',cl?'1':'0');for(const[x,y]of pts)o.push('0','VERTEX','8',ly,'10',x.toFixed(3),'20',y.toFixed(3));o.push('0','SEQEND')};
+ const TX=(ly,x,y,h,t)=>o.push('0','TEXT','8',ly,'10',x.toFixed(3),'20',y.toFixed(3),'40',String(h),'1',String(t).replace(/[^\x20-\x7e]/g,''));
+ const CI=(ly,x,y,r)=>PL(ly,[...Array(12)].map((_,k)=>[x+r*Math.cos(k/12*PI2),y+r*Math.sin(k/12*PI2)]),true);
+ const sA=-sv('appL'),sB=AL.L+sv('appL'),cl=[];for(let s=sA;s<=sB;s+=2){const p=at(s);cl.push([p.x,p.y])}PL('SW_CENTRELINE',cl);
+ for(const e of[-1,1]){const p=[];for(let s=0;s<=AL.L;s+=1)p.push(off(s,e*D.W/2));PL('SW_DECK',p)}
+ if(R.deck){for(const x of R.deck.inl){const[px,py]=off(x.s,x.e*D.Wr/2);CI('SW_SCUPPER',px,py,0.25);TX('SW_TEXT',px+0.4,py+0.4,0.4,x.id)}for(const p of R.deck.dps){const[px,py]=off(p.s,p.e*(D.W/2-0.4));CI('SW_DOWNPIPE',px,py,0.3);TX('SW_TEXT',px+0.4,py-0.8,0.4,`DP ${fx(p.Dd*1000,0)}`)}}
+ const yP=-(D.Wr/2+sv('verge')/2);let yb=Math.min(...cl.map(p=>p[1]))-60;const xb=Math.min(...cl.map(p=>p[0]));
+ for(const a of R.app.filter(Boolean)){for(const p of a.pipes){const A=off(p.s0,yP),B=off(p.s1,yP);PL('SW_PIPE',[A,B]);CI('SW_MANHOLE',A[0],A[1],0.6);TX('SW_TEXT',(A[0]+B[0])/2,(A[1]+B[1])/2+1,0.8,`${p.id} D${fx(p.D*1000,0)} @${fx(p.S*100,2)}%`)}
+  const VE=5,z0=Math.min(...a.pipes.map(p=>p.invD))-1,X=u=>xb+u,Y=z=>yb+(z-z0)*VE;TX('SW_LS',X(0),Y(z0)-6,2,`${a.name} long section (V.E. x${VE})`);
+  const g=[];for(let u=0;u<=a.Lp;u+=2)g.push([X(u),Y(swG(a.sAt(u)))]);PL('SW_LS_GROUND',g);const rd=[];for(let u=0;u<=a.Lp;u+=2)rd.push([X(u),Y(a.za(u))]);PL('SW_LS_ROAD',rd);
+  for(const p of a.pipes){PL('SW_LS_PIPE',[[X(p.u0),Y(p.invU)],[X(p.u1),Y(p.invD)]]);PL('SW_LS_PIPE',[[X(p.u0),Y(p.invU+p.D)],[X(p.u1),Y(p.invD+p.D)]]);PL('SW_LS_HGL',[[X(p.u0),Y(p.hU)],[X(p.u1),Y(p.hD)]]);PL('SW_LS_MH',[[X(p.u0),Y(p.invU)],[X(p.u0),Y(p.zu)]]);TX('SW_LS',X((p.u0+p.u1)/2),Y(p.invD)-3,0.8,`D${fx(p.D*1000,0)} ${fx(p.S*100,2)}% IL ${fx(p.invU,2)}/${fx(p.invD,2)}`)}
+  yb-=(Math.max(...a.pipes.map(p=>p.zu))-z0)*VE+40}
+ for(const c of R.cul){const r=[[c.s-c.B*c.nb/2,-c.Lc/2],[c.s+c.B*c.nb/2,-c.Lc/2],[c.s+c.B*c.nb/2,c.Lc/2],[c.s-c.B*c.nb/2,c.Lc/2]].map(([s,y])=>off(s,y));PL('SW_CULVERT',r,true);TX('SW_TEXT',r[2][0]+1,r[2][1],1,`${c.id} ${c.lab}`)}
+ if(SWD&&!R.stale){const{nx,ny,c,x0,y0,acc,dir}=SWD,thr=sv('thr')*1e4/(c*c);for(let k=0;k<nx*ny;k++)if(acc[k]>=thr&&dir[k]>=0)PL('SW_STREAM',[[x0+(k%nx)*c,y0+((k/nx)|0)*c],[x0+(dir[k]%nx)*c,y0+((dir[k]/nx)|0)*c]]);
+  for(const x of R.X){CI('SW_CATCHMENT',x.x,x.y,3);TX('SW_CATCHMENT',x.x+4,x.y,4,`${x.id} A=${fx(x.Aha,2)}ha Q=${fx(x.Q,3)}m3/s`)}}
+ o.push('0','ENDSEC','0','EOF');dl('drainage.dxf',o.join('\r\n'),'application/dxf');status('Drainage DXF exported (local metres: plan, streams, network and long sections).','ok')}
+function swReport(){const R=SWR;if(!R)return null;let b='';swPal=SWP_L;try{for(const[k,n]of SWTABS)b+=`<h2>${n}</h2>`+SWTF[k](R,false)}finally{swPal=SWP_D}const st=SW_STD[SW.v.std];
+ return`<!doctype html><html><head><meta charset="utf-8"><title>Stormwater drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h4{font-size:12.5px;margin:10px 0 4px}h4 small{color:#57606a;font-weight:400}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto;border:1px solid #d0d7de;margin:4px 0}img{max-width:100%;max-height:520px}.swok{color:#1a7f37}.swwn{color:#9a6700}.swer{color:#cf222e}.swnote{color:#57606a;font-size:11px;margin:4px 0}.swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{border:1px solid #d0d7de;border-radius:4px;padding:4px 8px;min-width:120px}.swg b{display:block;font-size:13px}.swg span{font-size:10px;color:#57606a}h2{break-after:avoid}svg,img,tr{break-inside:avoid}</style></head><body>
+<h1>Stormwater drainage – design calculations</h1><div class="swnote">ParthaBridge · ${new Date().toLocaleString()} · ${esc(st.n)} · bridge ${fx(AL.L,1)} m × ${fx(RS.D.W,2)} m · approaches ${sv('appL')} m each end</div>${b}</body></html>`}
+function swPrint(){const html=swReport();if(!html){status('Nothing to report yet.','wn');return}const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+ f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){dl('drainage-report.html',html,'text/html')}setTimeout(()=>f.remove(),60000)};document.body.appendChild(f);f.srcdoc=html;status('Print dialog opened – choose "Save as PDF" for a PDF report.','ok')}
+
+// ── UI wiring
+function swForm(){let h=`<h4>Design standard</h4><div class="swf" style="grid-template-columns:1fr"><select id="sw_std">${Object.entries(SW_STD).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('')}</select></div><div class="swnote" id="swRef"></div>`;
+ for(const[g,fs]of SWF){h+=`<h4>${g}</h4><div class="swf">`;for(const[k,l,t,o]of fs)h+=`<span>${l}</span>`+(t==='s'?`<select id="sw_${k}">${o.map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select>`:`<input id="sw_${k}" type="number" step="any">`);h+='</div>';if(g.startsWith('Rainfall'))h+='<div class="swnote" id="swIdfN"></div>'}
+ $('swL').innerHTML=h}
+function swFill(){if(!$('sw_std'))return;for(const k in SW.v){const e=$('sw_'+k);if(e)e.value=String(SW.v[k])}const p=SW_STD[SW.v.std]||SW_STD.MSMA;$('swRef').textContent=p.ref;$('swIdfN').textContent=p.idf;$('swShowM').checked=SW.v.map!==false;$('swShow3').checked=SW.v.s3!==false}
+function swInp(e){const id=e.target.id;if(!id||!id.startsWith('sw_'))return;const k=id.slice(3),val=e.target.value;
+ if(k==='std'){swPreset(val);swFill()}else SW.v[k]=val;if(k==='lu'){SW.v.Cc=+val;$('sw_Cc').value=val}
+ swSave();clearTimeout(swTm);swTm=setTimeout(()=>{if(SWD&&SWD.sig!==swSig()&&['box','cell','appL'].includes(k))swAnalyse();else swUpd()},e.type==='change'?0:300)}
+function swOpen(){SW.on=true;swSave();$('swApp').hidden=false;if(!AL){swMsg('Draw the alignment first (Step 0).','wn')}swUpd();if(AL&&(!SWD||SWD.sig!==swSig()))swAnalyse()}
+swForm();
+$('swL').addEventListener('change',swInp);$('swL').addEventListener('input',e=>{if(e.target.tagName==='INPUT')swInp(e)});
+$('swTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;swTab=b.dataset.t;swRender()});
+$('swRun').onclick=()=>{SWD=null;swAnalyse()};$('swClose').onclick=()=>$('swApp').hidden=true;$('swOpenB').onclick=swOpen;
+$('swShowM').onchange=()=>{SW.v.map=$('swShowM').checked;swSave();swMap()};$('swShow3').onchange=()=>{SW.v.s3=$('swShow3').checked;swSave();swRe3()};
+$('swRep').onclick=swPrint;$('swHtml').onclick=()=>{const h=swReport();if(h)dl('drainage-report.html',h,'text/html')};$('swCsv').onclick=swCsv;$('swXls').onclick=swXls;$('swDxf').onclick=swDxf;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('swApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('swApp').hidden=true});
+try{swSetV(JSON.parse(localStorage.getItem('pbSW')||'null'))}catch(_){swSetV(null)}
+if(SW.on&&RS)swUpd();
+
+window.__bridge={SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
