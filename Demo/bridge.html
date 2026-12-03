@@ -97,6 +97,7 @@ canvas.dw{width:100%;height:100%;display:block}
 .xlink a{color:#f2c94c;font-weight:600}.xlink span{color:#b8a36a;font-size:11px}
 .msrch{display:flex;align-items:center;background:#fff}
 .msrch a{font-size:15px;text-decoration:none}
+.msrch a.msel{display:flex;align-items:center;justify-content:center;border-right:1px solid #ccc;color:#555}.msrch a.msel.on{background:#dbe9ff;color:#1f6feb}.msrch a.msel svg{width:16px;height:16px}
 .msrch input{display:none;width:220px;border:0;border-radius:0;background:#fff;color:#111;padding:4px 8px;height:30px}
 .msrch.open input{display:block}
 .msrch span{font-size:11px;color:#b00;padding-right:6px;white-space:nowrap}
@@ -2867,8 +2868,12 @@ $('alQ').onkeydown=e=>{if(e.key==='Enter')$('alGo').click()};
 // map search control under the zoom buttons
 {const C=LF.Control.extend({options:{position:'topleft'},onAdd(){
  const d=LF.DomUtil.create('div','leaflet-bar msrch open');
- d.innerHTML='<a href="#" title="Search location" role="button">🔍</a><input placeholder="Search place or “lat, lon”"><span></span>';
- const[a,inp,res]=[d.querySelector('a'),d.querySelector('input'),d.querySelector('span')];
+ d.innerHTML='<a href="#" class="msel on" title="Select (Esc) – exit drawing, measuring and borehole picking" role="button"><svg viewBox="0 0 16 16"><path d="M3 1.5v12l3.2-3.1 2.2 4.8 2-.9-2.2-4.7H12.5z" fill="currentColor" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></svg></a><a href="#" class="msq" title="Search location" role="button">🔍</a><input placeholder="Search place or “lat, lon”"><span></span>';
+ const[a,inp,res,sel]=[d.querySelector('.msq'),d.querySelector('input'),d.querySelector('span'),d.querySelector('.msel')];
+ const selNow=()=>{if(drawMode)setDraw(false);if(geoPickOn)geoSetPick(false);if(window.__mtool)window.__mtool(null);document.querySelectorAll('.mtool.open').forEach(x=>x.classList.remove('open'));$('map').classList.remove('draw','measuring');sel.classList.add('on');status('Select mode – click items to select, drag to pan.','ok')};
+ sel.onclick=e=>{e.preventDefault();selNow()};window.__mselect=selNow;
+ setInterval(()=>sel.classList.toggle('on',!drawMode&&!geoPickOn&&!$('map').classList.contains('measuring')),400);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&(drawMode||geoPickOn||$('map').classList.contains('measuring'))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))selNow()});
  LF.DomEvent.disableClickPropagation(d);LF.DomEvent.disableScrollPropagation(d);
  a.onclick=e=>{e.preventDefault();d.classList.toggle('open');if(d.classList.contains('open'))inp.focus()};
  let pin=null;
