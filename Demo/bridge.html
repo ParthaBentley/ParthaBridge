@@ -607,7 +607,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   </div>
   <div class="nav"><button id="bBack">◀ Back</button><span class="sp"></span><button id="bNext" class="pri">Next ▶</button></div>
 </aside>
-<div id="asideSp" title="Drag to resize the Bridge Design panel · double-click to reset"></div>
+<div id="asideSp" title="Drag to resize the Partha Bridge Design panel · double-click to reset"></div>
 <main id="vMain">
   <div class="vw" data-v="map"><div class="vwh"><b>🗺 Plan</b></div><div class="vwb"><div id="map"></div><div class="cap">Plan</div></div></div>
   <div class="vw" data-v="3d"><div class="vwh"><b>🧊 3D model</b></div><div class="dwtb" id="v3Bar">
@@ -769,7 +769,7 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
  const pt=p=>p.map(([y,z])=>`${(8+y*40).toFixed(1)},${(38-z*32).toFixed(1)}`).join(' ');
  return `<div class="card" data-v="${k}"><svg viewBox="0 0 60 40"><rect x="0" y="38" width="60" height="2" fill="#8b949e"/><polygon points="${pt(b.p)}" fill="#b8bcc2"/>${b.sp.map(s=>`<polygon points="${pt(s)}" fill="#5a7fa8"/>`).join('')}</svg><b>${b.n}</b><span>TL-${b.tl} · ${b.h.toFixed(2)} m · ${b.wt.toFixed(1)} kN/m</span></div>`}).join('');
 const nav=$('steps');
-nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button>';
+nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button>';
 const bdList=$('bdList');
 STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>{go(i);nav.classList.add('closed');$('bdHd').setAttribute('aria-expanded','false');const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'})};bdList.appendChild(b);
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
