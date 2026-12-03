@@ -362,6 +362,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 #ribH span{flex:1}#ribH button{padding:2px 8px;font-size:12px}
 #ribSub button.sub{margin-left:0;text-align:left}
 #ribSub button.sub.on{background:#12305a;border-color:#2f81f7}
+#app.nopn aside>#panel,#app.nopn aside>.nav{display:none}#app.nopn #steps{flex:1;overflow:auto;border-bottom:0}#ribH button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
 </style>
 </head>
 <body>
@@ -5852,17 +5853,18 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
  R.innerHTML=RIB.filter(r=>r[0]!=='wf'||wfOn).map(([k,i,n,t])=>`<button data-rg="${k}" class="${k===RIBG&&!$('app').classList.contains('ribx')?'on':''}" title="${t}" role="tab"><i>${i}</i>${n}</button>`).join('')+
   `<span class="rsp"></span><button class="rcol" data-rg="_col" title="${$('app').classList.contains('ribx')?'Show the side panel':'Hide the side panel (more room for the viewers)'}"><i>${$('app').classList.contains('ribx')?'»':'«'}</i>${$('app').classList.contains('ribx')?'Show':'Hide'}</button>`;
  nav.classList.add('rib');nav.classList.remove('closed');nav.dataset.g=RIBG;const r=RIB.find(x=>x[0]===RIBG);
- $('ribH').innerHTML=`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
+ $('ribH').innerHTML=`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}${RIBG==='bd'||RIBG==='wf'?`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`:''}`;
  const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
 function ribGo(g){const A=$('app');if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b)ribGo(b.dataset.rg)});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-rs]');if(b){const S=ribSubs(RIBG)[+b.dataset.rs];if(S){S[2]();setTimeout(ribRender,60)}return}
+ if(e.target.closest('#ribH [data-rp]')){const o=$('app').classList.toggle('nopn');localStorage.pbNoPn=o?'1':'0';ribRender();return}
  if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),ps:()=>psOpen()})[RIBG]();setTimeout(ribRender,60)}});
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
 ['swApp','fdApp','caApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
 document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
-ribRender();
+if(localStorage.pbNoPn!=='0')$('app').classList.add('nopn');ribRender();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
 const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation'};
