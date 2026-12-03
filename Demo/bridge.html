@@ -247,6 +247,24 @@ table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}tab
 body.pwDrag{user-select:none}body.pwDrag iframe,body.pwDrag canvas{pointer-events:none}
 @container (max-width:780px){#swBody{grid-template-columns:1fr;overflow:auto}#swBody>div{max-height:none}#fdBody{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) 1fr}#fdSide{border-right:0;border-bottom:1px solid #30363d}}
 #rdApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#rdApp[hidden]{display:none}#rdApp .rdsc{flex:1;overflow:auto;padding:10px 14px;font-size:13px}#rdApp #rdTabs{margin:0}#rdApp #rdTabs button{padding:5px 12px;font-size:13px}#rdApp .rdgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#rdApp .rdpv{max-width:1100px}#dwApp{z-index:9000}
+#psApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#psApp[hidden]{display:none}
+#psApp .pssc{flex:1;overflow:auto;padding:10px 14px;font-size:13px}#psTabs{display:flex;gap:4px;margin-left:10px}#psTabs button{padding:5px 12px;font-size:13px}#psTabs button.on,#wfTabs button.on{background:#2f81f7;border-color:#79b8ff;color:#fff}
+#wfTabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 8px;border-bottom:1px solid #30363d;padding-bottom:6px}#wfTabs button{padding:6px 14px;font-size:13px}
+.wfbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.wfbar label{display:inline-flex;gap:5px;align-items:center;margin:0;color:#c9d1d9;font-size:12.5px}.wfbar label input[type=checkbox]{width:auto;margin:0}
+.wftool button.on{background:#8957e5;border-color:#d2a8ff;color:#fff}
+.wfcols{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.4fr);gap:12px}@container (max-width:640px){.wfcols{grid-template-columns:1fr}}
+.wfcols h4{margin:4px 0}.wflist{display:flex;flex-direction:column;gap:3px;max-height:360px;overflow:auto;border:1px solid #30363d;border-radius:6px;padding:6px;background:#0d1117}
+.wfg{font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 2px}.wfit{display:flex;gap:5px;align-items:center;padding:3px 5px;border-radius:5px;background:#161b22;font-size:12.5px}
+.wfit button{padding:1px 7px;font-size:12px}.wfit input[type=text]{flex:1;min-width:80px;margin:0;padding:3px 6px}.wfit select{max-width:170px;margin:0;padding:3px}.wfit .n{width:20px;height:20px;border-radius:50%;background:#1f4f8f;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600;flex-shrink:0}
+.wfsvg{overflow:auto;border:1px solid #30363d;border-radius:6px;background:#010409;padding:4px;margin:4px 0}.wfsvg svg{display:block}
+#wfOut{margin-top:12px;border-top:1px solid #30363d;padding-top:8px}.wfap{background:#1a7f37!important;border-color:#2ea043!important;color:#fff!important;font-weight:600}
+.wfboard{border:1px solid #30363d;border-radius:6px;overflow:hidden;background:#fff}#wbC{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.wfai{margin:8px 0 4px;padding:9px 20px!important;font-size:14px!important;font-weight:700;background:linear-gradient(90deg,#8957e5,#2f81f7)!important;border:0!important;color:#fff!important}.wfai:disabled{opacity:.6}
+#psApp table.sc select{margin:0;padding:2px;width:auto;max-width:220px}#psApp .wftool select{width:auto;margin:0}#psApp table.sc{width:100%;table-layout:auto}#psApp .pssc{overflow-x:hidden}#psApp .wfbar label{display:inline-flex!important;flex-direction:row!important;width:auto;white-space:nowrap}#psApp .wfbar label input:not([type=checkbox]){margin:0}#psApp .wfsvg{max-width:100%}
+#steps button.wfhd{background:#3a2a05;border:1px solid #d29922;color:#fff;font-weight:700;font-size:14px;padding:7px 10px;width:100%}#steps button.wfhd:hover{background:#4d3807}.wfhd .wfc{margin-left:auto;font-size:11px;color:#f2cc60;font-weight:400}
+#wfNav{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}#wfNav[hidden]{display:none}.wflst{display:flex;flex-direction:column;gap:3px;padding-left:10px;border-left:2px solid #d29922;margin-left:6px}#wfNav.closed .wflst{display:none}#wfNav.closed .car{transform:rotate(-90deg)}
+#wfNav .wflst button.sub{margin-left:0;border-color:#9e6a03}#wfNav .wflst button.sub.on{background:#d29922;border-color:#f2cc60;color:#1f2328;font-weight:600}#wfNav .wflst .n{background:#9e6a03}
+#steps button.pshd{background:#21262d;border:1px solid #8b949e}#steps button.pshd:hover{background:#30363d}#bPS{background:#30363d;border-color:#8b949e;white-space:nowrap;flex-shrink:0}
 #fdApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#fdApp[hidden]{display:none}
 #fdApp label.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto;margin:0;color:#c9d1d9;white-space:nowrap;font-size:12px}#fdApp label.ck input{width:auto;margin:0}
 #fdTabs{display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px 0;background:#161b22;border-bottom:1px solid #30363d}#fdTabs button{border-radius:6px 6px 0 0;border-bottom:none;background:#0d1117;color:#c9d1d9;padding:6px 14px}#fdTabs button.on{background:#8957e5;border-color:#a371f7;color:#fff;font-weight:600}
@@ -309,6 +327,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   <button id="bPng" title="Drawings as image">PNG</button>
   <button id="bPD" title="Partha Drainage – stormwater drainage tool">💧 Partha Drainage</button>
   <button id="bFD" title="Partha 4D Simulation – schedule, linking, simulation and MP4 video">🎬 Partha 4D</button>
+  <button id="bPS" title="Partha Settings – configure your workflow (from tabs, Miro or a hand-drawn board)">⚙️ Settings</button>
   <button id="bLay" title="Arrange the 4 viewers – dock, float, enlarge, hide">🪟 Layout</button>
 </header>
 <div id="app">
@@ -750,6 +769,11 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   </div>
 </div>
 
+<div id="psApp" hidden>
+  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
+  <div class="pssc" id="psBody"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, or <b>3 · hand-draw it</b> on the drawing board and let the AI convert it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
+  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button></div><div id="wfBody"></div><div id="wfOut"></div></div>
+</div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
   <div class="rdsc"><p class="note" style="margin:0 0 6px">Drawing sheets for every reinforced element. <b>1 · AI Labelling</b> writes bar-mark callouts, level tags, notes and titles; <b>2 · AI Sheet Nos</b> numbers the set by series; <b>3 · Generate drawings</b> produces the sheets (preview, PDF, HTML set, drawing register).</p><div id="rdBody"></div></div>
@@ -830,7 +854,7 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
  const pt=p=>p.map(([y,z])=>`${(8+y*40).toFixed(1)},${(38-z*32).toFixed(1)}`).join(' ');
  return `<div class="card" data-v="${k}"><svg viewBox="0 0 60 40"><rect x="0" y="38" width="60" height="2" fill="#8b949e"/><polygon points="${pt(b.p)}" fill="#b8bcc2"/>${b.sp.map(s=>`<polygon points="${pt(s)}" fill="#5a7fa8"/>`).join('')}</svg><b>${b.n}</b><span>TL-${b.tl} · ${b.h.toFixed(2)} m · ${b.wt.toFixed(1)} kN/m</span></div>`}).join('');
 const nav=$('steps');
-nav.innerHTML='<button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button><button id="fdHd" class="fdhd" title="4D construction simulation: Primavera P6 / MS Project XML, manual / auto / AI linking, MP4 video"><span>🎬 Partha 4D Simulation</span><span id="fdS" class="bdcur"></span></button>';
+nav.innerHTML='<div id="wfNav" hidden></div><button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button><button id="fdHd" class="fdhd" title="4D construction simulation: Primavera P6 / MS Project XML, manual / auto / AI linking, MP4 video"><span>🎬 Partha 4D Simulation</span><span id="fdS" class="bdcur"></span></button><button id="psHd" class="pdhd pshd" title="Partha Settings – workflow configuration"><span>⚙️ Partha Settings</span><span id="wfNavS" class="bdcur" style="display:inline;color:#f2cc60"></span></button><button id="wfNavB" class="sub">↳ 🧭 Workflow</button>';
 const bdList=$('bdList');
 STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>{go(i);nav.classList.add('closed');$('bdHd').setAttribute('aria-expanded','false');const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'})};bdList.appendChild(b);
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
@@ -859,6 +883,7 @@ function go(i){
  if(typeof draw2D==='function')draw2D();
  if(typeof hl3D==='function')hl3D();
  try{geoMap()}catch(_){}
+ if(typeof wfGoHook==='function')try{wfGoHook()}catch(e){console.warn(e)}
 }
 function applyShow(){
  document.querySelectorAll('[data-show]').forEach(el=>{
@@ -4319,8 +4344,289 @@ $('fdTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>fdTabGo(b.datase
 $('fdClose').onclick=fdClose;$('fdFile').onchange=e=>{const f=e.target.files[0];if(f)fdImport(f);e.target.value=''};
 $('bFD').onclick=()=>fdOpen();addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fdApp').hidden&&!FDrec&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))fdClose()});fdNav();
 
+// ───────────────────────── Partha Settings · Workflow ─────────────────────────
+const WFC=[
+ ['s0','Alignment','Design',['alignment','align','route','corridor','road alignment','horizontal alignment'],0],
+ ['se','Superelevation','Design',['superelevation','super elevation','cant','banking','crossfall'],0],
+ ['s1','Foundation','Design',['foundation','foundations','pile','piles','footing','footings','geotechnical'],1],
+ ['geo','Geology model','Design',['geology','geology model','ground model','strata','soil model'],1],
+ ['si','Borehole import (SI)','Design',['borehole','boreholes','bore hole','site investigation','si data','ags','soil data'],1],
+ ['s2','Pier','Design',['pier','piers','column','columns','substructure','abutment'],2],
+ ['s3','Superstructure','Design',['superstructure','girder','girders','beam','beams','span'],3],
+ ['s4','Deck','Design',['deck','slab','deck slab'],4],
+ ['sw','Stormwater drainage (deck)','Design',['stormwater','storm water','deck drainage'],4],
+ ['s5','Barrier','Design',['barrier','barriers','parapet','railing'],5],
+ ['s6','Loading','Design',['loading','loads','load','traffic load','live load'],6],
+ ['s7','Reinforcement','Design',['reinforcement','rebar','reinforce','rc design'],7],
+ ['rd','Reinforcement drawings','Design',['reinforcement drawings','rebar drawings','rc drawings','detailing'],7],
+ ['rdlab','AI Labelling','Design',['ai labelling','labelling','labeling','label','levelling'],7],
+ ['rdsn','AI Sheet Nos','Design',['ai sheet nos','sheet nos','sheet no','sheet numbers','numbering'],7],
+ ['rdgen','Generate drawings','Design',['generate drawings','generate','drawing sheets'],7],
+ ['s8','Bar Bending Schedule','Design',['bar bending schedule','bar bending','bbs','bending schedule'],8],
+ ['s9','Drawings','Design',['drawings','drawing','general arrangement','ga drawings'],9],
+ ['s10','Summary','Design',['summary','report','design summary','checks'],10],
+ ['s11','Export','Design',['export','ifc','dxf','dgn','output'],11],
+ ['pd','Partha Drainage','Modules',['partha drainage','drainage','culvert','culverts','catchment','hydrology'],null],
+ ['fd','Partha 4D Simulation','Modules',['4d','4d simulation','simulation','primavera','p6','ms project','construction sequence','programme'],null]];
+const WFK=Object.fromEntries(WFC.map(c=>[c[0],c]));
+const WFT={full:['Full bridge design',['s0','se','s1','geo','si','s2','s3','s4','sw','s5','s6','s7','rd','s8','s9','s10','s11']],
+ feas:['Quick feasibility',['s0','se','s1','geo','s2','s3','s4','s6','s10']],
+ rc:['Reinforcement & drawings',['s7','rdlab','rdsn','rdgen','s8','s9','s11']],
+ dr:['Drainage study',['s0','s4','sw','pd','s10']],
+ c4d:['Construction 4D',['s0','s1','s2','s3','s4','s5','fd','s11']]};
+function wfNorm(j){j=j&&typeof j==='object'?j:{};
+ const it=a=>(Array.isArray(a)?a:[]).filter(q=>q&&(WFK[q.k]||q.k==='c')).map(q=>({k:q.k,t:String(q.t||(WFK[q.k]||[])[1]||'Step'),src:String(q.src||''),conf:+q.conf||0,done:!!q.done}));
+ return{tab:['tab','miro','board'].includes(j.tab)?j.tab:'tab',name:String(j.name||'My workflow'),draft:it(j.draft),items:it(j.items),on:!!j.on,hide:j.hide!==false,nav:j.nav!==false,pos:-1,miro:{id:String((j.miro&&j.miro.id)||'')},from:String(j.from||'')}}
+var WF=wfNorm((()=>{try{return JSON.parse(localStorage.pbWF||'null')}catch(_){return null}})());
+if(!WF.draft.length)WF.draft=(WF.items.length?WF.items:WFT.full[1].map(k=>({k,t:WFK[k][1]}))).map(q=>({...q}));
+function wfStore(){try{const{pos,...o}=WF;localStorage.pbWF=JSON.stringify(o)}catch(_){}}
+const wfE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wfStp=q=>q.k==='c'?null:WFK[q.k][4];
+const wfIcon=q=>q.k==='c'?'☑':q.k==='pd'?'💧':q.k==='fd'?'🎬':q.k.startsWith('rd')?'📐':'🌉';
+
+// ── run a workflow step / keep Back-Next in sync ──
+function wfRun(q){const k=q.k;
+ if(k==='c'){q.done=!q.done;wfStore();wfNavRender();status(`Workflow step “${q.t}” ${q.done?'marked done ✓':'re-opened'}.`,'ok');return}
+ if(/^s\d+$/.test(k)){go(+k.slice(1));const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'});return}
+ const nb={se:'seNav',geo:'geoNav',si:'siNav',sw:'swNav'}[k];if(nb){$(nb).click();return}
+ if(k.startsWith('rd')){go(7);rdShow({rdlab:'lab',rdsn:'sn',rdgen:'gen'}[k]);return}
+ if(k==='pd')swOpen();else if(k==='fd')fdOpen()}
+function wfSync(){if(!WF||!WF.on||!WF.items.length)return -1;const I=WF.items,p=WF.pos;
+ if(p>=0&&p<I.length&&(wfStp(I[p])===cur||wfStp(I[p])==null))return p;WF.pos=I.findIndex(q=>wfStp(q)===cur);return WF.pos}
+function wfGoHook(){if(!WF)return;wfNavRender();if(!WF.on||!WF.nav||!WF.items.length)return;
+ const p=wfSync(),n=WF.items[p+1];$('bNext').disabled=!n;$('bNext').textContent=n?`Next: ${n.t.length>22?n.t.slice(0,21)+'…':n.t} ▶`:'Workflow complete ✓'}
+function wfStepGo(d){if(!WF||!WF.on||!WF.nav||!WF.items.length)return false;const p=wfSync();let t=p<0?(d>0?0:-1):p+d;
+ if(t<0)return false;if(t>=WF.items.length)return true;WF.pos=t;wfRun(WF.items[t]);WF.pos=t;wfGoHook();return true}
+function wfNavRender(){const el=$('wfNav');if(!el||!WF)return;const on=WF.on&&WF.items.length>0;el.hidden=!on;if($('wfNavS'))$('wfNavS').textContent=on?'● on':'';
+ if(on){const p=wfSync(),nd=WF.items.filter((q,i)=>q.k==='c'?q.done:i<p).length;
+  el.innerHTML=`<button class="wfhd" data-w="hd" title="Your workflow – edit it in ⚙️ Partha Settings › Workflow"><span>🧭 ${wfE(WF.name)}</span><span class="wfc">${nd}/${WF.items.length}</span><span class="car">▾</span></button><div class="wflst">${WF.items.map((q,i)=>`<button class="sub${i===p?' on':''}" data-w="${i}" title="${q.k==='c'?'Custom step – click to tick off':'Opens '+wfE(WFK[q.k][1])}"><span class="n">${i+1}</span>${wfIcon(q)} ${wfE(q.t)}${q.k==='c'&&q.done?' ✓':''}</button>`).join('')}</div>`}
+ wfHide()}
+function wfHide(){const act=WF.on&&WF.hide&&WF.items.length>0,ks=new Set(act?WF.items.map(q=>q.k):[]),h=k=>act&&!ks.has(k);
+ for(let i=0;i<12;i++){const b=document.querySelector(`#bdList button[data-i="${i}"]`);if(b)b.style.display=h('s'+i)&&!WF.items.some(q=>wfStp(q)===i)?'none':''}
+ [['se','seNav'],['geo','geoNav'],['si','siNav'],['sw','swNav'],['rd','rdNav'],['pd','pdHd'],['fd','fdHd']].forEach(([k,id])=>{const e=$(id);if(e)e.style.display=h(k)&&!(k==='rd'&&['rdlab','rdsn','rdgen'].some(x=>ks.has(x)))?'none':''});
+ document.querySelectorAll('#bdList button[data-rd]').forEach(b=>b.style.display=h('rd'+b.dataset.rd)&&h('rd')?'none':'')}
+$('wfNav').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;
+ if(b.dataset.w==='hd'){$('wfNav').classList.toggle('closed');return}const i=+b.dataset.w;WF.pos=i;wfRun(WF.items[i]);WF.pos=i;wfGoHook()});
+
+// ── AI matching of free text to ParthaBridge tabs ──
+function wfLev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function wfMatch(t){const s=' '+String(t).toLowerCase().replace(/[^a-z0-9& ]+/g,' ').replace(/\s+/g,' ').trim()+' ',ws=s.trim().split(' ').filter(Boolean);let best={k:'c',c:0};
+ if(s.trim().length<2)return best;
+ for(const c of WFC)for(const y of c[3]){let sc=0;
+  if(s.includes(' '+y+' '))sc=.9+Math.min(y.length,20)/200;
+  else{const yl=y.split(' ').length;for(let i=0;i+yl<=ws.length;i++){const g=ws.slice(i,i+yl).join(' ');if(Math.min(g.length,y.length)<4)continue;const r=(1-wfLev(g,y)/Math.max(g.length,y.length))*.88;if(r>sc)sc=r}}
+  if(sc>best.c)best={k:c[0],c:sc}}
+ return best.c>=.6?best:{k:'c',c:best.c}}
+function wfItemFrom(lab){const m=wfMatch(lab),l=String(lab||'').trim();return{k:m.k,t:m.k==='c'?(l||'Step'):WFK[m.k][1],src:l,conf:m.c,done:false}}
+function wfOrder(N,E,band){const id=new Map(N.map((n,i)=>[n.id,i])),ind=N.map(()=>0),adj=N.map(()=>[]);
+ E.forEach(([a,b])=>{const i=id.get(a),j=id.get(b);if(i==null||j==null||i===j||adj[i].includes(j))return;adj[i].push(j);ind[j]++});
+ const pos=(i,j)=>Math.abs(N[i].cy-N[j].cy)>band?N[i].cy-N[j].cy:N[i].cx-N[j].cx,done=N.map(()=>false),out=[];
+ while(out.length<N.length){const L=N.map((_,i)=>i).filter(i=>!done[i]);let q=L.filter(i=>ind[i]<=0);if(!q.length)q=L;q.sort(pos);
+  const last=out[out.length-1],nx=last!=null?q.find(i=>adj[last].includes(i)):undefined,i=nx!=null?nx:q[0];done[i]=true;out.push(i);adj[i].forEach(j=>ind[j]--)}
+ return out.map(i=>N[i])}
+function wfBuild(labels,from){const L=labels.filter(l=>String(l||'').trim());if(!L.length){status('No workflow steps were found.','er');return 0}
+ WF.draft=L.map(wfItemFrom);WF.from=from;wfStore();wfRender();
+ const n=WF.draft.filter(q=>q.k!=='c').length;status(`AI workflow: ${L.length} step${L.length>1?'s':''} recognised – ${n} matched to ParthaBridge tabs, ${L.length-n} kept as custom steps. Review, then ✅ Apply.`,'ok');return L.length}
+
+// ── Miro ──
+const wfStrip=h=>String(h||'').replace(/<br\s*\/?>|<\/p>|<\/div>/gi,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+function wfMiroId(s){s=String(s||'').trim();const m=s.match(/board\/([^/?#]+)/);try{return decodeURIComponent(m?m[1]:s)}catch(_){return m?m[1]:s}}
+function wfFromMiro(items,cons){const N=(items||[]).filter(it=>it&&['sticky_note','shape','card','text','app_card'].includes(it.type)).map(it=>{const d=it.data||{},p=it.position||{};return{id:String(it.id),lab:wfStrip(d.content||d.title||d.text),cx:+p.x||0,cy:+p.y||0}}).filter(n=>n.lab);
+ const E=(cons||[]).map(c=>[String((c.startItem||{}).id),String((c.endItem||{}).id)]);
+ if(!N.length){status('The Miro board has no sticky notes, shapes, cards or text with content.','er');return 0}
+ return wfBuild(wfOrder(N,E,80).map(n=>n.lab),'miro')}
+async function wfMiroFetch(){const id=wfMiroId($('wfMid').value),tok=$('wfMtok').value.trim();
+ if(!id){status('Enter the Miro board URL or ID.','er');return}if(!tok){status('Enter a Miro access token (REST API, scope boards:read) – or import a Miro CSV / JSON export.','er');return}
+ try{sessionStorage.pbMiroTok=tok}catch(_){}WF.miro.id=id;wfStore();
+ const H={Authorization:'Bearer '+tok,Accept:'application/json'},base=`https://api.miro.com/v2/boards/${encodeURIComponent(id)}`;
+ const all=async p=>{let out=[],cu='';for(let g=0;g<60;g++){const r=await fetch(`${base}/${p}?limit=50${cu?'&cursor='+encodeURIComponent(cu):''}`,{headers:H});
+   if(!r.ok)throw new Error(`Miro ${p}: HTTP ${r.status}${r.status===401?' – check the access token':r.status===404?' – board not found':''}`);const j=await r.json();out=out.concat(j.data||[]);cu=j.cursor;if(!cu)break}return out};
+ try{status('Reading the Miro board…');const[it,cn]=await Promise.all([all('items'),all('connectors')]);wfFromMiro(it,cn)}
+ catch(e){status((e instanceof TypeError?'The browser could not reach the Miro API (network / CORS policy). Use the Miro CSV / JSON export instead. ':'')+e.message,'er')}}
+function wfCsv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','||c===';'||c==='\t'){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+async function wfMiroFile(f){const t=await f.text();
+ if(/\.json$/i.test(f.name)||/^\s*[\[{]/.test(t)){let j;try{j=JSON.parse(t)}catch(e){status('Invalid JSON: '+e.message,'er');return}
+  const it=Array.isArray(j)?j:j.data||j.items||[],cn=j.connectors&&(j.connectors.data||j.connectors)||[];return wfFromMiro(it,cn)}
+ const R=wfCsv(t).map(r=>r.map(x=>wfStrip(x))).filter(r=>r.some(Boolean));if(R.length&&/^(content|text|title|sticky|name|step)/i.test(R[0][0]||''))R.shift();
+ return wfBuild(R.map(r=>r.find(Boolean)||''),'miro')}
+
+// ── drawing board ──
+var WB=(()=>{let j=null;try{j=JSON.parse(localStorage.pbWB||'null')}catch(_){}j=j||{};return{strokes:Array.isArray(j.strokes)?j.strokes:[],texts:Array.isArray(j.texts)?j.texts:[],bg:j.bg||null,tool:'pen',col:'#1f2328',hist:[],ai:null}})();
+let wbImg=null,wbImgSrc=null;
+function wbSave(){try{localStorage.pbWB=JSON.stringify({strokes:WB.strokes,texts:WB.texts,bg:WB.bg&&WB.bg.length<2.5e6?WB.bg:null})}catch(_){}}
+function wbPush(){WB.hist.push(JSON.stringify({s:WB.strokes,t:WB.texts,b:WB.bg}));if(WB.hist.length>60)WB.hist.shift()}
+const WBF="28px 'Segoe Print','Comic Sans MS','Bradley Hand',cursive";
+function wbDraw(tmp){const c=$('wbC');if(!c)return;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ if(WB.bg){if(wbImgSrc!==WB.bg){wbImgSrc=WB.bg;wbImg=new Image();wbImg.onload=()=>wbDraw();wbImg.src=WB.bg}
+  if(wbImg&&wbImg.complete&&wbImg.naturalWidth){const s=Math.min(c.width/wbImg.naturalWidth,c.height/wbImg.naturalHeight);x.drawImage(wbImg,(c.width-wbImg.naturalWidth*s)/2,(c.height-wbImg.naturalHeight*s)/2,wbImg.naturalWidth*s,wbImg.naturalHeight*s)}}
+ else{x.fillStyle='#e6ebf1';for(let i=40;i<c.width;i+=40)for(let j=40;j<c.height;j+=40)x.fillRect(i-1,j-1,2,2)}
+ x.lineCap='round';x.lineJoin='round';
+ const st=s=>{if(!s.pts||!s.pts.length)return;x.strokeStyle=s.c||'#1f2328';x.lineWidth=s.w||4;x.beginPath();x.moveTo(s.pts[0][0],s.pts[0][1]);s.pts.forEach(p=>x.lineTo(p[0],p[1]));x.stroke();
+  if(s.sh==='arrow'&&s.pts.length>1){const[a,b]=[s.pts[s.pts.length-2],s.pts[s.pts.length-1]],g=Math.atan2(b[1]-a[1],b[0]-a[0]);x.beginPath();x.moveTo(b[0]-18*Math.cos(g-.45),b[1]-18*Math.sin(g-.45));x.lineTo(b[0],b[1]);x.lineTo(b[0]-18*Math.cos(g+.45),b[1]-18*Math.sin(g+.45));x.stroke()}};
+ WB.strokes.forEach(st);
+ x.font=WBF;x.textAlign='center';x.textBaseline='middle';WB.texts.forEach(t=>{x.fillStyle=t.c||'#1f2328';x.fillText(t.t,t.x,t.y)});
+ if(tmp&&tmp.p1){const a=tmp.p0,b=tmp.p1;st(tmp.sh==='box'?{pts:[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]],[a[0],a[1]]],c:tmp.c,w:tmp.w}:{pts:[a,b],c:tmp.c,w:tmp.w,sh:'arrow'})}
+ if(WB.ai){x.setLineDash([10,7]);x.lineWidth=3;WB.ai.forEach((n,i)=>{const b=n.b;x.strokeStyle='#8957e5';x.strokeRect(b.x0-8,b.y0-8,b.x1-b.x0+16,b.y1-b.y0+16);
+   x.setLineDash([]);x.fillStyle='#8957e5';x.beginPath();x.arc(b.x0-8,b.y0-8,17,0,7);x.fill();x.fillStyle='#fff';x.font='bold 18px Segoe UI,sans-serif';x.fillText(String(i+1),b.x0-8,b.y0-7);
+   x.font='bold 16px Segoe UI,sans-serif';const q=WF.draft[i];if(q){const t='→ '+q.t;x.textAlign='left';const w=x.measureText(t).width;x.fillStyle='rgba(137,87,229,.92)';x.fillRect(b.x0-8,b.y1+10,w+12,24);x.fillStyle='#fff';x.fillText(t,b.x0-2,b.y1+22);x.textAlign='center'}x.setLineDash([10,7])});x.setLineDash([])}}
+function wbSegD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l,0,1):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function wbErase(p){const n0=WB.strokes.length+WB.texts.length;WB.strokes=WB.strokes.filter(s=>!s.pts.some((q,i)=>wbSegD(p,s.pts[Math.max(0,i-1)],q)<16));
+ WB.texts=WB.texts.filter(t=>!(Math.abs(p[0]-t.x)<t.t.length*8+10&&Math.abs(p[1]-t.y)<22));if(WB.strokes.length+WB.texts.length!==n0){WB.ai=null;wbDraw()}}
+function wbMount(){const c=$('wbC');if(!c)return;wbDraw();let cs=null;
+ const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{if(e.button)return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}const p=P(e);WB.ai=null;
+  if(WB.tool==='text'){const w=PWP&&PWP.id==='psApp'?PWP.w:window,t=w.prompt('Text to place here (e.g. a workflow step name):');if(t&&t.trim()){wbPush();WB.texts.push({x:p[0],y:p[1],t:t.trim(),c:WB.col});wbSave()}wbDraw();return}
+  wbPush();if(WB.tool==='erase'){cs={er:1};wbErase(p);return}
+  cs={pts:[p],c:WB.col,w:4,sh:WB.tool==='pen'?'':WB.tool,p0:p};if(!cs.sh)WB.strokes.push(cs)};
+ c.onpointermove=e=>{if(!cs)return;const p=P(e);if(cs.er){wbErase(p);return}if(cs.sh){cs.p1=p;wbDraw(cs);return}const l=cs.pts[cs.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.5){cs.pts.push(p);wbDraw()}};
+ c.onpointerup=c.onpointercancel=()=>{if(!cs)return;const s=cs;cs=null;
+  if(!s.er){if(s.sh==='box'&&s.p1){const[a,b]=[s.p0,s.p1],x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);if(x1-x0>20&&y1-y0>14)WB.strokes.push({pts:[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]],c:s.c,w:s.w,sh:'box'})}
+   else if(s.sh==='arrow'&&s.p1){if(Math.hypot(s.p1[0]-s.p0[0],s.p1[1]-s.p0[1])>20)WB.strokes.push({pts:[s.p0,s.p1],c:s.c,w:s.w,sh:'arrow'})}
+   else if(!s.sh){if(s.pts.length<2)s.pts.push([s.pts[0][0]+.5,s.pts[0][1]+.5]);s.pts=s.pts.map(q=>[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10]);delete s.p0}}
+  wbSave();wbDraw()}}
+function wbExample(){wbPush();const S=[],T=[],J=()=>(Math.random()-.5)*7;
+ const box=(x,y,w,h)=>{const p=[];const c=[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x+5,y+3]];for(let k=0;k<4;k++){const[a,b]=[c[k],c[k+1]];for(let t=0;t<=1.0001;t+=.1)p.push([a[0]+(b[0]-a[0])*t+J(),a[1]+(b[1]-a[1])*t+J()])}S.push({pts:p,c:'#1f2328',w:4})};
+ const arr=(a,b)=>{const p=[];for(let t=0;t<=1.0001;t+=.1)p.push([a[0]+(b[0]-a[0])*t+J()*.4,a[1]+(b[1]-a[1])*t+J()*.4]);S.push({pts:p,c:'#1f2328',w:4});const g=Math.atan2(b[1]-a[1],b[0]-a[0]);S.push({pts:[[b[0]-22*Math.cos(g-.5),b[1]-22*Math.sin(g-.5)],[b[0],b[1]],[b[0]-22*Math.cos(g+.5),b[1]-22*Math.sin(g+.5)]],c:'#1f2328',w:4})};
+ const L=['Alignment','Ground model','Piers','Deck','Loads','Rebar','Client review','Drawings','4D programme'],W=290,H=110,cols=3;
+ L.forEach((t,i)=>{const r=Math.floor(i/cols),cc=r%2?cols-1-i%cols:i%cols,x=110+cc*(W+170),y=90+r*(H+190);box(x,y,W,H);T.push({x:x+W/2,y:y+H/2,t,c:'#1f2328'})});
+ for(let i=0;i+1<L.length;i++){const r=Math.floor(i/cols),r2=Math.floor((i+1)/cols),cc=r%2?cols-1-i%cols:i%cols,c2=r2%2?cols-1-(i+1)%cols:(i+1)%cols,x=110+cc*(W+170),y=90+r*(H+190),x2=110+c2*(W+170),y2=90+r2*(H+190);
+  if(r===r2)arr(x2>x?[x+W+14,y+H/2]:[x-14,y+H/2],x2>x?[x2-14,y2+H/2]:[x2+W+14,y2+H/2]);else arr([x+W/2,y+H+14],[x2+W/2,y2-14])}
+ WB.strokes=S;WB.texts=T;WB.bg=null;WB.ai=null;wbSave();wbDraw();status('Example hand-drawn workflow loaded – click 🤖 Create AI workflow.','ok')}
+
+let TSP=null,TSW=null;
+function wfTess(){return TSP||(TSP=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+ s.onload=()=>window.Tesseract?ok(window.Tesseract):no(new Error('OCR engine missing'));s.onerror=()=>{TSP=null;no(new Error('could not load the handwriting OCR engine (offline?)'))};document.head.appendChild(s)}))}
+async function wfOcr(cv){const T=await wfTess();if(!TSW)TSW=T.createWorker('eng');const w=await TSW;const r=await w.recognize(cv);return r.data}
+const wbBB=P=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.forEach(p=>{if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]});return{x0,y0,x1,y1}};
+const wbIn=(b,B,m=0)=>b.x0>=B.x0-m&&b.x1<=B.x1+m&&b.y0>=B.y0-m&&b.y1<=B.y1+m;
+const wbPt=(p,B,m=0)=>p[0]>=B.x0-m&&p[0]<=B.x1+m&&p[1]>=B.y0-m&&p[1]<=B.y1+m;
+const wbBD=(p,B)=>Math.hypot(Math.max(B.x0-p[0],0,p[0]-B.x1),Math.max(B.y0-p[1],0,p[1]-B.y1));
+const wbU=(a,b)=>({x0:Math.min(a.x0,b.x0),y0:Math.min(a.y0,b.y0),x1:Math.max(a.x1,b.x1),y1:Math.max(a.y1,b.y1)});
+const wbX=(a,b,m=0)=>a.x0-m<=b.x1&&b.x0-m<=a.x1&&a.y0-m<=b.y1&&b.y0-m<=a.y1;
+function wbAnalyse(){
+ const S=WB.strokes.filter(s=>s.pts&&s.pts.length).map(s=>{const b=wbBB(s.pts),w=b.x1-b.x0,h=b.y1-b.y0;let len=0;for(let j=1;j<s.pts.length;j++)len+=Math.hypot(s.pts[j][0]-s.pts[j-1][0],s.pts[j][1]-s.pts[j-1][1]);
+  const a=s.pts[0],z=s.pts[s.pts.length-1],gap=Math.hypot(z[0]-a[0],z[1]-a[1]);
+  return{s,b,w,h,len,a,z,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,closed:s.sh==='box'||(s.sh!=='arrow'&&w>60&&h>30&&len>200&&gap<Math.max(35,len*.15))}});
+ let C=S.filter(q=>q.closed);const frame=C.filter(q=>C.filter(o=>o!==q&&wbIn(o.b,q.b)).length>=2);C=C.filter(q=>!frame.includes(q)).sort((p,q)=>q.w*q.h-p.w*p.h);
+ const N=[],used=new Set(frame);
+ for(const q of C){const o=N.find(n=>wbIn(q.b,n.b,12));if(o){if(q.w*q.h>o.b.area*.55){used.add(q);continue}continue}N.push({b:{...q.b,area:q.w*q.h},ink:[],txt:[],box:true});used.add(q)}
+ const rest=S.filter(q=>!used.has(q)),inside=q=>N.find(n=>wbPt([q.cx,q.cy],n.b,4)&&wbIn(q.b,n.b,30));
+ const conn=[],ink=[];rest.forEach(q=>{const n=inside(q);if(n){n.ink.push(q);return}(q.s.sh==='arrow'||q.len>80?conn:ink).push(q)});
+ const heads=new Map(),loose=[];ink.forEach(q=>{let h=null;if(q.len<95)for(const c of conn){if(wbBD(c.z,q.b)<26){h=[c,'z'];break}if(wbBD(c.a,q.b)<26){h=[c,'a'];break}}if(h)heads.set(h[0],(heads.get(h[0])||'')+h[1]);else loose.push(q)});
+ const cl=[];loose.forEach(q=>{let g=cl.find(g=>wbX(g.b,q.b,40));if(g){g.b=wbU(g.b,q.b);g.ink.push(q)}else cl.push({b:{...q.b},ink:[q],txt:[],box:false})});
+ for(let m=true;m;){m=false;for(let i=0;i<cl.length&&!m;i++)for(let j=i+1;j<cl.length;j++)if(wbX(cl[i].b,cl[j].b,40)){cl[i].b=wbU(cl[i].b,cl[j].b);cl[i].ink.push(...cl[j].ink);cl.splice(j,1);m=true;break}}
+ cl.filter(g=>g.b.x1-g.b.x0>22||g.b.y1-g.b.y0>22).forEach(g=>N.push(g));
+ WB.texts.forEach(t=>{const n=N.find(n=>wbPt([t.x,t.y],n.b,6));if(n)n.txt.push(t);else N.push({b:{x0:t.x-t.t.length*8,x1:t.x+t.t.length*8,y0:t.y-18,y1:t.y+18},ink:[],txt:[t],box:false})});
+ N.forEach((n,i)=>{n.id=i;n.cx=(n.b.x0+n.b.x1)/2;n.cy=(n.b.y0+n.b.y1)/2});
+ const near=p=>{let best=null,bd=55;N.forEach(n=>{const d=wbBD(p,n.b);if(d<bd){bd=d;best=n}});return best};
+ const E=[];conn.forEach(c=>{const A=near(c.a),Z=near(c.z);if(A&&Z&&A!==Z){const h=heads.get(c)||'';E.push(h.includes('a')&&!h.includes('z')?[Z.id,A.id]:[A.id,Z.id])}});
+ return{N,E}}
+function wbCrop(n){const P=n.ink.flatMap(q=>q.s.pts);if(!P.length)return null;const b=wbBB(P),pad=14,h=b.y1-b.y0+1,sc=clamp(90/h,.6,3),cv=document.createElement('canvas');
+ cv.width=Math.ceil((b.x1-b.x0+2*pad)*sc);cv.height=Math.ceil((h+2*pad)*sc);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+ x.scale(sc,sc);x.translate(pad-b.x0,pad-b.y0);x.strokeStyle='#000';x.lineWidth=Math.max(3,4/sc*1.5);x.lineCap='round';x.lineJoin='round';
+ n.ink.forEach(q=>{const p=q.s.pts;x.beginPath();x.moveTo(p[0][0],p[0][1]);p.forEach(r=>x.lineTo(r[0],r[1]));x.stroke()});return cv}
+async function wbAI(){const msg=t=>{const m=$('wbMsg');if(m)m.innerHTML=t};
+ if(!WB.strokes.length&&!WB.texts.length&&!WB.bg){status('The drawing board is empty – sketch your workflow (boxes, arrows, step names) or load the example.','er');return}
+ const btn=$('wbAIb');if(btn)btn.disabled=true;
+ try{let{N,E}=wbAnalyse(),labs;
+  if(!N.length&&WB.bg){msg('🤖 Reading the photo (handwriting OCR)…');const c=$('wbC'),d=await wfOcr(c);
+   const L=(d.lines||[]).map(l=>({t:l.text.trim(),b:l.bbox})).filter(l=>l.t.replace(/[^a-z0-9]/gi,'').length>1);
+   N=L.map((l,i)=>({id:i,b:l.b,cx:(l.b.x0+l.b.x1)/2,cy:(l.b.y0+l.b.y1)/2,lab:l.t}));E=[]}
+  else{const need=N.filter(n=>!n.txt.length&&n.ink.length);
+   if(need.length){msg(`🤖 Reading handwriting in ${need.length} shape${need.length>1?'s':''}…`);
+    for(let i=0;i<need.length;i++){const n=need[i];msg(`🤖 Reading handwriting ${i+1}/${need.length}…`);try{const cv=wbCrop(n);n.lab=cv?(await wfOcr(cv)).text.replace(/\s+/g,' ').trim():''}catch(e){n.lab='';msg('⚠ '+e.message+' – unrecognised steps are listed as “Step n”; pick their tab below.')}}}
+   N.forEach(n=>{if(n.txt.length)n.lab=n.txt.sort((a,b)=>a.y-b.y||a.x-b.x).map(t=>t.t).join(' ')})}
+  N=N.filter(n=>n.box||n.lab);if(!N.length){msg('No workflow shapes or text were found.');return}
+  const O=wfOrder(N,E,Math.max(50,N.reduce((s,n)=>s+(n.b.y1-n.b.y0),0)/N.length*.6));
+  labs=O.map((n,i)=>(n.lab||'').replace(/[|_~]+/g,' ').trim()||`Step ${i+1}`);
+  wfBuild(labs,'board');WB.ai=O.map(n=>({b:n.b}));wbDraw();
+  msg(`🤖 Found <b>${O.length}</b> steps and <b>${E.length}</b> arrow connection${E.length===1?'':'s'}; order follows the arrows (then top→bottom, left→right). Check the matches below – change any tab in the list, then ✅ Apply.`)}
+ catch(e){console.warn(e);msg('⚠ '+e.message)}finally{if($('wbAIb'))$('wbAIb').disabled=false}}
+
+// ── Settings window UI ──
+function wfSel(i,k){return`<select data-m="${i}">${WFC.map(c=>`<option value="${c[0]}"${c[0]===k?' selected':''}>${wfE(c[1])}</option>`).join('')}<option value="c"${k==='c'?' selected':''}>☑ Custom step</option></select>`}
+function wfResTable(){const D=WF.draft;if(!D.length)return'';return`<table class="sc"><tr><th>#</th><th>Recognised</th><th>ParthaBridge tab</th><th>Match</th></tr>${D.map((q,i)=>`<tr><td>${i+1}</td><td>${wfE(q.src||q.t)}</td><td>${wfSel(i,q.k)}</td><td>${q.k==='c'?'<span style="color:#8b949e">custom</span>':q.conf?Math.round(q.conf*100)+'%':'manual'}</td></tr>`).join('')}</table>`}
+function wfSvg(D){if(!D.length)return'<div class="msg" style="margin:8px">No steps yet.</div>';const C=Math.min(5,D.length),bw=176,bh=56,gx=40,gy=36,R=Math.ceil(D.length/C),W=C*bw+(C-1)*gx+24,H=R*bh+(R-1)*gy+24;
+ const xy=i=>{const r=Math.floor(i/C),c=r%2?C-1-i%C:i%C;return[12+c*(bw+gx),12+r*(bh+gy)]};
+ const col=q=>q.k==='c'?['#21262d','#8b949e']:q.k==='pd'?['#06302a','#2ea043']:q.k==='fd'?['#2a1650','#8957e5']:q.k.startsWith('rd')?['#3a2a05','#d29922']:['#0b2545','#2f81f7'];
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI,system-ui,sans-serif"><defs><marker id="wfAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#79c0ff"/></marker></defs>`;
+ for(let i=0;i+1<D.length;i++){const a=xy(i),b=xy(i+1);let p;if(a[1]===b[1]){const r=b[0]>a[0];p=`M${r?a[0]+bw:a[0]} ${a[1]+bh/2}H${r?b[0]:b[0]+bw}`}else p=`M${a[0]+bw/2} ${a[1]+bh}V${b[1]}`;s+=`<path d="${p}" stroke="#79c0ff" stroke-width="2" fill="none" marker-end="url(#wfAr)"/>`}
+ D.forEach((q,i)=>{const[x,y]=xy(i),[f,st]=col(q),t=q.t.length>22?q.t.slice(0,21)+'…':q.t,sub=q.k==='c'?'custom step':q.src&&q.src.toLowerCase()!==q.t.toLowerCase()?'“'+(q.src.length>24?q.src.slice(0,23)+'…':q.src)+'”':WFK[q.k][2]==='Modules'?'module':'tab';
+  s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="9" fill="${f}" stroke="${st}" stroke-width="1.6"/><circle cx="${x+15}" cy="${y+15}" r="10" fill="${st}"/><text x="${x+15}" y="${y+19}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${i+1}</text><text x="${x+bw/2+8}" y="${y+25}" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="middle">${wfIcon(q)} ${wfE(t)}</text><text x="${x+bw/2+8}" y="${y+43}" font-size="10" fill="#8b949e" text-anchor="middle">${wfE(sub)}</text>`});
+ return s+'</svg>'}
+function wfOutRender(){const o=$('wfOut');if(!o)return;const D=WF.draft,F={tab:'app tabs',miro:'Miro board',board:'drawing board'};
+ o.innerHTML=`<h4 style="margin:0 0 4px">🧭 Digital workflow <span class="note" style="font-weight:400">· ${D.length} step${D.length===1?'':'s'}${WF.from?' · from '+(F[WF.from]||WF.from):''}</span></h4>
+ <div class="wfbar"><label>Name <input id="wfName" value="${wfE(WF.name)}" style="width:200px"></label><label><input type="checkbox" id="wfHideO"${WF.hide?' checked':''}> Hide tabs not in the workflow</label><label><input type="checkbox" id="wfNavO"${WF.nav?' checked':''}> Back / Next follow the workflow</label></div>
+ <div class="wfsvg">${wfSvg(D)}</div>
+ <div class="wfbar"><button class="wfap" data-a="apply">✅ Apply workflow</button>${WF.on?'<button data-a="off">⏸ Turn workflow off</button>':''}<button data-a="jexp">⬇ Export JSON</button><button data-a="jimp">⬆ Import JSON</button><input type="file" id="wfJfile" accept=".json,application/json" hidden>
+ <span class="note" style="margin:0">${WF.on?`Active: <b>${wfE(WF.name)}</b> · ${WF.items.length} steps – see 🧭 in the left panel.`:'No workflow active – the standard tabs are used.'}</span></div>`}
+function wfRender(){const box=$('wfBody');if(!box)return;$('wfTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===WF.tab));let h='';
+ if(WF.tab==='tab'){const G={};WFC.forEach(c=>(G[c[2]]=G[c[2]]||[]).push(c));
+  h=`<div class="wfbar"><b>Templates:</b>${Object.entries(WFT).map(([k,[n]])=>`<button data-a="tpl" data-v="${k}">${wfE(n)}</button>`).join('')}</div>
+  <div class="wfcols"><div><h4>Available tabs</h4><div class="wflist">${Object.entries(G).map(([g,L])=>`<div class="wfg">${g==='Design'?'🌉 Partha Bridge Design':'Partha modules'}</div>`+L.map(c=>`<div class="wfit"><span>${wfIcon({k:c[0]})} ${wfE(c[1])}</span><span style="flex:1"></span><button data-a="add" data-v="${c[0]}" title="Add to your workflow">➕</button></div>`).join('')).join('')}
+  <div class="wfg">☑ Custom step / checklist item</div><div class="wfit"><input type="text" id="wfCus" placeholder="e.g. Client review, Design check…"><button data-a="addc" title="Add custom step">➕</button></div></div></div>
+  <div><h4>Your workflow</h4><div class="wflist">${WF.draft.length?WF.draft.map((q,i)=>`<div class="wfit"><span class="n">${i+1}</span>${wfIcon(q)}<input type="text" data-r="${i}" value="${wfE(q.t)}" title="Step name">${wfSel(i,q.k)}<button data-a="up" data-v="${i}" title="Move up">▲</button><button data-a="dn" data-v="${i}" title="Move down">▼</button><button data-a="del" data-v="${i}" title="Remove">✕</button></div>`).join(''):'<div class="msg">Empty – add tabs from the left or pick a template.</div>'}</div>
+  <div class="wfbar"><button data-a="clr">Clear</button></div></div></div>`}
+ else if(WF.tab==='miro'){let tok='';try{tok=sessionStorage.pbMiroTok||''}catch(_){}
+  h=`<p class="note" style="margin-top:0">Bring in a workflow designed on a <b>Miro</b> board. Sticky notes, shapes, cards and text become steps; Miro connectors give the order (otherwise left→right, top→bottom). Every step is AI-matched to a ParthaBridge tab.</p>
+  <div class="g"><label class="full">Board URL or ID<input id="wfMid" value="${wfE(WF.miro.id)}" placeholder="https://miro.com/app/board/uXjVK…=/"></label>
+  <label class="full">Access token (Miro REST API, scope boards:read)<input id="wfMtok" type="password" value="${wfE(tok)}" placeholder="kept for this browser session only" autocomplete="off"></label></div>
+  <div class="wfbar"><button data-a="mfetch">☁ Fetch board via Miro API</button><button data-a="mprev">👁 Preview board</button><button data-a="mfile">📄 Import Miro export (CSV / JSON)</button><input type="file" id="wfMfile" accept=".csv,.json,.txt" hidden></div>
+  <div class="note">No token? In Miro select the sticky notes → right-click → <b>Export to CSV</b> (one step per row, in order), or save the REST API JSON (<code>items</code> + <code>connectors</code>) and import the file.</div>
+  <div id="wfMpv"></div>${WF.from==='miro'?wfResTable():''}`}
+ else{const T=[['pen','✏️ Pen'],['box','▭ Box'],['arrow','➝ Arrow'],['text','T Text'],['erase','🧽 Eraser']];
+  h=`<div class="wfbar wftool">${T.map(([k,n])=>`<button data-tool="${k}"${WB.tool===k?' class="on"':''}>${n}</button>`).join('')}
+  <select id="wbCol" title="Ink colour">${[['#1f2328','Black'],['#0969da','Blue'],['#cf222e','Red'],['#1a7f37','Green']].map(([v,n])=>`<option value="${v}"${v===WB.col?' selected':''}>${n}</option>`).join('')}</select>
+  <button data-a="wbUndo">↶ Undo</button><button data-a="wbClr">🗑 Clear</button><button data-a="wbPhoto">🖼 Photo of a sketch</button><input type="file" id="wbFile" accept="image/*" hidden><button data-a="wbEx">✨ Example sketch</button></div>
+  <div class="wfboard"><canvas id="wbC" width="1600" height="1000"></canvas></div>
+  <button class="wfai" id="wbAIb" data-a="wbAI">🤖 Create AI workflow</button><div id="wbMsg" class="note" style="margin-top:2px">Hand-draw your workflow: a box (or circle) per step with its name written inside, and arrows between them. The AI finds the shapes, reads the handwriting, follows the arrows and converts the sketch into a digital workflow.</div>
+  ${WF.from==='board'?wfResTable():''}`}
+ box.innerHTML=h;if(WF.tab==='board')wbMount();wfOutRender()}
+function psOpen(t){$('psApp').hidden=false;if(t)WF.tab=t;wfRender()}
+function psClose(){$('psApp').hidden=true}
+$('wfTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;WF.tab=b.dataset.t;wfStore();wfRender()});
+$('psBody').addEventListener('click',e=>{const t=e.target.closest('button[data-tool]');if(t){WB.tool=t.dataset.tool;document.querySelectorAll('#psApp [data-tool]').forEach(b=>b.classList.toggle('on',b===t));
+  const pd=PWP&&PWP.id==='psApp'?PWP.w.document:null;if(pd)pd.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b===t));return}
+ const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,D=WF.draft;let re=true;
+ if(a==='tpl'){WF.draft=WFT[v][1].map(k=>({k,t:WFK[k][1],src:'',conf:0,done:false}));WF.from='tab';if(/^My workflow/.test(WF.name)||Object.values(WFT).some(x=>x[0]===WF.name))WF.name=WFT[v][0]}
+ else if(a==='add'){D.push({k:v,t:WFK[v][1],src:'',conf:0,done:false});WF.from=WF.from||'tab'}
+ else if(a==='addc'){const t=($('wfCus').value||'').trim();if(!t){status('Type the custom step name first.','wn');return}D.push({k:'c',t,src:'',conf:0,done:false})}
+ else if(a==='up'||a==='dn'){const i=+v,j=i+(a==='up'?-1:1);if(j<0||j>=D.length)return;[D[i],D[j]]=[D[j],D[i]]}
+ else if(a==='del')D.splice(+v,1);else if(a==='clr')WF.draft=[];
+ else if(a==='mfetch'){wfMiroFetch();return}
+ else if(a==='mprev'){const id=wfMiroId($('wfMid').value);if(!id){status('Enter the Miro board URL or ID.','er');return}WF.miro.id=id;wfStore();
+  $('wfMpv').innerHTML=`<iframe src="https://miro.com/app/live-embed/${encodeURIComponent(id)}/?embedMode=view_only_without_ui" style="width:100%;height:420px;border:1px solid #30363d;border-radius:6px;margin-top:6px;background:#fff" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>`;return}
+ else if(a==='mfile'){$('wfMfile').click();return}
+ else if(a==='wbUndo'){const s=WB.hist.pop();if(s){const j=JSON.parse(s);WB.strokes=j.s;WB.texts=j.t;WB.bg=j.b;WB.ai=null;wbSave();wbDraw()}return}
+ else if(a==='wbClr'){wbPush();WB.strokes=[];WB.texts=[];WB.bg=null;WB.ai=null;wbSave();wbDraw();return}
+ else if(a==='wbPhoto'){$('wbFile').click();return}
+ else if(a==='wbEx'){wbExample();return}
+ else if(a==='wbAI'){wbAI();return}
+ else if(a==='apply'){if(!D.length){status('The workflow is empty.','er');return}WF.items=D.map(q=>({...q,done:false}));WF.on=true;WF.pos=-1;wfStore();go(cur);$('wfNav').classList.remove('closed');status(`Workflow “${WF.name}” applied – ${WF.items.length} steps in 🧭 on the left${WF.nav?'; Back / Next follow it':''}.`,'ok');wfOutRender();return}
+ else if(a==='off'){WF.on=false;wfStore();go(cur);status('Workflow turned off – standard tabs restored.','ok');wfOutRender();return}
+ else if(a==='jexp'){dl(`${(WF.name||'workflow').replace(/[^\w-]+/g,'_')}.pbworkflow.json`,JSON.stringify({type:'ParthaBridge workflow',version:1,name:WF.name,steps:D.map(({k,t,src})=>({k,t,src}))},null,1),'application/json');return}
+ else if(a==='jimp'){$('wfJfile').click();return}
+ else re=false;
+ if(re){wfStore();wfRender()}});
+$('psBody').addEventListener('change',async e=>{const t=e.target,D=WF.draft;
+ if(t.id==='wfName'){WF.name=t.value.trim()||'My workflow';wfStore();if(WF.on)wfNavRender();return}
+ if(t.id==='wfHideO'||t.id==='wfNavO'){WF[t.id==='wfHideO'?'hide':'nav']=t.checked;wfStore();if(WF.on)go(cur);return}
+ if(t.dataset.r!=null){const q=D[+t.dataset.r];if(q){q.t=t.value.trim()||q.t;wfStore();wfOutRender()}return}
+ if(t.dataset.m!=null){const q=D[+t.dataset.m];if(q){const v=t.value;q.k=v;q.t=v==='c'?(q.src||q.t):WFK[v][1];q.conf=0;wfStore();wfRender();if(WB.ai)wbDraw()}return}
+ if(t.id==='wbCol'){WB.col=t.value;return}
+ if(t.id==='wfMid'){WF.miro.id=wfMiroId(t.value);wfStore();return}
+ const f=t.files&&t.files[0];if(!f)return;t.value='';
+ if(t.id==='wfMfile')await wfMiroFile(f);
+ else if(t.id==='wbFile'){const r=new FileReader();r.onload=()=>{wbPush();WB.bg=r.result;WB.ai=null;wbSave();wbDraw();status('Photo loaded – draw over it if you like, then 🤖 Create AI workflow.','ok')};r.readAsDataURL(f)}
+ else if(t.id==='wfJfile'){try{const j=JSON.parse(await f.text()),S=j.steps||j.items||j.draft||[];const it=wfNorm({draft:S}).draft;if(!it.length)throw new Error('no steps found');WF.draft=it;if(j.name)WF.name=String(j.name);WF.from='tab';wfStore();wfRender();status(`Imported workflow “${WF.name}” (${it.length} steps).`,'ok')}catch(er){status('Workflow import failed: '+er.message,'er')}}});
+$('psHd').onclick=()=>psOpen();$('wfNavB').onclick=()=>psOpen();$('bPS').onclick=()=>psOpen();$('psClose').onclick=psClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('psApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))psClose()});
+wfNavRender();
+
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
-const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings'};
+const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings'};
 function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
 function pwSave(){try{localStorage.pbWin=JSON.stringify(PWS)}catch(_){}}
 function pwFloatDef(s){const W=innerWidth,H=innerHeight;if(!(s.w>0)){s.w=Math.round(W*.62);s.h=Math.round(H*.72);s.x=Math.round((W-s.w)/2);s.y=Math.round((H-s.h)/2)}}
@@ -4375,8 +4681,8 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  el.querySelector('.pwbar button[data-pop]').onclick=()=>pwPop(id);
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
-['swApp','fdApp','rdApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
-window.__bridge={pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+['swApp','fdApp','rdApp','psApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
+window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
@@ -4499,7 +4805,7 @@ $('alQ').onkeydown=e=>{if(e.key==='Enter')$('alGo').click()};
 }
 $('vAuto').onclick=()=>{if(IMP)$('vSrc').value='param';setAutoLevels();recompute()};
 $('ssAuto').onclick=()=>{autoSize();recompute()};
-$('bBack').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);
+$('bBack').onclick=()=>{if(!wfStepGo(-1))go(cur-1)};$('bNext').onclick=()=>{if(!wfStepGo(1))go(cur+1)};
 const onIn=e=>{const id=e.target.id;if(!id||e.target.type==='file')return;
  if(e.target.closest('#qtyT'))return;
  if(/^(rb|bb|dw|geo)/.test(id))return;
