@@ -1748,7 +1748,7 @@ function build3D(fit){queueMicrotask(()=>{try{geoDockSync()}catch(_){}});
  try{geoMain(root)}catch(e){console.warn(e)}
  try{swMain(root)}catch(e){console.warn(e)}
  try{caMain(root)}catch(e){console.warn(e)}
- root.scale.y=M3.vx;scene.add(root);rbRegister();hl3D();
+ root.scale.y=M3.vx;scene.add(root);rbRegister();hl3D();try{if(SW3&&SW3.el.isConnected)sw3Br(true)}catch(_){}
  if(fit){const b=new THREE.Box3().setFromObject(grp[3].children.length?grp[3]:root),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2;
   ctl.target.copy(c);const h=at(AL.L/2).h;cam.position.set(c.x+Math.sin(h)*r*1.6+Math.cos(h)*r*0.7,c.y+r*0.7,c.z+Math.cos(h)*r*1.6-Math.sin(h)*r*0.7);cam.far=Math.max(5000,r*20);cam.updateProjectionMatrix()}
 }
@@ -3829,7 +3829,7 @@ function swMap(){if(!swLayer)return;swLayer.clearLayers();if(!SW.on)return;try{s
   else for(const sd of[-1,1]){const y=sd*(D.Wr/2+sv('verge')+0.8),pts=[];for(let u=0;u<=a.Lp;u+=5)pts.push(LL(off(a.sAt(u),y)));LF.polyline(pts,{color:'#56d4dd',weight:3,dashArray:'6 4'}).addTo(swLayer)}}
  for(const c of R.cul){if(c.x.loc==='point')continue;const a=LL(off(c.s,-c.Lc/2)),b=LL(off(c.s,c.Lc/2));LF.polyline([a,b],{color:c.st==='er'?'#f85149':'#d29922',weight:6}).bindTooltip(`${c.id}: ${c.lab} · Q ${fx(c.Q,2)} m³/s · HW ${fx(c.HW,2)} m`).addTo(swLayer)}
  const o=R.osd;if(o&&o.ap&&o.Smax>0){const s=o.ap.out.s,y=-(D.Wr/2+sv('verge')+3+o.B/2);LF.polygon([[s-o.Lt/2,y-o.B/2],[s+o.Lt/2,y-o.B/2],[s+o.Lt/2,y+o.B/2],[s-o.Lt/2,y+o.B/2]].map(([a,b])=>LL(off(a,b))),{color:'#bc8cff',weight:2,fillOpacity:0.3}).bindTooltip(`OSD tank ${fm(o.Smax)} m³`).addTo(swLayer)}}
-function swMain(root){if(!SW.on||SW.v.s3===false||!SWR||!RS||!AL)return;const R=SWR,D=RS.D,G=RS.G,g=new THREE.Group();g.userData.swd=true;
+function swMain(root){if(!SW.on||SW.v.s3===false||!RS||!AL)return;try{sw3Main(root)}catch(e){console.warn(e)}if(!SWR)return;const R=SWR,D=RS.D,G=RS.G,g=new THREE.Group();g.userData.swd=true;
  const P3=(s,y,z)=>{const[x,yy]=off(s,y);return W3(x,yy,z)};
  const seg=(a,b,d,c)=>{const v=new THREE.Vector3().subVectors(b,a),L=v.length(),m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,Math.max(L,0.01),12),mat(c));m.position.copy(a).addScaledVector(v,0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());g.add(m);return m};
  if(R.deck){for(const x of R.deck.inl){const y=x.e*(D.Wr/2-0.15),z=zd(x.s)+xz(x.s,y);g.add(cylAt(x.s,y,0.2,z-D.ts-0.3,z+0.02,0x3fb950))}
@@ -3936,7 +3936,7 @@ if(SW.on&&RS)swUpd();
 const SW3NT={mh:['Manhole','⭕','MH',0xd0d7de,1.5],in:['Inlet / gully','🟩','IN',0x3fb950,1.0],jn:['Junction / ditch node','🔹','J',0x56d4dd,0.3],hw:['Headwall','🟧','HW',0xf0883e,0.3],out:['Outfall','🔻','OF',0xf85149,0.3],pond:['Detention pond','🟪','PD',0xbc8cff,1.5]};
 const SW3LT={pipe:['Pipe','═','P',0x58a6ff,'mh'],chan:['Open channel / ditch','〰','CH',0x2fbfd0,'jn'],cul:['Culvert','▭','CV',0xe3b341,'hw']};
 const SW3PD=[0.3,0.375,0.45,0.525,0.6,0.675,0.75,0.9,1.05,1.2,1.35,1.5,1.8,2.1,2.4],SW3CB=[0.5,0.75,1,1.5,2,2.5,3,4,5,6,8,10,12,15];
-const SW3S={tool:'orbit',sel:null,chain:null,und:[],ve:1,lab:true,ov:true,xr:false};
+const SW3S={tool:'orbit',sel:null,chain:null,und:[],ve:1,lab:true,ov:true,xr:false,br:true};
 let SW3=null,swGoP=false;
 function sw3M(){let m=SW.v.m3;if(!m||!Array.isArray(m.n)||!Array.isArray(m.l))m=SW.v.m3={n:[],l:[]};return m}
 const sw3N=id=>sw3M().n.find(n=>n.id===id),sw3Lk=id=>sw3M().l.find(l=>l.id===id);
@@ -4016,13 +4016,13 @@ function sw3El(){if(SW3)return SW3.el;
 ${Object.entries(SW3NT).map(([k,v])=>tb('n:'+k,v[1],'Place '+v[0]+' – click on the terrain')).join('')}<hr>
 ${Object.entries(SW3LT).map(([k,v])=>tb('l:'+k,v[1],'Draw '+v[0]+' – click nodes / terrain point by point in the flow direction; double-click, right-click or Esc to finish')).join('')}<hr>
 <button data-a="undo" title="Undo (Ctrl+Z)">↶</button><button data-a="del" title="Delete the selected element (Del)">🗑</button></div>
-<div class="sw3vp"><div class="sw3lb"></div><div class="sw3top"><button data-a="auto" title="Create culverts, headwalls, channels, outfalls, approach pipes and OSD from the drainage design">🤖 Auto-generate from design</button><label title="Vertical exaggeration">VE <select data-o="ve"><option>1</option><option>2</option><option>3</option><option>5</option></select></label><label><input type="checkbox" data-o="ov" checked> Catchments</label><label><input type="checkbox" data-o="lab" checked> Labels</label><label title="See-through ground – draws pipes and culverts at their invert levels"><input type="checkbox" data-o="xr"> X-ray / inverts</label><button data-a="png" title="Save the view as PNG">📷</button><button data-a="clr" title="Delete the whole network model">✕ Clear</button></div><div class="sw3hint"></div><div class="sw3empty" hidden></div></div>
+<div class="sw3vp"><div class="sw3lb"></div><div class="sw3top"><button data-a="auto" title="Create culverts, headwalls, channels, outfalls, approach pipes and OSD from the drainage design">🤖 Auto-generate from design</button><label title="Vertical exaggeration">VE <select data-o="ve"><option>1</option><option>2</option><option>3</option><option>5</option></select></label><label><input type="checkbox" data-o="ov" checked> Catchments</label><label title="Show the ParthaBridge model (deck, girders, piers, abutments, foundations) in this view"><input type="checkbox" data-o="br" checked> 🌉 Bridge</label><label><input type="checkbox" data-o="lab" checked> Labels</label><label title="See-through ground – draws pipes and culverts at their invert levels"><input type="checkbox" data-o="xr"> X-ray / inverts</label><button data-a="png" title="Save the view as PNG">📷</button><button data-a="clr" title="Delete the whole network model">✕ Clear</button></div><div class="sw3hint"></div><div class="sw3empty" hidden></div></div>
 <div class="sw3pp"></div>`;
  const vp=el.querySelector('.sw3vp'),ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));vp.prepend(ren.domElement);
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x0b1220);sc.add(new THREE.HemisphereLight(0xffffff,0x3a4a5a,1.7));const L1=new THREE.DirectionalLight(0xffffff,1.4);L1.position.set(-0.5,1,0.6);sc.add(L1);
  const cam=new THREE.PerspectiveCamera(45,1,0.5,100000),ct=new OrbitControls(cam,ren.domElement);ct.enableDamping=true;ct.dampingFactor=0.2;ct.screenSpacePanning=true;ct.maxPolarAngle=Math.PI*0.495;ct.zoomToCursor=true;
- const gT=new THREE.Group(),gE=new THREE.Group(),gH=new THREE.Group();sc.add(gT,gE,gH);
- SW3={el,vp,ren,sc,cam,ct,gT,gE,gH,rc:new THREE.Raycaster(),lab:[],dirty:true,w:0,h:0,o:null,ext:1000,r:3};
+ const gT=new THREE.Group(),gE=new THREE.Group(),gH=new THREE.Group(),gB=new THREE.Group();sc.add(gT,gB,gE,gH);
+ SW3={el,vp,ren,sc,cam,ct,gT,gE,gH,gB,rc:new THREE.Raycaster(),lab:[],dirty:true,w:0,h:0,o:null,ext:1000,r:3};
  ct.addEventListener('change',()=>{SW3.dirty=true});
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;if(b.dataset.k){sw3Tool(b.dataset.k);return}const a=b.dataset.a;if(!a)return;
   if(a==='zin')sw3Zoom(0.7);else if(a==='zout')sw3Zoom(1/0.7);else if(a==='fit'||a==='top'||a==='iso')sw3View(a);else if(a==='undo')sw3Undo();else if(a==='del')sw3Del();
@@ -4083,7 +4083,31 @@ function sw3Move(e){const S=SW3;if(S.drag){const n=sw3N(S.drag.id),p=sw3HitT(e);
  if(SW3S.chain&&SW3S.tool.startsWith('l:')){S.hov=sw3HitT(e);sw3DrawH()}}
 function sw3Del(){const s=SW3S.sel;if(!s){swMsg('Select an element first (👆).','wn');return}const m=sw3M();sw3Snap();
  if(s.k==='n'){m.n=m.n.filter(n=>n.id!==s.id);m.l=m.l.filter(l=>l.a!==s.id&&l.b!==s.id);if(SW3S.chain===s.id)SW3S.chain=null}else m.l=m.l.filter(l=>l.id!==s.id);SW3S.sel=null;sw3Changed(true)}
-function sw3Changed(save){sw3Calc();sw3Draw();sw3Props();if(save){swSave();try{swMap()}catch(_){}}}
+function sw3Changed(save){sw3Calc();sw3Draw();sw3Props();if(save){swSave();try{swMap()}catch(_){}try{swRe3()}catch(_){}}}
+// ParthaBridge model shown inside the drainage modeller (shared geometry – never disposed here)
+function sw3Br(force){const S=SW3;if(!S)return;const o=S.o,ve=SW3S.ve,key=[SW3S.br,ve,o&&o.xc,o&&o.yc,o&&o.zc].join();if(!force&&S.brR===root&&S.brK===key)return;
+ S.gB.clear();S.brR=null;S.brK=key;S.dirty=true;if(!SW3S.br||!o||!RS||!AL)return;if(!root){try{build3D(false)}catch(e){console.warn(e)}}if(!root)return;S.brR=root;
+ const w=new THREE.Group();w.position.set(-o.xc,(Z0-o.zc)*ve,o.yc);w.scale.set(1,ve,1);
+ for(const g of root.children){if(!(g.userData.k>=0))continue;
+  for(const c of g.children){if(c.userData.terrain||c.userData.rbCage)continue;const q=c.clone(true);q.traverse(x=>{x.visible=true});
+   for(const x of[...q.children])if(x.userData&&x.userData.rbCage)q.remove(x);w.add(q)}}
+ S.gB.add(w)}
+// 3D-modeller network shown inside the ParthaBridge 3D view
+function sw3Main(root){const m=SW.v.m3;if(!m||!Array.isArray(m.n)||!m.n.length)return;if(SWD)sw3Calc();const g=new THREE.Group(),V3=THREE.Vector3,N=new Map(m.n.map(n=>[n.id,n]));
+ const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.55,metalness:0.1}),P=(x,y,z)=>W3(x,y,z);
+ for(const n of m.n){if(!isFinite(n.zg))continue;const c=SW3NT[n.t]?SW3NT[n.t][3]:0xd0d7de,top=P(n.x,n.y,n.zg);let ms;
+  if(n.t==='pond'){const a=Math.sqrt(Math.max(+n.A||400,1)),h=Math.max(+n.d||1,0.3);ms=new THREE.Mesh(new THREE.BoxGeometry(a,h,a),M(c));ms.material.transparent=true;ms.material.opacity=0.6;ms.position.copy(top).add(new V3(0,-h/2+0.1,0))}
+  else if(n.t==='out'){ms=new THREE.Mesh(new THREE.ConeGeometry(0.9,1.8,4),M(c));ms.rotation.x=Math.PI;ms.position.copy(top).add(new V3(0,0.9,0))}
+  else if(n.t==='jn'){ms=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,8),M(c));ms.position.copy(top)}
+  else if(n.t==='hw'){ms=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.2,0.5),M(c));ms.position.copy(top).add(new V3(0,0.3,0))}
+  else{const zi=isFinite(n.zi)?n.zi:n.zg-1.5,hh=Math.max(n.zg-zi,0)+0.4,r=n.t==='in'?0.45:0.6;ms=new THREE.Mesh(n.t==='in'?new THREE.BoxGeometry(0.9,hh,0.9):new THREE.CylinderGeometry(r,r,hh,16),M(c));ms.position.copy(P(n.x,n.y,zi+hh/2))}
+  ms.userData.nm='Drainage '+(SW3NT[n.t]||['node'])[0].toLowerCase()+' '+n.nm;g.add(ms)}
+ for(const l of m.l){const a=N.get(l.a),b=N.get(l.b);if(!a||!b||!isFinite(a.zg)||!isFinite(b.zg)||!SW3LT[l.t])continue;const c=l.st==='er'?0xf85149:l.st==='wn'?0xffa657:SW3LT[l.t][3];
+  const rad=l.t==='pipe'?Math.max((l.D||0.45)/2,0.15):l.t==='cul'?Math.max((l.B||1.5)*(l.nb||1)/2,0.3):Math.max((l.bw||1)/2,0.25),L=Math.hypot(b.x-a.x,b.y-a.y),pts=[];
+  if(l.t!=='chan'&&isFinite(l.za)&&isFinite(l.zb))pts.push(P(a.x,a.y,l.za+rad),P(b.x,b.y,l.zb+rad));
+  else{const ns=SWD?Math.max(1,Math.min(80,Math.ceil(L/Math.max(SWD.c/2,2)))):1;for(let i=0;i<=ns;i++){const t=i/ns,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;pts.push(P(x,y,(SWD?sw3Z(x,y):a.zg+(b.zg-a.zg)*t)+rad*0.6))}}
+  const cv=pts.length===2?new THREE.LineCurve3(pts[0],pts[1]):new THREE.CatmullRomCurve3(pts,false,'centripetal'),tu=new THREE.Mesh(new THREE.TubeGeometry(cv,Math.max(2,pts.length*2),rad,l.t==='cul'?4:10,false),M(c));tu.userData.nm=SW3LT[l.t][0]+' '+l.nm;g.add(tu)}
+ g.traverse(x=>x.userData.swd=true);root.add(g)}
 function sw3Ter(){const S=SW3,d=SWD;sw3Free(S.gT);S.tm=null;S.tD=d;S.tve=SW3S.ve;S.tov=SW3S.ov;S.txr=SW3S.xr;if(!d)return;
  const b=d.bb;S.o={xc:(b[0]+b[2])/2,yc:(b[1]+b[3])/2,zc:d.zmin};S.ext=Math.max(b[2]-b[0],b[3]-b[1]);S.r=clamp(S.ext/220,1.2,15);
  const st=Math.max(1,Math.ceil(Math.max(d.nx,d.ny)/320)),I=[],J=[];for(let i=0;i<d.nx;i+=st)I.push(i);if(I[I.length-1]!==d.nx-1)I.push(d.nx-1);for(let j=0;j<d.ny;j+=st)J.push(j);if(J[J.length-1]!==d.ny-1)J.push(d.ny-1);
@@ -4170,8 +4194,8 @@ ${x.t==='pipe'?`<span>Diameter (m)</span>${num('D',x.D,0.075)}`:x.t==='chan'?`<s
 function sw3Sync(){const S=SW3;if(!S)return;const emp=S.el.querySelector('.sw3empty'),has=AL||SW.v.site||(SW.v.pts||[]).length;
  if(!SWD){emp.hidden=false;emp.innerHTML=swBusy?'<div style="font-size:34px">⏳</div><b>Analysing terrain…</b>':`<div style="font-size:40px">🧊</div><b>3D drainage modeller</b><p class="swnote">${has?'The terrain has not been analysed yet.':'No design location yet – Start modelling lets you pick a site on the map (or draw the bridge alignment first).'}</p><button class="swgo">🚀 Start modelling</button>`}else emp.hidden=true;
  if(S.tD!==SWD||S.tve!==SW3S.ve||S.tov!==SW3S.ov||S.txr!==SW3S.xr){const k=SWD?SWD.bb.join(','):'',fit=k!==S.tbb||S.tve!==SW3S.ve;S.tbb=k;sw3Ter();if(fit&&SWD)sw3View(S.w?'iso':'iso')}
- S.el.querySelector('[data-o=ve]').value=String(SW3S.ve);for(const o of['ov','lab','xr'])S.el.querySelector(`[data-o=${o}]`).checked=!!SW3S[o];
- sw3Calc();sw3Draw();sw3Props();sw3Hint()}
+ S.el.querySelector('[data-o=ve]').value=String(SW3S.ve);for(const o of['ov','lab','xr','br'])S.el.querySelector(`[data-o=${o}]`).checked=!!SW3S[o];
+ sw3Br();sw3Calc();sw3Draw();sw3Props();sw3Hint()}
 function sw3Loop(){const S=SW3;if(!S||S.run)return;S.run=true;
  const f=()=>{if(!S.el.isConnected||swTab!=='m3'||!$('swApp')||$('swApp').hidden){S.run=false;return}
   const w=S.vp.clientWidth,h=S.vp.clientHeight;if(w&&h&&(w!==S.w||h!==S.h)){S.w=w;S.h=h;S.ren.setSize(w,h,false);S.cam.aspect=w/h;S.cam.updateProjectionMatrix();S.dirty=true}
