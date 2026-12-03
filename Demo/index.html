@@ -391,6 +391,25 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 .dcprev{font-family:Consolas,monospace;font-size:12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px;white-space:pre;overflow:auto;max-height:260px;line-height:1.5}
 .dcwz .dcopt label,.dcwz .dcchk label{display:flex!important;flex-direction:row!important;align-items:flex-start;text-align:left;margin:0;font-size:13px;color:#e6edf3;text-transform:none}.dcwz .dcchk label{align-items:center;font-size:12px}.dcwz input[type=radio],.dcwz input[type=checkbox]{width:auto!important;flex:none;margin:3px 0 0;padding:0}.dcwz h3{text-transform:none;letter-spacing:0;color:#e6edf3}.dcwz{scrollbar-color:#30363d #0d1117}
 .dcwzn{display:flex;gap:6px;justify-content:space-between;border-top:1px solid #30363d;padding-top:8px}.dcwzn button.pri{background:#238636;border-color:#2ea043;color:#fff}
+
+#cmApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#cmApp[hidden]{display:none}#cmApp .pssc{flex:1;overflow:auto;padding:8px 12px;font-size:13px}
+#cmTabs{display:flex;gap:4px;margin-left:10px;flex-wrap:wrap}#cmTabs button{padding:5px 10px;font-size:13px}#cmTabs button.on{background:#238636;border-color:#56d364;color:#fff}
+#cmApp .usn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#30363d;color:#c9d1d9;font-size:11px;text-align:center}#cmTabs .on .usn{background:#fff;color:#238636}
+#cmApp input,#cmApp select{margin:0}#cmApp button.cago{background:#238636;border-color:#2ea043;color:#fff}#cmApp button.cadel{background:#5a1e1e;border-color:#f85149;color:#fff}#cmApp button:disabled{opacity:.45}#cmApp a[data-a]{color:#58a6ff;cursor:pointer}
+#cmApp h4{margin:12px 0 5px;color:#e6edf3;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#cmApp h4 button,#cmApp h4 select{padding:2px 8px;font-size:12px;width:auto!important}
+#cmApp table.sc{margin-top:0;width:100%}#cmApp table.sc td,#cmApp table.sc th{text-align:left;vertical-align:middle;padding:3px 6px}#cmApp table.sc th{background:#161b22}#cmApp table.sc .n{text-align:right;white-space:nowrap}#cmApp table.sc td button{padding:1px 6px;font-size:12px}
+#cmApp table.sc td input,#cmApp table.sc td select{width:100%!important;min-width:70px;padding:2px 4px;font-size:12.5px;display:inline-block!important}#cmApp table.sc td input[type=checkbox]{width:auto!important;min-width:0}#cmApp input.n{text-align:right}
+table.cml tr[data-cs]{cursor:pointer}table.cml tr[data-cs]:hover td{background:#161f2c}table.cml tr.on td{background:#12305a}tr.cmtot td{border-top:2px solid #30363d;background:#0b1320}
+.cmst{display:inline-block;padding:0 8px;border-radius:10px;font-size:11px;white-space:nowrap;border:1px solid}.cmst.dr{color:#8b949e;border-color:#484f58}.cmst.pen{color:#e3b341;border-color:#9e6a03;background:#2b2111}.cmst.rev{color:#ffa657;border-color:#db6d28;background:#2d1a0d}.cmst.ok{color:#56d364;border-color:#238636;background:#0f2a17}.cmst.bad{color:#ff7b72;border-color:#da3633;background:#2d1214}.cmst.open{color:#79c0ff;border-color:#1f6feb}
+.cmkpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:4px 0 10px}.cmk{border:1px solid #30363d;border-radius:8px;padding:8px 10px;background:#0b1320;display:flex;flex-direction:column;gap:2px}.cmk small{color:#8b949e;font-size:11.5px}.cmk b{font-size:18px;color:#e6edf3}.cmk span{color:#8b949e;font-size:11.5px}
+.cmk.hl{border-color:#1f6feb;background:#0c1d36}.cmk.pe{border-color:#9e6a03}.cmk.ok b{color:#56d364}.cmk.bad{border-color:#da3633}.cmk.bad b{color:#ff7b72}
+.cmcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.cmbars>div{display:grid;grid-template-columns:120px 1fr 110px;gap:6px;align-items:center;margin:3px 0;font-size:12px}.cmbars i{display:block;height:12px;border-radius:3px;min-width:2px}.cmbars b{text-align:right;font-weight:600}
+.cmwf{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0;font-size:12.5px}.cmwf>span:first-child,.cmwf>a{min-width:130px}.cmwf>a+b{margin-left:auto}
+.cmd{border:1px solid #2ea043;border-radius:8px;background:#0b1320;padding:8px 12px;margin:10px 0}.cmd h4{margin-top:2px}
+.cmfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 10px}label.cmf{display:flex!important;flex-direction:column;gap:2px;margin:0;font-size:12px;color:#8b949e}label.cmf input,label.cmf select{width:100%!important;padding:3px 6px}
+.cmap{border:1px dashed #30363d;border-radius:6px;padding:6px 8px;margin:10px 0 4px}.cmstep{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:10px;border:1px solid #30363d;font-size:12px}.cmstep.dn{border-color:#238636;color:#56d364}.cmstep.cu{border-color:#e3b341;color:#e3b341;background:#2b2111}.cmstep select{width:auto!important;padding:1px 3px;font-size:12px}.cmstep button{padding:0 5px!important;font-size:11px!important}
+.cmhist{font-size:12px;color:#8b949e;max-height:180px;overflow:auto;border-left:2px solid #30363d;padding-left:8px;margin-top:6px}.cmhist b{color:#c9d1d9}
+.cmneg{color:#ff7b72!important}.cmpos{color:#56d364}.cmempty{max-width:720px;margin:30px auto;text-align:center}.cmempty p{color:#8b949e;line-height:1.6}.cmempty .catb{justify-content:center}
 </style>
 </head>
 <body>
@@ -858,6 +877,10 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 <div id="caApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#ff7b72">💥 Partha Clash Automation</b><div id="caTabs"><button data-t="tests">🧪 Clash tests</button><button data-t="res">📊 Results</button><button data-t="3d" title="3D clash viewer – clashing elements and clash markers in the model">🧊 3D</button><button data-t="mx">🧮 Matrix</button><button data-t="sets">🎯 Search sets</button><button data-t="util">🔧 Models &amp; utilities</button><button data-t="iss">🎫 Issue tracker <span class="usn">0</span></button></div><span style="flex:1"></span><label class="cack" title="Clash tests are checked out / locked per user; rights come from Partha Settings › Users">👤 <select id="caMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="caApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="caClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="caBody"></div>
+</div>
+<div id="cmApp" hidden>
+  <div class="dwtb"><b class="ttl" style="color:#56d364">📑 Partha Contract Management</b><div id="cmTabs"></div><span style="flex:1"></span><label class="cack" title="Approval workflows route each document to a role – switch role to approve as that person">👤 Acting as <select id="cmMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="cmApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="cmClose" class="dwy">✕ Close</button></div>
+  <div class="pssc" id="cmBody"></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -5869,6 +5892,7 @@ const RIB=[
  ['sw','💧','Drainage','Partha Drainage'],
  ['fd','🎬','4D','Partha 4D Simulation'],
  ['ca','💥','Clash','Partha Clash Automation'],
+ ['cm','📑','Contracts','Partha Contract Management (Procore-style)'],
  ['dc','📁','Documents','Project documents – folders and files'],
  ['ps','⚙️','Settings','Partha Settings']];
 let RIBG=localStorage.pbRib||'bd';
@@ -5876,6 +5900,7 @@ function ribSubs(g){switch(g){
  case'sw':return SWTABS.map(([k,n])=>[k,n,()=>{swOpen();swTab=k;swRender()},!$('swApp').hidden&&swTab===k]);
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
+ case'cm':return CMTABS.map(([k,n])=>[k,n,()=>cmOpen(k),!$('cmApp').hidden&&CM.tab===k]);
  case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')]].map(([k,n,f])=>[k,n,f,false]);}return[]}
 // ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
 const DC={sel:'root',open:{root:true},q:''};
@@ -6014,13 +6039,253 @@ $('steps').insertAdjacentHTML('beforeend','<div id="docPane"></div>');
   if(e.dataTransfer.files&&e.dataTransfer.files.length){dcAdd([...e.dataTransfer.files],to);return}
   const m=e.dataTransfer.getData('text/pb-doc');if(m){const[k,id]=JSON.parse(m);dcMove(k,id,to)}});
  dcRender()})();
+// ───── 📑 Partha Contract Management – Procore-style financial workflow:
+// Prime contract (SOV) → Commitments (subcontracts / POs) → Change events → PCO → Prime CO / Commitment CO → Budget → Invoicing → Direct costs, with role-based approval workflows
+const CMCC=[['01-100','General conditions & preliminaries'],['02-300','Earthworks & site preparation'],['03-100','Piling & foundations'],['03-200','Substructure – abutments & piers'],['03-300','Superstructure – girders'],['03-400','Deck slab'],['03-500','Reinforcement'],['05-100','Bearings & expansion joints'],['05-200','Barriers & parapets'],['33-400','Drainage'],['34-700','Surfacing & road markings']];
+const CMCO=['Draft','Pending – in review','Pending – revise & resubmit','Approved','Rejected','Void'];
+const CMST={prime:['Draft','Out for signature','Approved','Terminated'],com:['Draft','Out for bid','Out for signature','Approved','Complete','Terminated'],pco:CMCO,pcco:CMCO,cco:CMCO,inv:['Draft','Under review','Revise & resubmit','Approved','Paid'],ev:['Open','Pending','Closed','Void']};
+const CMFLOW={prime:{p:'Out for signature',a:'Approved',r:'Draft'},com:{p:'Out for signature',a:'Approved',r:'Draft'},pco:{p:'Pending – in review',a:'Approved',r:'Pending – revise & resubmit'},pcco:{p:'Pending – in review',a:'Approved',r:'Pending – revise & resubmit'},cco:{p:'Pending – in review',a:'Approved',r:'Pending – revise & resubmit'},inv:{p:'Under review',a:'Approved',r:'Revise & resubmit'}};
+const CMDOC={prime:'Prime contract',com:'Commitment',pco:'Potential change order',pcco:'Prime contract change order',cco:'Commitment change order',inv:'Invoice'};
+const CMTAB={prime:'prime',com:'com',pco:'co',pcco:'co',cco:'co',inv:'inv'};
+const CMROLES=['Project manager','Project engineer','Commercial manager','Project executive','Owner / client','Subcontractor'];
+const CMTABS=[['dash','📊 Dashboard'],['prime','📜 Prime contracts'],['com','🤝 Commitments'],['ev','⚡ Change events'],['co','🔁 Change orders'],['bud','💼 Budget'],['inv','🧾 Invoicing'],['dc','💸 Direct costs'],['ap','✅ Approvals & workflow']];
+let CM=(()=>{try{return JSON.parse(localStorage.pbCM)||{}}catch(_){return{}}})();
+function cmInit(){const d={tab:'dash',cur:'$',me:'Project manager',sel:{},prime:[],com:[],ev:[],pco:[],pcco:[],cco:[],bud:CMCC.map(([cc,d])=>({cc,d,amt:0})),bl:false,bm:[],inv:[],dc:[],
+ wf:{prime:['Commercial manager','Project executive','Owner / client'],com:['Project manager','Commercial manager'],pco:['Project manager','Owner / client'],pcco:['Project executive','Owner / client'],cco:['Project manager','Commercial manager'],inv:['Project manager','Owner / client']},log:[],n:{}};
+ for(const k in d)if(CM[k]===undefined)CM[k]=d[k]}
+cmInit();
+const cmSave=()=>{try{localStorage.pbCM=JSON.stringify(CM)}catch(e){status('Could not save contract data: '+e.message,'er')}};
+const cmId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const cmE=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cmM=v=>(v<-.5?'−':'')+CM.cur+Math.abs(Math.round(v||0)).toLocaleString();
+const cmP=v=>(isFinite(v)?(v*100).toFixed(1):'0.0')+'%';
+const cmNo=(k,p)=>{CM.n[k]=(CM.n[k]||0)+1;return p+String(CM.n[k]).padStart(3,'0')};
+const cmSum=(L,f='amt')=>(L||[]).reduce((a,x)=>a+(+x[f]||0),0);
+const cmLog=t=>{CM.log.unshift({at:Date.now(),by:CM.me,t});if(CM.log.length>300)CM.log.length=300};
+const cmChip=s=>{const c=/^(Approved|Paid|Complete|Closed)/.test(s)?'ok':/^(Rejected|Terminated|Void)/.test(s)?'bad':/revise/i.test(s)?'rev':/^(Pending|Out for|Under)/.test(s)?'pen':/^Open/.test(s)?'open':'dr';return `<span class="cmst ${c}">${cmE(s)}</span>`};
+const cmGet=(k,id)=>(CM[k]||[]).find(x=>x.id===id);
+const cmCC=()=>CM.bud.map(b=>b.cc);
+const cmCCd=cc=>{const b=CM.bud.find(x=>x.cc===cc);return b?b.d:''};
+const cmCCsel=(a,v)=>`<select ${a}>${CM.bud.map(b=>`<option value="${b.cc}"${b.cc===v?' selected':''}>${b.cc} ${cmE(b.d)}</option>`).join('')}</select>`;
+const cmEd=(k,r)=>[CMST[k][0],CMFLOW[k]&&CMFLOW[k].r,'Out for bid'].includes(r.st);
+const cmPcoAmt=p=>cmSum(p.lines);
+const cmPccoAmt=c=>c.pcos.map(id=>cmGet('pco',id)).filter(Boolean).reduce((a,p)=>a+cmPcoAmt(p),0);
+const cmAmt=(k,r)=>k==='prime'||k==='com'?cmSum(r.sov):k==='pcco'?cmPccoAmt(r):k==='inv'?cmInvAmt(r).due:cmSum(r.lines);
+// invoices (pay applications): % complete to date per schedule-of-values line
+function cmInvLines(i){const own=i.kind==='owner',c=cmGet(own?'prime':'com',i.ref);if(!c)return[];
+ const L=c.sov.map(s=>({k:s.id,d:`${s.cc} ${s.d}`,sch:+s.amt||0}));
+ (own?CM.pcco.filter(x=>x.st==='Approved'&&x.ref===c.id):CM.cco.filter(x=>x.st==='Approved'&&x.ref===c.id)).forEach(x=>L.push({k:'co:'+x.id,d:`${x.no} ${x.title}`,sch:own?cmPccoAmt(x):cmSum(x.lines)}));
+ const prev=CM.inv.slice(0,CM.inv.indexOf(i)).filter(x=>x.kind===i.kind&&x.ref===i.ref&&['Approved','Paid'].includes(x.st)).pop();
+ return L.map(l=>{const pp=prev?+(prev.pct[l.k]||0):0,pc=i.pct[l.k]!=null?+i.pct[l.k]:pp;return{...l,pp,pc,th:l.sch*(pc-pp)/100,td:l.sch*pc/100}})}
+function cmInvAmt(i){const c=cmGet(i.kind==='owner'?'prime':'com',i.ref),L=cmInvLines(i),g=L.reduce((a,l)=>a+l.th,0),r=g*((c?+c.ret:0)||0)/100,sch=L.reduce((a,l)=>a+l.sch,0),td=L.reduce((a,l)=>a+l.td,0);return{gross:g,ret:r,due:g-r,sch,td}}
+function cmTot(){const P=CM.prime.filter(p=>p.st!=='Terminated'),orig=P.reduce((a,p)=>a+cmSum(p.sov),0);
+ const apCO=CM.pcco.filter(c=>c.st==='Approved').reduce((a,c)=>a+cmPccoAmt(c),0);
+ const inAp=id=>CM.pcco.some(c=>c.st==='Approved'&&c.pcos.includes(id));
+ const pendCO=CM.pco.filter(p=>!['Rejected','Void'].includes(p.st)&&!inAp(p.id)).reduce((a,p)=>a+cmPcoAmt(p),0);
+ const OI=CM.inv.filter(i=>i.kind==='owner'&&['Approved','Paid'].includes(i.st)),A=OI.map(cmInvAmt);
+ const billed=A.reduce((a,x)=>a+x.gross,0),ret=A.reduce((a,x)=>a+x.ret,0),paid=CM.inv.filter(i=>i.kind==='owner'&&i.st==='Paid').reduce((a,i)=>a+cmInvAmt(i).due,0);
+ const C=CM.com.filter(c=>['Approved','Complete'].includes(c.st)),comO=C.reduce((a,c)=>a+cmSum(c.sov),0),ccoA=CM.cco.filter(c=>c.st==='Approved').reduce((a,c)=>a+cmSum(c.lines),0);
+ const ccoP=CM.cco.filter(c=>/^Pending|^Draft/.test(c.st)).reduce((a,c)=>a+cmSum(c.lines),0),dc=cmSum(CM.dc.filter(d=>d.st!=='Void'));
+ const bud=cmSum(CM.bud)+cmSum(CM.bm),proj=cmBudRows().reduce((a,b)=>a+Math.max(b.rev,b.proj),0);
+ const SI=CM.inv.filter(i=>i.kind==='sub'&&['Approved','Paid'].includes(i.st)).reduce((a,i)=>a+cmInvAmt(i).gross,0);
+ return{orig,apCO,pendCO,rev:orig+apCO,billed,ret,paid,comO,ccoA,ccoP,committed:comO+ccoA,dc,bud,proj,margin:orig+apCO-proj,SI}}
+function cmBudRows(){const by=(cc,L,f)=>L.filter(x=>x.cc===cc).reduce((a,x)=>a+(+x[f||'amt']||0),0);
+ const comL=CM.com.filter(c=>['Approved','Complete'].includes(c.st)).flatMap(c=>c.sov),ccoA=CM.cco.filter(c=>c.st==='Approved').flatMap(c=>c.lines),ccoP=CM.cco.filter(c=>/^Pending|^Draft/.test(c.st)).flatMap(c=>c.lines),dc=CM.dc.filter(d=>d.st!=='Void');
+ return CM.bud.map(b=>{const mod=by(b.cc,CM.bm),rev=(+b.amt||0)+mod,com=by(b.cc,comL)+by(b.cc,ccoA),pen=by(b.cc,ccoP),dct=by(b.cc,dc),proj=com+pen+dct;return{...b,mod,rev,com,pen,dct,proj,ou:rev-proj}})}
+// approval workflow engine
+function cmSubmit(k,r){const S=CM.wf[k]||[];r.ap={i:0,h:[...((r.ap&&r.ap.h)||[]),{at:Date.now(),by:CM.me,a:'Submitted for approval'}]};
+ if(!S.length){r.st=CMFLOW[k].a;r.ap.i=-1;cmOnAp(k,r)}else r.st=CMFLOW[k].p;cmLog(`${CMDOC[k]} ${r.no} submitted for approval${S.length?' → '+S[0]:''}`)}
+function cmDecide(k,r,ok,c){const S=CM.wf[k]||[],role=S[r.ap.i];r.ap.h.push({at:Date.now(),by:CM.me,role,a:ok?'Approved':'Rejected – revise & resubmit',c});
+ if(!ok){r.st=CMFLOW[k].r;r.ap.i=-1;cmLog(`${CMDOC[k]} ${r.no} returned by ${role}${c?': '+c:''}`);return}
+ r.ap.i++;if(r.ap.i>=S.length){r.st=CMFLOW[k].a;r.ap.i=-1;cmOnAp(k,r)}else cmLog(`${CMDOC[k]} ${r.no} approved by ${role} → ${S[r.ap.i]}`)}
+function cmOnAp(k,r){cmLog(`✔ ${CMDOC[k]} ${r.no} fully approved (${cmM(cmAmt(k,r))})`);
+ if(k==='prime'||k==='com')r.exec=true;
+ if(k==='pcco')r.pcos.forEach(id=>{const p=cmGet('pco',id);if(p&&p.st!=='Approved')p.st='Approved'});
+ CM.ev.forEach(e=>{const P=CM.pco.filter(p=>p.ev===e.id),C=CM.cco.filter(c=>c.ev===e.id);if((P.length||C.length)&&[...P,...C].every(x=>['Approved','Rejected','Void'].includes(x.st)))e.st='Closed'})}
+const cmMine=()=>Object.keys(CMFLOW).flatMap(k=>CM[k].filter(r=>r.ap&&r.ap.i>=0&&r.st===CMFLOW[k].p&&(CM.wf[k]||[])[r.ap.i]===CM.me).map(r=>[k,r]));
+function cmApBox(k,r){const S=CM.wf[k]||[],pend=r.ap&&r.ap.i>=0&&r.st===CMFLOW[k].p,me=pend&&S[r.ap.i]===CM.me;
+ return `<div class="cmap"><b>✅ Approval workflow</b> <span class="cad">${CMDOC[k]}: ${S.length?S.map((s,i)=>`<span class="cmstep${pend&&i<r.ap.i||r.st===CMFLOW[k].a?' dn':pend&&i===r.ap.i?' cu':''}">${i+1}. ${cmE(s)}</span>`).join(' → '):'no approval steps – submitting approves immediately'}</span>
+ <div class="catb">${cmEd(k,r)?`<button class="cago" data-a="sub" data-k="${k}" data-id="${r.id}">📤 Submit for approval</button>`:''}${pend?(me?`<input data-cmc placeholder="Comment (optional)" style="flex:1;min-width:140px"><button class="cago" data-a="apr" data-k="${k}" data-id="${r.id}">✔ Approve as ${cmE(CM.me)}</button><button class="cadel" data-a="rej" data-k="${k}" data-id="${r.id}">↩ Reject / revise</button>`:`<span class="cad">⏳ Waiting for <b>${cmE(S[r.ap.i])}</b> – switch “👤 Acting as” in the title bar to approve.</span>`):''}
+ ${k==='inv'&&r.st==='Approved'?`<button class="cago" data-a="paid" data-id="${r.id}">💵 Mark as paid</button>`:''}${(k==='pco'||k==='pcco'||k==='cco')&&!['Approved','Void'].includes(r.st)?`<button data-a="void" data-k="${k}" data-id="${r.id}">⊘ Void</button>`:''}${k==='prime'&&r.st==='Approved'||k==='com'&&['Approved','Complete'].includes(r.st)?`<button data-a="term" data-k="${k}" data-id="${r.id}">⛔ Terminate</button>`:''}${k==='com'&&r.st==='Approved'?`<button data-a="cmpl" data-id="${r.id}">🏁 Mark complete</button>`:''}${k==='com'&&r.st==='Draft'?`<button data-a="bid" data-id="${r.id}">📨 Send out for bid</button>`:''}</div>
+ ${r.ap&&r.ap.h.length?`<div class="cmhist">${r.ap.h.map(h=>`<div>${new Date(h.at).toLocaleString()} · <b>${cmE(h.by)}</b>${h.role&&h.role!==h.by?' ('+cmE(h.role)+')':''} – ${cmE(h.a)}${h.c?': “'+cmE(h.c)+'”':''}</div>`).join('')}</div>`:''}</div>`}
+// generic inputs (data-k collection, data-id record, data-f field, data-l line list, data-li line id)
+const cmIn=(k,r,f,lab,t='text',dis,extra='')=>`<label class="cmf">${lab}<input type="${t}" data-k="${k}" data-id="${r.id}" data-f="${f}" value="${cmE(r[f])}"${dis?' disabled':''}${extra}></label>`;
+const cmSel=(k,r,f,lab,opts,dis)=>`<label class="cmf">${lab}<select data-k="${k}" data-id="${r.id}" data-f="${f}"${dis?' disabled':''}>${opts.map(o=>{const[v,n]=Array.isArray(o)?o:[o,o];return `<option value="${cmE(v)}"${String(r[f])===String(v)?' selected':''}>${cmE(n)}</option>`}).join('')}</select></label>`;
+function cmLines(k,r,l,cols,ed){const L=r[l]||[];return `<table class="sc cmt"><tr>${cols.map(c=>`<th${c.n?' class="n"':''}>${c.h}</th>`).join('')}${ed?'<th></th>':''}</tr>${L.map(x=>`<tr>${cols.map(c=>{const a=`data-k="${k}" data-id="${r.id}" data-l="${l}" data-li="${x.id}" data-f="${c.f}"`;
+  return `<td${c.n?' class="n"':''}>${!ed||c.ro?(c.v?c.v(x):c.n?cmM(x[c.f]):cmE(x[c.f])):c.t==='cc'?cmCCsel(a,x[c.f]):c.t==='sel'?`<select ${a}>${c.o().map(([v,n])=>`<option value="${cmE(v)}"${x[c.f]===v?' selected':''}>${cmE(n)}</option>`).join('')}</select>`:`<input ${a} type="${c.n?'number':'text'}" value="${cmE(x[c.f])}"${c.n?' step="any" class="n"':''}>`}</td>`}).join('')}${ed?`<td><button data-a="ldel" data-k="${k}" data-id="${r.id}" data-l="${l}" data-li="${x.id}" title="Delete line">🗑</button></td>`:''}</tr>`).join('')}
+ <tr class="cmtot"><td colspan="${cols.findIndex(c=>c.n&&c.tot)}"><b>Total</b>${ed?` <button data-a="ladd" data-k="${k}" data-id="${r.id}" data-l="${l}">➕ Add line</button>`:''}</td>${cols.slice(cols.findIndex(c=>c.n&&c.tot)).map(c=>`<td class="n">${c.tot?'<b>'+cmM(cmSum(L,c.f))+'</b>':''}</td>`).join('')}${ed?'<td></td>':''}</tr></table>`}
+const cmList=(k,rows,cols,sel)=>`<table class="sc cmt cml"><tr>${cols.map(c=>`<th${c.n?' class="n"':''}>${c[0]}</th>`).join('')}</tr>${rows.length?rows.map(r=>`<tr data-cs="${k}|${r.id}" class="${sel===r.id?'on':''}">${cols.map(c=>`<td${c.n?' class="n"':''}>${c[1](r)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length}" class="cad">None yet.</td></tr>`}</table>`;
+const cmCol=(h,f,n)=>{const c=[h,f];c.n=n;return c};
+function cmKpi(t,v,s,c){return `<div class="cmk ${c||''}"><small>${t}</small><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`}
+function cmBar(L){const mx=Math.max(1,...L.map(x=>Math.abs(x[1])));return `<div class="cmbars">${L.map(([n,v,c])=>`<div><span>${n}</span><i style="width:${Math.abs(v)/mx*100}%;background:${c}"></i><b>${cmM(v)}</b></div>`).join('')}</div>`}
+// ─ tabs
+function cmDash(){const T=cmTot(),mine=cmMine();
+ if(!CM.prime.length&&!CM.com.length)return `<div class="cmempty"><h3>📑 Contract management</h3><p>Follows the Procore financial workflow: <b>Prime contract</b> (schedule of values) → <b>Budget</b> → <b>Commitments</b> (subcontracts &amp; purchase orders) → <b>Change events</b> → <b>Potential change orders</b> → <b>Change orders</b> → <b>Invoicing</b> (pay applications) → <b>Direct costs</b>, each with a role-based <b>approval workflow</b>.</p>
+  <div class="catb"><button class="cago" data-a="sample">📥 Load sample bridge project</button><button data-a="newp">➕ Start with a new prime contract</button></div></div>`;
+ return `<div class="cmkpis">${cmKpi('Original contract',cmM(T.orig),CM.prime.length+' prime contract(s)')}${cmKpi('Approved change orders',cmM(T.apCO),cmP(T.orig?T.apCO/T.orig:0)+' of original')}${cmKpi('Revised contract value',cmM(T.rev),'','hl')}${cmKpi('Pending change orders',cmM(T.pendCO),'not yet in an approved CO','pe')}
+ ${cmKpi('Billed to date',cmM(T.billed),cmP(T.rev?T.billed/T.rev:0)+' of revised')}${cmKpi('Retention held',cmM(T.ret))}${cmKpi('Paid by owner',cmM(T.paid))}${cmKpi('Committed costs',cmM(T.committed),CM.com.length+' commitment(s)')}
+ ${cmKpi('Revised budget',cmM(T.bud))}${cmKpi('Estimated cost at completion',cmM(T.proj),'max(revised budget, committed + pending + direct) per cost code')}${cmKpi('Projected margin',cmM(T.margin),cmP(T.rev?T.margin/T.rev:0),T.margin<0?'bad':'ok')}${cmKpi('My approvals',mine.length,'waiting for '+cmE(CM.me),mine.length?'pe':'')}</div>
+ <div class="cmcols"><div><h4>Contract vs cost</h4>${cmBar([['Revised contract',T.rev,'#2f81f7'],['Billed to date',T.billed,'#3fb950'],['Revised budget',T.bud,'#a371f7'],['Est. cost at completion',T.proj,'#d29922'],['Committed',T.committed,'#db6d28'],['Sub invoices',T.SI,'#8b949e'],['Direct costs',T.dc,'#6e7681']])}</div>
+ <div><h4>Workflow status</h4>${[['Change events',CM.ev,'ev'],['Potential COs',CM.pco,'pco'],['Prime COs',CM.pcco,'pcco'],['Commitment COs',CM.cco,'cco'],['Invoices',CM.inv,'inv']].map(([n,L,k])=>`<div class="cmwf"><span>${n}</span>${CMST[k].map(s=>{const c=L.filter(x=>x.st===s).length;return c?cmChip(s)+'<b>'+c+'</b>':''}).join(' ')||'<span class="cad">–</span>'}</div>`).join('')}
+ ${mine.length?`<h4>⏳ Waiting for my approval</h4>${mine.map(([k,r])=>`<div class="cmwf"><a data-a="go" data-k="${k}" data-id="${r.id}">${CMDOC[k]} ${cmE(r.no)} – ${cmE(r.title||'')}</a><b>${cmM(cmAmt(k,r))}</b></div>`).join('')}`:''}</div></div>
+ <h4>Recent activity</h4><div class="cmhist">${CM.log.slice(0,15).map(l=>`<div>${new Date(l.at).toLocaleString()} · <b>${cmE(l.by)}</b> – ${cmE(l.t)}</div>`).join('')||'<span class="cad">No activity yet.</span>'}</div>
+ <div class="catb" style="margin-top:8px"><label class="cack">Currency <input data-g="cur" value="${cmE(CM.cur)}" style="width:50px"></label><button data-a="csv">⬇ Export CSV (contract summary)</button><button class="cadel" data-a="reset">🗑 Reset all contract data</button></div>`}
+function cmPrime(){const s=CM.sel.prime,r=cmGet('prime',s);
+ let h=`<div class="catb"><button class="cago" data-a="newp">➕ New prime contract</button><span class="cad">The owner / client contract. Its <b>schedule of values</b> (SOV) is what you bill against; approved prime change orders revise it.</span></div>`+
+ cmList('prime',CM.prime,[cmCol('#',r=>cmE(r.no)),cmCol('Title',r=>cmE(r.title)),cmCol('Owner',r=>cmE(r.owner)),cmCol('Status',r=>cmChip(r.st)),cmCol('Original',r=>cmM(cmSum(r.sov)),1),cmCol('Approved COs',r=>cmM(CM.pcco.filter(c=>c.ref===r.id&&c.st==='Approved').reduce((a,c)=>a+cmPccoAmt(c),0)),1),cmCol('Revised',r=>cmM(cmSum(r.sov)+CM.pcco.filter(c=>c.ref===r.id&&c.st==='Approved').reduce((a,c)=>a+cmPccoAmt(c),0)),1)],s);
+ if(r){const ed=cmEd('prime',r);h+=`<div class="cmd"><h4>📜 ${cmE(r.no)} · ${cmE(r.title)} ${cmChip(r.st)}${r.exec?' <span class="cmst ok">Executed</span>':''}</h4><div class="cmfs">${cmIn('prime',r,'title','Title','text',!ed)}${cmIn('prime',r,'owner','Owner / client','text',!ed)}${cmIn('prime',r,'contractor','Contractor','text',!ed)}${cmIn('prime',r,'start','Start date','date',!ed)}${cmIn('prime',r,'end','Substantial completion','date',!ed)}${cmIn('prime',r,'ret','Retention %','number',!ed)}${cmIn('prime',r,'desc','Description / scope','text',!ed)}</div>
+ <h4>Schedule of values ${ed?`<button data-a="sovgen" data-k="prime" data-id="${r.id}" title="One line per budget cost code, priced at budget + markup">⚙ Generate from cost codes</button>`:''}</h4>${cmLines('prime',r,'sov',[{h:'Cost code',f:'cc',t:'cc',v:x=>cmE(x.cc)},{h:'Description',f:'d'},{h:'Scheduled value',f:'amt',n:1,tot:1}],ed)}${cmApBox('prime',r)}
+ <div class="catb"><button class="cadel" data-a="del" data-k="prime" data-id="${r.id}"${ed?'':' disabled'}>🗑 Delete</button></div></div>`}return h}
+function cmCom(){const s=CM.sel.com,r=cmGet('com',s);
+ let h=`<div class="catb"><button class="cago" data-a="newc" data-t="Subcontract">➕ New subcontract</button><button class="cago" data-a="newc" data-t="Purchase order">➕ New purchase order</button><span class="cad">Commitments are your contracts with subcontractors and suppliers; approved ones become <b>committed cost</b> in the budget.</span></div>`+
+ cmList('com',CM.com,[cmCol('#',r=>cmE(r.no)),cmCol('Type',r=>cmE(r.type)),cmCol('Vendor',r=>cmE(r.vendor)),cmCol('Title',r=>cmE(r.title)),cmCol('Status',r=>cmChip(r.st)),cmCol('Original',r=>cmM(cmSum(r.sov)),1),cmCol('Approved CCOs',r=>cmM(CM.cco.filter(c=>c.ref===r.id&&c.st==='Approved').reduce((a,c)=>a+cmSum(c.lines),0)),1),cmCol('Invoiced',r=>cmM(CM.inv.filter(i=>i.kind==='sub'&&i.ref===r.id&&['Approved','Paid'].includes(i.st)).reduce((a,i)=>a+cmInvAmt(i).gross,0)),1)],s);
+ if(r){const ed=cmEd('com',r);h+=`<div class="cmd"><h4>🤝 ${cmE(r.no)} · ${cmE(r.title)} ${cmChip(r.st)}</h4><div class="cmfs">${cmSel('com',r,'type','Type',['Subcontract','Purchase order'],!ed)}${cmIn('com',r,'vendor','Vendor / subcontractor','text',!ed)}${cmIn('com',r,'title','Title','text',!ed)}${cmIn('com',r,'start','Start','date',!ed)}${cmIn('com',r,'end','Completion','date',!ed)}${cmIn('com',r,'ret','Retention %','number',!ed)}${cmIn('com',r,'desc','Scope of work','text',!ed)}</div>
+ <h4>Schedule of values</h4>${cmLines('com',r,'sov',[{h:'Cost code',f:'cc',t:'cc',v:x=>cmE(x.cc)},{h:'Description',f:'d'},{h:'Amount',f:'amt',n:1,tot:1}],ed)}${cmApBox('com',r)}
+ <div class="catb"><button class="cadel" data-a="del" data-k="com" data-id="${r.id}"${ed?'':' disabled'}>🗑 Delete</button></div></div>`}return h}
+function cmEv(){const s=CM.sel.ev,r=cmGet('ev',s);
+ let h=`<div class="catb"><button class="cago" data-a="newe">➕ New change event</button><span class="cad">Capture anything that may change cost or revenue. Price it with a rough order of magnitude (ROM), then create a <b>PCO</b> (revenue, to the owner) and/or <b>commitment COs</b> (cost, to subcontractors).</span></div>`+
+ cmList('ev',CM.ev,[cmCol('#',r=>cmE(r.no)),cmCol('Title',r=>cmE(r.title)),cmCol('Scope',r=>cmE(r.scope)),cmCol('Reason',r=>cmE(r.reason)),cmCol('Status',r=>cmChip(r.st)),cmCol('ROM revenue',r=>cmM(cmSum(r.lines,'rev')),1),cmCol('ROM cost',r=>cmM(cmSum(r.lines,'cost')),1),cmCol('Margin',r=>cmM(cmSum(r.lines,'rev')-cmSum(r.lines,'cost')),1)],s);
+ if(r){const ed=r.st==='Open'||r.st==='Pending';const coms=[['','– none –'],...CM.com.filter(c=>c.st!=='Terminated').map(c=>[c.id,c.no+' '+c.vendor])];
+  h+=`<div class="cmd"><h4>⚡ ${cmE(r.no)} · ${cmE(r.title)} ${cmChip(r.st)}</h4><div class="cmfs">${cmIn('ev',r,'title','Title','text',!ed)}${cmSel('ev',r,'scope','Scope',['Out of scope','In scope','TBD'],!ed)}${cmSel('ev',r,'reason','Reason',['Client request','Design development','Unforeseen condition','Allowance','Existing condition','Value engineering','Regulatory'],!ed)}${cmIn('ev',r,'desc','Description','text',!ed)}</div>
+  <h4>Line items</h4>${cmLines('ev',r,'lines',[{h:'Cost code',f:'cc',t:'cc',v:x=>cmE(x.cc)},{h:'Description',f:'d'},{h:'Commitment',f:'com',t:'sel',o:()=>coms,v:x=>cmE((cmGet('com',x.com)||{}).no||'–')},{h:'ROM revenue',f:'rev',n:1,tot:1},{h:'ROM cost',f:'cost',n:1,tot:1}],ed)}
+  <div class="catb"><button class="cago" data-a="e2pco" data-id="${r.id}"${CM.prime.length&&ed?'':' disabled'}>➜ Create PCO (revenue)</button><button class="cago" data-a="e2cco" data-id="${r.id}"${ed&&r.lines.some(l=>l.com)?'':' disabled'}>➜ Create commitment CO(s) (cost)</button><button data-a="evclose" data-id="${r.id}">✔ Close</button><button data-a="void" data-k="ev" data-id="${r.id}">⊘ Void</button>
+  <span class="cad">Linked: ${[...CM.pco.filter(p=>p.ev===r.id),...CM.cco.filter(c=>c.ev===r.id)].map(x=>cmE(x.no)+' '+cmChip(x.st)).join(' ')||'–'}</span></div></div>`}return h}
+function cmCoDetail(k,r){const ed=cmEd(k,r);let h=`<div class="cmd"><h4>${k==='pco'?'📝':k==='pcco'?'📜':'🤝'} ${cmE(r.no)} · ${cmE(r.title)} ${cmChip(r.st)}</h4><div class="cmfs">${cmIn(k,r,'title','Title','text',!ed)}${cmSel(k,r,'ref',k==='cco'?'Commitment':'Prime contract',(k==='cco'?CM.com:CM.prime).map(c=>[c.id,c.no+' '+(c.vendor||c.title)]),!ed)}${cmIn(k,r,'days','Schedule impact (days)','number',!ed)}${cmIn(k,r,'desc','Description','text',!ed)}</div>`;
+ if(k==='pcco'){const av=CM.pco.filter(p=>p.ref===r.ref&&!['Rejected','Void'].includes(p.st)&&(r.pcos.includes(p.id)||!CM.pcco.some(c=>c.pcos.includes(p.id))));
+  h+=`<h4>Potential change orders included</h4><table class="sc cmt"><tr><th></th><th>#</th><th>Title</th><th>Status</th><th class="n">Amount</th></tr>${av.map(p=>`<tr><td><input type="checkbox" data-pcco="${r.id}" value="${p.id}"${r.pcos.includes(p.id)?' checked':''}${ed?'':' disabled'}></td><td>${cmE(p.no)}</td><td>${cmE(p.title)}</td><td>${cmChip(p.st)}</td><td class="n">${cmM(cmPcoAmt(p))}</td></tr>`).join('')||'<tr><td colspan="5" class="cad">No PCOs available for this contract.</td></tr>'}<tr class="cmtot"><td colspan="4"><b>Change order total</b></td><td class="n"><b>${cmM(cmPccoAmt(r))}</b></td></tr></table>`}
+ else h+=`<h4>Line items</h4>${cmLines(k,r,'lines',[{h:'Cost code',f:'cc',t:'cc',v:x=>cmE(x.cc)},{h:'Description',f:'d'},{h:'Amount',f:'amt',n:1,tot:1}],ed)}`;
+ return h+cmApBox(k,r)+`<div class="catb"><button class="cadel" data-a="del" data-k="${k}" data-id="${r.id}"${ed?'':' disabled'}>🗑 Delete</button></div></div>`}
+function cmCo(){const s=CM.sel.co||'',[k,id]=s.split('|'),r=k&&cmGet(k,id),ap=CM.pco.filter(p=>p.st==='Approved'&&!CM.pcco.some(c=>c.pcos.includes(p.id)));
+ let h=`<div class="catb"><span class="cad"><b>2-tier change orders</b> (Procore): Potential change orders (PCO) are priced and approved, then rolled into a <b>prime contract change order</b> that revises the contract value. Commitment change orders revise subcontract / PO values.</span></div>
+ <h4>📝 Potential change orders (PCO) <button data-a="newpco"${CM.prime.length?'':' disabled'}>➕ New PCO</button> <button class="cago" data-a="mkpcco"${ap.length?'':' disabled'} title="Create a prime contract change order from all approved PCOs not yet in a CO">➜ Create prime CO from ${ap.length} approved PCO(s)</button></h4>`+
+ cmList('pco',CM.pco,[cmCol('#',r=>cmE(r.no)),cmCol('Title',r=>cmE(r.title)),cmCol('Change event',r=>cmE((cmGet('ev',r.ev)||{}).no||'–')),cmCol('Status',r=>cmChip(r.st)),cmCol('In CO',r=>cmE((CM.pcco.find(c=>c.pcos.includes(r.id))||{}).no||'–')),cmCol('Days',r=>+r.days||0,1),cmCol('Amount',r=>cmM(cmPcoAmt(r)),1)],k==='pco'&&id)+
+ `<h4>📜 Prime contract change orders <button data-a="newpcco"${CM.prime.length?'':' disabled'}>➕ New prime CO</button></h4>`+
+ cmList('pcco',CM.pcco,[cmCol('#',r=>cmE(r.no)),cmCol('Title',r=>cmE(r.title)),cmCol('Contract',r=>cmE((cmGet('prime',r.ref)||{}).no||'–')),cmCol('PCOs',r=>r.pcos.map(i=>cmE((cmGet('pco',i)||{}).no)).join(', ')||'–'),cmCol('Status',r=>cmChip(r.st)),cmCol('Amount',r=>cmM(cmPccoAmt(r)),1)],k==='pcco'&&id)+
+ `<h4>🤝 Commitment change orders <button data-a="newcco"${CM.com.length?'':' disabled'}>➕ New commitment CO</button></h4>`+
+ cmList('cco',CM.cco,[cmCol('#',r=>cmE(r.no)),cmCol('Title',r=>cmE(r.title)),cmCol('Commitment',r=>cmE((cmGet('com',r.ref)||{}).no||'–')),cmCol('Change event',r=>cmE((cmGet('ev',r.ev)||{}).no||'–')),cmCol('Status',r=>cmChip(r.st)),cmCol('Amount',r=>cmM(cmSum(r.lines)),1)],k==='cco'&&id);
+ return h+(r?cmCoDetail(k,r):'')}
+function cmBud(){const R=cmBudRows(),t=f=>R.reduce((a,x)=>a+x[f],0);
+ return `<div class="catb"><label class="cack"><input type="checkbox" data-g="bl"${CM.bl?' checked':''}> 🔒 Lock budget</label><span class="cad">${CM.bl?'Budget locked – change it with <b>budget modifications</b> below.':'Enter the original budget per cost code, then lock it.'} Projected cost = committed + pending commitment COs + direct costs.</span><button data-a="ccadd">➕ Cost code</button></div>
+ <table class="sc cmt"><tr><th>Cost code</th><th>Description</th><th class="n">Original budget</th><th class="n">Budget mods</th><th class="n">Revised budget</th><th class="n">Committed</th><th class="n">Pending cost changes</th><th class="n">Direct costs</th><th class="n">Projected cost</th><th class="n">Over / under</th><th></th></tr>
+ ${R.map((b,i)=>`<tr><td>${CM.bl?cmE(b.cc):`<input data-bud="${i}" data-f="cc" value="${cmE(b.cc)}" style="width:70px">`}</td><td>${CM.bl?cmE(b.d):`<input data-bud="${i}" data-f="d" value="${cmE(b.d)}">`}</td><td class="n">${CM.bl?cmM(b.amt):`<input data-bud="${i}" data-f="amt" type="number" step="any" class="n" value="${+b.amt||0}">`}</td><td class="n">${cmM(b.mod)}</td><td class="n"><b>${cmM(b.rev)}</b></td><td class="n">${cmM(b.com)}</td><td class="n">${cmM(b.pen)}</td><td class="n">${cmM(b.dct)}</td><td class="n">${cmM(b.proj)}</td><td class="n ${b.ou<0?'cmneg':'cmpos'}">${cmM(b.ou)}</td><td>${CM.bl?'':`<button data-a="ccdel" data-i="${i}">🗑</button>`}</td></tr>`).join('')}
+ <tr class="cmtot"><td colspan="2"><b>Total</b></td>${['amt','mod','rev','com','pen','dct','proj','ou'].map(f=>`<td class="n ${f==='ou'&&t(f)<0?'cmneg':''}"><b>${cmM(t(f))}</b></td>`).join('')}<td></td></tr></table>
+ <h4>Budget modifications</h4><div class="catb">${cmCCsel('id="cmBmCc"','')}<input id="cmBmAmt" type="number" step="any" placeholder="Amount (+/−)" style="width:130px"><input id="cmBmWhy" placeholder="Reason" style="flex:1;min-width:140px"><button class="cago" data-a="bmadd">➕ Add modification</button></div>
+ ${CM.bm.length?`<table class="sc cmt"><tr><th>Date</th><th>Cost code</th><th>Reason</th><th>By</th><th class="n">Amount</th><th></th></tr>${CM.bm.map(m=>`<tr><td>${new Date(m.at).toLocaleDateString()}</td><td>${cmE(m.cc)} ${cmE(cmCCd(m.cc))}</td><td>${cmE(m.why)}</td><td>${cmE(m.by)}</td><td class="n">${cmM(m.amt)}</td><td><button data-a="bmdel" data-id="${m.id}">🗑</button></td></tr>`).join('')}</table>`:''}`}
+function cmInv(){const s=CM.sel.inv,r=cmGet('inv',s);const L=(kind)=>cmList('inv',CM.inv.filter(i=>i.kind===kind),[cmCol('#',r=>cmE(r.no)),cmCol(kind==='owner'?'Prime contract':'Commitment',r=>cmE((cmGet(kind==='owner'?'prime':'com',r.ref)||{}).no||'–')),cmCol('Billing period',r=>cmE(r.period)),cmCol('Status',r=>cmChip(r.st)),cmCol('This period',r=>cmM(cmInvAmt(r).gross),1),cmCol('Retention',r=>cmM(cmInvAmt(r).ret),1),cmCol('Amount due',r=>cmM(cmInvAmt(r).due),1)],s);
+ let h=`<div class="catb"><span class="cad">Monthly <b>pay applications</b> against the schedule of values: enter the <b>% complete to date</b> per line; this-period amount, retention and amount due are calculated. Approved change orders are billable lines.</span></div>
+ <h4>🏛 Owner invoices <select id="cmInvP">${CM.prime.filter(p=>p.st==='Approved').map(p=>`<option value="${p.id}">${cmE(p.no+' '+p.title)}</option>`).join('')}</select><button class="cago" data-a="newinv" data-kind="owner"${CM.prime.some(p=>p.st==='Approved')?'':' disabled title="Approve a prime contract first"'}>➕ New owner invoice</button></h4>${L('owner')}
+ <h4>🧾 Subcontractor invoices <select id="cmInvC">${CM.com.filter(c=>['Approved','Complete'].includes(c.st)).map(c=>`<option value="${c.id}">${cmE(c.no+' '+c.vendor)}</option>`).join('')}</select><button class="cago" data-a="newinv" data-kind="sub"${CM.com.some(c=>['Approved','Complete'].includes(c.st))?'':' disabled title="Approve a commitment first"'}>➕ New subcontractor invoice</button></h4>${L('sub')}`;
+ if(r){const ed=cmEd('inv',r),IL=cmInvLines(r),A=cmInvAmt(r),c=cmGet(r.kind==='owner'?'prime':'com',r.ref)||{};
+  h+=`<div class="cmd"><h4>🧾 ${cmE(r.no)} · ${cmE(c.no||'')} ${cmE(c.title||c.vendor||'')} ${cmChip(r.st)}</h4><div class="cmfs">${cmIn('inv',r,'period','Billing period','month',!ed)}${cmIn('inv',r,'date','Invoice date','date',!ed)}<label class="cmf">Retention<input value="${+c.ret||0}%" disabled></label></div>
+  <table class="sc cmt"><tr><th>Item</th><th class="n">Scheduled value</th><th class="n">Previous %</th><th class="n">% complete to date</th><th class="n">Completed to date</th><th class="n">This period</th></tr>
+  ${IL.map(l=>`<tr><td>${cmE(l.d)}</td><td class="n">${cmM(l.sch)}</td><td class="n">${l.pp.toFixed(1)}%</td><td class="n">${ed?`<input type="number" min="0" max="100" step="any" class="n" data-invp="${r.id}" data-ln="${l.k}" value="${l.pc}" style="width:80px">`:l.pc.toFixed(1)+'%'}</td><td class="n">${cmM(l.td)}</td><td class="n">${cmM(l.th)}</td></tr>`).join('')}
+  <tr class="cmtot"><td><b>Total</b></td><td class="n"><b>${cmM(A.sch)}</b></td><td></td><td class="n">${cmP(A.sch?A.td/A.sch:0)}</td><td class="n"><b>${cmM(A.td)}</b></td><td class="n"><b>${cmM(A.gross)}</b></td></tr>
+  <tr><td colspan="5" style="text-align:right">Less retention (${+c.ret||0}%)</td><td class="n">−${cmM(A.ret)}</td></tr><tr class="cmtot"><td colspan="5" style="text-align:right"><b>Amount due this period</b></td><td class="n"><b>${cmM(A.due)}</b></td></tr></table>
+  ${cmApBox('inv',r)}<div class="catb"><button class="cadel" data-a="del" data-k="inv" data-id="${r.id}"${ed?'':' disabled'}>🗑 Delete</button></div></div>`}return h}
+function cmDc(){return `<div class="catb"><button class="cago" data-a="newdc">➕ New direct cost</button><span class="cad">Costs not covered by a commitment – invoices, expenses, payroll. Approved / pending ones count towards projected cost.</span></div>
+ <table class="sc cmt"><tr><th>Date</th><th>Type</th><th>Vendor / employee</th><th>Cost code</th><th>Description</th><th>Status</th><th class="n">Amount</th><th></th></tr>
+ ${CM.dc.map(d=>`<tr><td><input type="date" data-dc="${d.id}" data-f="date" value="${cmE(d.date)}"></td><td><select data-dc="${d.id}" data-f="type">${['Invoice','Expense','Payroll','Subcontractor invoice'].map(o=>`<option${d.type===o?' selected':''}>${o}</option>`).join('')}</select></td><td><input data-dc="${d.id}" data-f="vendor" value="${cmE(d.vendor)}"></td><td>${cmCCsel(`data-dc="${d.id}" data-f="cc"`,d.cc)}</td><td><input data-dc="${d.id}" data-f="d" value="${cmE(d.d)}"></td><td><select data-dc="${d.id}" data-f="st">${['Draft','Pending','Approved','Void'].map(o=>`<option${d.st===o?' selected':''}>${o}</option>`).join('')}</select></td><td class="n"><input type="number" step="any" class="n" data-dc="${d.id}" data-f="amt" value="${+d.amt||0}" style="width:110px"></td><td><button data-a="dcdel" data-id="${d.id}">🗑</button></td></tr>`).join('')||'<tr><td colspan="8" class="cad">No direct costs yet.</td></tr>'}
+ <tr class="cmtot"><td colspan="6"><b>Total (excluding void)</b></td><td class="n"><b>${cmM(cmSum(CM.dc.filter(d=>d.st!=='Void')))}</b></td><td></td></tr></table>`}
+function cmAp(){const mine=cmMine();
+ return `<h4>⏳ Waiting for my approval (${cmE(CM.me)})</h4>${mine.length?`<table class="sc cmt"><tr><th>Document</th><th>#</th><th>Title</th><th>Step</th><th class="n">Amount</th><th></th></tr>${mine.map(([k,r])=>`<tr><td>${CMDOC[k]}</td><td>${cmE(r.no)}</td><td>${cmE(r.title||'')}</td><td>${r.ap.i+1} of ${CM.wf[k].length}</td><td class="n">${cmM(cmAmt(k,r))}</td><td><button data-a="go" data-k="${k}" data-id="${r.id}">Open ▸</button></td></tr>`).join('')}</table>`:'<p class="cad">Nothing waiting for you. Switch “👤 Acting as” in the title bar to see other roles’ queues.</p>'}
+ <h4>⚙ Approval workflows</h4><p class="cad">Like Procore Workflows: each document type is routed through these roles in order. Submitting starts step 1; every step must approve; any step can return it for revision.</p>
+ <table class="sc cmt"><tr><th>Document type</th><th>Approval steps</th></tr>${Object.keys(CMFLOW).map(k=>`<tr><td><b>${CMDOC[k]}</b><br><span class="cad">${CMFLOW[k].p} → ${CMFLOW[k].a}</span></td><td><div class="catb">${(CM.wf[k]||[]).map((s,i)=>`<span class="cmstep">${i+1}. <select data-wf="${k}" data-i="${i}">${CMROLES.map(o=>`<option${o===s?' selected':''}>${o}</option>`).join('')}</select><button data-a="wfdel" data-k="${k}" data-i="${i}" title="Remove step">✕</button></span>${i<CM.wf[k].length-1?'→':''}`).join('')}<button data-a="wfadd" data-k="${k}">➕ Step</button></div></td></tr>`).join('')}</table>`}
+function cmRender(){const el=$('cmBody');if(!el||$('cmApp').hidden)return;
+ $('cmTabs').innerHTML=CMTABS.map(([k,n])=>`<button data-t="${k}" class="${CM.tab===k?'on':''}">${n}${k==='ap'?` <span class="usn">${cmMine().length}</span>`:''}</button>`).join('');
+ $('cmMe').innerHTML=CMROLES.map(r=>`<option${r===CM.me?' selected':''}>${r}</option>`).join('');
+ const sc=el.scrollTop;el.innerHTML=({dash:cmDash,prime:cmPrime,com:cmCom,ev:cmEv,co:cmCo,bud:cmBud,inv:cmInv,dc:cmDc,ap:cmAp}[CM.tab]||cmDash)();el.scrollTop=sc}
+function cmOpen(tab){$('cmApp').hidden=false;if(tab)CM.tab=tab;try{pwFront('cmApp')}catch(_){}cmRender()}
+function cmClose(){$('cmApp').hidden=true}
+// ─ create helpers
+function cmNewPrime(){const r={id:cmId(),no:cmNo('pc','PC-'),title:'Main bridge works',owner:'',contractor:'',start:'',end:'',ret:5,desc:'',st:'Draft',sov:[],exec:false};CM.prime.push(r);CM.sel.prime=r.id;CM.tab='prime';cmLog(`Prime contract ${r.no} created`);return r}
+function cmSovGen(r){const mk=1.12;r.sov=CM.bud.map(b=>({id:cmId(),cc:b.cc,d:b.d,amt:Math.round((+b.amt||0)*mk)}))}
+function cmSample(){Object.assign(CM,{prime:[],com:[],ev:[],pco:[],pcco:[],cco:[],bm:[],inv:[],dc:[],log:[],n:{},sel:{}});
+ const V=[1200000,850000,2400000,1900000,3600000,1750000,1300000,420000,380000,260000,340000];CM.bud=CMCC.map(([cc,d],i)=>({cc,d,amt:Math.round(V[i]*.86)}));CM.bl=true;
+ const ok=(k,r)=>{r.st=CMFLOW[k].a;r.ap={i:-1,h:[{at:Date.now()-864e5*30,by:'Project manager',a:'Submitted for approval'},...(CM.wf[k]||[]).map(s=>({at:Date.now()-864e5*25,by:s,role:s,a:'Approved'}))]}};
+ const P=cmNewPrime();Object.assign(P,{title:'River Crossing Bridge – main works',owner:'Department of Transport',contractor:'Partha Construction Ltd',start:'2026-09-01',end:'2028-03-31',ret:5,desc:'3-span prestressed girder bridge, approaches and drainage',sov:CMCC.map(([cc,d],i)=>({id:cmId(),cc,d,amt:V[i]}))});ok('prime',P);P.exec=true;
+ const C=(type,vendor,title,lines,st)=>{const r={id:cmId(),no:cmNo(type==='Subcontract'?'sc':'po',type==='Subcontract'?'SC-':'PO-'),type,vendor,title,start:'2026-10-01',end:'2027-12-31',ret:type==='Subcontract'?5:0,desc:'',st:'Draft',sov:lines.map(([cc,d,amt])=>({id:cmId(),cc,d,amt}))};CM.com.push(r);if(st)ok('com',r);return r};
+ const c1=C('Subcontract','Deep Foundations Co.','Bored piling – abutments & piers',[['03-100','Bored piles 1200 dia incl. testing',1850000]],1);
+ const c2=C('Purchase order','Precast Girders Pty','Supply of prestressed girders',[['03-300','Super-T girders, 33 m',2450000],['03-300','Delivery & cranage',310000]],1);
+ C('Purchase order','Bearing Solutions','Elastomeric bearings & joints',[['05-100','Bearings & expansion joints',345000]],0);
+ const e={id:cmId(),no:cmNo('ce','CE-'),title:'Additional piles at Pier 2 – unforeseen rock',scope:'Out of scope',reason:'Unforeseen condition',desc:'Rock head 4 m deeper than borehole BH-07',st:'Pending',lines:[{id:cmId(),cc:'03-100',d:'4 additional bored piles',com:c1.id,rev:265000,cost:212000}],at:Date.now()};CM.ev.push(e);
+ const pco={id:cmId(),no:cmNo('pco','PCO-'),title:e.title,ref:P.id,ev:e.id,days:12,desc:'',st:'Draft',lines:[{id:cmId(),cc:'03-100',d:'4 additional bored piles',amt:265000}]};CM.pco.push(pco);ok('pco',pco);
+ const pc2={id:cmId(),no:cmNo('pco','PCO-'),title:'Client request – architectural parapet finish',ref:P.id,ev:'',days:0,desc:'',st:'Pending – in review',lines:[{id:cmId(),cc:'05-200',d:'Exposed-aggregate parapet finish',amt:48000}],ap:{i:1,h:[{at:Date.now()-864e5*2,by:'Project manager',a:'Submitted for approval'},{at:Date.now()-864e5,by:'Project manager',role:'Project manager',a:'Approved'}]}};CM.pco.push(pc2);
+ const co={id:cmId(),no:cmNo('pcco','PCCO-'),title:'Change order #1 – Pier 2 foundations',ref:P.id,pcos:[pco.id],days:12,desc:'',st:'Pending – in review',ap:{i:0,h:[{at:Date.now()-864e5,by:'Project manager',a:'Submitted for approval'}]}};CM.pcco.push(co);
+ const cc={id:cmId(),no:cmNo('cco','CCO-'),title:'Additional piles at Pier 2',ref:c1.id,ev:e.id,days:10,desc:'',st:'Draft',lines:[{id:cmId(),cc:'03-100',d:'4 additional bored piles',amt:212000}]};CM.cco.push(cc);
+ const pct={};P.sov.forEach((s,i)=>pct[s.id]=[60,45,35,10,0,0,5,0,0,10,0][i]);const iv={id:cmId(),no:cmNo('oi','OI-'),kind:'owner',ref:P.id,period:'2026-11',date:'2026-11-30',st:'Draft',pct};CM.inv.push(iv);ok('inv',iv);iv.st='Paid';
+ const pct2={};P.sov.forEach((s,i)=>pct2[s.id]=[70,60,50,20,0,0,10,0,0,15,0][i]);CM.inv.push({id:cmId(),no:cmNo('oi','OI-'),kind:'owner',ref:P.id,period:'2026-12',date:'2026-12-31',st:'Draft',pct:pct2});
+ const sp={};c1.sov.forEach(s=>sp[s.id]=40);const si={id:cmId(),no:cmNo('si','SI-'),kind:'sub',ref:c1.id,period:'2026-11',date:'2026-11-28',st:'Draft',pct:sp};CM.inv.push(si);ok('inv',si);
+ CM.dc.push({id:cmId(),date:'2026-10-15',type:'Expense',vendor:'Site Hire Ltd',cc:'01-100',d:'Site cabins & welfare – Q4',amt:86000,st:'Approved'},{id:cmId(),date:'2026-11-05',type:'Payroll',vendor:'Site engineering team',cc:'01-100',d:'Site engineers – Oct/Nov',amt:142000,st:'Approved'},{id:cmId(),date:'2026-11-20',type:'Invoice',vendor:'Geo Testing Lab',cc:'03-100',d:'Pile integrity testing',amt:24500,st:'Pending'});
+ CM.log=[];cmLog('Sample bridge project loaded');CM.tab='dash'}
+// ─ events
+function cmAct(a,x){const d=x.dataset,k=d.k,r=k&&d.id?cmGet(k,d.id):null;let rr;
+ switch(a){
+ case'sample':if(CM.prime.length&&!confirm('Replace all contract data with the sample project?'))return;cmSample();break;
+ case'reset':if(!confirm('Delete ALL contract management data?'))return;localStorage.removeItem('pbCM');CM={};cmInit();break;
+ case'newp':cmNewPrime();break;
+ case'newc':rr={id:cmId(),no:cmNo(d.t==='Subcontract'?'sc':'po',d.t==='Subcontract'?'SC-':'PO-'),type:d.t,vendor:'',title:d.t==='Subcontract'?'New subcontract':'New purchase order',start:'',end:'',ret:d.t==='Subcontract'?5:0,desc:'',st:'Draft',sov:[{id:cmId(),cc:CM.bud[0]?CM.bud[0].cc:'',d:'',amt:0}]};CM.com.push(rr);CM.sel.com=rr.id;cmLog(`${d.t} ${rr.no} created`);break;
+ case'newe':rr={id:cmId(),no:cmNo('ce','CE-'),title:'New change event',scope:'TBD',reason:'Client request',desc:'',st:'Open',lines:[{id:cmId(),cc:CM.bud[0]?CM.bud[0].cc:'',d:'',com:'',rev:0,cost:0}],at:Date.now()};CM.ev.push(rr);CM.sel.ev=rr.id;cmLog(`Change event ${rr.no} created`);break;
+ case'newpco':rr={id:cmId(),no:cmNo('pco','PCO-'),title:'New potential change order',ref:(CM.prime[0]||{}).id,ev:'',days:0,desc:'',st:'Draft',lines:[{id:cmId(),cc:CM.bud[0]?CM.bud[0].cc:'',d:'',amt:0}]};CM.pco.push(rr);CM.sel.co='pco|'+rr.id;break;
+ case'newpcco':rr={id:cmId(),no:cmNo('pcco','PCCO-'),title:'New prime change order',ref:(CM.prime[0]||{}).id,pcos:[],days:0,desc:'',st:'Draft'};CM.pcco.push(rr);CM.sel.co='pcco|'+rr.id;break;
+ case'mkpcco':{const ap=CM.pco.filter(p=>p.st==='Approved'&&!CM.pcco.some(c=>c.pcos.includes(p.id)));rr={id:cmId(),no:cmNo('pcco','PCCO-'),title:'Change order – '+ap.map(p=>p.no).join(', '),ref:ap[0].ref,pcos:ap.filter(p=>p.ref===ap[0].ref).map(p=>p.id),days:ap.reduce((s,p)=>s+(+p.days||0),0),desc:'',st:'Draft'};CM.pcco.push(rr);CM.sel.co='pcco|'+rr.id;cmLog(`Prime CO ${rr.no} created from ${rr.pcos.length} PCO(s)`);break}
+ case'newcco':rr={id:cmId(),no:cmNo('cco','CCO-'),title:'New commitment change order',ref:(CM.com[0]||{}).id,ev:'',days:0,desc:'',st:'Draft',lines:[{id:cmId(),cc:CM.bud[0]?CM.bud[0].cc:'',d:'',amt:0}]};CM.cco.push(rr);CM.sel.co='cco|'+rr.id;break;
+ case'e2pco':{const e=cmGet('ev',d.id),L=e.lines.filter(l=>+l.rev);if(!L.length){status('Enter ROM revenue on at least one line.','er');return}
+  rr={id:cmId(),no:cmNo('pco','PCO-'),title:e.title,ref:CM.prime[0].id,ev:e.id,days:0,desc:e.desc,st:'Draft',lines:L.map(l=>({id:cmId(),cc:l.cc,d:l.d,amt:+l.rev}))};CM.pco.push(rr);e.st='Pending';CM.tab='co';CM.sel.co='pco|'+rr.id;cmLog(`PCO ${rr.no} created from ${e.no}`);break}
+ case'e2cco':{const e=cmGet('ev',d.id),G={};e.lines.filter(l=>l.com&&+l.cost).forEach(l=>(G[l.com]=G[l.com]||[]).push(l));const ids=Object.keys(G);if(!ids.length){status('Assign a commitment and ROM cost to at least one line.','er');return}
+  ids.forEach(cid=>{rr={id:cmId(),no:cmNo('cco','CCO-'),title:e.title,ref:cid,ev:e.id,days:0,desc:e.desc,st:'Draft',lines:G[cid].map(l=>({id:cmId(),cc:l.cc,d:l.d,amt:+l.cost}))};CM.cco.push(rr)});e.st='Pending';CM.tab='co';CM.sel.co='cco|'+rr.id;cmLog(`${ids.length} commitment CO(s) created from ${e.no}`);break}
+ case'evclose':cmGet('ev',d.id).st='Closed';break;
+ case'newinv':{const own=d.kind==='owner',ref=$(own?'cmInvP':'cmInvC').value;if(!ref)return;const prev=CM.inv.filter(i=>i.kind===d.kind&&i.ref===ref).pop();
+  rr={id:cmId(),no:cmNo(own?'oi':'si',own?'OI-':'SI-'),kind:d.kind,ref,period:new Date().toISOString().slice(0,7),date:new Date().toISOString().slice(0,10),st:'Draft',pct:prev?{...prev.pct}:{}};CM.inv.push(rr);CM.sel.inv=rr.id;cmLog(`Invoice ${rr.no} created`);break}
+ case'paid':rr=cmGet('inv',d.id);rr.st='Paid';rr.ap.h.push({at:Date.now(),by:CM.me,a:'Marked as paid'});cmLog(`Invoice ${rr.no} paid (${cmM(cmInvAmt(rr).due)})`);break;
+ case'newdc':CM.dc.push({id:cmId(),date:new Date().toISOString().slice(0,10),type:'Invoice',vendor:'',cc:CM.bud[0]?CM.bud[0].cc:'',d:'',amt:0,st:'Draft'});break;
+ case'dcdel':CM.dc=CM.dc.filter(x=>x.id!==d.id);break;
+ case'sovgen':if(r.sov.length&&!confirm('Replace the schedule of values with one line per cost code (budget + 12 % markup)?'))return;cmSovGen(r);break;
+ case'ladd':r[d.l].push(d.l==='lines'&&k==='ev'?{id:cmId(),cc:CM.bud[0]?CM.bud[0].cc:'',d:'',com:'',rev:0,cost:0}:{id:cmId(),cc:CM.bud[0]?CM.bud[0].cc:'',d:'',amt:0});break;
+ case'ldel':r[d.l]=r[d.l].filter(l=>l.id!==d.li);break;
+ case'del':if(!confirm(`Delete ${CMDOC[k]||'item'} ${r.no}?`))return;CM[k]=CM[k].filter(x=>x!==r);if(k==='pco')CM.pcco.forEach(c=>c.pcos=c.pcos.filter(i=>i!==r.id));cmLog(`${CMDOC[k]} ${r.no} deleted`);break;
+ case'sub':cmSubmit(k,r);break;
+ case'apr':case'rej':{const c=(x.parentElement.querySelector('[data-cmc]')||{}).value||'';if(a==='rej'&&!c&&!confirm('Return without a comment?'))return;cmDecide(k,r,a==='apr',c);break}
+ case'void':r.st='Void';cmLog(`${CMDOC[k]||'Change event'} ${r.no} voided`);break;
+ case'term':if(!confirm(`Terminate ${r.no}?`))return;r.st='Terminated';cmLog(`${CMDOC[k]} ${r.no} terminated`);break;
+ case'cmpl':cmGet('com',d.id).st='Complete';break;
+ case'bid':cmGet('com',d.id).st='Out for bid';break;
+ case'go':CM.tab=CMTAB[k];if(CM.tab==='co')CM.sel.co=k+'|'+d.id;else CM.sel[CM.tab]=d.id;break;
+ case'ccadd':CM.bud.push({cc:'99-'+String(CM.bud.length+1).padStart(3,'0'),d:'New cost code',amt:0});break;
+ case'ccdel':CM.bud.splice(+d.i,1);break;
+ case'bmadd':{const amt=+$('cmBmAmt').value;if(!amt){status('Enter a non-zero amount.','er');return}CM.bm.push({id:cmId(),cc:$('cmBmCc').value,amt,why:$('cmBmWhy').value,by:CM.me,at:Date.now()});cmLog(`Budget modification ${cmM(amt)} on ${$('cmBmCc').value}`);break}
+ case'bmdel':CM.bm=CM.bm.filter(m=>m.id!==d.id);break;
+ case'wfadd':(CM.wf[k]=CM.wf[k]||[]).push(CMROLES[0]);break;
+ case'wfdel':CM.wf[k].splice(+d.i,1);break;
+ case'csv':{const T=cmTot(),rows=[['Item','Amount'],...Object.entries({'Original contract':T.orig,'Approved change orders':T.apCO,'Revised contract':T.rev,'Pending change orders':T.pendCO,'Billed to date':T.billed,'Retention held':T.ret,'Paid':T.paid,'Committed costs':T.committed,'Revised budget':T.bud,'Estimated cost at completion':T.proj,'Projected margin':T.margin}).map(([a,b])=>[a,Math.round(b)]),[],['Cost code','Description','Revised budget','Committed','Pending','Direct','Projected','Over/under'],...cmBudRows().map(b=>[b.cc,b.d,b.rev,b.com,b.pen,b.dct,b.proj,b.ou])];
+  const u=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download='contract-summary.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),5000);return}
+ default:return}
+ cmSave();cmRender()}
+function cmChange(t){const d=t.dataset;let v=t.type==='number'?+t.value:t.value;
+ if(d.g==='bl'){CM.bl=t.checked;cmLog('Budget '+(t.checked?'locked':'unlocked'))}else if(d.g==='cur')CM.cur=t.value||'$';
+ else if(d.bud!=null){const b=CM.bud[+d.bud];b[d.f]=d.f==='amt'?+t.value:t.value}
+ else if(d.dc){const x=CM.dc.find(y=>y.id===d.dc);x[d.f]=d.f==='amt'?+t.value:t.value}
+ else if(d.wf){CM.wf[d.wf][+d.i]=t.value}
+ else if(d.pcco){const c=cmGet('pcco',d.pcco);c.pcos=t.checked?[...c.pcos,t.value]:c.pcos.filter(i=>i!==t.value)}
+ else if(d.invp){cmGet('inv',d.invp).pct[d.ln]=Math.max(0,Math.min(100,+t.value||0))}
+ else if(d.k&&d.id){const r=cmGet(d.k,d.id);if(!r)return;if(d.l){const l=r[d.l].find(y=>y.id===d.li);if(!l)return;l[d.f]=['amt','rev','cost'].includes(d.f)?+t.value||0:t.value;if(d.f==='cc'&&!l.d)l.d=cmCCd(t.value)}else r[d.f]=v}
+ else return;cmSave();cmRender()}
+(()=>{const b=$('cmBody');
+ b.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(x&&!x.disabled&&x.tagName!=='SELECT'&&x.tagName!=='INPUT'){cmAct(x.dataset.a,x);return}
+  if(e.target.closest('input,select,button,a,label'))return;const r=e.target.closest('tr[data-cs]');if(!r)return;const[k,id]=r.dataset.cs.split('|');
+  if(['pco','pcco','cco'].includes(k))CM.sel.co=CM.sel.co===k+'|'+id?'':k+'|'+id;else CM.sel[k]=CM.sel[k]===id?'':id;cmSave();cmRender()});
+ b.addEventListener('change',e=>{if(e.target.matches('#cmInvP,#cmInvC,#cmBmCc,#cmBmAmt,#cmBmWhy,[data-cmc]'))return;cmChange(e.target)});
+ $('cmTabs').onclick=e=>{const x=e.target.closest('button[data-t]');if(x){CM.tab=x.dataset.t;cmSave();cmRender()}};
+ $('cmMe').onchange=e=>{CM.me=e.target.value;cmSave();cmRender();status('Acting as '+CM.me+' – '+cmMine().length+' item(s) waiting for your approval.','ok')};
+ $('cmClose').onclick=cmClose;
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cmApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))cmClose()})})();
+
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
  if(RIBG==='wf'&&!wfOn)RIBG='bd';
  R.innerHTML=RIB.filter(r=>r[0]!=='wf'||wfOn).map(([k,i,n,t])=>`<button data-rg="${k}" class="${k===RIBG&&!$('app').classList.contains('ribx')?'on':''}" title="${t}" role="tab"><i>${i}</i>${n}</button>`).join('')+
   `<span class="rsp"></span><button class="rcol" data-rg="_col" title="${$('app').classList.contains('ribx')?'Show the side panel':'Hide the side panel (more room for the viewers)'}"><i>${$('app').classList.contains('ribx')?'»':'«'}</i>${$('app').classList.contains('ribx')?'Show':'Hide'}</button>`;
  nav.classList.add('rib');nav.classList.toggle('closed',RIBG==='bd'&&!RIBDD);nav.dataset.g=RIBG;const r=RIB.find(x=>x[0]===RIBG);
- $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
+ $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
 function ribGo(g){const A=$('app');if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
@@ -6030,14 +6295,14 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
  if(e.target.closest('#bdList button')){RIBDD=false;localStorage.pbRibDD='0';setTimeout(ribRender,0);return}
  if(e.target.closest('#ribH [data-rp]')){const o=$('app').classList.toggle('nopn');localStorage.pbNoPn=o?'1':'0';ribRender();return}
- if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),ps:()=>psOpen()})[RIBG]();setTimeout(ribRender,60)}});
+ if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),ps:()=>psOpen()})[RIBG]();setTimeout(ribRender,60)}});
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
-['swApp','fdApp','caApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
-document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
+['swApp','fdApp','caApp','cmApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
+document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#cmTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
 $('app').classList.toggle('nopn',localStorage.pbNoPn==='1');ribRender();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
-const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation'};
+const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation',cmApp:'📑 Partha Contract Management'};
 function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
 function pwSave(){try{localStorage.pbWin=JSON.stringify(PWS)}catch(_){}}
 function pwFloatDef(s){const W=innerWidth,H=innerHeight;if(!(s.w>0)){s.w=Math.round(W*.62);s.h=Math.round(H*.72);s.x=Math.round((W-s.w)/2);s.y=Math.round((H-s.h)/2)}}
@@ -6092,7 +6357,7 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  el.querySelector('.pwbar button[data-pop]').onclick=()=>pwPop(id);
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
-if(!PWS.caApp)PWS.caApp={m:'r',dw:.5};['swApp','fdApp','rdApp','psApp','caApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp','caApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
+if(!PWS.caApp)PWS.caApp={m:'r',dw:.5};['swApp','fdApp','rdApp','psApp','caApp','cmApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp','caApp','cmApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
 window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,usOpen,get US(){return US},caOpen,caRun,caSync,caCollect,caGo,caGenUtil,ca3Build,get CA3S(){return CA3S},ca3View,get CA3(){return CA3},caInv,caPair,get CA(){return CA},picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
