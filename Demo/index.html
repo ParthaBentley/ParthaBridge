@@ -362,7 +362,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 #ribH span{flex:1}#ribH button{padding:2px 8px;font-size:12px}#ribH .ribdd{flex:1;display:flex;align-items:center;gap:6px;padding:4px 6px;font-size:14px;font-weight:700;background:none;border:1px solid transparent;color:#e6edf3;text-align:left;cursor:pointer}#ribH .ribdd:hover{background:#21262d;border-color:#30363d}#ribH .ribdd small{font-weight:400;color:#8b949e;font-size:12px}#ribH .ribdd b{font-size:12px;color:#8b949e}
 #ribSub button.sub{margin-left:0;text-align:left}
 #ribSub button.sub.on{background:#12305a;border-color:#2f81f7}
-#app.nopn #steps{flex:1;overflow:auto;border-bottom:0}#ribH button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
+#app.nopn aside>#panel,#app.nopn aside>.nav{display:none}#app.nopn #steps{flex:1;overflow:auto;border-bottom:0}#ribH button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
 </style>
 </head>
 <body>
@@ -5855,6 +5855,7 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
   `<span class="rsp"></span><button class="rcol" data-rg="_col" title="${$('app').classList.contains('ribx')?'Show the side panel':'Hide the side panel (more room for the viewers)'}"><i>${$('app').classList.contains('ribx')?'»':'«'}</i>${$('app').classList.contains('ribx')?'Show':'Hide'}</button>`;
  nav.classList.add('rib');nav.classList.toggle('closed',RIBG==='bd'&&!RIBDD);nav.dataset.g=RIBG;const r=RIB.find(x=>x[0]===RIBG);
  $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
+ if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
 function ribGo(g){const A=$('app');if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
@@ -5867,7 +5868,7 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
 ['swApp','fdApp','caApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
 document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
-$('app').classList.remove('nopn');localStorage.pbNoPn='0';ribRender();
+$('app').classList.toggle('nopn',localStorage.pbNoPn==='1');ribRender();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
 const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation'};
