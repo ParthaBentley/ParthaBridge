@@ -377,6 +377,20 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 .dcr.dcd>span small{color:#8b949e;font-size:10px}
 .dcdrop{border:1px dashed #30363d;border-radius:6px;padding:8px;font-size:12px;color:#8b949e;text-align:center}.dcdrop.dov,#docPane.dov .dcdrop{border-color:#3fb950;color:#3fb950;background:#0f2a14}
 .dcempty{padding:12px;color:#8b949e;font-size:12px;text-align:center}
+.dcwz{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.dcwz h3{margin:4px 0 0;font-size:15px}.dcwz p{margin:0;color:#c9d1d9;line-height:1.45}
+.dccard{border:1px solid #30363d;border-radius:8px;padding:10px 12px;background:#0d1117;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.dccard:hover{border-color:#58a6ff;background:#111a2b}.dccard b{font-size:14px}.dccard small{color:#8b949e;line-height:1.4}
+.dccard.iso{border-left:4px solid #3fb950}.dccard.own{border-left:4px solid #d29922}
+.dctip{border-left:3px solid #d29922;background:#2a2108;padding:7px 10px;border-radius:4px;color:#e6edf3;font-size:12px;line-height:1.45}
+.dcsteps{display:flex;gap:3px;flex-wrap:wrap}.dcsteps span{flex:1;min-width:60px;text-align:center;font-size:11px;padding:3px 2px;border-radius:4px;background:#161b22;color:#8b949e;border:1px solid #30363d}
+.dcsteps span.on{background:#12305a;color:#fff;border-color:#2f81f7}.dcsteps span.dn{color:#3fb950;border-color:#1f5f2e}
+.dcopt{display:flex;flex-direction:column;gap:3px}.dcopt label{display:flex;gap:7px;align-items:flex-start;padding:4px 6px;border-radius:5px;cursor:pointer}.dcopt label:hover{background:#161b22}
+.dcopt label small{display:block;color:#8b949e}.dcchk{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.dcchk label{display:flex;gap:6px;align-items:center;font-size:12px;cursor:pointer}
+.dcadd{display:flex;gap:4px}.dcadd input{flex:1;padding:4px 8px;font-size:12px}
+.dcprev{font-family:Consolas,monospace;font-size:12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px;white-space:pre;overflow:auto;max-height:260px;line-height:1.5}
+.dcwz .dcopt label,.dcwz .dcchk label{display:flex!important;flex-direction:row!important;align-items:flex-start;text-align:left;margin:0;font-size:13px;color:#e6edf3;text-transform:none}.dcwz .dcchk label{align-items:center;font-size:12px}.dcwz input[type=radio],.dcwz input[type=checkbox]{width:auto!important;flex:none;margin:3px 0 0;padding:0}.dcwz h3{text-transform:none;letter-spacing:0;color:#e6edf3}.dcwz{scrollbar-color:#30363d #0d1117}
+.dcwzn{display:flex;gap:6px;justify-content:space-between;border-top:1px solid #30363d;padding-top:8px}.dcwzn button.pri{background:#238636;border-color:#2ea043;color:#fff}
 </style>
 </head>
 <body>
@@ -5866,7 +5880,8 @@ function ribSubs(g){switch(g){
 // ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
 const DC={sel:'root',open:{root:true},q:''};
 let DCD=(()=>{try{return JSON.parse(localStorage.pbDocs)}catch(e){return null}})();
-if(!DCD||!DCD.f){DCD={f:[{id:'root',n:'Project documents',p:null}],d:[]};['01 Design basis','02 Survey & geotechnical','03 Calculations','04 Drawings','05 Reports','06 Correspondence'].forEach((n,i)=>DCD.f.push({id:'f'+i,n,p:'root'}))}
+if(!DCD||!DCD.f){DCD={f:[{id:'root',n:'Project documents',p:null}],d:[]}}
+DC.mode=DCD.setup?null:'ch';
 const dcSave=()=>{localStorage.pbDocs=JSON.stringify(DCD)};
 const dcId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 let dcDBp;const dcDB=()=>dcDBp||(dcDBp=new Promise((res,rej)=>{const r=indexedDB.open('pbDocs',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -5885,14 +5900,14 @@ const dcBtnD='<i><button data-a="op" title="Open">👁</button><button data-a="d
 function dcFolderRow(f,lv){const o=!!DC.open[f.id],k=dcKids(f.id).length+dcFiles(f.id).length;
  return `<div class="dcr dcf${DC.sel===f.id?' on':''}" data-f="${f.id}" draggable="${f.id!=='root'}" style="padding-left:${4+lv*14}px"><b data-tg>${k?(o?'▾':'▸'):''}</b><span>${f.id==='root'?'🗂':o?'📂':'📁'} ${dcE(f.n)}</span><small>${k||''}</small><i><button data-a="nf" title="New sub-folder">➕📁</button><button data-a="up" title="Upload documents here">⬆</button><button data-a="rn" title="Rename">✏️</button>${f.id==='root'?'':'<button data-a="del" title="Delete folder and its contents">🗑</button>'}</i></div>`+
   (o?dcKids(f.id).map(c=>dcFolderRow(c,lv+1)).join('')+dcFiles(f.id).map(d=>`<div class="dcr dcd" data-d="${d.id}" draggable="true" style="padding-left:${18+(lv+1)*14}px" title="${dcE(d.n)} · ${dcSz(d.s)} · added ${new Date(d.at).toLocaleString()}"><span>${dcIc(d.n)} ${dcE(d.n)}</span><small>${dcSz(d.s)}</small>${dcBtnD}</div>`).join(''):'')}
-function dcRender(keepQ){const P=$('docPane');if(!P)return;if(!DCD.f.find(f=>f.id===DC.sel))DC.sel='root';const cur=DCD.f.find(f=>f.id===DC.sel);
+function dcRender(keepQ){const P=$('docPane');if(!P)return;if(DC.mode)return dcWzRender(P);if(!DCD.f.find(f=>f.id===DC.sel))DC.sel='root';const cur=DCD.f.find(f=>f.id===DC.sel);
  let body;if(DC.q){const q=DC.q.toLowerCase(),M=DCD.d.filter(d=>d.n.toLowerCase().includes(q)).sort(dcCmp);
   body=M.length?M.map(d=>`<div class="dcr dcd" data-d="${d.id}" draggable="true" title="${dcE(d.n)}"><span>${dcIc(d.n)} ${dcE(d.n)}<small style="display:block">${dcE(dcPath(d.p).map(f=>f.n).join(' / '))}</small></span><small>${dcSz(d.s)}</small>${dcBtnD}</div>`).join(''):'<div class="dcempty">No documents match “'+dcE(DC.q)+'”.</div>'}
  else body=dcFolderRow(DCD.f.find(f=>f.id==='root'),0);
  const tot=DCD.d.reduce((a,d)=>a+d.s,0);
  const tree=`<div class="dcbc">📍 ${dcPath(cur.id).map(f=>`<a data-bc="${f.id}">${dcE(f.n)}</a>`).join(' / ')}</div><div class="dctree">${body}</div><div class="dcdrop">⬇ Drop files here (or onto any folder) to add them to <b>${dcE(cur.n)}</b><br>${DCD.f.length-1} folders · ${DCD.d.length} documents · ${dcSz(tot)}</div>`;
  if(keepQ&&P.querySelector('#dcBody')){P.querySelector('#dcBody').innerHTML=tree;return}
- P.innerHTML=`<div class="dctb"><button data-a="nf" title="New folder inside the selected folder">📁➕ New folder</button><button data-a="up" title="Upload documents to the selected folder">⬆ Upload</button><button data-a="ex" title="Expand / collapse all folders">↕</button><input type="search" id="dcQ" placeholder="🔍 Search documents" value="${dcE(DC.q)}"></div><div id="dcBody" style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">${tree}</div><input type="file" id="dcIn" multiple hidden>`}
+ P.innerHTML=`<div class="dctb"><button data-a="nf" title="New folder inside the selected folder">📁➕ New folder</button><button data-a="up" title="Upload documents to the selected folder">⬆ Upload</button><button data-a="ex" title="Expand / collapse all folders">↕</button><button data-a="setup" title="Set up the folder structure (ISO 19650 or guided)">🧭 Structure</button><input type="search" id="dcQ" placeholder="🔍 Search documents" value="${dcE(DC.q)}"></div><div id="dcBody" style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">${tree}</div><input type="file" id="dcIn" multiple hidden>`}
 async function dcAdd(files,pid){pid=pid||DC.sel;let n=0;for(const f of files){const id='d'+dcId();try{await dcPut(id,f)}catch(e){status('Could not store '+f.name+': '+e.message,'er');continue}
  DCD.d.push({id,n:f.name,p:pid,s:f.size,t:f.type,at:Date.now()});n++}
  dcSave();DC.open[pid]=true;dcPath(pid).forEach(f=>DC.open[f.id]=true);dcRender(1);if(n)status(`${n} document${n>1?'s':''} added to “${DCD.f.find(f=>f.id===pid).n}”.`,'ok')}
@@ -5908,9 +5923,76 @@ function dcRename(kind,id){const o=(kind==='d'?DCD.d:DCD.f).find(x=>x.id===id);i
 function dcMove(kind,id,to){if(kind==='d'){const d=DCD.d.find(x=>x.id===id);if(d&&d.p!==to){d.p=to;status('Moved “'+d.n+'”.','ok')}}
  else{if(id==='root'||dcDesc(id).includes(to)){status('A folder cannot be moved into itself.','er');return}const f=DCD.f.find(x=>x.id===id);if(f&&f.p!==to){f.p=to;status('Moved folder “'+f.n+'”.','ok')}}
  DC.open[to]=true;dcSave();dcRender(1)}
+// ───── Documents: folder-structure setup (ISO 19650 or guided own structure)
+const DCISO=[
+ {n:'00 Information management',c:['01 Exchange information requirements (EIR)','02 BIM execution plan (BEP)','03 MIDP & TIDP','04 Information protocol','05 Standards, methods & procedures','06 Responsibility matrix']},
+ {n:'01 WIP – Work in progress',c:['S – Structures','G – Geotechnical','H – Highways','D – Drainage','Z – General']},
+ {n:'02 Shared',c:['S1 – Suitable for coordination','S2 – Suitable for information','S3 – Suitable for review & comment','S4 – Suitable for stage approval']},
+ {n:'03 Published',c:['A – Authorised (contractual)','B – Partial sign-off','CR – As-constructed record']},
+ {n:'04 Archived',c:['Superseded','Asset information model (AIM)']}];
+const DCG={
+ disc:['Discipline','who produces the information',['Structures','Geotechnical','Highways','Drainage','Survey','Environmental','Traffic','Utilities','Landscape']],
+ elem:['Bridge element','the physical part it describes',['Alignment','Foundations','Abutments','Piers','Superstructure','Deck','Bearings & joints','Barriers','Drainage']],
+ stage:['Project stage','when it is produced',['Feasibility','Concept design','Preliminary design','Detailed design','Tender','Construction','Handover & as-built']],
+ type:['Document type','what kind of file it is',['Calculations','Drawings','Models','Reports','Specifications','Correspondence','Meeting minutes','Photos','Contracts']],
+ status:['Status (CDE)','where it is in the approval flow',['WIP','Shared','Published','Archived']],
+ pkg:['Contract package','which package it belongs to',['Package A – Civils','Package B – Structures','Package C – Utilities','Package D – Landscaping']]};
+const DCWS=['Project','Top level','Sub-folders','Naming','Review'];
+const dcWzNew=()=>({st:0,name:(DCD.f.find(f=>f.id==='root')||{}).n||'Project documents',top:{k:'disc',L:DCG.disc[2].slice(),sel:DCG.disc[2].slice(0,4)},sub:{k:'type',L:DCG.type[2].slice(),sel:DCG.type[2].slice(0,4)},num:true,pad:2,sep:' '});
+const dcWzNum=(L,w)=>L.map((n,i)=>w.num?String(i+1).padStart(w.pad,'0')+w.sep+n:n);
+const dcWzSpec=w=>{const T=w.top.L.filter(n=>w.top.sel.includes(n)),S=w.sub.k==='none'?[]:w.sub.L.filter(n=>w.sub.sel.includes(n));return dcWzNum(T,w).map(n=>({n,c:dcWzNum(S,w)}))};
+const dcTreeTxt=(spec,root)=>root+'\n'+spec.map((x,i)=>{const l=i===spec.length-1,c=(x.c||[]).map((y,j)=>(l?'    ':'│   ')+(j===x.c.length-1?'└── ':'├── ')+(typeof y==='string'?y:y.n)).join('\n');return(l?'└── ':'├── ')+x.n+(c?'\n'+c:'')}).join('\n');
+function dcApply(spec,rootName,kind){const ex=dcKids('root');
+ if(ex.length){const nd=DCD.d.filter(d=>d.p!=='root').length;
+  if(confirm(`Replace the existing ${ex.length} top-level folder(s)?${nd?` The ${nd} document(s) inside will be moved to the root folder.`:''}\n\nOK = replace   ·   Cancel = add the new folders alongside`)){DCD.d.forEach(d=>{d.p='root'});DCD.f=DCD.f.filter(f=>f.id==='root')}}
+ const root=DCD.f.find(f=>f.id==='root');if(rootName)root.n=rootName;let n=0;
+ const mk=(nm,p)=>{let f=dcKids(p).find(x=>x.n===nm);if(!f){f={id:'f'+dcId(),n:nm,p};DCD.f.push(f);n++}return f.id};
+ const walk=(L,p)=>L.forEach(x=>{const id=mk(typeof x==='string'?x:x.n,p);if(x.c)walk(x.c,id)});walk(spec,'root');
+ DCD.setup=kind;DC.mode=null;DC.wz=null;DC.open={root:true};DC.sel='root';dcSave();dcRender();
+ status(`${kind==='iso'?'ISO 19650':'Custom'} folder structure created – ${n} folder${n===1?'':'s'}.`,'ok')}
+function dcWzRender(P){
+ if(DC.mode==='ch'){P.innerHTML=`<div class="dcwz"><h3>📁 Set up the project folders</h3><p>How would you like to organise the documents for this project?</p>
+  <div class="dccard iso" data-w="iso"><b>🏛 ISO 19650 structure (recommended)</b><small>Common Data Environment (CDE) folders used for BIM projects: Information management, <b>WIP</b> → <b>Shared</b> → <b>Published</b> → <b>Archived</b>, with task-team and suitability-code (S1–S4, A, B, CR) sub-folders.</small><div class="dcprev">${dcE(dcTreeTxt(DCISO.map(x=>({n:x.n,c:x.c.slice(0,2).concat(x.c.length>2?['…']:[])})),'🗂 '+((DCD.f.find(f=>f.id==='root')||{}).n||'Project documents')))}</div></div>
+  <div class="dccard own" data-w="own"><b>🛠 Create my own (guided)</b><small>A 5-step guide: choose how to group the top-level folders (discipline, element, stage, …), pick the sub-folders, set the numbering, preview and create.</small></div>
+  <div class="dctip">💡 <b>ISO 19650 file naming</b> (UK National Annex): <code>Project-Originator-Volume-Level-Type-Role-Number</code>, e.g. <code>PB01-PAR-ZZ-XX-DR-S-0001</code>. Move files from WIP to Shared to Published as they are checked and approved.</div>
+  <div class="dcwzn"><button data-w="skip" title="Start with an empty root folder and add folders yourself">Skip – start empty</button>${DCD.setup?'<button data-w="cancel">✖ Cancel</button>':''}</div></div>`;return}
+ const w=DC.wz,st=w.st,kinds=Object.entries(DCG);
+ const opt=(name,cur,dis,none)=>`<div class="dcopt">${none?`<label><input type="radio" name="${name}" value="none"${cur==='none'?' checked':''}><span>No sub-folders<small>keep a single level</small></span></label>`:''}${kinds.map(([k,[t,d]])=>`<label${k===dis?' style="opacity:.4;pointer-events:none"':''}><input type="radio" name="${name}" value="${k}"${cur===k?' checked':''}${k===dis?' disabled':''}><span>${t}<small>by ${d}</small></span></label>`).join('')}</div>`;
+ const chk=(g)=>`<div class="dcchk">${w[g].L.map((n,i)=>`<label><input type="checkbox" data-c="${g}" data-i="${i}"${w[g].sel.includes(n)?' checked':''}>${dcE(n)}</label>`).join('')}</div><div class="dcadd"><input id="dcAdd_${g}" placeholder="Add your own folder name…"><button data-w="add" data-c="${g}">➕ Add</button></div>`;
+ const tips=['The project folder is the root of everything. Use the project code and/or name (e.g. <b>PB01 – River Crossing Bridge</b>) so it is recognisable when shared or archived.',
+  'Group the top level by how your team naturally looks for information. Bridge projects usually work well <b>by discipline</b> (who produces it) or <b>by element</b> (what it describes). Aim for <b>5–9 folders</b>; avoid personal names and dates in folder names.',
+  'Use a <b>different</b> grouping for the second level than the first (e.g. Discipline → Document type). Keep the tree <b>2–3 levels deep</b> – deeper trees make files hard to find. Choose “No sub-folders” for small projects.',
+  'A number prefix keeps folders in a fixed, logical order instead of alphabetical. Avoid the characters <code>/ \\ : * ? " &lt; &gt; |</code> and keep names short; put dates and revisions in file names, not folders.',
+  'Check the structure below. You can still add, rename, move or delete folders afterwards, and re-run this guide from <b>🧭 Structure</b>.'];
+ let body='';
+ if(st===0)body=`<label>Project folder name<br><input id="dcWzName" style="width:100%;padding:6px 8px;margin-top:4px" value="${dcE(w.name)}"></label>`;
+ else if(st===1)body=`<p><b>Group the top-level folders by:</b></p>${opt('dcTk',w.top.k)}<p><b>Folders to create:</b></p>${chk('top')}`;
+ else if(st===2)body=`<p><b>Inside each top-level folder, group by:</b></p>${opt('dcSk',w.sub.k,w.top.k,1)}${w.sub.k==='none'?'':`<p><b>Sub-folders to create in every top-level folder:</b></p>${chk('sub')}`}`;
+ else if(st===3)body=`<div class="dcopt"><label><input type="checkbox" id="dcWzNum"${w.num?' checked':''}><span>Number the folders<small>e.g. ${dcE(dcWzNum(['Structures'],{...w,num:true})[0])}</small></span></label></div>${w.num?`<div style="display:flex;gap:10px;font-size:12px"><label>Digits <select id="dcWzPad"><option${w.pad===1?' selected':''}>1</option><option${w.pad===2?' selected':''}>2</option><option${w.pad===3?' selected':''}>3</option></select></label><label>Separator <select id="dcWzSep">${[' ',' – ','_','-','. '].map(x=>`<option value="${x}"${w.sep===x?' selected':''}>${x===' '?'space':dcE(x.trim()||x)}</option>`).join('')}</select></label></div>`:''}<p>Preview: <b>${dcE(dcWzNum(w.top.L.filter(n=>w.top.sel.includes(n)).slice(0,3),w).join(', '))}</b></p>`;
+ else{const sp=dcWzSpec(w),nf=sp.length+sp.reduce((a,x)=>a+x.c.length,0);body=`<div class="dcprev">${dcE(dcTreeTxt(sp,'🗂 '+w.name))}</div><p>${nf} folders will be created.</p>`}
+ P.innerHTML=`<div class="dcwz"><h3>🛠 Create my own folder structure</h3><div class="dcsteps">${DCWS.map((n,i)=>`<span class="${i===st?'on':i<st?'dn':''}">${i<st?'✓ ':i+1+'. '}${n}</span>`).join('')}</div><div class="dctip">💡 ${tips[st]}</div>${body}
+  <div class="dcwzn"><button data-w="${st?'back':'ch'}">◀ ${st?'Back':'Choose again'}</button>${st<4?'<button class="pri" data-w="next">Next ▶</button>':'<button class="pri" data-w="create">✔ Create folders</button>'}</div></div>`}
+function dcWzClick(e){const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w,w=DC.wz;
+ if(a==='iso')return dcApply(DCISO,null,'iso');
+ if(a==='own'){DC.wz=dcWzNew();DC.mode='wz';return dcRender()}
+ if(a==='skip'){DCD.setup='empty';DC.mode=null;dcSave();return dcRender()}
+ if(a==='cancel'){DC.mode=null;return dcRender()}
+ if(a==='ch'){DC.mode='ch';return dcRender()}
+ if(a==='add'){const g=b.dataset.c,i=$('dcAdd_'+g),n=(i.value||'').trim().replace(/[\/\\:*?"<>|]/g,'-');if(!n)return;if(!w[g].L.includes(n))w[g].L.push(n);if(!w[g].sel.includes(n))w[g].sel.push(n);return dcRender()}
+ if(a==='back'){w.st--;return dcRender()}
+ if(a==='next'){if(w.st===0&&!w.name.trim()){status('Enter a project folder name.','er');return}if(w.st===1&&!w.top.sel.length){status('Select at least one top-level folder.','er');return}
+  if(w.st===2&&w.sub.k!=='none'&&!w.sub.sel.length){status('Select at least one sub-folder, or choose “No sub-folders”.','er');return}w.st++;return dcRender()}
+ if(a==='create')return dcApply(dcWzSpec(w),w.name.trim(),'own')}
+function dcWzInput(e){if(e.target.id==='dcWzName')DC.wz.name=e.target.value}
+function dcWzChange(e){const w=DC.wz,t=e.target;if(!w)return;
+ if(t.name==='dcTk'){w.top={k:t.value,L:DCG[t.value][2].slice(),sel:DCG[t.value][2].slice(0,5)};if(w.sub.k===t.value){const k=t.value==='type'?'disc':'type';w.sub={k,L:DCG[k][2].slice(),sel:DCG[k][2].slice(0,4)}}}
+ else if(t.name==='dcSk')w.sub=t.value==='none'?{k:'none',L:[],sel:[]}:{k:t.value,L:DCG[t.value][2].slice(),sel:DCG[t.value][2].slice(0,4)};
+ else if(t.dataset.c){const g=w[t.dataset.c],n=g.L[+t.dataset.i];g.sel=t.checked?[...g.sel,n]:g.sel.filter(x=>x!==n)}
+ else if(t.id==='dcWzNum')w.num=t.checked;else if(t.id==='dcWzPad')w.pad=+t.value;else if(t.id==='dcWzSep')w.sep=t.value;else return;
+ dcRender()}
 $('steps').insertAdjacentHTML('beforeend','<div id="docPane"></div>');
 (()=>{const P=$('docPane');
- P.addEventListener('click',e=>{const bc=e.target.closest('[data-bc]');if(bc){DC.sel=bc.dataset.bc;DC.q='';dcRender();return}
+ P.addEventListener('click',e=>{if(DC.mode){dcWzClick(e);return}if(e.target.closest('[data-a=setup]')){DC.mode='ch';dcRender();return}const bc=e.target.closest('[data-bc]');if(bc){DC.sel=bc.dataset.bc;DC.q='';dcRender();return}
   const btn=e.target.closest('button[data-a]'),row=e.target.closest('.dcr'),a=btn&&btn.dataset.a;
   const fid=row&&row.dataset.f,did=row&&row.dataset.d;
   if(a==='nf')return dcNewFolder(fid||DC.sel);
@@ -5922,8 +6004,8 @@ $('steps').insertAdjacentHTML('beforeend','<div id="docPane"></div>');
   if(a==='op'||a==='dl')return d&&dcOpenDoc(d,a==='dl');
   if(fid){if(e.target.closest('[data-tg]')||DC.sel===fid)DC.open[fid]=!DC.open[fid];else DC.open[fid]=true;DC.sel=fid;dcRender(1);return}
   if(d)dcOpenDoc(d)});
- P.addEventListener('input',e=>{if(e.target.id==='dcQ'){DC.q=e.target.value.trim();dcRender(1)}});
- P.addEventListener('change',e=>{if(e.target.id==='dcIn'&&e.target.files.length){dcAdd([...e.target.files]);e.target.value=''}});
+ P.addEventListener('input',e=>{if(DC.mode){dcWzInput(e);return}if(e.target.id==='dcQ'){DC.q=e.target.value.trim();dcRender(1)}});
+ P.addEventListener('change',e=>{if(DC.mode){dcWzChange(e);return}if(e.target.id==='dcIn'&&e.target.files.length){dcAdd([...e.target.files]);e.target.value=''}});
  P.addEventListener('dragstart',e=>{const r=e.target.closest('.dcr');if(!r)return;e.dataTransfer.setData('text/pb-doc',JSON.stringify(r.dataset.d?['d',r.dataset.d]:['f',r.dataset.f]));e.dataTransfer.effectAllowed='move'});
  const clr=()=>{P.classList.remove('dov');P.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'))};
  P.addEventListener('dragover',e=>{e.preventDefault();clr();const r=e.target.closest('.dcf');if(r)r.classList.add('dov');else P.classList.add('dov')});
