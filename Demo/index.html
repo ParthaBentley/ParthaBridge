@@ -260,6 +260,7 @@ body.pwDrag{user-select:none}body.pwDrag iframe,body.pwDrag canvas{pointer-event
 #wfOut{margin-top:12px;border-top:1px solid #30363d;padding-top:8px}.wfap{background:#1a7f37!important;border-color:#2ea043!important;color:#fff!important;font-weight:600}
 .wfboard{border:1px solid #30363d;border-radius:6px;overflow:hidden;background:#fff}#wbC{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .wfai{margin:8px 0 4px;padding:9px 20px!important;font-size:14px!important;font-weight:700;background:linear-gradient(90deg,#8957e5,#2f81f7)!important;border:0!important;color:#fff!important}.wfai:disabled{opacity:.6}
+#picDrop{border:2px dashed #30363d;border-radius:8px;min-height:180px;display:grid;place-items:center;text-align:center;color:#8b949e;background:#010409;overflow:hidden;margin:4px 0}#picDrop.ov{border-color:#8957e5;background:#1b1430}#picDrop small{font-size:11px}#picC{display:block;max-width:100%;height:auto}
 #psApp table.sc select{margin:0;padding:2px;width:auto;max-width:220px}#psApp .wftool select{width:auto;margin:0}#psApp table.sc{width:100%;table-layout:auto}#psApp .pssc{overflow-x:hidden}#psApp .wfbar label{display:inline-flex!important;flex-direction:row!important;width:auto;white-space:nowrap}#psApp .wfbar label input:not([type=checkbox]){margin:0}#psApp .wfsvg{max-width:100%}
 #steps button.wfhd{background:#3a2a05;border:1px solid #d29922;color:#fff;font-weight:700;font-size:14px;padding:7px 10px;width:100%}#steps button.wfhd:hover{background:#4d3807}.wfhd .wfc{margin-left:auto;font-size:11px;color:#f2cc60;font-weight:400}
 #wfNav{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}#wfNav[hidden]{display:none}.wflst{display:flex;flex-direction:column;gap:3px;padding-left:10px;border-left:2px solid #d29922;margin-left:6px}#wfNav.closed .wflst{display:none}#wfNav.closed .car{transform:rotate(-90deg)}
@@ -771,8 +772,8 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 
 <div id="psApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
-  <div class="pssc" id="psBody"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, or <b>3 · hand-draw it</b> on the drawing board and let the AI convert it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
-  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button></div><div id="wfBody"></div><div id="wfOut"></div></div>
+  <div class="pssc" id="psBody"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
+  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -4376,7 +4377,7 @@ const WFT={full:['Full bridge design',['s0','se','s1','geo','si','s2','s3','s4',
  c4d:['Construction 4D',['s0','s1','s2','s3','s4','s5','fd','s11']]};
 function wfNorm(j){j=j&&typeof j==='object'?j:{};
  const it=a=>(Array.isArray(a)?a:[]).filter(q=>q&&(WFK[q.k]||q.k==='c')).map(q=>({k:q.k,t:String(q.t||(WFK[q.k]||[])[1]||'Step'),src:String(q.src||''),conf:+q.conf||0,done:!!q.done}));
- return{tab:['tab','miro','board'].includes(j.tab)?j.tab:'tab',name:String(j.name||'My workflow'),draft:it(j.draft),items:it(j.items),on:!!j.on,hide:j.hide!==false,nav:j.nav!==false,pos:-1,miro:{id:String((j.miro&&j.miro.id)||'')},from:String(j.from||'')}}
+ return{tab:['tab','miro','board','pic'].includes(j.tab)?j.tab:'tab',name:String(j.name||'My workflow'),draft:it(j.draft),items:it(j.items),on:!!j.on,hide:j.hide!==false,nav:j.nav!==false,pos:-1,miro:{id:String((j.miro&&j.miro.id)||'')},from:String(j.from||'')}}
 var WF=wfNorm((()=>{try{return JSON.parse(localStorage.pbWF||'null')}catch(_){return null}})());
 if(!WF.draft.length)WF.draft=(WF.items.length?WF.items:WFT.full[1].map(k=>({k,t:WFK[k][1]}))).map(q=>({...q}));
 function wfStore(){try{const{pos,...o}=WF;localStorage.pbWF=JSON.stringify(o)}catch(_){}}
@@ -4556,7 +4557,7 @@ function wfSvg(D){if(!D.length)return'<div class="msg" style="margin:8px">No ste
  D.forEach((q,i)=>{const[x,y]=xy(i),[f,st]=col(q),t=q.t.length>22?q.t.slice(0,21)+'…':q.t,sub=q.k==='c'?'custom step':q.src&&q.src.toLowerCase()!==q.t.toLowerCase()?'“'+(q.src.length>24?q.src.slice(0,23)+'…':q.src)+'”':WFK[q.k][2]==='Modules'?'module':'tab';
   s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="9" fill="${f}" stroke="${st}" stroke-width="1.6"/><circle cx="${x+15}" cy="${y+15}" r="10" fill="${st}"/><text x="${x+15}" y="${y+19}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${i+1}</text><text x="${x+bw/2+8}" y="${y+25}" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="middle">${wfIcon(q)} ${wfE(t)}</text><text x="${x+bw/2+8}" y="${y+43}" font-size="10" fill="#8b949e" text-anchor="middle">${wfE(sub)}</text>`});
  return s+'</svg>'}
-function wfOutRender(){const o=$('wfOut');if(!o)return;const D=WF.draft,F={tab:'app tabs',miro:'Miro board',board:'drawing board'};
+function wfOutRender(){const o=$('wfOut');if(!o)return;const D=WF.draft,F={tab:'app tabs',miro:'Miro board',board:'drawing board',pic:'sketch / photo'};
  o.innerHTML=`<h4 style="margin:0 0 4px">🧭 Digital workflow <span class="note" style="font-weight:400">· ${D.length} step${D.length===1?'':'s'}${WF.from?' · from '+(F[WF.from]||WF.from):''}</span></h4>
  <div class="wfbar"><label>Name <input id="wfName" value="${wfE(WF.name)}" style="width:200px"></label><label><input type="checkbox" id="wfHideO"${WF.hide?' checked':''}> Hide tabs not in the workflow</label><label><input type="checkbox" id="wfNavO"${WF.nav?' checked':''}> Back / Next follow the workflow</label></div>
  <div class="wfsvg">${wfSvg(D)}</div>
@@ -4576,6 +4577,15 @@ function wfRender(){const box=$('wfBody');if(!box)return;$('wfTabs').querySelect
   <div class="wfbar"><button data-a="mfetch">☁ Fetch board via Miro API</button><button data-a="mprev">👁 Preview board</button><button data-a="mfile">📄 Import Miro export (CSV / JSON)</button><input type="file" id="wfMfile" accept=".csv,.json,.txt" hidden></div>
   <div class="note">No token? In Miro select the sticky notes → right-click → <b>Export to CSV</b> (one step per row, in order), or save the REST API JSON (<code>items</code> + <code>connectors</code>) and import the file.</div>
   <div id="wfMpv"></div>${WF.from==='miro'?wfResTable():''}`}
+ else if(WF.tab==='pic'){
+  h=`<p class="note" style="margin-top:0">Upload a <b>photo, scan or screenshot</b> of a workflow sketched on paper, a whiteboard or a flipchart. The AI cleans up the image, reads the handwriting / text of each step, orders the steps and matches each one to a ParthaBridge tab.</p>
+  <div class="wfbar"><button data-a="picUp">📁 Choose picture</button><button data-a="picCam">📷 Take photo</button><input type="file" id="picFile" accept="image/*" hidden><input type="file" id="picCamF" accept="image/*" capture="environment" hidden>
+  <label>Step order <select id="picOrd"><option value="rows"${PIC.ord==='rows'?' selected':''}>Rows (left→right, top→bottom)</option><option value="cols"${PIC.ord==='cols'?' selected':''}>Columns (top→bottom, left→right)</option><option value="snake"${PIC.ord==='snake'?' selected':''}>Snake (zig-zag rows)</option></select></label>
+  <label><input type="checkbox" id="picClean"${PIC.clean?' checked':''}> Clean-up (shadows / whiteboard glare)</label></div>
+  <div id="picDrop" class="picdrop">${PIC.src?`<canvas id="picC"></canvas>`:'<div>🖼 Drop a picture here, paste it (Ctrl+V) or use the buttons above<br><small>JPG / PNG / HEIC-converted – a sketch photo from your phone works</small></div>'}</div>
+  <button class="wfai" id="picAIb" data-a="picAI"${PIC.src?'':' disabled'}>🤖 Create AI workflow from picture</button>${PIC.src?'<button data-a="picClr" style="margin-left:6px">🗑 Remove picture</button>':''}
+  <div id="picMsg" class="note" style="margin-top:2px">${PIC.msg||'Tip: one step per box / sticky note, written clearly; good light, photo taken straight on.'}</div>
+  ${WF.from==='pic'?wfResTable():''}`}
  else{const T=[['pen','✏️ Pen'],['box','▭ Box'],['arrow','➝ Arrow'],['text','T Text'],['erase','🧽 Eraser']];
   h=`<div class="wfbar wftool">${T.map(([k,n])=>`<button data-tool="${k}"${WB.tool===k?' class="on"':''}>${n}</button>`).join('')}
   <select id="wbCol" title="Ink colour">${[['#1f2328','Black'],['#0969da','Blue'],['#cf222e','Red'],['#1a7f37','Green']].map(([v,n])=>`<option value="${v}"${v===WB.col?' selected':''}>${n}</option>`).join('')}</select>
@@ -4583,7 +4593,7 @@ function wfRender(){const box=$('wfBody');if(!box)return;$('wfTabs').querySelect
   <div class="wfboard"><canvas id="wbC" width="1600" height="1000"></canvas></div>
   <button class="wfai" id="wbAIb" data-a="wbAI">🤖 Create AI workflow</button><div id="wbMsg" class="note" style="margin-top:2px">Hand-draw your workflow: a box (or circle) per step with its name written inside, and arrows between them. The AI finds the shapes, reads the handwriting, follows the arrows and converts the sketch into a digital workflow.</div>
   ${WF.from==='board'?wfResTable():''}`}
- box.innerHTML=h;if(WF.tab==='board')wbMount();wfOutRender()}
+ box.innerHTML=h;if(WF.tab==='board')wbMount();if(WF.tab==='pic')picDraw();wfOutRender()}
 function psOpen(t){$('psApp').hidden=false;if(t)WF.tab=t;wfRender()}
 function psClose(){$('psApp').hidden=true}
 $('wfTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;WF.tab=b.dataset.t;wfStore();wfRender()});
@@ -4604,6 +4614,8 @@ $('psBody').addEventListener('click',e=>{const t=e.target.closest('button[data-t
  else if(a==='wbPhoto'){$('wbFile').click();return}
  else if(a==='wbEx'){wbExample();return}
  else if(a==='wbAI'){wbAI();return}
+ else if(a==='picUp'){$('picFile').click();return}else if(a==='picCam'){$('picCamF').click();return}
+ else if(a==='picAI'){picAI();return}else if(a==='picClr'){PIC.src=null;PIC.img=null;PIC.nodes=null;PIC.msg='';wfRender();return}
  else if(a==='apply'){if(!D.length){status('The workflow is empty.','er');return}WF.items=D.map(q=>({...q,done:false}));WF.on=true;WF.pos=-1;wfStore();go(cur);$('wfNav').classList.remove('closed');status(`Workflow “${WF.name}” applied – ${WF.items.length} steps in 🧭 on the left${WF.nav?'; Back / Next follow it':''}.`,'ok');wfOutRender();return}
  else if(a==='off'){WF.on=false;wfStore();go(cur);status('Workflow turned off – standard tabs restored.','ok');wfOutRender();return}
  else if(a==='jexp'){dl(`${(WF.name||'workflow').replace(/[^\w-]+/g,'_')}.pbworkflow.json`,JSON.stringify({type:'ParthaBridge workflow',version:1,name:WF.name,steps:D.map(({k,t,src})=>({k,t,src}))},null,1),'application/json');return}
@@ -4616,11 +4628,73 @@ $('psBody').addEventListener('change',async e=>{const t=e.target,D=WF.draft;
  if(t.dataset.r!=null){const q=D[+t.dataset.r];if(q){q.t=t.value.trim()||q.t;wfStore();wfOutRender()}return}
  if(t.dataset.m!=null){const q=D[+t.dataset.m];if(q){const v=t.value;q.k=v;q.t=v==='c'?(q.src||q.t):WFK[v][1];q.conf=0;wfStore();wfRender();if(WB.ai)wbDraw()}return}
  if(t.id==='wbCol'){WB.col=t.value;return}
+ if(t.id==='picOrd'){PIC.ord=t.value;if(PIC.nodes)picBuild();return}if(t.id==='picClean'){PIC.clean=t.checked;return}
  if(t.id==='wfMid'){WF.miro.id=wfMiroId(t.value);wfStore();return}
  const f=t.files&&t.files[0];if(!f)return;t.value='';
  if(t.id==='wfMfile')await wfMiroFile(f);
+ else if(t.id==='picFile'||t.id==='picCamF')picLoad(f);
  else if(t.id==='wbFile'){const r=new FileReader();r.onload=()=>{wbPush();WB.bg=r.result;WB.ai=null;wbSave();wbDraw();status('Photo loaded – draw over it if you like, then 🤖 Create AI workflow.','ok')};r.readAsDataURL(f)}
  else if(t.id==='wfJfile'){try{const j=JSON.parse(await f.text()),S=j.steps||j.items||j.draft||[];const it=wfNorm({draft:S}).draft;if(!it.length)throw new Error('no steps found');WF.draft=it;if(j.name)WF.name=String(j.name);WF.from='tab';wfStore();wfRender();status(`Imported workflow “${WF.name}” (${it.length} steps).`,'ok')}catch(er){status('Workflow import failed: '+er.message,'er')}}});
+// ── 4 · workflow from a sketch / photo ──
+var PIC={src:null,img:null,nodes:null,ord:'rows',clean:true,msg:''};
+function picLoad(f){if(!f||!/^image\//.test(f.type||'image/')){status('Please choose an image file.','er');return}const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{PIC.src=r.result;PIC.img=im;PIC.nodes=null;PIC.msg=`Picture loaded (${im.naturalWidth}×${im.naturalHeight}) – click 🤖 Create AI workflow from picture.`;WF.tab='pic';wfRender();status('Sketch / photo loaded.','ok')};
+  im.onerror=()=>status('Could not read that image (HEIC? convert it to JPG/PNG).','er');im.src=r.result};r.readAsDataURL(f)}
+function picDraw(){const c=$('picC');if(!c||!PIC.img)return;const im=PIC.img,s=Math.min(1,1600/im.naturalWidth);c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+ const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);if(!PIC.nodes)return;const k=s/PIC.sc;x.lineWidth=3;x.font='bold 18px Segoe UI,sans-serif';x.textBaseline='middle';
+ PIC.order.forEach((n,i)=>{const b=n.b,X=b.x0*k-6,Y=b.y0*k-6,W=(b.x1-b.x0)*k+12,H=(b.y1-b.y0)*k+12;x.setLineDash([9,6]);x.strokeStyle='#8957e5';x.strokeRect(X,Y,W,H);x.setLineDash([]);
+  x.fillStyle='#8957e5';x.beginPath();x.arc(X,Y,15,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(String(i+1),X,Y+1);
+  const q=WF.draft[i];if(q){const t='→ '+q.t;x.font='bold 15px Segoe UI,sans-serif';x.textAlign='left';const w=x.measureText(t).width;x.fillStyle='rgba(137,87,229,.92)';x.fillRect(X,Y+H+3,w+10,22);x.fillStyle='#fff';x.fillText(t,X+5,Y+H+14);x.font='bold 18px Segoe UI,sans-serif'}})}
+function picPrep(){const im=PIC.img,s=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight)),sc=Math.max(s,Math.min(2,1000/Math.max(im.naturalWidth,im.naturalHeight)));
+ const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);PIC.sc=sc;
+ const W=c.width,H=c.height,D=x.getImageData(0,0,W,H),d=D.data,g=new Float32Array(W*H);
+ for(let i=0;i<W*H;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ const I=new Float64Array((W+1)*(H+1));for(let y=0;y<H;y++){let r=0;for(let X=0;X<W;X++){r+=g[y*W+X];I[(y+1)*(W+1)+X+1]=I[y*(W+1)+X+1]+r}}
+ const R=Math.max(8,Math.round(Math.min(W,H)/40));
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){const x0=Math.max(0,X-R),x1=Math.min(W,X+R+1),y0=Math.max(0,y-R),y1=Math.min(H,y+R+1),m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0));
+  const v=g[y*W+X]<(PIC.clean?m*.86:128)?0:255,o=(y*W+X)*4;d[o]=d[o+1]=d[o+2]=v;d[o+3]=255}
+ x.putImageData(D,0,0);return c}
+function picBuild(){const N=PIC.nodes;if(!N||!N.length)return;const h=N.reduce((s,n)=>s+(n.b.y1-n.b.y0),0)/N.length,w=N.reduce((s,n)=>s+(n.b.x1-n.b.x0),0)/N.length;
+ let O;if(PIC.ord==='cols'){const bw=w*.6;O=N.slice().sort((a,b)=>Math.abs(a.cx-b.cx)>bw?a.cx-b.cx:a.cy-b.cy)}
+ else{const bh=Math.max(h*.9,20),rows=[];N.slice().sort((a,b)=>a.cy-b.cy).forEach(n=>{const r=rows.find(r=>Math.abs(r.y-n.cy)<bh);if(r){r.n.push(n);r.y=r.n.reduce((s,q)=>s+q.cy,0)/r.n.length}else rows.push({y:n.cy,n:[n]})});
+  rows.sort((a,b)=>a.y-b.y);O=rows.flatMap((r,i)=>r.n.sort((a,b)=>PIC.ord==='snake'&&i%2?b.cx-a.cx:a.cx-b.cx))}
+ PIC.order=O;wfBuild(O.map(n=>n.lab),'pic');PIC.msg=`🤖 Found <b>${O.length}</b> step${O.length===1?'':'s'}${PIC.nbox?` (${PIC.nbox} drawn box${PIC.nbox>1?'es':''})`:''} in the picture (${PIC.ord==='cols'?'column':PIC.ord==='snake'?'snake':'row'} order). Check the matches below – change any tab, reorder in “1 · From app tabs” if needed, then ✅ Apply.`;
+ if($('picMsg'))$('picMsg').innerHTML=PIC.msg;picDraw()}
+function picCC(c){const W=c.width,H=c.height,x=c.getContext('2d'),D=x.getImageData(0,0,W,H),d=D.data,lab=new Int32Array(W*H).fill(-1),C=[],st=new Int32Array(W*H);
+ for(let p=0;p<W*H;p++){if(d[p*4]>=128||lab[p]>=0)continue;const id=C.length;let n=0,sp=0,x0=W,x1=0,y0=H,y1=0;st[sp++]=p;lab[p]=id;
+  while(sp){const q=st[--sp],qx=q%W,qy=(q-qx)/W;n++;if(qx<x0)x0=qx;if(qx>x1)x1=qx;if(qy<y0)y0=qy;if(qy>y1)y1=qy;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=qx+dx,Y=qy+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const r=Y*W+X;if(lab[r]<0&&d[r*4]<128){lab[r]=id;st[sp++]=r}}}
+  C.push({id,n,b:{x0,y0,x1,y1}})}
+ return{W,H,x,D,d,lab,C}}
+async function picAI(){if(!PIC.img){status('Load a sketch / photo first.','er');return}const msg=t=>{PIC.msg=t;if($('picMsg'))$('picMsg').innerHTML=t};if($('picAIb'))$('picAIb').disabled=true;
+ try{msg('🤖 Cleaning up the picture…');await new Promise(r=>setTimeout(r,30));const c=picPrep();
+  msg('🤖 Finding boxes and arrows…');await new Promise(r=>setTimeout(r,30));
+  const c0=document.createElement('canvas');c0.width=c.width;c0.height=c.height;c0.getContext('2d').drawImage(c,0,0);const{W,H,x,D,d,lab,C}=picCC(c),M=Math.max(W,H);
+  const line=C.filter(k=>{const w=k.b.x1-k.b.x0+1,h=k.b.y1-k.b.y0+1;return Math.max(w,h)>M*.07&&k.n/(w*h)<.2});
+  let box=line.filter(k=>{const w=k.b.x1-k.b.x0,h=k.b.y1-k.b.y0;return w>M*.05&&h>M*.035});
+  box=box.filter(k=>box.filter(o=>o!==k&&wbIn(o.b,k.b)).length<2).sort((p,q)=>(p.b.x1-p.b.x0)*(p.b.y1-p.b.y0)-(q.b.x1-q.b.x0)*(q.b.y1-q.b.y0));
+  box=box.filter((k,i)=>!box.slice(0,i).some(o=>wbIn(o.b,k.b,4)));
+  const rm=new Set(line.map(k=>k.id));for(let p=0;p<W*H;p++)if(lab[p]>=0&&rm.has(lab[p])){d[p*4]=d[p*4+1]=d[p*4+2]=255}
+  C.forEach(k=>{if(k.n<4&&!rm.has(k.id))for(let y=k.b.y0;y<=k.b.y1;y++)for(let X=k.b.x0;X<=k.b.x1;X++){const p=y*W+X;if(lab[p]===k.id)d[p*4]=d[p*4+1]=d[p*4+2]=255}});
+  x.putImageData(D,0,0);const N=[];
+  const clean=t=>t.replace(/[|_~=—–»«\[\]{}<>]+/g,' ').replace(/\s+/g,' ').trim();
+  for(let i=0;i<box.length;i++){const k=box[i],m=Math.max(7,Math.round(M/220)),bw=k.b.x1-k.b.x0-2*m,bh=k.b.y1-k.b.y0-2*m;if(bw<10||bh<10)continue;msg(`🤖 Reading box ${i+1}/${box.length}…`);
+   const cv=document.createElement('canvas'),p=16;cv.width=bw+2*p;cv.height=bh+2*p;const y=cv.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,cv.width,cv.height);y.drawImage(c0,k.b.x0+m,k.b.y0+m,bw,bh,p,p,bw,bh);
+   const t=clean((await wfOcr(cv)).text);if(t.replace(/[^a-z0-9]/gi,'').length>=2)N.push({lab:t,b:{...k.b},box:1});
+   x.fillStyle='#fff';x.fillRect(k.b.x0,k.b.y0,k.b.x1-k.b.x0+1,k.b.y1-k.b.y0+1)}
+  msg(`🤖 Reading ${box.length?'remaining ':''}handwriting / text…`);
+  const od=await wfOcr(c),L=(od.lines||[]).map(l=>({t:clean(l.text),b:l.bbox,c:l.confidence})).filter(l=>l.t.replace(/[^a-z0-9]/gi,'').length>=2&&l.c>35);
+  if(L.length){const lh=L.reduce((s,l)=>s+(l.b.y1-l.b.y0),0)/L.length,G=[];
+   L.sort((p,q)=>p.b.y0-q.b.y0).forEach(l=>{const g=G.find(g=>l.b.y0-g.b.y1<lh*.75&&l.b.y0-g.b.y1>-lh*.5&&Math.min(l.b.x1,g.b.x1)-Math.max(l.b.x0,g.b.x0)>-lh*.3);
+    if(g){g.t.push(l.t);g.b=wbU(g.b,l.b)}else G.push({t:[l.t],b:{...l.b}})});G.forEach(g=>N.push({lab:g.t.join(' '),b:g.b}))}
+  if(!N.length){msg('⚠ No readable text was found. Try a sharper, well-lit photo taken straight on, or toggle Clean-up.');return}
+  N.forEach(n=>{n.cx=(n.b.x0+n.b.x1)/2;n.cy=(n.b.y0+n.b.y1)/2});PIC.nodes=N;PIC.nbox=box.length;picBuild()}
+ catch(e){console.warn(e);msg('⚠ '+e.message)}finally{if($('picAIb'))$('picAIb').disabled=!PIC.img}}
+$('psBody').addEventListener('dragover',e=>{if(e.target.closest('#picDrop')){e.preventDefault();e.target.closest('#picDrop').classList.add('ov')}});
+$('psBody').addEventListener('dragleave',e=>{const z=e.target.closest('#picDrop');if(z)z.classList.remove('ov')});
+$('psBody').addEventListener('drop',e=>{if(!e.target.closest('#picDrop'))return;e.preventDefault();const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)picLoad(f)});
+addEventListener('paste',e=>{if($('psApp').hidden||WF.tab!=='pic')return;const it=[...(e.clipboardData||{}).items||[]].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();picLoad(it.getAsFile())}});
+
 $('psHd').onclick=()=>psOpen();$('wfNavB').onclick=()=>psOpen();$('bPS').onclick=()=>psOpen();$('psClose').onclick=psClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('psApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))psClose()});
 wfNavRender();
@@ -4682,7 +4756,7 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
 ['swApp','fdApp','rdApp','psApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
-window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
