@@ -189,6 +189,20 @@ button.geob{background:#0e7a55;border-color:#2ea06f;color:#fff;width:100%;margin
 button.geob:hover{background:#13915f}
 .lith{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
 #geoCsv{width:100%;font:11px monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px}
+#siApp{position:fixed;inset:0;z-index:5000;background:#0b1530;display:flex;flex-direction:column}#siApp[hidden]{display:none}
+#siApp label.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto;margin:0;color:#c9d1d9;white-space:nowrap;font-size:12px}#siApp label.ck input{width:auto;margin:0}
+#siApp .dwtb select{width:auto}
+#siBody{flex:1;display:grid;grid-template-columns:minmax(240px,1fr) minmax(330px,1.7fr) minmax(320px,1.3fr);gap:8px;padding:8px;min-height:0;overflow:auto}@media(max-width:1150px){#siBody{grid-template-columns:minmax(240px,1fr) minmax(330px,1.6fr);grid-auto-rows:minmax(420px,auto)}#siR{grid-column:1/-1}}
+#siBody>div{overflow:auto;background:#0f1a33;border:1px solid #30456e;border-radius:8px;padding:8px;min-height:0}
+#siBody h4{margin:6px 0;color:#9cc4ff;font-size:12.5px}#siBody h4 small{color:var(--mu);font-weight:400}
+#siDrop{border:2px dashed #30456e;border-radius:8px;padding:16px 10px;text-align:center;color:#9cc4ff;cursor:pointer;margin-bottom:6px;font-size:12px}#siDrop.on{border-color:#ffd479;background:#ffd47915}
+table.sit{width:100%;border-collapse:collapse;font-size:11.5px}table.sit th,table.sit td{border-bottom:1px solid #22345a;padding:3px 4px;text-align:left;vertical-align:middle}
+table.sit th{color:#9cc4ff;font-weight:600;position:sticky;top:0;background:#0f1a33;z-index:1}
+table.sit input[type=number]{width:64px;padding:2px 4px;margin:0}table.sit select{width:100%;padding:2px;margin:0}table.sit input[type=checkbox]{width:auto;margin:0}
+table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}table.sit .wn{color:#f0b429;font-size:10.5px}table.sit .er{color:#f85149}table.sit button{padding:1px 6px;margin:0}
+#siLog svg{display:block;width:100%;height:auto;background:#0d1b3d;border-radius:6px}
+#siRaw{width:100%;font:11px monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px}
+#siRawD summary{cursor:pointer;color:#9cc4ff;font-size:12px;margin:8px 0 4px}
 #geoApp{position:fixed;inset:0;z-index:5000;background:#0b1530;display:flex;flex-direction:column}
 #geoApp[hidden]{display:none}
 #v3Bar{flex:none;padding:3px 6px;gap:3px;font-size:11.5px;max-height:45%;overflow:auto;background:#0f1a33}
@@ -318,7 +332,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
     <table class="geot" id="geoBT"></table>
     <div class="geobar">
       <button id="geoAddB">＋ Borehole</button><button id="geoPick" title="Click on the map to add a borehole at any offset">📍 Add on map</button>
-      <button id="geoEx">Load example</button><button id="geoCsvB">CSV import…</button><button id="geoCsvX">⬇ CSV</button><button id="geoClr">Clear</button>
+      <button id="geoEx">Load example</button><button id="siOpenB" class="dwy">📥 Soil investigation import…</button><button id="geoCsvB">CSV import…</button><button id="geoCsvX">⬇ CSV</button><button id="geoClr">Clear</button>
     </div>
     <div id="geoCsvP" hidden>
       <textarea id="geoCsv" rows="6" placeholder="BH,chainage,offset,ground,from,to,code&#10;BH-01,0,-3,,0,1.2,TS&#10;BH-01,0,-3,,1.2,6,CL&#10;… or BH,lat,lon,ground,from,to,code (ground blank = terrain)"></textarea>
@@ -645,6 +659,30 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
     <span class="gl" id="geoHint" style="min-width:0;flex:1"></span>
   </div>
 </div>
+<div id="siApp" hidden>
+  <div class="dwtb">
+    <b class="ttl" style="color:#ffd479">📥 Soil investigation import</b>
+    <button id="siOpenF" class="dwy">📂 Open files…</button><input type="file" id="siFile" multiple accept=".ags,.csv,.txt,.xlsx,.xls,.pdf" hidden>
+    <button id="siSample" title="Generate a sample AGS4 file along the current alignment">Load sample AGS</button><button id="siTpl" title="Excel template: Boreholes, Strata, SPT, Lab, Core sheets">⬇ Excel template</button><button id="siClr">Clear</button>
+    <span style="flex:1"></span>
+    <label class="ck" title="Use the ground level from the file; otherwise the terrain level is used"><input type="checkbox" id="siGL" checked>Ground level from file</label>
+    <label class="ck" title="Set each unit's SPT N (median) and unit weight γ (mean) from the imported data"><input type="checkbox" id="siPar" checked>Update unit N / γ from data</label>
+    <select id="siMode"><option value="merge">Merge – update same ID</option><option value="replace">Replace all boreholes</option></select>
+    <button id="siGo" class="dwy">✓ Add to geology model</button>
+    <button id="siClose" class="dwy">✕ Close</button>
+  </div>
+  <div id="siBody">
+    <div id="siL">
+      <div id="siDrop">Drop <b>AGS</b>, <b>Excel / CSV</b> or <b>PDF</b> borehole logs here<br><small>or click to open files</small></div>
+      <h4>Files</h4><table class="sit" id="siFT"></table>
+      <h4>Strata → lithology units <small>· how each source stratum maps into the model</small></h4><table class="sit" id="siMT"></table>
+      <h4>Unit parameters from the data</h4><table class="sit" id="siUT"></table>
+    </div>
+    <div id="siM"><h4>Boreholes <small>· tick to import · Ch / offset / GL editable (offset − left, + right)</small></h4><table class="sit" id="siBT"></table></div>
+    <div id="siR"><div id="siLog"></div><h4>Lab tests</h4><div id="siLab"></div>
+      <details id="siRawD"><summary>Extracted text (PDF / text) – edit &amp; re-parse</summary><textarea id="siRaw" rows="12"></textarea><button id="siReparse">↻ Re-parse text</button></details></div>
+  </div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
@@ -704,7 +742,8 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
   s.onclick=()=>{go(0);const d=$('seBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s)}
  if(i===1){const s=document.createElement('button');s.className='sub';s.id='geoNav';s.innerHTML='↳ Geology model<span class="st ok" id="geoNavS"></span>';
-  s.onclick=()=>{go(1);const d=$('geoBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s)}});
+  s.onclick=()=>{go(1);const d=$('geoBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s);
+  const s2=document.createElement('button');s2.className='sub';s2.id='siNav';s2.innerHTML='↳ Borehole import (SI)<span class="st" id="siNavS"></span>';s2.onclick=()=>{go(1);siOpen()};bdList.appendChild(s2)}});
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
 let cur=0;
 function go(i){
@@ -2553,8 +2592,9 @@ const GEO_DEF_LITH=()=>[
  {c:'SD',n:'Dense SAND lens',col:'#3b82f6',g:20,N:40,fs:90,qb:4000},
  {c:'RL',n:'Residual soil / weathered rock',col:'#c23b33',g:21,N:60,fs:110,qb:5000}];
 function geoNorm(j){const o=j.opt||{};return{
- lith:(j.lith&&j.lith.length?j.lith:GEO_DEF_LITH()).map(u=>({c:String(u.c||'U').trim()||'U',n:String(u.n||u.c||''),col:/^#[0-9a-f]{6}$/i.test(u.col)?u.col:'#888888',g:+u.g||18,N:+u.N||0,fs:+u.fs||0,qb:+u.qb||0})),
- bh:(j.bh||[]).map(b=>({id:String(b.id||'BH'),s:+b.s||0,o:+b.o||0,z:b.z==null||b.z===''||!isFinite(+b.z)?null:+b.z,lay:(b.lay||[]).map(l=>({l:String(l.l),b:+l.b})).filter(l=>isFinite(l.b)&&l.b>0)})),
+ lith:(j.lith&&j.lith.length?j.lith:GEO_DEF_LITH()).map(u=>({c:String(u.c||'U').trim()||'U',n:String(u.n||u.c||''),col:/^#[0-9a-f]{6}$/i.test(u.col)?u.col:'#888888',g:+u.g||18,N:+u.N||0,fs:+u.fs||0,qb:+u.qb||0,...(u.coh!=null?{coh:+u.coh}:{}),...(u.phi!=null?{phi:+u.phi}:{}),...(u.ucs!=null?{ucs:+u.ucs}:{})})),
+ bh:(j.bh||[]).map(b=>({id:String(b.id||'BH'),s:+b.s||0,o:+b.o||0,z:b.z==null||b.z===''||!isFinite(+b.z)?null:+b.z,lay:(b.lay||[]).map(l=>({l:String(l.l),b:+l.b})).filter(l=>isFinite(l.b)&&l.b>0),
+  ...(b.spt&&b.spt.length?{spt:b.spt}:{}),...(b.lab&&b.lab.length?{lab:b.lab}:{}),...(b.core&&b.core.length?{core:b.core}:{}),...(b.gw!=null&&b.gw!==''&&isFinite(+b.gw)?{gw:+b.gw}:{}),...(b.src?{src:String(b.src)}:{})})),
  opt:{hw:clamp(+o.hw||10,1,5000),pow:clamp(+o.pow||2,0.5,6),base:o.base!=null&&isFinite(+o.base)?Math.max(0,+o.base):3}}}
 var GEO=geoNorm({lith:GEO_DEF_LITH()}),GEOC=null,GM=null,geoVer=1,geoPickOn=false,GEO_AUTO=false;
 try{const j=JSON.parse(localStorage.getItem('pbGEO')||'null');if(j&&j.lith)GEO=geoNorm(j)}catch(_){}
@@ -2875,6 +2915,7 @@ function geoBuild3D(){
    for(const l of[...b.lay].sort((a,c)=>a.b-c.b)){const k=mU.get(l.l.toUpperCase()),a=V3(p,qb.zg-t,k),e=V3(p,qb.zg-l.b,k),h=Math.max(0.05,a[1]-e[1]);
     const cy_=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,14),new THREE.MeshPhongMaterial({color:M.U[k].col,emissive:0x111111,shininess:40}));cy_.position.set(a[0],(a[1]+e[1])/2,a[2]);grp.add(cy_);t=l.b}
    const g0=V3(p,qb.zg),hs=Math.max(1.5,Lm*0.012),st=new THREE.Mesh(new THREE.CylinderGeometry(r*0.8,r*0.8,hs,12),new THREE.MeshPhongMaterial({color:0xe6edf3}));st.position.set(g0[0],g0[1]+hs/2,g0[2]);grp.add(st);
+   if(b.gw!=null&&isFinite(b.gw)){const w=V3(p,qb.zg-b.gw),gm=new THREE.Mesh(new THREE.CylinderGeometry(r*2.4,r*2.4,Math.max(0.08,r*0.3),20),new THREE.MeshPhongMaterial({color:0x38bdf8,emissive:0x0a3d62}));gm.position.set(w[0],w[1],w[2]);grp.add(gm)}
    if(GV.sl){const sp=geoLabel(b.id);sp.position.set(g0[0],g0[1]+hs+Lm*0.012,g0[2]);sp.scale.set(Lm*0.05,Lm*0.0125,1);grp.add(sp)}}}
  // bridge context
  if(GV.sr&&RS){const D=RS.D,dk=[];const s0=Math.max(0,c0),s1=Math.min(AL.L,c1);
@@ -2902,7 +2943,243 @@ $('geoPng').onclick=()=>{GV.ren.render(GV.scene,GV.cam);GV.ren.domElement.toBlob
 $('geoQa').onclick=()=>{const s=parseFloat($('geoQs').value),o=parseFloat($('geoQo').value)||0,lay=geoParseLog($('geoQl').value);
  if(!isFinite(s)){status('Enter a chainage for the borehole.','er');return}
  if(geoAddBH(s,o,lay,$('geoQi').value.trim()||null)){$('geoQi').value='';$('geoQs').value=fx(s+10,0)}};
-window.__bridge={get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+// ───────────── Soil investigation importer (AGS / Excel / CSV / PDF) ─────────────
+const SI={files:[],B:[],map:{},ed:{},sel:null};
+const siNum=v=>{if(v==null)return null;if(typeof v==='number')return isFinite(v)?v:null;const s=String(v).trim();if(!s)return null;
+ const m=s.match(/^(?:CH\s*)?(\d+)\+(\d+(?:\.\d+)?)$/i);if(m)return +m[1]*1000+ +m[2];const n=s.replace(/,(?=\d{3}\b)/g,'').match(/-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/);return n?+n[0]:null};
+const siOff=v=>{const n=siNum(v);if(n==null)return null;const s=String(v);return/\b(L|LT|LHS|left)\b/i.test(s)?-Math.abs(n):/\b(R|RT|RHS|right)\b/i.test(s)?Math.abs(n):n};
+const siNew=(id,src)=>({id,src,ch:null,off:null,gl:null,lat:null,lon:null,E:null,N:null,fdep:null,str:[],spt:[],gwL:[],lab:[],core:[],warn:[]});
+function siCsv(t){const hd=t.slice(0,2000),d=(hd.match(/\t/g)||[]).length>(hd.match(/,/g)||[]).length?'\t':(hd.match(/;/g)||[]).length>(hd.match(/,/g)||[]).length?';':',';
+ const R=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===d){row.push(f);f=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
+ if(f!==''||row.length){row.push(f);R.push(row)}return R}
+// AGS4 (GROUP/HEADING/DATA) and AGS3 (**GROUP, *HEADING, <CONT>)
+function siAGS(txt,src){const R=siCsv(txt.replace(/^\uFEFF/,'')),G={};let g=null;
+ for(const r of R){if(!r.length||r.every(x=>String(x).trim()===''))continue;const a=String(r[0]).trim();
+  if(a==='GROUP'){g=G[r[1]]={h:[],rows:[]};continue}
+  if(a==='HEADING'&&g){g.h=r.slice(1);continue}
+  if(a==='DATA'&&g){const o={};g.h.forEach((k,i)=>o[k]=r[i+1]);g.rows.push(o);continue}
+  if(a==='UNIT'||a==='TYPE')continue;
+  if(/^\*\*/.test(a)){g=G[a.slice(2)]={h:[],rows:[],v3:true};continue}
+  if(g&&g.v3){if(/^\*/.test(a)){if(!g.lock)g.h.push(...r.map(x=>String(x).replace(/^\*/,'').trim()).filter(Boolean));continue}
+   if(a==='<UNITS>'){g.lock=true;continue}
+   if(a==='<CONT>'){const p=g.rows[g.rows.length-1];if(p)g.h.forEach((k,i)=>{if(i>0&&r[i])p[k]=(p[k]||'')+r[i]});continue}
+   g.lock=true;const o={};g.h.forEach((k,i)=>o[k]=r[i]);g.rows.push(o)}}
+ const B=new Map(),F=(r,...k)=>{for(const x of k)if(r[x]!=null&&String(r[x]).trim()!=='')return r[x];return null},
+  bh=r=>{const id=String(F(r,'LOCA_ID','HOLE_ID')||'').trim();if(!id)return null;if(!B.has(id))B.set(id,siNew(id,src));return B.get(id)},rows=n=>(G[n]||{rows:[]}).rows;
+ for(const r of rows(G.LOCA?'LOCA':'HOLE')){const b=bh(r);if(!b)continue;
+  b.gl=siNum(F(r,'LOCA_GL','HOLE_GL'));b.ch=siNum(F(r,'LOCA_CNGE','HOLE_CNGE','LOCA_CHAN','HOLE_CHAN','LOCA_CHNG'));b.off=siOff(F(r,'LOCA_OFFS','HOLE_OFFS','LOCA_OFST'));
+  b.lat=siNum(F(r,'LOCA_LAT'));b.lon=siNum(F(r,'LOCA_LON'));b.E=siNum(F(r,'LOCA_NATE','HOLE_NATE'));b.N=siNum(F(r,'LOCA_NATN','HOLE_NATN'));b.fdep=siNum(F(r,'LOCA_FDEP','HOLE_FDEP'))}
+ for(const r of rows('GEOL')){const b=bh(r);if(!b)continue;const ba=siNum(r.GEOL_BASE);if(ba==null)continue;
+  b.str.push({t:siNum(r.GEOL_TOP)??0,b:ba,desc:String(r.GEOL_DESC||'').trim(),leg:String(r.GEOL_LEG||'').trim(),geol:String(F(r,'GEOL_GEOL','GEOL_GEO2')||'').trim()})}
+ for(const r of rows('ISPT')){const b=bh(r);if(!b)continue;const d=siNum(r.ISPT_TOP);let n=siNum(F(r,'ISPT_NVAL','ISPT_MAIN'));
+  if(n==null&&r.ISPT_REP){const m=String(r.ISPT_REP).match(/N\s*=\s*(\d+)/i);n=m?+m[1]:/\d+\s*\/\s*\d+/.test(r.ISPT_REP)?50:null}if(d!=null&&n!=null)b.spt.push({d,N:n})}
+ for(const[gn,ks]of[['WSTD',['WSTD_POST','WSTD_DPTH']],['WSTG',['WSTG_POST','WSTG_DPTH']]])for(const r of rows(gn)){const b=bh(r),d=siNum(F(r,...ks));if(b&&d!=null)b.gwL.push({d,k:gn})}
+ for(const r of rows('MOND')){if(!/WDEP|GWL|WATER|WL/i.test(r.MOND_TYPE||''))continue;const b=bh(r),d=siNum(r.MOND_RDNG);if(b&&d!=null)b.gwL.push({d,k:'MOND'})}
+ for(const r of rows('CORE')){const b=bh(r);if(!b)continue;const t=siNum(r.CORE_TOP),ba=siNum(r.CORE_BASE);if(t==null||ba==null)continue;b.core.push({t,b:ba,tcr:siNum(r.CORE_PREC),scr:siNum(r.CORE_SREC),rqd:siNum(r.CORE_RQD)})}
+ for(const[gn,g2]of Object.entries(G)){if(/^(LOCA|HOLE|GEOL|ISPT|CORE|WSTG|WSTD|MOND|PROJ|TRAN|UNIT|ABBR|TYPE|DICT|FILE|HDPH|SAMP|HDIA|DREM|DETL|FRAC|DISC|PTIM|IPRM|CDIA)$/.test(gn))continue;
+  for(const r of g2.rows){const b=bh(r);if(!b)continue;const o={d:siNum(F(r,'SPEC_DPTH','SAMP_TOP',gn+'_DPTH',gn+'_TOP')),src:gn};let any=false;
+   for(const[k,v]of Object.entries(r)){const x=siNum(v);if(x==null)continue;
+    if(/_BDEN$/.test(k)){o.g=+(x*9.81).toFixed(2);any=true}else if(/_(UWT|BUWT)$/.test(k)){o.g=x;any=true}
+    else if(/_CU$/.test(k)){o.cu=x;any=true}else if(/_(P?COH|COHE)$/.test(k)){o.c=x;any=true}else if(/_(P?PHI|PFRI)$/.test(k)){o.phi=x;any=true}else if(/_UCS$/.test(k)){o.ucs=x;any=true}}
+   if(any&&o.d!=null)b.lab.push(o)}}
+ return[...B.values()]}
+// generic tables (CSV / Excel sheets) – columns recognised by header text
+const SI_ROLES=[['id',/^(bh|b\.?h\.?\s*(no|id|ref)?|bore\s*hole(\s*(no|id|ref|name))?|hole(\s*(no|id))?|loca_id|hole_id|id|location(\s*id)?|test\s*point)\.?$/i],
+ ['gw',/water|gwl|^w\.?l\.?\b|wstg|wstd/i],['ch',/chain|^ch\b|cnge|station/i],['off',/offset|offs|ofst/i],['lat',/^lat/i],['lon',/^(lon|lng)/i],
+ ['E',/east|nate|^x\b/i],['N_',/north|natn|^y\b/i],['gl',/ground|^gl\b|^rl\b|elev|reduced\s*level|collar/i],
+ ['top',/^(depth\s*)?(from|top)\b|_top$/i],['base',/^(depth\s*)?(to|base|bottom)\b|_base$/i],
+ ['tcr',/^tcr\b|total\s*core|_prec$/i],['scr',/^scr\b|solid\s*core|_srec$/i],['rqd',/rqd/i],['depth',/(spt|test|sample|specimen)\s*depth|depth\s*of\s*(test|sample)/i],
+ ['N',/^n$|^n[\s_-]?(val|value)|^spt|blow|nval|^n60/i],['gamma',/gamma|γ|unit\s*w|bulk\s*dens|bden|weight/i],['ucs',/ucs|compress/i],
+ ['phi',/phi|φ|fric/i],['cu',/^cu\b|^su\b|undrained/i],['c',/^c'?\s*(\(|$)|coh/i],['desc',/desc/i],['code',/code|unit|legend|^leg|stratum|layer|geol|soil\s*type|lith/i],
+ ['depth',/depth|dpth|^d\s*\(|^z\b/i]];
+function siHdr(row){const H={};(row||[]).forEach((x,i)=>{const s=String(x??'').trim();if(!s)return;for(const[k,re]of SI_ROLES)if(H[k]==null&&re.test(s)){H[k]=i;break}});return H}
+function siTable(rows,src,def){let hi=-1,best=1,H=null;
+ for(let i=0;i<Math.min(15,rows.length);i++){const h=siHdr(rows[i]),n=Object.keys(h).length;if(n>best){best=n;hi=i;H=h}}
+ if(!H)return[];const B=new Map();let lastId=null;def=String(def||src).replace(/\.[^.]+$/,'');
+ for(const r of rows.slice(hi+1)){if(!r||r.every(x=>x===''||x==null))continue;const v=k=>H[k]!=null?r[H[k]]:null,n=k=>siNum(v(k));
+  let id=v('id');id=id!=null&&String(id).trim()!==''?String(id).trim():(H.id!=null?lastId:def);if(!id)continue;lastId=id;
+  if(!B.has(id))B.set(id,siNew(id,src));const b=B.get(id);
+  for(const k of['ch','gl','lat','lon','E'])if(n(k)!=null&&b[k]==null)b[k]=n(k);if(n('N_')!=null&&b.N==null)b.N=n('N_');
+  if(v('off')!=null&&siOff(v('off'))!=null&&b.off==null)b.off=siOff(v('off'));if(n('gw')!=null)b.gwL.push({d:n('gw'),k:'T'});
+  const t=n('top'),ba=n('base'),d=n('depth'),code=v('code')!=null?String(v('code')).trim():'',desc=v('desc')!=null?String(v('desc')).trim():'';
+  if((code||desc)&&(ba!=null||(d!=null&&t==null))){const bb=ba??d,tt=t??(b.str.length?b.str[b.str.length-1].b:0);if(bb>tt)b.str.push({t:tt,b:bb,desc,leg:code,geol:''})}
+  if(t!=null&&ba!=null&&(n('tcr')!=null||n('rqd')!=null))b.core.push({t,b:ba,tcr:n('tcr'),scr:n('scr'),rqd:n('rqd')});
+  const dd=d??t;if(n('N')!=null&&dd!=null)b.spt.push({d:dd,N:n('N')});
+  if(dd!=null&&['gamma','c','cu','phi','ucs'].some(k=>n(k)!=null)){const o={d:dd,src:'table'};if(n('gamma')!=null)o.g=n('gamma');if(n('c')!=null)o.c=n('c');if(n('cu')!=null)o.cu=n('cu');if(n('phi')!=null)o.phi=n('phi');if(n('ucs')!=null)o.ucs=n('ucs');b.lab.push(o)}}
+ return[...B.values()]}
+let SIXL=null,SIPJ=null;
+async function siXL(){return SIXL||(SIXL=await import('https://cdn.sheetjs.com/xlsx-0.20.2/package/xlsx.mjs'))}
+async function siXlsx(buf,src){const XL=await siXL(),wb=XL.read(buf,{type:'array'});let out=[];
+ for(const n of wb.SheetNames){const rows=XL.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});out=out.concat(siTable(rows,src,wb.SheetNames.length>1?n:src))}return out}
+async function siPdfText(buf){if(!SIPJ){SIPJ=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');SIPJ.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs'}
+ const doc=await SIPJ.getDocument({data:buf}).promise,pages=[];
+ for(let p=1;p<=doc.numPages;p++){const tc=await(await doc.getPage(p)).getTextContent(),L=[];
+  for(const it of tc.items){if(!it.str||!it.str.trim())continue;const y=it.transform[5],x=it.transform[4];let l=L.find(q=>Math.abs(q.y-y)<=3);if(!l)L.push(l={y,it:[]});l.it.push({x,s:it.str})}
+  L.sort((a,b)=>b.y-a.y);pages.push(L.map(l=>l.it.sort((a,b)=>a.x-b.x).map(i=>i.s.trim()).join('  ')).join('\n'))}
+ return pages}
+// free-text borehole logs (PDF text layer / .txt)
+const SI_SOIL=/\b(clay|silt|sand|gravel|peat|topsoil|made\s*ground|fill|cobbles?|boulders?|rock|granite|sandstone|mudstone|siltstone|limestone|shale|schist|basalt|gneiss|residual|weathered|tuff|marl|chalk|laterite)\b/i;
+function siText(pages,src){const out=new Map();let cur=null;const idRe=/\b(?:bore\s*hole|BH|hole)\s*(?:no\.?|id|ref\.?|number)?\s*[:#.]?\s*([A-Z]{0,4}[-\s]?\d+[A-Z]?)\b/i;
+ for(const pg of pages){const m=pg.match(idRe);let id=null;if(m){const raw=m[1].replace(/\s+/g,'').replace(/^-+/,'');id=/^[A-Z]/i.test(raw)?raw.toUpperCase():'BH-'+raw}
+  cur=id||cur||String(src).replace(/\.[^.]+$/,'');if(!out.has(cur))out.set(cur,siNew(cur,src));siTextInto(out.get(cur),pg)}
+ return[...out.values()]}
+function siTextInto(b,t){const g=re=>{const m=t.match(re);return m?m[1]:null};
+ if(b.gl==null)b.gl=siNum(g(/(?:ground\s*(?:level|elevation|lvl)|existing\s*ground|\bG\.?L\.?|\bR\.?L\.?|collar\s*(?:level|elev(?:ation)?))\s*(?:\([^)]*\))?\s*[:=]?\s*(-?\d+(?:\.\d+)?)/i));
+ if(b.ch==null)b.ch=siNum(g(/(?:chainage|\bCH\b\.?)\s*[:=]?\s*(\d+\+\d+(?:\.\d+)?|\d+(?:\.\d+)?)/i));
+ if(b.off==null){const m=t.match(/offset\s*[:=]?\s*(-?\d+(?:\.\d+)?)\s*m?\s*(LT|RT|LHS|RHS|L|R|left|right)?/i);if(m)b.off=siOff(m[1]+' '+(m[2]||''))}
+ if(b.lat==null){const la=g(/lat(?:itude)?\s*[:=]?\s*(-?\d+\.\d+)/i),lo=g(/lon(?:gitude)?\s*[:=]?\s*(-?\d+\.\d+)/i);if(la&&lo){b.lat=+la;b.lon=+lo}}
+ for(const m of t.matchAll(/(?:water\s*(?:level|table|strike)|ground\s*water(?:\s*level)?|\bG\.?W\.?L\.?|\bW\.?L\.?)\s*(?:\([^)]*\))?\s*(?:at|=|:)?\s*(\d+(?:\.\d+)?)\s*m/gi))b.gwL.push({d:+m[1],k:'PDF'});
+ let lastD=null;
+ for(const ln of t.split('\n')){
+  const rng=ln.match(/(?:^|\s)(\d{1,3}(?:\.\d{1,2})?)\s*(?:m\s*)?(?:-|–|—|to)\s*(\d{1,3}(?:\.\d{1,2})?)\s*m?\b\s*[:.]?\s*(.*)$/i);
+  if(rng&&+rng[2]>+rng[1]){const desc=rng[3].trim();
+   if(/RQD|TCR|SCR/i.test(ln)){const v=k=>{const m=ln.match(new RegExp(k+'\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)\\s*%?','i'));return m?+m[1]:null};b.core.push({t:+rng[1],b:+rng[2],tcr:v('TCR'),scr:v('SCR'),rqd:v('RQD')})}
+   else if(SI_SOIL.test(desc))b.str.push({t:+rng[1],b:+rng[2],desc,leg:'',geol:''})}
+  else{const one=ln.match(/^\s*(\d{1,3}\.\d{1,2})\s*m?\s+(.{6,})$/);if(one&&SI_SOIL.test(one[2])&&!/\bN\s*=|SPT/i.test(ln)){const bb=+one[1],tt=b.str.length?b.str[b.str.length-1].b:0;if(bb>tt)b.str.push({t:tt,b:bb,desc:one[2].trim(),leg:'',geol:''})}}
+  const nm=ln.match(/\bN\s*(?:60)?\s*[=:]\s*(\d+)(?:\s*\/\s*\d+)?/i)||(/\bSPT\b/i.test(ln)?ln.match(/(?:^|\s)(\d{1,3})\s*(?:blows|\/\s*\d+\s*mm)/i):null);
+  if(nm){const dm=ln.replace(nm[0],' ').match(/(\d{1,3}\.\d{1,2})/);const d=dm?+dm[1]:lastD;if(d!=null)b.spt.push({d,N:+nm[1]})}
+  const lv=re=>{const m=ln.match(re);return m?+m[1]:null},gg=lv(/(?:γ|gamma|unit\s*weight)\s*[:=]?\s*(\d+(?:\.\d+)?)/i),cc=lv(/\bc'?\s*[:=]\s*(\d+(?:\.\d+)?)/i),
+   cu=lv(/\b(?:cu|su|undrained\s*shear\s*strength)\s*[:=]?\s*(\d+(?:\.\d+)?)/i),ph=lv(/(?:φ'?|phi'?|friction\s*angle)\s*[:=]?\s*(\d+(?:\.\d+)?)/i),uc=lv(/\bUCS\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+  if([gg,cc,cu,ph,uc].some(x=>x!=null)){const dm=ln.match(/(\d{1,3}\.\d{1,2})\s*m\b/)||ln.match(/^\s*(\d{1,3}(?:\.\d{1,2})?)\b/);const o={d:dm?+dm[1]:lastD,src:'text'};
+   if(gg!=null)o.g=gg;if(cc!=null)o.c=cc;if(cu!=null)o.cu=cu;if(ph!=null)o.phi=ph;if(uc!=null)o.ucs=uc;if(o.d!=null)b.lab.push(o)}
+  const d0=ln.match(/^\s*(\d{1,3}\.\d{1,2})\b/);if(d0)lastD=+d0[1]}}
+function siClass(s){const d=String(s||''),l=d.toLowerCase();
+ if(/topsoil|made\s*ground|\bfill\b/.test(l))return'TOPSOIL / FILL';
+ if(/residual|completely\s*weathered|grade\s*(v|vi|5|6)\b/.test(l))return'RESIDUAL SOIL';
+ if(/(granite|sandstone|mudstone|siltstone|limestone|basalt|schist|shale|gneiss|andesite|\brock\b|tuff|grade\s*(i|ii|iii|iv|1|2|3|4)\b)/.test(l))return'ROCK';
+ const up=d.match(/\b(CLAY|SILT|SAND|GRAVEL|PEAT|COBBLES|BOULDERS)\b/);if(up)return up[1];
+ let best='',bi=-1;for(const k of['clay','silt','sand','gravel','peat']){const i=l.lastIndexOf(k);if(i>bi){bi=i;best=k}}return best.toUpperCase()}
+function siGuess(key,desc){const U=GEO.lith,K=key.toUpperCase(),hit=U.find(u=>u.c.toUpperCase()===K||u.n.toUpperCase()===K);if(hit)return hit.c;
+ const c=siClass(key+' '+(desc||'')),want={'TOPSOIL / FILL':'TS',CLAY:'CL',SILT:'CL',PEAT:'CL',SAND:'SD',GRAVEL:'SD',COBBLES:'SD',BOULDERS:'SD','RESIDUAL SOIL':'RS',ROCK:'RL'}[c];
+ if(want&&U.some(u=>u.c===want))return want;const w=(c.split(/\W+/)[0]||'');const byN=w&&U.find(u=>u.n.toUpperCase().includes(w));return byN?byN.c:'+new'}
+function siRebuild(){const M=new Map();
+ for(const f of SI.files)for(const b0 of f.list){const b=structuredClone(b0);if(!M.has(b.id)){M.set(b.id,b);continue}const a=M.get(b.id);
+  for(const k of['ch','off','gl','lat','lon','E','N','fdep'])if(a[k]==null&&b[k]!=null)a[k]=b[k];for(const k of['str','spt','gwL','lab','core'])a[k].push(...b[k]);if(!a.src.split(' + ').includes(b.src))a.src+=' + '+b.src}
+ SI.B=[...M.values()];
+ for(const b of SI.B){b.warn=[];b.str.sort((a,c)=>a.t-c.t||a.b-c.b);b.str=b.str.filter((s,i,A)=>!i||s.t!==A[i-1].t||s.b!==A[i-1].b);
+  b.spt.sort((a,c)=>a.d-c.d);b.core.sort((a,c)=>a.t-c.t);b.lab.sort((a,c)=>a.d-c.d);
+  const st=b.gwL.filter(x=>x.k!=='WSTG');b.gw=(st.length?st:b.gwL).reduce((m,x)=>m==null||x.d<m?x.d:m,null);
+  for(const s of b.str){const leg=String(s.leg||'').trim();s.key=leg&&GEO.lith.some(u=>u.c.toUpperCase()===leg.toUpperCase())?leg.toUpperCase():(String(s.geol||'').trim().toUpperCase()||siClass(s.desc+' '+leg)||leg.toUpperCase()||'UNCLASSIFIED')}
+  if(b.ch==null&&b.lat!=null&&b.lon!=null&&AL){const p=geoProj(...toXY(b.lat,b.lon));b.ch=+p.s.toFixed(2);if(b.off==null)b.off=+p.o.toFixed(2);b.warn.push('Ch/offset from lat/lon')}
+  const e=SI.ed[b.id]||{};for(const k of['ch','off','gl'])if(k in e)b[k]=e[k];
+  b.D=Math.max(0,...b.str.map(s=>s.b),...b.spt.map(s=>s.d),...b.core.map(c=>c.b),b.fdep||0);
+  if(b.ch==null)b.warn.push('enter chainage');if(!b.str.length)b.warn.push('no strata');if(b.ch!=null&&b.off==null)b.warn.push('offset → 0');
+  b.inc='inc' in e?e.inc:(b.ch!=null&&b.str.length>0)}
+ const ex={};for(const b of SI.B)for(const s of b.str)if(!ex[s.key])ex[s.key]=s.desc;
+ for(const k of Object.keys(ex))if(!(k in SI.map))SI.map[k]=siGuess(k,ex[k]);
+ if(!SI.B.some(b=>b.id===SI.sel))SI.sel=SI.B[0]?SI.B[0].id:null;siRender()}
+async function siLoad(files){for(const f of files){const ext=f.name.split('.').pop().toLowerCase(),rec={name:f.name,kind:ext.toUpperCase(),list:[],note:'reading…'};SI.files.push(rec);siRender();
+  try{if(ext==='pdf'){rec.kind='PDF';const pg=await siPdfText(await f.arrayBuffer());rec.text=pg.join('\n\f\n');rec.list=siText(pg,f.name);rec.note=pg.join('').trim()?'':'no text layer – scanned PDF? OCR it first'}
+   else if(ext==='xlsx'||ext==='xls'){rec.kind='Excel';rec.list=await siXlsx(await f.arrayBuffer(),f.name);rec.note=''}
+   else{const tx=await f.text();if(/^\uFEFF?\s*"?(GROUP|\*\*)/.test(tx)){rec.kind='AGS';rec.list=siAGS(tx,f.name)}else if(ext==='csv'){rec.kind='CSV';rec.list=siTable(siCsv(tx),f.name,f.name)}else{rec.kind='Text';rec.text=tx;rec.list=siText(tx.split('\f'),f.name)}rec.note=''}
+   if(!rec.note&&!rec.list.length)rec.note='no boreholes recognised'}catch(e){rec.note='error: '+e.message;console.error(e)}}
+ siRebuild();const n=SI.B.length;status(`Soil investigation: ${n} borehole${n===1?'':'s'} read from ${SI.files.length} file(s).`,n?'ok':'er')}
+function siStats(){const S=new Map();
+ for(const b of SI.B){if(!b.inc)continue;for(const s of b.str){const c=SI.map[s.key];if(!c||c==='+new')continue;if(!S.has(c))S.set(c,{N:[],g:[],c:[],cu:[],phi:[],ucs:[],rqd:[]});const o=S.get(c),inn=d=>d>s.t-1e-6&&d<=s.b+1e-6;
+  for(const p of b.spt)if(inn(p.d))o.N.push(p.N);for(const l of b.lab)if(inn(l.d))for(const k of['g','c','cu','phi','ucs'])if(l[k]!=null)o[k].push(l[k]);
+  for(const r of b.core)if(r.rqd!=null&&inn((r.t+r.b)/2))o.rqd.push(r.rqd)}}return S}
+const siMed=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2},siAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function siLogSvg(b){if(!b)return'<p style="color:var(--mu);padding:20px">Open files or load the sample, then select a borehole.</p>';
+ const D=Math.max(5,Math.ceil(b.D+0.5)),H=clamp(D*16,320,1500),y=d=>40+d*(H-50)/D,W=480,uc=c=>{const u=GEO.lith.find(u=>u.c===c);return u?u.col:'#666'};
+ let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="9">`;
+ s+=`<text x="4" y="13" fill="#ffd479" font-size="11.5" font-weight="700">${esc(b.id)}</text><text x="70" y="13" fill="#9cc4ff" font-size="10">Ch ${b.ch!=null?fx(b.ch,1):'?'} · Off ${b.off!=null?fx(b.off,1):'?'} · GL ${b.gl!=null?fx(b.gl,2)+' m':'terrain'}${b.gw!=null?` · GWL ${fx(b.gw,2)} m bgl`:''}</text>`;
+ s+=`<g fill="#9cc4ff"><text x="2" y="32">m</text><text x="46" y="32">Unit</text><text x="98" y="32">Description</text><text x="292" y="32">SPT N</text><text x="402" y="32">TCR ▒ / RQD █ %</text></g>`;
+ const st=D>40?10:D>20?5:D>8?2:1;for(let d=0;d<=D;d+=st)s+=`<line x1="24" x2="${W}" y1="${y(d)}" y2="${y(d)}" stroke="#1d2d50"/><text x="20" y="${y(d)+3}" fill="#8b949e" text-anchor="end">${d}</text>`;
+ for(const z of b.str){const c=SI.map[z.key],y0=y(z.t),y1=y(z.b),h=y1-y0,fill=c==='+new'?'#8b8b8b':c?uc(c):'#2a2f3a';
+  s+=`<rect x="44" y="${y0}" width="48" height="${Math.max(0.6,h)}" fill="${fill}" stroke="#0b1530" stroke-width=".6"><title>${esc(z.t+'–'+z.b+' m: '+z.desc)}</title></rect><line x1="44" x2="285" y1="${y1}" y2="${y1}" stroke="#30456e"/>`;
+  if(h>10){s+=`<text x="68" y="${(y0+y1)/2+3}" fill="#fff" text-anchor="middle" font-weight="700">${esc(c==='+new'?'new':c||'skip')}</text>`;
+   const words=String(z.desc||z.key).split(/\s+/),out=[];let line='';for(const w of words){if((line+' '+w).length>36){out.push(line);line=w}else line=line?line+' '+w:w}out.push(line);
+   const mx=Math.max(1,Math.floor((h-2)/10));out.slice(0,mx).forEach((q,i)=>s+=`<text x="98" y="${y0+10+i*10}" fill="#c9d1d9">${esc(q)}${i===mx-1&&out.length>mx?'…':''}</text>`)}}
+ const x0=292,x1=392,Nm=Math.max(50,...b.spt.map(p=>p.N)),xs=N=>x0+(x1-x0)*Math.min(N,Nm)/Nm;
+ for(let n=0;n<=Nm;n+=Nm>60?20:10)s+=`<line x1="${xs(n)}" x2="${xs(n)}" y1="36" y2="${H-8}" stroke="#1d2d50"/><text x="${xs(n)}" y="${H-1}" fill="#8b949e" text-anchor="middle">${n}</text>`;
+ if(b.spt.length){s+=`<polyline fill="none" stroke="#f2c94c" stroke-width="1.4" points="${b.spt.map(p=>xs(p.N)+','+y(p.d)).join(' ')}"/>`;for(const p of b.spt)s+=`<circle cx="${xs(p.N)}" cy="${y(p.d)}" r="2.6" fill="#f2c94c"><title>${fx(p.d,2)} m: N = ${p.N}</title></circle><text x="${xs(p.N)+4}" y="${y(p.d)+3}" fill="#f2c94c" font-size="8">${p.N}</text>`}
+ const c0=402,cw=74;for(const r of b.core){const y0=y(r.t),h=Math.max(0.6,y(r.b)-y0);if(r.tcr!=null)s+=`<rect x="${c0}" y="${y0}" width="${cw*Math.min(100,r.tcr)/100}" height="${h}" fill="#7dd3fc55" stroke="#0b1530" stroke-width=".4"/>`;
+  if(r.rqd!=null)s+=`<rect x="${c0}" y="${y0+h*0.25}" width="${cw*Math.min(100,r.rqd)/100}" height="${h*0.5}" fill="#0ea5e9"><title>${r.t}–${r.b} m · TCR ${r.tcr??'–'}% · SCR ${r.scr??'–'}% · RQD ${r.rqd}%</title></rect>`}
+ if(b.gw!=null){const g=y(b.gw);s+=`<line x1="24" x2="${W}" y1="${g}" y2="${g}" stroke="#38bdf8" stroke-dasharray="5 3" stroke-width="1.2"/><path d="M84 ${g-8} h12 l-6 8z" fill="#38bdf8"/><text x="${W-4}" y="${g-3}" fill="#38bdf8" text-anchor="end">GWL ${fx(b.gw,2)} m</text>`}
+ return s+'</svg>'}
+function siRender(){if($('siApp').hidden)return;
+ $('siFT').innerHTML='<tr><th>File</th><th>Type</th><th>BH</th><th></th></tr>'+(SI.files.map((f,i)=>`<tr><td title="${esc(f.name)}">${esc(f.name.length>28?f.name.slice(0,26)+'…':f.name)}${f.note?`<div class="${/error|no /.test(f.note)?'er':'wn'}">${esc(f.note)}</div>`:''}</td><td>${f.kind}</td><td>${f.list.length}</td><td><button data-rf="${i}" title="Remove">✕</button></td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--mu)">No files yet.</td></tr>');
+ const K=new Map();for(const b of SI.B)for(const s of b.str){const o=K.get(s.key)||{n:0,ex:s.desc};o.n++;K.set(s.key,o)}
+ const opts=v=>GEO.lith.map(u=>`<option value="${esc(u.c)}"${u.c===v?' selected':''}>${esc(u.c)} – ${esc(u.n)}</option>`).join('')+`<option value="+new"${v==='+new'?' selected':''}>＋ New unit</option><option value=""${v===''?' selected':''}>— skip</option>`;
+ $('siMT').innerHTML='<tr><th>Source stratum</th><th>n</th><th>Model unit</th></tr>'+([...K].map(([k,o])=>`<tr><td title="${esc(o.ex)}"><b>${esc(k)}</b><div style="color:var(--mu);font-size:10.5px">${esc(String(o.ex).slice(0,60))}</div></td><td>${o.n}</td><td><select data-mk="${esc(k)}">${opts(SI.map[k]??'')}</select></td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--mu)">–</td></tr>');
+ const S=siStats(),f1=(v,n=1)=>v==null?'–':fx(v,n);
+ $('siUT').innerHTML='<tr><th>Unit</th><th>SPT</th><th>N med</th><th>γ</th><th>c′/cu</th><th>φ′</th><th>UCS</th><th>RQD</th></tr>'+([...S].map(([c,o])=>`<tr><td><b>${esc(c)}</b></td><td>${o.N.length}</td><td>${f1(siMed(o.N),0)}</td><td>${f1(siAvg(o.g))}</td><td>${f1(siAvg(o.c),0)}/${f1(siAvg(o.cu),0)}</td><td>${f1(siAvg(o.phi),0)}</td><td>${f1(siAvg(o.ucs),0)}</td><td>${f1(siAvg(o.rqd),0)}</td></tr>`).join('')||'<tr><td colspan="8" style="color:var(--mu)">–</td></tr>');
+ $('siBT').innerHTML='<tr><th><input type="checkbox" id="siAll" title="All"></th><th>ID</th><th>Ch (m)</th><th>Off (m)</th><th>GL (m)</th><th>Depth</th><th>Strata</th><th>SPT</th><th>GWL</th><th>Lab</th><th>Core</th></tr>'+
+  (SI.B.map(b=>`<tr data-b="${esc(b.id)}" class="${b.id===SI.sel?'sel':''}"><td><input type="checkbox" data-f="inc" ${b.inc?'checked':''}></td><td><b>${esc(b.id)}</b><div class="wn">${esc(b.warn.join(' · '))}</div><div style="color:var(--mu);font-size:10px">${esc(b.src)}</div></td>
+   <td><input type="number" step="0.1" data-f="ch" value="${b.ch??''}"></td><td><input type="number" step="0.1" data-f="off" value="${b.off??''}"></td><td><input type="number" step="0.01" data-f="gl" value="${b.gl??''}" placeholder="terrain"></td>
+   <td>${fx(b.D,1)}</td><td>${b.str.length}</td><td>${b.spt.length}</td><td>${b.gw!=null?fx(b.gw,2):'–'}</td><td>${b.lab.length}</td><td>${b.core.length}</td></tr>`).join('')||'<tr><td colspan="11" style="color:var(--mu);padding:10px">Drop AGS / Excel / CSV / PDF files on the left, or click <b>Load sample AGS</b>.</td></tr>');
+ const b=SI.B.find(x=>x.id===SI.sel);$('siLog').innerHTML=siLogSvg(b);
+ $('siLab').innerHTML=b&&b.lab.length?'<table class="sit"><tr><th>Depth</th><th>γ kN/m³</th><th>c′ kPa</th><th>cu kPa</th><th>φ′ °</th><th>UCS MPa</th><th>Test</th></tr>'+b.lab.map(l=>`<tr><td>${fx(l.d,2)}</td><td>${l.g??'–'}</td><td>${l.c??'–'}</td><td>${l.cu??'–'}</td><td>${l.phi??'–'}</td><td>${l.ucs??'–'}</td><td>${esc(l.src||'')}</td></tr>`).join('')+'</table>':'<p style="color:var(--mu);font-size:11.5px">No lab results for this borehole.</p>';
+ const f=b&&SI.files.find(f=>f.text!=null&&b.src.split(' + ').includes(f.name));$('siRawD').style.display=f?'':'none';if(f&&$('siRaw').dataset.f!==f.name){$('siRaw').value=f.text;$('siRaw').dataset.f=f.name}
+ const n=SI.B.filter(b=>b.inc).length;$('siGo').textContent=`✓ Add ${n} borehole${n===1?'':'s'} to geology model`;$('siGo').disabled=!n}
+function siApply(){const inc=SI.B.filter(b=>b.inc&&b.ch!=null&&b.str.length);if(!inc.length){status('Nothing to import – tick boreholes that have a chainage and strata.','er');return}
+ const pal=['#f59e0b','#14b8a6','#ec4899','#84cc16','#6366f1','#f97316','#06b6d4','#a3a3a3'];let pi=0;
+ for(const[k,v]of Object.entries(SI.map))if(v==='+new'&&inc.some(b=>b.str.some(s=>s.key===k))){let c=k.replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase()||'U';const c0=c;let i=1;while(GEO.lith.some(u=>u.c.toUpperCase()===c))c=c0+(++i);
+  const cl=siClass(k),at=cl==='ROCK'?GEO.lith.length:cl==='TOPSOIL / FILL'?0:Math.max(0,GEO.lith.length-1);
+  GEO.lith.splice(at,0,{c,n:k.charAt(0)+k.slice(1).toLowerCase(),col:pal[pi++%pal.length],g:18,N:10,fs:50,qb:1500});SI.map[k]=c}
+ if($('siMode').value==='replace')GEO.bh=[];let n=0;
+ for(const b of inc){const lay=[];for(const s of[...b.str].sort((a,c)=>a.b-c.b)){const c=SI.map[s.key];if(!c)continue;if(lay.length&&lay[lay.length-1].l===c)lay[lay.length-1].b=+s.b.toFixed(2);else lay.push({l:c,b:+s.b.toFixed(2)})}
+  if(!lay.length)continue;n++;
+  const nb={id:b.id,s:+b.ch.toFixed(2),o:+(b.off||0).toFixed(2),z:$('siGL').checked&&b.gl!=null?b.gl:null,lay,src:b.src};
+  if(b.spt.length)nb.spt=b.spt;if(b.lab.length)nb.lab=b.lab;if(b.core.length)nb.core=b.core;if(b.gw!=null)nb.gw=b.gw;
+  const i=GEO.bh.findIndex(x=>x.id===b.id);if(i>=0)GEO.bh[i]=nb;else GEO.bh.push(nb)}
+ GEO.bh.sort((a,c)=>a.s-c.s);let up=[];
+ if($('siPar').checked)for(const[c,o]of siStats()){const u=GEO.lith.find(u=>u.c===c);if(!u)continue;const N=siMed(o.N),g=siAvg(o.g),co=siAvg(o.c)??siAvg(o.cu),ph=siAvg(o.phi),uc=siAvg(o.ucs);
+  if(N!=null)u.N=Math.round(N);if(g!=null)u.g=+g.toFixed(1);if(co!=null)u.coh=+co.toFixed(1);if(ph!=null)u.phi=+ph.toFixed(1);if(uc!=null)u.ucs=+uc.toFixed(1);if(N!=null||g!=null)up.push(c)}
+ geoChanged(true);$('siApp').hidden=true;go(1);const d=$('geoBox');if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}
+ $('siNavS').textContent=n+' SI';status(`Imported ${n} borehole(s) into the geology model${up.length?` · N/γ updated for ${up.join(', ')}`:''} – 3D model, elevation and drawings rebuilt.`,'ok')}
+function siSampleAGS(){const L=AL?AL.L:400,q=v=>'"'+String(v).replace(/"/g,'""')+'"',row=(...a)=>a.map(q).join(','),o=[];
+ const grp=(g,h,rows)=>{o.push(row('GROUP',g),row('HEADING',...h),row('UNIT',...h.map(()=>'')),row('TYPE',...h.map(()=>'X')),...rows.map(r=>row('DATA',...r)),'')};
+ const H=[...Array(5)].map((_,k)=>({id:'BH-S'+(k+1),s:+(L*(0.08+0.21*k)).toFixed(1),off:+((k%2?1:-1)*(3+k*1.5)).toFixed(1),k}));
+ const G=[],S=[],W=[],C=[],LD=[],TR=[],RU=[];
+ for(const h of H){const k=h.k,ts=+(0.5+0.2*(k%3)).toFixed(2),cl=+(ts+3+1.2*Math.sin(k+1)).toFixed(2),sd=k===1||k===2?+(cl+2.5).toFixed(2):cl,rs=+(sd+5+1.5*Math.cos(k)).toFixed(2),D=30;
+  G.push([h.id,0,ts,'Brown sandy TOPSOIL with rootlets','101','MADE GROUND'],[h.id,ts,cl,'Soft to firm grey silty CLAY','201','ALLUVIUM']);
+  if(sd>cl)G.push([h.id,cl,sd,'Medium dense brown silty fine to coarse SAND','301','ALLUVIAL SAND']);
+  G.push([h.id,sd,rs,'Stiff to hard reddish brown sandy SILT (completely weathered granite, Grade V)','401','RESIDUAL SOIL'],[h.id,rs,D,'Moderately weathered grey GRANITE (Grade III)','501','GRANITE']);
+  for(let d=1.5;d<rs;d+=1.5){const N=d<cl?3+Math.round(d*1.5):d<sd?18+Math.round((d-cl)*4):Math.min(50,25+Math.round((d-sd)*5));S.push([h.id,d.toFixed(2),N,N>=50?'50/75mm':'N='+N])}
+  W.push([h.id,(cl-1.1+0.3*k).toFixed(2),(Math.max(0.6,cl-1.6+0.25*k)).toFixed(2)]);
+  for(let d=rs;d<D-0.01;d+=1.5){const e=Math.min(D,d+1.5);C.push([h.id,d.toFixed(2),e.toFixed(2),Math.round(88+10*Math.random()),Math.round(70+20*Math.random()),Math.round(45+35*Math.random())])}
+  LD.push([h.id,((ts+cl)/2).toFixed(2),'1.86'],[h.id,((sd+rs)/2).toFixed(2),'2.02']);if(sd>cl)LD.push([h.id,((cl+sd)/2).toFixed(2),'1.97']);
+  TR.push([h.id,((ts+cl)/2).toFixed(2),'4','24'],[h.id,((sd+rs)/2).toFixed(2),'9','33']);RU.push([h.id,(rs+2).toFixed(2),(48+8*k).toFixed(1)],[h.id,(rs+8).toFixed(2),(60+6*k).toFixed(1)])}
+ grp('PROJ',['PROJ_ID','PROJ_NAME'],[['SI-01','ParthaBridge sample soil investigation']]);
+ grp('LOCA',['LOCA_ID','LOCA_TYPE','LOCA_GL','LOCA_FDEP','LOCA_CNGE','LOCA_OFFS'],H.map(h=>[h.id,'CP+RC','',30,h.s,h.off]));
+ grp('GEOL',['LOCA_ID','GEOL_TOP','GEOL_BASE','GEOL_DESC','GEOL_LEG','GEOL_GEOL'],G);
+ grp('ISPT',['LOCA_ID','ISPT_TOP','ISPT_NVAL','ISPT_REP'],S);
+ grp('WSTG',['LOCA_ID','WSTG_DPTH','WSTG_POST'],W);
+ grp('CORE',['LOCA_ID','CORE_TOP','CORE_BASE','CORE_PREC','CORE_SREC','CORE_RQD'],C);
+ grp('LDEN',['LOCA_ID','SPEC_DPTH','LDEN_BDEN'],LD);grp('TREG',['LOCA_ID','SPEC_DPTH','TREG_COH','TREG_PHI'],TR);grp('RUCS',['LOCA_ID','SPEC_DPTH','RUCS_UCS'],RU);
+ return o.join('\r\n')}
+async function siTemplate(){try{const XL=await siXL(),wb=XL.utils.book_new(),add=(n,a)=>XL.utils.book_append_sheet(wb,XL.utils.aoa_to_sheet(a),n);
+ add('Boreholes',[['BH','Chainage (m)','Offset (m, -L/+R)','Ground level (m)','Water level (m bgl)'],['BH-01',20,-3,'',2.4],['BH-02',120,4.5,'',1.8]]);
+ add('Strata',[['BH','From (m)','To (m)','Code','Description'],['BH-01',0,0.8,'TS','Brown sandy TOPSOIL'],['BH-01',0.8,6,'CL','Soft grey silty CLAY'],['BH-01',6,14,'RS','Stiff sandy SILT (residual soil)'],['BH-01',14,30,'RL','Moderately weathered GRANITE'],['BH-02',0,1,'TS','Brown sandy TOPSOIL'],['BH-02',1,5,'CL','Firm silty CLAY'],['BH-02',5,9,'SD','Medium dense SAND'],['BH-02',9,30,'RL','Weathered GRANITE']]);
+ add('SPT',[['BH','Depth (m)','N'],['BH-01',1.5,4],['BH-01',3,6],['BH-01',7.5,28],['BH-01',10.5,42],['BH-02',3,8],['BH-02',6,24]]);
+ add('Lab',[['BH','Depth (m)','Gamma (kN/m3)',"c' (kPa)",'cu (kPa)','phi (deg)','UCS (MPa)'],['BH-01',3,18.2,4,35,24,''],['BH-01',16,'','','','',55]]);
+ add('Core',[['BH','From (m)','To (m)','TCR (%)','SCR (%)','RQD (%)'],['BH-01',14,15.5,95,80,62],['BH-01',15.5,17,98,85,70]]);
+ dl('ParthaBridge_SI_template.xlsx',new Blob([XL.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){status('Template needs internet (SheetJS): '+e.message,'er')}}
+function siOpen(){$('siApp').hidden=false;if(!AL)status('Tip: define the alignment (Step 0) so chainages can be placed.','wn');siRebuild()}
+$('siOpenB').onclick=siOpen;$('siClose').onclick=()=>$('siApp').hidden=true;
+$('siOpenF').onclick=$('siDrop').onclick=()=>$('siFile').click();
+$('siFile').onchange=e=>{siLoad([...e.target.files]);e.target.value=''};
+for(const ev of['dragenter','dragover'])$('siApp').addEventListener(ev,e=>{e.preventDefault();$('siDrop').classList.add('on')});
+$('siApp').addEventListener('dragleave',e=>{if(e.target===$('siApp')||e.target===$('siDrop'))$('siDrop').classList.remove('on')});
+$('siApp').addEventListener('drop',e=>{e.preventDefault();$('siDrop').classList.remove('on');if(e.dataTransfer.files.length)siLoad([...e.dataTransfer.files])});
+$('siSample').onclick=()=>siLoad([new File([siSampleAGS()],'sample_SI.ags',{type:'text/plain'})]);
+$('siTpl').onclick=siTemplate;
+$('siClr').onclick=()=>{SI.files=[];SI.ed={};SI.map={};SI.sel=null;siRebuild()};
+$('siFT').addEventListener('click',e=>{const i=e.target.dataset.rf;if(i==null)return;SI.files.splice(+i,1);siRebuild()});
+$('siMT').addEventListener('change',e=>{const k=e.target.dataset.mk;if(k==null)return;SI.map[k]=e.target.value;siRender()});
+$('siBT').addEventListener('click',e=>{if(e.target.id==='siAll'){const on=e.target.checked;for(const b of SI.B)(SI.ed[b.id]=SI.ed[b.id]||{}).inc=on;siRebuild();return}
+ const r=e.target.closest('tr[data-b]');if(!r||e.target.tagName==='INPUT')return;SI.sel=r.dataset.b;siRender()});
+$('siBT').addEventListener('change',e=>{const r=e.target.closest('tr[data-b]'),f=e.target.dataset.f;if(!r||!f)return;const ed=SI.ed[r.dataset.b]=SI.ed[r.dataset.b]||{};
+ if(f==='inc')ed.inc=e.target.checked;else ed[f]=e.target.value===''?null:(f==='off'?siOff(e.target.value):siNum(e.target.value));if(f!=='inc'&&ed.inc==null&&ed.ch!=null)ed.inc=true;SI.sel=r.dataset.b;siRebuild()});
+$('siReparse').onclick=()=>{const f=SI.files.find(f=>f.name===$('siRaw').dataset.f);if(!f)return;f.text=$('siRaw').value;f.list=siText(f.text.split('\f'),f.name);siRebuild();status(`${f.name}: re-parsed – ${f.list.length} borehole(s).`,'ok')};
+$('siGo').onclick=siApply;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('siApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('siApp').hidden=true});
+window.__bridge={SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
