@@ -260,6 +260,11 @@ body.pwDrag{user-select:none}body.pwDrag iframe,body.pwDrag canvas{pointer-event
 #wfOut{margin-top:12px;border-top:1px solid #30363d;padding-top:8px}.wfap{background:#1a7f37!important;border-color:#2ea043!important;color:#fff!important;font-weight:600}
 .wfboard{border:1px solid #30363d;border-radius:6px;overflow:hidden;background:#fff}#wbC{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .wfai{margin:8px 0 4px;padding:9px 20px!important;font-size:14px!important;font-weight:700;background:linear-gradient(90deg,#8957e5,#2f81f7)!important;border:0!important;color:#fff!important}.wfai:disabled{opacity:.6}
+#usTabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 4px;border-bottom:1px solid #30363d;padding-bottom:6px}#usTabs button{padding:6px 14px;font-size:13px}#usTabs button.on{background:#2f81f7;border-color:#79b8ff;color:#fff}.usn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#30363d;color:#c9d1d9;font-size:11px;text-align:center}#usTabs .on .usn{background:#fff;color:#1f6feb}
+.usform{border:1px solid #2f81f7;border-radius:8px;background:#0b1a2e;padding:10px 12px;margin:6px 0 10px}.usg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.usg label{display:flex;flex-direction:column;gap:3px;margin:0;font-size:12px;color:#8b949e}.usg input,.usg select{margin:0}
+.ush{font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 3px}.uscks{display:flex;flex-wrap:wrap;gap:4px 14px}label.usck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:0;color:#c9d1d9;font-size:12.5px;width:auto;white-space:nowrap}label.usck input{width:auto;margin:0}label.usck small{color:#8b949e}
+.uschip{display:inline-block;padding:1px 7px;border-radius:10px;background:#0b2545;border:1px solid #1f4f8f;color:#9cc4ff;font-size:11px;margin:1px 0}.uschip.g{background:#06302a;border-color:#2ea043;color:#7ee2a8}.uschip.p{background:#21262d;border-color:#484f58;color:#c9d1d9}
+table.ust td,table.ust th{vertical-align:middle;text-align:left!important}table.ust td:first-child,table.ust th:first-child{width:26px;text-align:center!important}table.ust input[type=checkbox]{width:auto;margin:0}table.ust td button{padding:1px 6px;font-size:12px;margin-left:2px}button.usdel:not(:disabled){background:#5a1e1e;border-color:#f85149;color:#fff}
 #picDrop{border:2px dashed #30363d;border-radius:8px;min-height:180px;display:grid;place-items:center;text-align:center;color:#8b949e;background:#010409;overflow:hidden;margin:4px 0}#picDrop.ov{border-color:#8957e5;background:#1b1430}#picDrop small{font-size:11px}#picC{display:block;max-width:100%;height:auto}
 #psApp table.sc select{margin:0;padding:2px;width:auto;max-width:220px}#psApp .wftool select{width:auto;margin:0}#psApp table.sc{width:100%;table-layout:auto}#psApp .pssc{overflow-x:hidden}#psApp .wfbar label{display:inline-flex!important;flex-direction:row!important;width:auto;white-space:nowrap}#psApp .wfbar label input:not([type=checkbox]){margin:0}#psApp .wfsvg{max-width:100%}
 #steps button.wfhd{background:#3a2a05;border:1px solid #d29922;color:#fff;font-weight:700;font-size:14px;padding:7px 10px;width:100%}#steps button.wfhd:hover{background:#4d3807}.wfhd .wfc{margin-left:auto;font-size:11px;color:#f2cc60;font-weight:400}
@@ -771,9 +776,9 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 </div>
 
 <div id="psApp" hidden>
-  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
-  <div class="pssc" id="psBody"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
-  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div>
+  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
+  <div class="pssc" id="psBody"><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
+  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -855,7 +860,7 @@ $('brCards').innerHTML=Object.entries(BAR).map(([k,b])=>{
  const pt=p=>p.map(([y,z])=>`${(8+y*40).toFixed(1)},${(38-z*32).toFixed(1)}`).join(' ');
  return `<div class="card" data-v="${k}"><svg viewBox="0 0 60 40"><rect x="0" y="38" width="60" height="2" fill="#8b949e"/><polygon points="${pt(b.p)}" fill="#b8bcc2"/>${b.sp.map(s=>`<polygon points="${pt(s)}" fill="#5a7fa8"/>`).join('')}</svg><b>${b.n}</b><span>TL-${b.tl} · ${b.h.toFixed(2)} m · ${b.wt.toFixed(1)} kN/m</span></div>`}).join('');
 const nav=$('steps');
-nav.innerHTML='<div id="wfNav" hidden></div><button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button><button id="fdHd" class="fdhd" title="4D construction simulation: Primavera P6 / MS Project XML, manual / auto / AI linking, MP4 video"><span>🎬 Partha 4D Simulation</span><span id="fdS" class="bdcur"></span></button><button id="psHd" class="pdhd pshd" title="Partha Settings – workflow configuration"><span>⚙️ Partha Settings</span><span id="wfNavS" class="bdcur" style="display:inline;color:#f2cc60"></span></button><button id="wfNavB" class="sub">↳ 🧭 Workflow</button>';
+nav.innerHTML='<div id="wfNav" hidden></div><button id="bdHd" class="bdhd" aria-expanded="true"><span>🌉 Partha Bridge Design</span><span id="bdCur" class="bdcur"></span><span class="car">▾</span></button><div id="bdList" class="bdlist"></div><button id="pdHd" class="pdhd" title="Stormwater drainage: deck, approaches, catchments, culverts, waterway, scour, detention"><span>💧 Partha Drainage</span><span id="pdS" class="bdcur"></span></button><button id="fdHd" class="fdhd" title="4D construction simulation: Primavera P6 / MS Project XML, manual / auto / AI linking, MP4 video"><span>🎬 Partha 4D Simulation</span><span id="fdS" class="bdcur"></span></button><button id="psHd" class="pdhd pshd" title="Partha Settings – workflow configuration"><span>⚙️ Partha Settings</span><span id="wfNavS" class="bdcur" style="display:inline;color:#f2cc60"></span></button><button id="wfNavB" class="sub">↳ 🧭 Workflow</button><button id="usNavB" class="sub" title="Users, roles and groups">↳ 👥 Users</button>';
 const bdList=$('bdList');
 STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<span class="n">${i}</span>${n}<span class="st" id="st${i}"></span>`;b.onclick=()=>{go(i);nav.classList.add('closed');$('bdHd').setAttribute('aria-expanded','false');const p=document.querySelector('.step.cur');if(p)p.scrollIntoView({block:'start'})};bdList.appendChild(b);
  if(i===0){const s=document.createElement('button');s.className='sub';s.id='seNav';s.innerHTML='↳ Superelevation<span class="st" id="seNavS"></span>';
@@ -4594,7 +4599,7 @@ function wfRender(){const box=$('wfBody');if(!box)return;$('wfTabs').querySelect
   <button class="wfai" id="wbAIb" data-a="wbAI">🤖 Create AI workflow</button><div id="wbMsg" class="note" style="margin-top:2px">Hand-draw your workflow: a box (or circle) per step with its name written inside, and arrows between them. The AI finds the shapes, reads the handwriting, follows the arrows and converts the sketch into a digital workflow.</div>
   ${WF.from==='board'?wfResTable():''}`}
  box.innerHTML=h;if(WF.tab==='board')wbMount();if(WF.tab==='pic')picDraw();wfOutRender()}
-function psOpen(t){$('psApp').hidden=false;if(t)WF.tab=t;wfRender()}
+function psOpen(t){$('psApp').hidden=false;if(t)WF.tab=t;psTab('wf')}
 function psClose(){$('psApp').hidden=true}
 $('wfTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;WF.tab=b.dataset.t;wfStore();wfRender()});
 $('psBody').addEventListener('click',e=>{const t=e.target.closest('button[data-tool]');if(t){WB.tool=t.dataset.tool;document.querySelectorAll('#psApp [data-tool]').forEach(b=>b.classList.toggle('on',b===t));
@@ -4693,11 +4698,119 @@ async function picAI(){if(!PIC.img){status('Load a sketch / photo first.','er');
 $('psBody').addEventListener('dragover',e=>{if(e.target.closest('#picDrop')){e.preventDefault();e.target.closest('#picDrop').classList.add('ov')}});
 $('psBody').addEventListener('dragleave',e=>{const z=e.target.closest('#picDrop');if(z)z.classList.remove('ov')});
 $('psBody').addEventListener('drop',e=>{if(!e.target.closest('#picDrop'))return;e.preventDefault();const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)picLoad(f)});
-addEventListener('paste',e=>{if($('psApp').hidden||WF.tab!=='pic')return;const it=[...(e.clipboardData||{}).items||[]].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();picLoad(it.getAsFile())}});
+addEventListener('paste',e=>{if($('psApp').hidden||$('psWF').hidden||WF.tab!=='pic')return;const it=[...(e.clipboardData||{}).items||[]].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();picLoad(it.getAsFile())}});
 
 $('psHd').onclick=()=>psOpen();$('wfNavB').onclick=()=>psOpen();$('bPS').onclick=()=>psOpen();$('psClose').onclick=psClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('psApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))psClose()});
 wfNavRender();
+
+// ── Partha Settings · Users / Roles / Groups ──
+const USP=[['view','View projects'],['design','Edit bridge design'],['checks','Run checks & reports'],['rebar','Reinforcement & drawings'],['drain','Partha Drainage'],['fd','Partha 4D Simulation'],['export','Export (IFC / DXF / CSV)'],['settings','Manage settings & workflow'],['users','Manage users, roles & groups']];
+const usId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const usDay=()=>new Date().toISOString().slice(0,10);
+function usDef(){return{users:[{id:'u_admin',name:'Partha',email:'',role:'r_admin',active:true,created:usDay()}],
+ roles:[{id:'r_admin',name:'Administrator',desc:'Full access including users, roles, groups and settings',perms:USP.map(p=>p[0]),sys:1},{id:'r_eng',name:'Design Engineer',desc:'Designs bridges, drainage and 4D',perms:['view','design','checks','rebar','drain','fd','export']},{id:'r_chk',name:'Checker',desc:'Independent design check',perms:['view','checks','export']},{id:'r_view',name:'Viewer',desc:'Read-only access',perms:['view']}],
+ groups:[{id:'g_team',name:'Bridge design team',desc:'Default project team',members:['u_admin']}]}}
+var US=(()=>{try{const j=JSON.parse(localStorage.pbUS||'null');if(j&&Array.isArray(j.users)&&Array.isArray(j.roles)&&Array.isArray(j.groups))return j}catch(_){}return usDef()})();
+const USRT=[['Project Manager','Approves the workflow and deliverables',['view','checks','export','settings']],['Hydraulic Engineer','Drainage and waterway design',['view','drain','checks','export']],['Planner (4D)','Construction programme and 4D simulation',['view','fd','export']],['Drafter','Reinforcement drawings and sheets',['view','rebar','export']],['Geotechnical Engineer','Boreholes, geology and foundations',['view','design','checks']],['Client / Reviewer','Reviews and comments',['view']]];
+let usT='users',usF=null,usQ='';const usSel=new Set();
+function usStore(){try{localStorage.pbUS=JSON.stringify(US)}catch(_){}}
+const usW=()=>PWP&&PWP.id==='psApp'?PWP.w:window;
+const usRole=id=>US.roles.find(r=>r.id===id);
+const usGrpOf=uid=>US.groups.filter(g=>g.members.includes(uid));
+const usAdmins=()=>US.users.filter(u=>{const r=usRole(u.role);return u.active!==false&&r&&r.perms.includes('users')});
+const usList=()=>US[usT];
+function usRoleSel(v,id='ufRole'){return`<select id="${id}" style="width:auto;margin:0">${US.roles.map(r=>`<option value="${r.id}"${r.id===v?' selected':''}>${wfE(r.name)}</option>`).join('')}<option value=""${!v?' selected':''}>— no role —</option></select>`}
+const usChk=(k,v,n,on)=>`<label class="usck"><input type="checkbox" data-uc="${k}" value="${wfE(v)}"${on?' checked':''}> ${n}</label>`;
+function usForm(){if(!usF)return'';const f=usF,t=f.t,e=f.mode==='edit'?US[t].find(x=>x.id===f.id):null;let h='',ttl='';
+ if(f.mode!=='add'){
+  if(t==='users'){ttl=e?'✏️ Edit user':'➕ Create user';const gs=e?usGrpOf(e.id).map(g=>g.id):[];
+   h=`<div class="usg"><label>Name *<input id="ufName" value="${wfE(e?e.name:'')}" placeholder="Full name"></label><label>Email<input id="ufMail" type="email" value="${wfE(e?e.email:'')}" placeholder="name@company.com"></label><label>Role${usRoleSel(e?e.role:'r_eng')}</label><label class="usck" style="align-self:end"><input type="checkbox" id="ufAct"${!e||e.active!==false?' checked':''}> Active</label></div>
+   <div class="ush">Groups</div><div class="uscks">${US.groups.map(g=>usChk('grp',g.id,wfE(g.name),gs.includes(g.id))).join('')||'<span class="note">No groups yet.</span>'}</div>`}
+  else if(t==='roles'){ttl=e?'✏️ Edit role':'➕ Create role';const P=e?e.perms:['view'];
+   h=`<div class="usg"><label>Role name *<input id="ufName" value="${wfE(e?e.name:'')}"${e&&e.sys?' disabled':''}></label><label style="grid-column:span 2">Description<input id="ufDesc" value="${wfE(e?e.desc||'':'')}"></label></div>
+   <div class="ush">Permissions</div><div class="uscks">${USP.map(([k,n])=>usChk('perm',k,n,P.includes(k))).join('')}</div>`}
+  else{ttl=e?'✏️ Edit group':'➕ Create group';const M=e?e.members:[];
+   h=`<div class="usg"><label>Group name *<input id="ufName" value="${wfE(e?e.name:'')}"></label><label style="grid-column:span 2">Description<input id="ufDesc" value="${wfE(e?e.desc||'':'')}"></label></div>
+   <div class="ush">Members</div><div class="uscks">${US.users.map(u=>usChk('mem',u.id,wfE(u.name),M.includes(u.id))).join('')||'<span class="note">No users yet.</span>'}</div>`}}
+ else if(t==='users'){ttl='📥 Add users (bulk)';
+  h=`<p class="note" style="margin:0 0 4px">One user per line: <code>Name, email, role</code> (role optional – matched by name). Or import a CSV file with the same columns.</p>
+  <textarea id="ufBulk" rows="5" style="width:100%;font-family:Consolas,monospace" placeholder="Anita Sharma, anita@company.com, Design Engineer&#10;John Lee, john@company.com, Checker&#10;Maria Gomez"></textarea>
+  <div class="wfbar"><label>Default role ${usRoleSel('r_eng','ufBRole')}</label><label>Also add to group <select id="ufBGrp" style="width:auto;margin:0"><option value="">— none —</option>${US.groups.map(g=>`<option value="${g.id}">${wfE(g.name)}</option>`).join('')}</select></label><button data-u="csv">📄 Import CSV…</button></div>`}
+ else if(t==='roles'){ttl='📥 Add roles from templates';const ex=new Set(US.roles.map(r=>r.name.toLowerCase())),T=USRT.filter(r=>!ex.has(r[0].toLowerCase()));
+  h=T.length?`<div class="uscks" style="flex-direction:column">${T.map(r=>`<label class="usck"><input type="checkbox" data-uc="tpl" value="${wfE(r[0])}" checked> <b>${wfE(r[0])}</b> <span class="note" style="margin:0">– ${wfE(r[1])} · ${r[2].length} permissions</span></label>`).join('')}</div>`:'<div class="note">All template roles have already been added.</div>'}
+ else{ttl='📥 Add members to a group';const g=US.groups.find(x=>x.id===f.id)||US.groups[0];
+  h=US.groups.length?`<div class="wfbar"><label>Group <select id="ufGrp" style="width:auto;margin:0">${US.groups.map(x=>`<option value="${x.id}"${g&&x.id===g.id?' selected':''}>${wfE(x.name)}</option>`).join('')}</select></label></div>
+  <div class="ush">Users not yet in the group</div><div class="uscks">${US.users.filter(u=>!g.members.includes(u.id)).map(u=>usChk('mem',u.id,wfE(u.name)+(u.email?` <small>${wfE(u.email)}</small>`:''),false)).join('')||'<span class="note">Every user is already a member.</span>'}</div>`:'<div class="note">Create a group first.</div>'}
+ return`<div class="usform"><h4 style="margin:0 0 6px">${ttl}</h4>${h}<div class="wfbar" style="margin-top:8px"><button class="wfap" data-u="save">💾 ${f.mode==='add'?'Add':'Save'}</button><button data-u="cancel">Cancel</button></div></div>`}
+function usTable(){const q=usQ.toLowerCase(),L=usList().filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)||(usT==='users'&&(usRole(x.role)||{name:''}).name.toLowerCase().includes(q)));
+ const all=L.length&&L.every(x=>usSel.has(x.id)),ck=x=>`<td><input type="checkbox" data-us="${x.id}"${usSel.has(x.id)?' checked':''}${x.sys?' disabled title="System role – cannot be deleted"':''}></td>`;
+ const act=(x,extra='')=>`<td style="white-space:nowrap">${extra}<button data-u="edit" data-v="${x.id}" title="Edit">✏️</button>${x.sys?'':`<button data-u="del1" data-v="${x.id}" title="Delete">✕</button>`}</td>`;
+ const hd=c=>`<table class="sc ust"><tr><th><input type="checkbox" data-usall${all?' checked':''} title="Select all"></th>${c.map(n=>`<th>${n}</th>`).join('')}<th></th></tr>`;
+ if(!L.length)return`<div class="msg">${q?'Nothing matches the search.':'None yet – click ➕ Create.'}</div>`;
+ if(usT==='users')return hd(['Name','Email','Role','Groups','Status','Created'])+L.map(u=>{const r=usRole(u.role);return`<tr>${ck(u)}<td><b>${wfE(u.name)}</b></td><td>${wfE(u.email||'–')}</td><td>${r?`<span class="uschip">${wfE(r.name)}</span>`:'<span class="note">none</span>'}</td><td>${usGrpOf(u.id).map(g=>`<span class="uschip g">${wfE(g.name)}</span>`).join(' ')||'–'}</td><td>${u.active===false?'<span style="color:#f85149">Inactive</span>':'<span style="color:#3fb950">Active</span>'}</td><td>${wfE(u.created||'')}</td>${act(u)}</tr>`}).join('')+'</table>';
+ if(usT==='roles')return hd(['Role','Description','Permissions','Users'])+L.map(r=>`<tr>${ck(r)}<td><b>${wfE(r.name)}</b>${r.sys?' <span class="note" style="margin:0">system</span>':''}</td><td>${wfE(r.desc||'')}</td><td>${r.perms.map(p=>`<span class="uschip p">${wfE((USP.find(x=>x[0]===p)||[0,p])[1])}</span>`).join(' ')}</td><td>${US.users.filter(u=>u.role===r.id).length}</td>${act(r)}</tr>`).join('')+'</table>';
+ return hd(['Group','Description','Members'])+L.map(g=>`<tr>${ck(g)}<td><b>${wfE(g.name)}</b></td><td>${wfE(g.desc||'')}</td><td>${g.members.map(id=>US.users.find(u=>u.id===id)).filter(Boolean).map(u=>`<span class="uschip">${wfE(u.name)}</span>`).join(' ')||'–'} <span class="note" style="margin:0">(${g.members.length})</span></td>${act(g,`<button data-u="addm" data-v="${g.id}" title="Add members">➕👤</button>`)}</tr>`).join('')+'</table>'}
+function usRender(){const el=$('psUS');if(!el)return;[...usSel].forEach(id=>{if(!usList().some(x=>x.id===id))usSel.delete(id)});
+ const nm={users:'user',roles:'role',groups:'group'}[usT],addL={users:'📥 Add users (bulk)',roles:'📥 Add from templates',groups:'📥 Add members'}[usT],addT={users:'Add many users at once – paste a list or import a CSV',roles:'Add ready-made roles (Project Manager, Drafter, Planner…)',groups:'Add existing users to a group'}[usT];
+ el.innerHTML=`<p class="note" style="margin:0 0 4px"><b>Users</b> – manage who works on ParthaBridge projects. <b>Roles</b> define permissions; <b>Groups</b> collect users into teams. Stored in this browser / ParthaBridge.exe; use ⬇ Export / ⬆ Import to share with your team.</p>
+ <div id="usTabs">${[['users','👤 Users'],['roles','🛡 Roles'],['groups','👥 Groups']].map(([k,n],i)=>`<button data-ut="${k}"${usT===k?' class="on"':''}>${i+1} · ${n} <span class="usn">${US[k].length}</span></button>`).join('')}</div>
+ <div class="wfbar"><button class="wfap" data-u="create">➕ Create ${nm}</button><button data-u="add" title="${addT}">${addL}</button><button data-u="del" class="usdel"${usSel.size?'':' disabled'}>🗑 Delete${usSel.size?` selected (${usSel.size})`:''}</button><span style="flex:1"></span><input id="usQ" placeholder="🔍 Search ${usT}…" value="${wfE(usQ)}" style="width:180px;margin:0"><button data-u="exp" title="Export users, roles and groups (JSON)">⬇ Export</button><button data-u="imp" title="Import users, roles and groups (JSON)">⬆ Import</button><input type="file" id="usFile" accept=".json" hidden><input type="file" id="usCsv" accept=".csv,.txt" hidden></div>
+ ${usForm()}<div id="usTbl">${usTable()}</div>`}
+function usOpen(t){$('psApp').hidden=false;psTab('us');if(t)usT=t;usRender()}
+function usDelete(ids){const t=usT,W=usW(),X=US[t].filter(x=>ids.includes(x.id)&&!x.sys);if(!X.length){status('Nothing to delete (system roles cannot be deleted).','wn');return}
+ if(t==='users'){const left=usAdmins().filter(u=>!ids.includes(u.id));if(usAdmins().length&&!left.length&&US.users.length>X.length){status('Cannot delete: at least one active user must keep the Administrator (manage users) permission.','er');return}}
+ const inUse=t==='roles'?US.users.filter(u=>ids.includes(u.role)).length:0;
+ if(!W.confirm(`Delete ${X.length} ${t.slice(0,-1)}${X.length>1?'s':''}?\n\n${X.map(x=>'• '+x.name).join('\n')}${inUse?`\n\n${inUse} user(s) with ${X.length>1?'these roles':'this role'} will be set to “Viewer”.`:''}`))return;
+ US[t]=US[t].filter(x=>!X.includes(x));
+ if(t==='users')US.groups.forEach(g=>g.members=g.members.filter(id=>!ids.includes(id)));
+ if(t==='roles'){const v=US.roles.find(r=>r.name==='Viewer');US.users.forEach(u=>{if(ids.includes(u.role))u.role=v?v.id:''})}
+ X.forEach(x=>usSel.delete(x.id));if(usF&&ids.includes(usF.id))usF=null;usStore();usRender();status(`Deleted ${X.length} ${t.slice(0,-1)}${X.length>1?'s':''}.`,'ok')}
+function usAddUsers(lines,role,grp){let n=0,sk=0;const g=US.groups.find(x=>x.id===grp);
+ lines.forEach(r=>{const[name,email,rn]=r.map(x=>String(x||'').trim());if(!name){return}
+  if(email&&US.users.some(u=>(u.email||'').toLowerCase()===email.toLowerCase())){sk++;return}
+  const ro=rn?US.roles.find(x=>x.name.toLowerCase()===rn.toLowerCase()):null,u={id:usId('u_'),name,email:email||'',role:ro?ro.id:role,active:true,created:usDay()};US.users.push(u);if(g)g.members.push(u.id);n++});
+ return[n,sk]}
+function usSave(){const el=$('psUS'),f=usF,t=f.t,v=id=>{const e=$(id);return e?e.value.trim():''},cks=k=>[...el.querySelectorAll(`[data-uc="${k}"]:checked`)].map(c=>c.value);
+ if(f.mode==='add'){
+  if(t==='users'){const L=v('ufBulk').split(/\r?\n/).map(l=>l.split(/[,;\t]/)).filter(r=>r[0]&&r[0].trim());if(!L.length){status('Paste at least one user (Name, email, role) or import a CSV.','er');return}
+   const[n,sk]=usAddUsers(L,v('ufBRole'),v('ufBGrp'));status(`Added ${n} user${n===1?'':'s'}${sk?` – ${sk} skipped (email already exists)`:''}.`,'ok')}
+  else if(t==='roles'){const s=cks('tpl');if(!s.length){status('Select at least one role template.','er');return}USRT.filter(r=>s.includes(r[0])).forEach(r=>US.roles.push({id:usId('r_'),name:r[0],desc:r[1],perms:r[2].slice()}));status(`Added ${s.length} role${s.length>1?'s':''}.`,'ok')}
+  else{const g=US.groups.find(x=>x.id===v('ufGrp')),s=cks('mem');if(!g||!s.length){status('Choose the group and at least one user.','er');return}s.forEach(id=>{if(!g.members.includes(id))g.members.push(id)});status(`Added ${s.length} member${s.length>1?'s':''} to “${g.name}”.`,'ok')}
+  usF=null;usStore();usRender();return}
+ const e=f.mode==='edit'?US[t].find(x=>x.id===f.id):null,name=v('ufName')||(e&&e.sys?e.name:'');
+ if(!name){status('Name is required.','er');return}
+ if(t!=='users'&&US[t].some(x=>x!==e&&x.name.toLowerCase()===name.toLowerCase())){status(`A ${t.slice(0,-1)} called “${name}” already exists.`,'er');return}
+ if(t==='users'){const mail=v('ufMail');if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){status('That email address does not look valid.','er');return}
+  if(mail&&US.users.some(u=>u!==e&&(u.email||'').toLowerCase()===mail.toLowerCase())){status('Another user already has that email.','er');return}
+  const o=e||{id:usId('u_'),created:usDay()};const was=e?{role:e.role,active:e.active}:null;Object.assign(o,{name,email:mail,role:v('ufRole'),active:$('ufAct').checked});
+  if(e&&!usAdmins().length){Object.assign(o,was);status('At least one active user must keep the Administrator (manage users) permission.','er');return}
+  if(!e)US.users.push(o);const gs=cks('grp');US.groups.forEach(g=>{const i=g.members.indexOf(o.id);if(gs.includes(g.id)&&i<0)g.members.push(o.id);if(!gs.includes(g.id)&&i>=0)g.members.splice(i,1)})}
+ else if(t==='roles'){const P=cks('perm');if(!P.length){status('Give the role at least one permission.','er');return}
+  if(e&&e.sys&&!P.includes('users')){status('The Administrator role must keep “Manage users, roles & groups”.','er');return}
+  const o=e||{id:usId('r_')};Object.assign(o,{name,desc:v('ufDesc'),perms:P});if(!e)US.roles.push(o)}
+ else{const o=e||{id:usId('g_')};Object.assign(o,{name,desc:v('ufDesc'),members:cks('mem')});if(!e)US.groups.push(o)}
+ status(`${e?'Updated':'Created'} ${t.slice(0,-1)} “${name}”.`,'ok');usF=null;usStore();usRender()}
+function psTab(p){$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else wfRender()}
+$('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)psTab(b.dataset.p)});
+$('psUS').addEventListener('click',e=>{const tb=e.target.closest('button[data-ut]');if(tb){usT=tb.dataset.ut;usF=null;usSel.clear();usQ='';usRender();return}
+ const b=e.target.closest('button[data-u]');if(!b)return;const a=b.dataset.u,id=b.dataset.v;
+ if(a==='create')usF={mode:'create',t:usT};else if(a==='add')usF={mode:'add',t:usT};else if(a==='addm')usF={mode:'add',t:'groups',id};else if(a==='edit')usF={mode:'edit',t:usT,id};
+ else if(a==='cancel')usF=null;else if(a==='save'){usSave();return}else if(a==='del'){usDelete([...usSel]);return}else if(a==='del1'){usDelete([id]);return}
+ else if(a==='exp'){dl('ParthaBridge_users.json',JSON.stringify({type:'ParthaBridge users',version:1,...US},null,1),'application/json');return}
+ else if(a==='imp'){$('usFile').click();return}else if(a==='csv'){$('usCsv').click();return}
+ usRender();const fm=$('psUS').querySelector('.usform input:not([disabled]),.usform textarea');if(fm)fm.focus()});
+$('psUS').addEventListener('input',e=>{if(e.target.id!=='usQ')return;usQ=e.target.value;$('usTbl').innerHTML=usTable()});
+$('psUS').addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.us){t.checked?usSel.add(t.dataset.us):usSel.delete(t.dataset.us);usRender();return}
+ if(t.hasAttribute('data-usall')){const q=usQ.toLowerCase();usList().filter(x=>!x.sys&&(!q||JSON.stringify(x).toLowerCase().includes(q))).forEach(x=>t.checked?usSel.add(x.id):usSel.delete(x.id));usRender();return}
+ if(t.id==='ufGrp'&&usF){usF.id=t.value;usRender();return}
+ const f=t.files&&t.files[0];if(!f)return;const txt=await f.text();t.value='';
+ if(t.id==='usCsv'){const R=wfCsv(txt).filter(r=>r.some(x=>x.trim()));if(R.length&&/^\s*(name|user)/i.test(R[0][0]))R.shift();const[n,sk]=usAddUsers(R,$('ufBRole')?$('ufBRole').value:'r_eng',$('ufBGrp')?$('ufBGrp').value:'');usF=null;usStore();usRender();status(`Imported ${n} user${n===1?'':'s'} from CSV${sk?` – ${sk} skipped (duplicate email)`:''}.`,'ok')}
+ else if(t.id==='usFile'){try{const j=JSON.parse(txt);if(!Array.isArray(j.users)||!Array.isArray(j.roles)||!Array.isArray(j.groups))throw new Error('not a ParthaBridge users file');
+  if(!usW().confirm(`Replace the current users, roles and groups with the imported file?\n\n${j.users.length} users · ${j.roles.length} roles · ${j.groups.length} groups`))return;
+  US={users:j.users,roles:j.roles,groups:j.groups};if(!US.roles.some(r=>r.sys))US.roles.unshift(usDef().roles[0]);usSel.clear();usF=null;usStore();usRender();status('Users, roles and groups imported.','ok')}catch(er){status('Import failed: '+er.message,'er')}}});
+$('usNavB').onclick=()=>usOpen();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
 const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings'};
@@ -4756,7 +4869,7 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
 ['swApp','fdApp','rdApp','psApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
-window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,usOpen,get US(){return US},picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
