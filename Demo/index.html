@@ -217,6 +217,27 @@ table.sit tr.sel td{background:#1f6feb33}table.sit tr[data-b]{cursor:pointer}tab
 .swok{color:#3fb950}.swwn{color:#f0b429}.swer{color:#f85149}table.swtb{margin:4px 0 8px}table.swtb td{white-space:nowrap}
 .swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{background:#13254a;border:1px solid #30456e;border-radius:6px;padding:5px 9px;min-width:120px}.swg b{display:block;font-size:14px;color:#e6edf3}.swg span{font-size:10.5px;color:var(--mu)}
 @media(max-width:900px){#swBody{grid-template-columns:1fr;overflow:auto}#swBody>div{max-height:none}}
+
+.pwin{container-type:inline-size}
+.pwin.pw-fl,.pwin.pw-l,.pwin.pw-r,.pwin.pw-t,.pwin.pw-b{box-shadow:0 12px 48px #000c;border:1px solid #3d444d}
+.pwin.pw-fl{border-radius:8px;overflow:hidden}
+.pwin>.dwtb{cursor:move;user-select:none;touch-action:none}
+.pwin>.dwtb :is(button,input,select,label){cursor:pointer}
+.pwbar{display:inline-flex;gap:2px;align-items:center;padding:0 4px;border-left:1px solid #30363d;border-right:1px solid #30363d;margin:0 2px}
+.pwbar button{padding:2px 6px;font-size:13px;line-height:18px;min-width:26px;background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:4px}
+.pwbar button:hover{background:#30363d}.pwbar button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
+.pwbar button[data-pop]{background:#3c1f73;border-color:#8957e5;color:#fff}
+.pwgrip{display:none;position:absolute;z-index:30}
+.pw-fl>.pwgrip,.pw-l>.pwgrip[data-d=e],.pw-r>.pwgrip[data-d=w],.pw-t>.pwgrip[data-d=s],.pw-b>.pwgrip[data-d=n]{display:block}
+.pwgrip:hover,.pwgrip.on{background:#58a6ff66}
+.pwgrip[data-d=n]{top:0;left:10px;right:10px;height:6px;cursor:ns-resize}.pwgrip[data-d=s]{bottom:0;left:10px;right:10px;height:6px;cursor:ns-resize}
+.pwgrip[data-d=e]{right:0;top:10px;bottom:10px;width:6px;cursor:ew-resize}.pwgrip[data-d=w]{left:0;top:10px;bottom:10px;width:6px;cursor:ew-resize}
+.pw-l>.pwgrip[data-d=e],.pw-r>.pwgrip[data-d=w]{top:0;bottom:0}.pw-t>.pwgrip[data-d=s],.pw-b>.pwgrip[data-d=n]{left:0;right:0}
+.pwgrip[data-d=ne]{top:0;right:0;width:12px;height:12px;cursor:nesw-resize}.pwgrip[data-d=sw]{bottom:0;left:0;width:12px;height:12px;cursor:nesw-resize}
+.pwgrip[data-d=nw]{top:0;left:0;width:12px;height:12px;cursor:nwse-resize}.pwgrip[data-d=se]{bottom:0;right:0;width:14px;height:14px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 55%,#8b949e 55% 62%,transparent 62% 75%,#8b949e 75% 82%,transparent 82%)}
+#pwHint{position:fixed;z-index:9000;background:#1f6feb2e;border:2px solid #58a6ff;border-radius:6px;pointer-events:none;display:none;transition:all .1s}
+body.pwDrag{user-select:none}body.pwDrag iframe,body.pwDrag canvas{pointer-events:none}
+@container (max-width:780px){#swBody{grid-template-columns:1fr;overflow:auto}#swBody>div{max-height:none}#fdBody{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) 1fr}#fdSide{border-right:0;border-bottom:1px solid #30363d}}
 #fdApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#fdApp[hidden]{display:none}
 #fdApp label.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto;margin:0;color:#c9d1d9;white-space:nowrap;font-size:12px}#fdApp label.ck input{width:auto;margin:0}
 #fdTabs{display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px 0;background:#161b22;border-bottom:1px solid #30363d}#fdTabs button{border-radius:6px 6px 0 0;border-bottom:none;background:#0d1117;color:#c9d1d9;padding:6px 14px}#fdTabs button.on{background:#8957e5;border-color:#a371f7;color:#fff;font-weight:600}
@@ -728,7 +749,7 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
     <label class="ck"><input type="checkbox" id="swShowM" checked>Show on map</label>
     <label class="ck"><input type="checkbox" id="swShow3" checked>Show in 3D</label>
     <button id="swRep" title="Print / save the calculation report as PDF">🖨 Report / PDF</button><button id="swHtml">⬇ HTML</button><button id="swCsv">⬇ CSV</button><button id="swXls">⬇ Excel</button><button id="swDxf">⬇ DXF</button>
-    <button id="swClose" class="dwy">✕ Close</button>
+    <span class="pwbar" data-w="swApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="swClose" class="dwy">✕ Close</button>
   </div>
   <div id="swBody">
     <div id="swL"></div>
@@ -736,8 +757,9 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   </div>
 </div>
 
+<div id="pwHint"></div>
 <div id="fdApp" hidden>
-  <div class="dwtb"><b class="ttl" style="color:#d2a8ff">🎬 Partha 4D Simulation</b><span id="fdMsg" class="gl"></span><span style="flex:1"></span><button id="fdClose" class="dwy">✕ Close</button></div>
+  <div class="dwtb"><b class="ttl" style="color:#d2a8ff">🎬 Partha 4D Simulation</b><span id="fdMsg" class="gl"></span><span style="flex:1"></span><span class="pwbar" data-w="fdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="fdClose" class="dwy">✕ Close</button></div>
   <div id="fdTabs"><button data-t="sch">📅 1 · Schedule (P6 / MS Project XML)</button><button data-t="map">🔗 2 · Link to 3D (manual / auto / AI)</button><button data-t="sim">▶ 3 · 4D Simulation</button><button data-t="vid">🎥 4 · 4D Video (.MP4)</button></div>
   <div id="fdBody"><div id="fdSide"></div><div id="fdMain"><div id="fdV"><div id="fdHud"></div></div><div id="fdGantt" hidden></div></div></div>
   <input type="file" id="fdFile" accept=".xml,application/xml,text/xml" hidden>
@@ -748,7 +770,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // ───────────────────────── helpers ─────────────────────────
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id)||(window.__pwDoc?window.__pwDoc.getElementById(id):null);
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
 const str=id=>$(id).value;
 const fx=(v,d=2)=>(v!=null&&isFinite(v))?(+v).toFixed(d):'–';
@@ -3988,7 +4010,7 @@ function fdStats(){const E=fdEls(),L=E.filter(e=>FD.map[e.nm]),c={};L.forEach(e=
  const used=new Set();Object.values(FD.map).forEach(m=>(m.a||[]).forEach(i=>used.add(i)));const R=fdRange();
  return `<div class="swg"><div><b>${FD.acts.length}</b><span>activities</span></div><div><b>${L.length} / ${E.length}</b><span>3D elements linked</span></div><div><b>${FD.acts.filter(a=>used.has(a.id)).length}</b><span>activities with elements</span></div>${R?`<div><b>${Math.round((R[1]-R[0])/FD_DAY)} d</b><span>${fdIso(R[0])} → ${fdIso(fdEnd({s:R[0],f:R[1]}))}</span></div>`:''}</div>`+
   (L.length?`<div class="swnote">${Object.entries(c).map(([k,n])=>`<span class="fdm fdm-${k}">${{manual:'manual',auto:'rules',ai:'AI',gen:'generated',imp:'imported'}[k]||k}</span> ${n}`).join(' &nbsp; ')}</div>`:'')}
-function fdRender(){const S=$('fdSide');if(!S)return;document.querySelectorAll('#fdTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===FDtab));
+function fdRender(){const S=$('fdSide');if(!S)return;$('fdTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===FDtab));
  $('fdBody').classList.toggle('full',FDtab==='sch');$('fdGantt').hidden=FDtab!=='sim';const A=new Map(FD.acts.map(a=>[a.id,a]));
  if(FDtab==='sch'){const L=fdLinks();
   S.innerHTML=`<div class="dwtb fdbar"><button id="fdGenB" class="dwy" title="Create a construction sequence (piling → caps → stems/columns → caps → bearings → girders → deck → finishes) from the current 3D model and link every element">⚙ Generate from 3D model</button>
@@ -4124,10 +4146,68 @@ async function fdRecord(o){if(FDrec)return null;const R0=fdRange();if(!R0){fdMsg
  return blob}
 
 async function fdImportText(txt,name){return fdImport(new File([txt],name||'schedule.xml',{type:'application/xml'}))}
-document.querySelectorAll('#fdTabs button').forEach(b=>b.onclick=()=>fdTabGo(b.dataset.t));
+$('fdTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>fdTabGo(b.dataset.t));
 $('fdClose').onclick=fdClose;$('fdFile').onchange=e=>{const f=e.target.files[0];if(f)fdImport(f);e.target.value=''};
 $('bFD').onclick=()=>fdOpen();addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fdApp').hidden&&!FDrec&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))fdClose()});fdNav();
-window.__bridge={get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+
+const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
+const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation'};
+function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
+function pwSave(){try{localStorage.pbWin=JSON.stringify(PWS)}catch(_){}}
+function pwFloatDef(s){const W=innerWidth,H=innerHeight;if(!(s.w>0)){s.w=Math.round(W*.62);s.h=Math.round(H*.72);s.x=Math.round((W-s.w)/2);s.y=Math.round((H-s.h)/2)}}
+function pwApply(id){const el=$(id);if(!el)return;const s=pwS(id),W=innerWidth,H=innerHeight;
+ el.querySelectorAll('.pwbar button[data-m]').forEach(b=>b.classList.toggle('on',!(PWP&&PWP.id===id)&&b.dataset.m===s.m));
+ const pb=el.querySelector('.pwbar button[data-pop]');if(pb)pb.textContent=PWP&&PWP.id===id?'⇲ Dock back':'⇱ Pop out';
+ el.classList.remove('pw-fl','pw-l','pw-r','pw-t','pw-b');if(PWP&&PWP.id===id){el.style.cssText='';return}
+ let c='';s.dw=clamp(s.dw,.2,.85);s.dh=clamp(s.dh,.2,.85);
+ if(s.m==='fl'){pwFloatDef(s);s.w=clamp(s.w,Math.min(360,W),W);s.h=clamp(s.h,Math.min(240,H),H);s.x=clamp(s.x,120-s.w,W-120);s.y=clamp(s.y,0,Math.max(0,H-34));c=`left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px`}
+ else if(s.m==='l'||s.m==='r')c=`top:0;bottom:0;width:${Math.round(W*s.dw)}px;${s.m==='l'?'left:0':'right:0'}`;
+ else if(s.m==='t'||s.m==='b')c=`left:0;right:0;height:${Math.round(H*s.dh)}px;${s.m==='t'?'top:0':'bottom:0'}`;
+ else s.m='full';
+ if(s.m!=='full')el.classList.add('pw-'+s.m);el.style.cssText=c?'inset:auto;'+c:'';el.style.zIndex=el.dataset.z||'';}
+function pwFront(id){const el=$(id);if(el&&!(PWP&&PWP.id===id)){el.dataset.z=++PWZ;el.style.zIndex=PWZ}}
+function pwSet(id,m){if(PWP&&PWP.id===id){PWP.next=m;PWP.w.close();return}const s=pwS(id);s.m=m;pwApply(id);pwFront(id);pwSave()}
+function pwZone(x,y){const W=innerWidth,H=innerHeight;return x<=6?'l':x>=W-7?'r':y<=3?'full':y>=H-6?'b':null}
+function pwHintShow(id,z){const h=$('pwHint');if(!z){h.style.display='none';return}const s=pwS(id),W=innerWidth,H=innerHeight;
+ const r=z==='l'?[0,0,W*s.dw,H]:z==='r'?[W*(1-s.dw),0,W*s.dw,H]:z==='b'?[0,H*(1-s.dh),W,H*s.dh]:[0,0,W,H];
+ Object.assign(h.style,{display:'block',left:r[0]+4+'px',top:r[1]+4+'px',width:r[2]-8+'px',height:r[3]-8+'px'})}
+async function pwPop(id){const el=$(id);if(!el)return;if(PWP&&PWP.id===id){PWP.w.close();return}
+ if(!window.documentPictureInPicture){pwSet(id,'fl');status('Pop-out needs Microsoft Edge / Chrome 116 or newer – opened as a floating window instead (drag its title bar).','wn');return}
+ if(PWP)PWP.w.close();const r=el.getBoundingClientRect();let w;
+ try{w=await documentPictureInPicture.requestWindow({width:Math.round(Math.max(720,r.width)),height:Math.round(Math.max(480,r.height))})}catch(e){status('Pop-out was blocked: '+e.message,'er');return}
+ const d=w.document;d.title=PWT[id]||'ParthaBridge';[...document.querySelectorAll('style,link[rel=stylesheet]')].forEach(s=>d.head.appendChild(s.cloneNode(true)));
+ d.body.style.cssText='margin:0;background:#0d1117;color:#c9d1d9;font-family:system-ui,Segoe UI,sans-serif';
+ const ph=document.createComment('pw:'+id);el.before(ph);PWP={id,w,ph,next:null};window.__pwDoc=d;el.style.cssText='';el.classList.remove('pw-fl','pw-l','pw-r','pw-t','pw-b');d.body.append(el);pwApply(id);
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|SELECT|TEXTAREA/.test((d.activeElement||{}).tagName||''))w.close()});
+ w.addEventListener('pagehide',()=>{const P=PWP;if(!P||P.w!==w)return;PWP=null;window.__pwDoc=null;P.ph.replaceWith(el);if(P.next)pwS(id).m=P.next;pwApply(id);pwFront(id);pwSave();if(id==='fdApp'&&!el.hidden)try{fdView()}catch(_){}});
+ status((PWT[id]||id)+' popped out – drag its window anywhere on your monitor. Close it or press “⇲ Dock back” to return.','ok')}
+function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;el.classList.add('pwin');
+ ['n','s','e','w','ne','nw','se','sw'].forEach(d=>{const g=document.createElement('div');g.className='pwgrip';g.dataset.d=d;el.append(g);
+  g.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();e.stopPropagation();try{g.setPointerCapture(e.pointerId)}catch(_){}g.classList.add('on');document.body.classList.add('pwDrag');
+   const s=pwS(id),r=el.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;
+   const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0,W=innerWidth,H=innerHeight;
+    if(s.m==='fl'){let x=r.left,y=r.top,w=r.width,h=r.height;if(d.includes('e'))w=Math.max(360,r.width+dx);if(d.includes('s'))h=Math.max(240,r.height+dy);
+     if(d.includes('w')){w=Math.max(360,r.width-dx);x=r.right-w}if(d.includes('n')){y=clamp(r.top+dy,0,r.bottom-240);h=r.bottom-y}Object.assign(s,{x,y,w,h})}
+    else if(s.m==='l')s.dw=(r.width+dx)/W;else if(s.m==='r')s.dw=(r.width-dx)/W;else if(s.m==='t')s.dh=(r.height+dy)/H;else if(s.m==='b')s.dh=(r.height-dy)/H;pwApply(id)};
+   const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);g.classList.remove('on');document.body.classList.remove('pwDrag');pwSave()};
+   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)})});
+ const bar=el.querySelector('.dwtb');
+ bar.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,input,select,label,a,textarea')||PWP&&PWP.id===id)return;e.preventDefault();try{bar.setPointerCapture(e.pointerId)}catch(_){}pwFront(id);
+  const s=pwS(id),r0=el.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;let moved=false,zone=null,ox=0,oy=0;
+  const mv=ev=>{if(!moved){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<5)return;moved=true;document.body.classList.add('pwDrag');
+    if(s.m!=='fl'){pwFloatDef(s);ox=clamp((x0-r0.left)/r0.width*s.w,40,s.w-40);oy=clamp(y0-r0.top,4,30);s.m='fl'}else{ox=x0-r0.left;oy=y0-r0.top}}
+   const x=clamp(ev.clientX,0,innerWidth-1),y=clamp(ev.clientY,0,innerHeight-1);s.x=Math.round(x-ox);s.y=Math.round(y-oy);pwApply(id);zone=pwZone(x,y);pwHintShow(id,zone)};
+  const up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);document.body.classList.remove('pwDrag');pwHintShow(id,null);
+   if(moved){if(zone)s.m=zone;pwApply(id);pwSave()}};
+  bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up)});
+ bar.addEventListener('dblclick',e=>{if(e.target.closest('button,input,select,label,a,textarea')||PWP&&PWP.id===id)return;pwSet(id,pwS(id).m==='full'?'fl':'full')});
+ el.addEventListener('pointerdown',()=>{if(pwS(id).m!=='full')pwFront(id)},true);
+ el.querySelectorAll('.pwbar button[data-m]').forEach(b=>b.onclick=()=>pwSet(id,b.dataset.m));
+ el.querySelector('.pwbar button[data-pop]').onclick=()=>pwPop(id);
+ new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
+ pwApply(id)}
+['swApp','fdApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
+window.__bridge={pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
