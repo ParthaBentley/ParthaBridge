@@ -125,6 +125,12 @@ canvas.dw{width:100%;height:100%;display:block}
 .lbl::before{display:none}
 #dwPv{margin-top:10px;border:1px solid var(--bd);border-radius:6px;overflow:hidden;cursor:zoom-in;background:#fff}
 #dwPv svg{width:100%;height:auto;display:block}
+#rdTabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}#rdTabs button{margin:0;padding:4px 10px;font-size:12px}#rdTabs button.on{background:#2f81f7;color:#fff;border-color:#79b8ff}
+#rdBody .rdbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}#rdBody .rdbar button{margin:0}#rdBody .rdbar label{display:flex;gap:4px;align-items:center;font-size:12px}
+#rdBody .rdgo{width:100%;padding:9px;font-size:14px;font-weight:700;background:#238636;color:#fff;border-color:#2ea043}
+#rdBody table input[type=text]{width:100%;min-width:90px;font-size:11px;padding:2px 4px;box-sizing:border-box}
+.rdpv{margin-top:8px;border:1px solid var(--bd);border-radius:6px;overflow:hidden;cursor:zoom-in;background:#fff}.rdpv svg{width:100%;height:auto;display:block}
+.rdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.rdgrid figure{margin:0;background:#fff;border:1px solid var(--bd);border-radius:4px;cursor:zoom-in;overflow:hidden}.rdgrid svg{width:100%;height:auto;display:block}.rdgrid figcaption{background:#0b1a30;color:#dbe9ff;font-size:10.5px;padding:3px 5px}
 .xl button.dwb{background:#8957e5;border-color:#a371f7;color:#fff}.xl button.dwb span{color:#e8dcff}.xl button.dwb:hover{background:#9a6bf0;border-color:#c4a5ff}
 #dwApp{position:fixed;inset:0;z-index:5000;background:#1b1f24;display:flex;flex-direction:column}
 #dwApp[hidden]{display:none}
@@ -561,6 +567,12 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
   <div id="rbTot" class="msg">No reinforcement yet – touch an element in the 3D view.</div>
   <table class="sc" id="rbT"></table>
   <div class="xl" style="margin-top:8px"><button id="rbCsv"><b>Bar schedule (CSV)</b><span>Bar marks, diameters, numbers, lengths and mass per element</span></button></div>
+  <details id="rdBox" class="sedd">
+    <summary>📐 Reinforcement drawings <span id="rdSum" style="font-weight:400;font-size:11px;color:#9cc4ff"></span><span class="car">▾</span></summary>
+    <p class="d">Drawing sheets for every reinforced element. <b>1 · AI Labelling</b> writes bar-mark callouts, level tags, notes and titles; <b>2 · AI Sheet Nos</b> numbers the set by series; <b>3 · Generate drawings</b> produces the sheets (preview, PDF, HTML set, drawing register).</p>
+    <div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div>
+    <div id="rdBody"></div>
+  </details>
   <div class="note">Bar areas from the selected standard; fy from each bar's grade. Changing the standard moves every bar to the nearest size and adjusts count/spacing to keep the steel area. Checks: AASHTO LRFD minimum/maximum ρ, shrinkage &amp; temperature steel (5.10.6), deck design steel (Step 4), cap and footing flexure, minimum shear links and spacing limits. Bar ends: L-bars (BS 8666 code 11) and U-bars (code 21) add bent legs of the given length (default 12d) – e.g. column/wall starters into the footing, footing mats and pier-cap top bars. Stirrups/ties include two hooks (135°: max(6d, 75 mm) + 3d each; 90°: 6d or 12d for bars over 16 mm, + 3d each). 4-leg pier-cap stirrups add an inner closed link. Laps are handled in the Bar Bending Schedule.</div>
 </section>
 
@@ -826,6 +838,8 @@ STEPS.forEach((n,i)=>{const b=document.createElement('button');b.dataset.i=i;b.i
  if(i===1){const s=document.createElement('button');s.className='sub';s.id='geoNav';s.innerHTML='↳ Geology model<span class="st ok" id="geoNavS"></span>';
   s.onclick=()=>{go(1);const d=$('geoBox');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};bdList.appendChild(s);
   const s2=document.createElement('button');s2.className='sub';s2.id='siNav';s2.innerHTML='↳ Borehole import (SI)<span class="st" id="siNavS"></span>';s2.onclick=()=>{go(1);siOpen()};bdList.appendChild(s2)}
+ if(i===7){const s=document.createElement('button');s.className='sub';s.id='rdNav';s.innerHTML='↳ 📐 Drawings<span class="st" id="rdNavS"></span>';s.onclick=()=>rdShow();bdList.appendChild(s);
+  [['lab','🏷 AI Labelling'],['sn','🔢 AI Sheet Nos'],['gen','📄 Generate drawings']].forEach(([t,n])=>{const q=document.createElement('button');q.className='sub';q.dataset.rd=t;q.style.marginLeft='48px';q.innerHTML='↳ '+n;q.onclick=()=>rdShow(t);bdList.appendChild(q)})}
  if(i===4){const s=document.createElement('button');s.className='sub';s.id='swNav';s.innerHTML='↳ 🌧 Stormwater drainage<span class="st" id="swNavS"></span>';s.onclick=()=>{go(4);swOpen()};bdList.appendChild(s)}});
 $('pdHd').onclick=()=>swOpen();$('fdHd').onclick=()=>fdOpen();
 $('bdHd').onclick=()=>{const o=nav.classList.toggle('closed');$('bdHd').setAttribute('aria-expanded',String(!o))};
@@ -833,7 +847,7 @@ let cur=0;
 function go(i){
  cur=clamp(i,0,11);
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('cur',+s.dataset.s===cur));
- bdList.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));$('seNav').classList.toggle('on',cur===0);$('geoNav').classList.toggle('on',cur===1);
+ bdList.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));$('seNav').classList.toggle('on',cur===0);$('geoNav').classList.toggle('on',cur===1);$('rdNav').classList.toggle('on',cur===7);
  $('bdCur').textContent=`${cur} · ${STEPS[cur]}`;
  $('bBack').disabled=cur===0;$('bNext').disabled=cur===11;
  $('bNext').textContent=cur===7?'Bar schedule ▶':cur===8?'Drawings ▶':cur===9?'Summary ▶':cur===10?'Export ▶':'Next ▶';
@@ -1945,7 +1959,7 @@ function rbAfter(){
  RS.ck=RS.ck.filter(c=>c.s!==7);RB.info=new Map();let tot=0;
  for(const e of EL.values()){const c=REB[e.nm];if(!c)continue;const S=rbSec(e,c),ck=rbChecks(e,c,S),sch=rbSched(e,c,S),kg=sum(sch.map(r=>r.kg));tot+=kg;
   RB.info.set(e.nm,{S,ck,sch,kg});ck.forEach(x=>RS.ck.push({s:7,n:`${e.nm}: ${x.n}`,d:x.d,u:x.u}))}
- RB.tot=tot;renderUI();rbRender();if(cur===8)bbRender();
+ RB.tot=tot;renderUI();rbRender();if(cur===8)bbRender();rdGridH='';try{rdRender()}catch(e){console.warn(e)}
 }
 function rbRender(){
  const sel=$('rbEl'),grp=new Map();
@@ -2132,8 +2146,8 @@ function drawRebar(g,W,H){
 // ───────────────────────── drawing app (Step 9) ─────────────────────────
 const PAPER={A3:[420,297],A2:[594,420],A1:[841,594]},DSCL=[1,2,5,10,20,25,50,75,100,125,150,200,250,300,400,500,750,1000,1250,1500,2000,2500,3000,4000,5000,7500,10000,20000];
 var DW={ann:{},tb:{prj:'Bridge – preliminary design',cli:'',no:'PB-DWG-',by:'',chk:'',rev:'P1'},paper:'A3',vx:2,key:'ga',tool:'sel',col:'#d32f2f',lw:0.5,fs:3.5,sel:-1,und:[],red:[],vps:[],vb:[0,0,420,297],P:[420,297],open:false};
-try{const j=JSON.parse(localStorage.getItem('pbDW')||'null');if(j){DW.ann=j.ann||{};Object.assign(DW.tb,j.tb||{});if(PAPER[j.paper])DW.paper=j.paper;DW.vx=j.vx||2}}catch(_){}
-function dwJson(){return{ann:DW.ann,tb:DW.tb,paper:DW.paper,vx:DW.vx}}
+try{const j=JSON.parse(localStorage.getItem('pbDW')||'null');if(j){DW.ann=j.ann||{};if(j.rd)DW.rd=j.rd;Object.assign(DW.tb,j.tb||{});if(PAPER[j.paper])DW.paper=j.paper;DW.vx=j.vx||2}}catch(_){}
+function dwJson(){return{ann:DW.ann,tb:DW.tb,paper:DW.paper,vx:DW.vx,rd:DW.rd}}
 function dwStore(){try{localStorage.setItem('pbDW',JSON.stringify(dwJson()))}catch(_){}}
 const dwE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f2=v=>(+v).toFixed(2),dwA=()=>DW.ann[DW.key]||(DW.ann[DW.key]=[]);
@@ -2174,7 +2188,7 @@ function dwFrame(W,H,title,no,scale){const x1=W-10,y1=H-10,tw=180,th=36,x0=x1-tw
   cell(x0,y0+22,50,7,'DRAWING NO.',no,2.6,true)+cell(x0+50,y0+22,16,7,'REV',t.rev)+cell(x0+66,y0+22,64,7,'SCALE @ '+DW.paper,scale,2.2)+cell(x0+130,y0+22,50,7,'DATE',dt)+
   cell(x0,y0+29,45,7,'DRAWN',t.by)+cell(x0+45,y0+29,45,7,'CHECKED',t.chk)+cell(x0+90,y0+29,90,7,'STATUS','PRELIMINARY – NOT FOR CONSTRUCTION',2.2,true)}
 function dwSheet(key){const P=PAPER[DW.paper]||PAPER.A3,[W,H]=P,cx=25,cy=15,cw=W-40,ch=H-10-36-4-cy,vps=[];let b='',title='Blank sheet',scale='–';
- const L=dwSheets(),idx=Math.max(0,L.findIndex(q=>q[0]===key)),no=DW.tb.no+String(idx+1).padStart(3,'0');
+ const L=dwSheets(),idx=Math.max(0,L.findIndex(q=>q[0]===key)),no=(DW.rd&&DW.rd.no&&DW.rd.no[key])||DW.tb.no+String(idx+1).padStart(3,'0');
  const view=(rec,box,vx,t,mm)=>{const M=dwFit(rec,box,vx);if(!M)return null;vps.push({box,s:M.s,sv:M.sv,mm:!!mm});b+=dwDraw(rec,M)+dwVt(box,t,M);return M};
  const lines=(x,y,arr,fs=2.5)=>arr.filter(Boolean).map((t,k)=>`<text x="${f2(x)}" y="${f2(y+k*fs*1.7)}" font-size="${fs}"${k===0?' font-weight="bold" text-decoration="underline"':''}>${dwE(t)}</text>`).join('');
  if(key!=='blank'&&!RS){title=L[idx]?L[idx][1]:'Drawing';b=`<text x="${W/2}" y="${H/2}" font-size="6" text-anchor="middle" fill="#888">Define an alignment (Step 0) to generate this drawing</text>`}
@@ -2199,12 +2213,21 @@ function dwSheet(key){const P=PAPER[DW.paper]||PAPER.A3,[W,H]=P,cx=25,cy=15,cw=W
     p?`Pier: ${p.type}, column height ${fx(p.hc,2)} m`:'Abutment',p?`Pier cap ${fx(p.capL,2)} × ${fx(p.cw,2)} × ${fx(p.cd,2)} m`:'',p?`Pier utilisation ${fx(p.util*100,0)} %`:'',
     'Foundation:',...String(sp.F.desc).match(/.{1,46}(\s|$)/g).map(s=>'  '+s.trim()),`Foundation utilisation ${fx(sp.F.util*100,0)} %`])}}
  else if(key.startsWith('rb:')){const nm=key.slice(3),inf=RB.info&&RB.info.get(nm);title='Reinforcement – '+nm;
+  const LB=((DW.rd&&DW.rd.L&&DW.rd.L[nm])||[]).filter(q=>q.on),LM=LB.filter(q=>q.ty==='mk'),LT=LB.find(q=>q.ty==='ti');let LV=LB.filter(q=>q.ty==='lv'),LN=LB.filter(q=>q.ty==='nt').map(q=>q.t);if(LT)title=LT.t;
   if(!inf)b=`<text x="${W/2}" y="${H/2}" font-size="6" text-anchor="middle" fill="#888">No reinforcement for ${dwE(nm)} – add it in Step 7</text>`;
-  else{const S=inf.S,fl=S.axis==='y'?-1:1,T=q=>[q[0],fl*q[1]],rec=[{pts:S.out.map(T),close:true,fill:'#9aa0a6',st:'#c9d1d9'}],box=[cx,cy,cw*0.44,ch],M=dwFit(rec,box,1);
+  else{const S=inf.S,fl=S.axis==='y'?-1:1,T=q=>[q[0],fl*q[1]],rec=[{pts:S.out.map(T),close:true,fill:'#9aa0a6',st:'#c9d1d9'}];
+   if(S.axis==='y'&&LV.length){LN=[...LV.map(q=>q.t),...LN];LV=[]}
+   const gl=LV.length?26:0,gr=LM.length?62:0,box=LB.length?[cx+gl,cy,cw*0.44-gl-gr,LN.length?ch*0.66:ch]:[cx,cy,cw*0.44,ch],M=dwFit(rec,box,1);
    if(M){vps.push({box,s:M.s,sv:M.sv,mm:true});scale='1:'+M.N;b+=dwDraw(rec,M);const pp=q=>f2(M.X(q[0]))+' '+f2(M.Y(fl*q[1]));
     for(const l of S.loops)b+=`<path d="${l.pts.map((q,k)=>(k?'L':'M')+pp(q)).join('')}${l.cl?'Z':''}" fill="none" stroke="#c62828" stroke-width="${f2(Math.max(0.3,l.d/1000*M.s))}" stroke-linejoin="round"/>`;
     for(const d of S.dots)for(const q of d.pts)b+=`<circle cx="${f2(M.X(q[0]))}" cy="${f2(M.Y(fl*q[1]))}" r="${f2(Math.max(0.4,d.d/2000*M.s))}" fill="#111"/>`;
-    const seen=new Set();for(const g of[...S.dots,...S.loops]){if(!g.mk||seen.has(g.mk)||!g.pts.length)continue;seen.add(g.mk);const q=g.pts[0],x=M.X(q[0]),y=M.Y(fl*q[1]);
+    if(LM.length){const G=[...S.dots,...S.loops],an=LM.map(q=>{const g=G.find(g=>g.mk===q.mk&&g.pts.length);if(!g)return null;const p=g.pts.reduce((a,b)=>b[0]>a[0]?b:a);return{q,x:M.X(p[0]),y:M.Y(fl*p[1])}}).filter(Boolean).sort((a,b)=>a.y-b.y);
+     const xl=box[0]+box[2]+4,y0=box[1]+8,y1=box[1]+box[3]-16,st=an.length>1?Math.max(5,Math.min(12,(y1-y0)/(an.length-1))):0;let yy=an.length>1?Math.max(y0,Math.min(an[0].y,y1-st*(an.length-1))):an.length?an[0].y:y0;
+     for(const a of an){b+=`<circle cx="${f2(a.x)}" cy="${f2(a.y)}" r="0.6" fill="#1565c0"/><path d="M${f2(a.x)} ${f2(a.y)}L${f2(xl-2)} ${f2(yy)}H${f2(xl)}" stroke="#1565c0" stroke-width="0.18" fill="none"/><text x="${f2(xl+0.8)}" y="${f2(yy+0.8)}" font-size="2.2" fill="#1565c0"><tspan font-weight="bold">${dwE(a.q.t.split(' ')[0])}</tspan> ${dwE(a.q.t.split(' ').slice(1).join(' '))}</text>`;yy+=st}}
+    for(const q of LV){const xs0=Math.min(...rec[0].pts.map(p=>p[0])),zz=rec[0].pts.map(p=>p[1]),y=M.Y(q.lv==='t'?Math.max(...zz):Math.min(...zz)),xa=cx+1,xt=M.X(xs0)-2;
+     b+=`<path d="M${f2(xa)} ${f2(y)}H${f2(xt)}" stroke="#2e7d32" stroke-width="0.2" stroke-dasharray="1.2 0.8"/><path d="M${f2(xa+20)} ${f2(y)}l-1.3 -2.2h2.6z" fill="#2e7d32"/><text x="${f2(xa)}" y="${f2(y-0.8)}" font-size="1.9" fill="#2e7d32" font-weight="bold">${dwE(q.t)}</text>`}
+    if(LN.length)b+=lines(cx,cy+ch*0.72,['NOTES',...LN.map((t,k)=>`${k+1}. ${t}`)],2.3);
+    const seen=new Set(LM.length?LM.map(q=>q.mk):[]);for(const g of[...S.dots,...S.loops]){if(!g.mk||seen.has(g.mk)||!g.pts.length)continue;seen.add(g.mk);const q=g.pts[0],x=M.X(q[0]),y=M.Y(fl*q[1]);
      b+=`<path d="M${f2(x)} ${f2(y)}l4 -4h3" stroke="#1565c0" stroke-width="0.2" fill="none"/><text x="${f2(x+7.6)}" y="${f2(y-3)}" font-size="2.6" font-weight="bold" fill="#1565c0">${dwE(g.mk)}</text>`}
     const xs=rec[0].pts.map(q=>q[0]),ys=rec[0].pts.map(q=>q[1]),yb=M.Y(Math.min(...ys))+5;
     b+=dwHd(M.X(Math.min(...xs)),M.X(Math.max(...xs)),yb,fm(S.su*1000))+`<text x="${f2(M.X(Math.max(...xs))+3)}" y="${f2((M.Y(Math.min(...ys))+M.Y(Math.max(...ys)))/2)}" font-size="2.2">${fm(S.sv*1000)}</text>`+dwVt(box,(S.axis==='y'?'PLAN SECTION – ':'SECTION – ')+nm,M)}
@@ -2343,6 +2366,97 @@ function dwPrint(keys){const[W,H]=PAPER[DW.paper],html=`<!doctype html><html><he
 $('dwPrB').onclick=()=>dwPrint([DW.key]);
 $('dwPdf').onclick=()=>dwPrint(dwSheets().map(q=>q[0]).filter(k=>k!=='blank'&&(!k.startsWith('rb:')||$('dwRbAll').checked||(DW.ann[k]||[]).length)));
 
+// ───────────────────────── reinforcement drawings: AI labelling · AI sheet nos · generate ─────────────────────────
+function rdNorm(r){const d={tab:'lab',opt:{mk:true,lv:true,nt:true,ti:true},L:{},sn:{prj:'',disc:'S',pat:'{PRJ}-{DISC}-{SER}{NN}',gen:true},no:{},sel:{},inclG:false,le:''};
+ if(!r||typeof r!=='object')return d;return{...d,...r,opt:{...d.opt,...(r.opt||{})},sn:{...d.sn,...(r.sn||{})},L:r.L||{},no:r.no||{},sel:r.sel||{}}}
+DW.rd=rdNorm(DW.rd);let rdGridH='';
+const RDK={slab:'DECK SLAB',bar:'BARRIER',gird:'GIRDER',cap:'PIER CAP',mat:'FOOTING',wall:'WALL',col:'COLUMN',colc:'COLUMN'};
+function rdTyp(e){return e.cls==='PILE'?'PILE':e.cls==='ABUTMENT'?'ABUTMENT WALL':e.cls==='WING'?'WING WALL':e.cls==='SIDEWALK'?'SIDEWALK':RDK[e.kind]||'ELEMENT'}
+function rdLev(e){try{const g=e.geo,D=RS.D;if(g.t==='box'||g.t==='cyl'){e.mesh.updateWorldMatrix(true,false);const v=new THREE.Vector3();e.mesh.getWorldPosition(v);const c=v.y+Z0;return{t:c+g.h/2,b:c-g.h/2}}
+ const z=zd(Math.max(0,Math.min(AL.L,(g.s0+g.s1)/2)));if(e.cls==='BARRIER')return{t:z+D.br.h,b:z};if(e.cls==='GIRDER')return{t:z-D.ts,b:z-RS.G.hT};return{t:z,b:z-D.ts}}catch(_){return null}}
+function rdCat(e){if(!e)return[9,'Other'];const c=e.cls;if(c==='DECK'||c==='SIDEWALK'||c==='GIRDER')return[1,'Superstructure'];if(c==='BARRIER')return[4,'Barriers & ancillary'];if(c==='FOOTING'||c==='PILE')return[3,'Foundations'];return[2,'Substructure']}
+function rdLay(ds){const s=String(ds).toLowerCase();return/stirrup|link|tie|hoop|spiral/.test(s)?'LK':/bottom/.test(s)?'B':/top/.test(s)?'T':/vertical/.test(s)?'V':/horizontal/.test(s)?'H':/longitudinal/.test(s)?'L':''}
+// rule-based "AI": reads each element's bars, geometry and type and writes the labels a detailer would
+function rdAiLab(nm){const inf=RB.info&&RB.info.get(nm),e=EL.get(nm);if(!inf||!e)return[];const o=DW.rd.opt,L=[],sp=e.sup!=null&&RS&&RS.sups[e.sup]?RS.sups[e.sup].name:'',ty=rdTyp(e),c=REB[nm]||{};
+ if(o.ti)L.push({ty:'ti',t:`${sp?sp+' – ':''}${ty} reinforcement`.toUpperCase().slice(0,60),on:true});
+ if(o.mk){const seen=new Set();for(const r of inf.sch){if(seen.has(r.mk))continue;seen.add(r.mk);const ly=rdLay(r.ds);L.push({ty:'mk',mk:r.mk,t:`${r.mk} ${ly?'('+ly+') ':''}${r.n} No. ${bl(r.d)} ${r.g}${r.lp?' @ '+r.lp.sp:''}`,on:true})}}
+ if(o.lv){const v=rdLev(e);if(v){const T=ty==='DECK SLAB'?'TOP OF DECK':'TOP OF '+ty,B=ty==='DECK SLAB'?'DECK SOFFIT':ty==='GIRDER'?'GIRDER SOFFIT':'BOTTOM OF '+ty;
+  L.push({ty:'lv',lv:'t',t:`${T} +${fx(v.t,3)}`,on:true},{ty:'lv',lv:'b',t:`${B} +${fx(v.b,3)}`,on:true})}}
+ if(o.nt){const lap=+($('bbLap')&&$('bbLap').value)||40,k=e.kind,N=['All dimensions in mm; levels in m.',`Cover to outermost bar ${c.cov||'–'} mm.`,`Bars to ${BARS[RBS].n}; shape codes to BS 8666.`,`Lap length ${lap}d unless noted otherwise.`,
+  k==='mat'?'Place the bottom mat first; support the top mat on chairs at 1.0 m max.':k==='cap'?'Stirrups to enclose all main bars; bearing plinth steel by others.':k==='col'||k==='colc'?(e.cls==='PILE'?'Cage spacers at 3 m centres; project main bars into the pile cap.':'Starter bars cast into the footing; halve tie spacing in lap zones.'):k==='wall'?'Horizontal bars outside vertical bars; spacers at 1.0 m.':k==='slab'?'Top mat on chairs; transverse bars outermost.':k==='gird'?'Stirrups anchored around the top bars.':k==='bar'?'Vertical links cast into the deck slab.':'',
+  'Do not scale from this drawing.'];N.filter(Boolean).forEach(t=>L.push({ty:'nt',t,on:true}))}
+ return L}
+function rdRb(){return RB.info?[...RB.info.keys()]:[]}
+function rdLabAll(){const n=rdRb();for(const nm of n)DW.rd.L[nm]=rdAiLab(nm);rdGridH='';dwStore();status(`AI labelling: ${n.length} reinforcement sheet${n.length===1?'':'s'} labelled.`,'ok');return n.length}
+function rdAiNo(){const sn=DW.rd.sn,prj=(sn.prj||String(DW.tb.no).replace(/[-_\s]*(DWG)?[-_\s]*$/i,'')||'PB').toUpperCase(),KO={slab:0,gird:1,bar:2,cap:3,col:4,colc:4,wall:5,mat:6};
+ const cat=k=>k.startsWith('rb:')?rdCat(EL.get(k.slice(3))):[0,'General'],ord=k=>{if(k==='ga')return-2;if(k==='ts')return-1;if(k.startsWith('sup:'))return+k.slice(4);const e=EL.get(k.slice(3));return(e&&e.sup!=null?e.sup*10:-5)+(e?KO[e.kind]||0:0)/10};
+ const it=dwSheets().filter(q=>q[0]!=='blank'&&(sn.gen||q[0].startsWith('rb:'))).map(q=>({k:q[0],c:cat(q[0]),o:ord(q[0])})).sort((a,b)=>a.c[0]-b.c[0]||a.o-b.o||a.k.localeCompare(b.k)),cnt={};
+ DW.rd.no={};for(const x of it){const n=cnt[x.c[0]]=(cnt[x.c[0]]||0)+1;DW.rd.no[x.k]=sn.pat.replace('{PRJ}',prj).replace('{DISC}',sn.disc||'S').replace('{SER}',String(x.c[0])).replace('{NN}',String(n).padStart(2,'0'))}
+ rdGridH='';dwStore();status(`AI sheet numbering: ${it.length} sheets numbered in ${Object.keys(cnt).length} series.`,'ok');return it.length}
+function rdTitle(k,n){if(k.startsWith('rb:')){const t=((DW.rd.L[k.slice(3)]||[]).find(q=>q.ty==='ti'&&q.on));if(t)return t.t}return n}
+function rdKeys(){const R=DW.rd;return dwSheets().filter(q=>q[0]!=='blank'&&(q[0].startsWith('rb:')?R.sel[q[0]]!==false:R.inclG&&R.sel[q[0]]!==false)).map(q=>q[0])}
+function rdShow(t){go(7);const d=$('rdBox');d.open=true;if(t)DW.rd.tab=t;rdRender();d.scrollIntoView({block:'start',behavior:'smooth'})}
+function rdHtmlSet(keys){const[W,H]=PAPER[DW.paper];return`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge reinforcement drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`}
+function rdRender(){if(typeof DW==='undefined'||!DW.rd||!$('rdBody'))return;const R=DW.rd,box=$('rdBody'),rb=rdRb(),E=dwE;
+ $('rdTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===R.tab));
+ document.querySelectorAll('#steps button[data-rd]').forEach(b=>b.classList.toggle('on',cur===7&&$('rdBox').open&&b.dataset.rd===R.tab));
+ const nl=rb.filter(n=>(R.L[n]||[]).length).length,nn=rb.filter(n=>R.no['rb:'+n]).length;
+ $('rdSum').textContent=rb.length?`· ${rb.length} sheet${rb.length>1?'s':''} · ${nl} labelled · ${nn} numbered`:'';if($('rdNavS'))$('rdNavS').textContent=rb.length?' '+rb.length:'';
+ if(!rb.length){box.innerHTML='<div class="msg">No reinforcement yet – click <b>⚡ Reinforce all elements</b> above (or touch elements in the 3D view), then come back here.</div>';return}
+ const ck=(id,on,t)=>`<label><input type="checkbox" data-o="${id}"${on?' checked':''}> ${t}</label>`;let h='';
+ if(R.tab==='lab'){if(!rb.includes(R.le))R.le=rb[0];const L=R.L[R.le]||[],TY={ti:'Title',mk:'Bar callout',lv:'Level tag',nt:'Note'};
+  h=`<div class="rdbar">${ck('mk',R.opt.mk,'Bar-mark callouts')}${ck('lv',R.opt.lv,'Level tags')}${ck('nt',R.opt.nt,'Notes')}${ck('ti',R.opt.ti,'Sheet titles')}</div>
+  <div class="rdbar"><button data-a="labAll">🤖 AI label all ${rb.length} sheets</button><button data-a="labOne">↺ Re-label this sheet</button><button data-a="labClr">Clear labels</button></div>
+  <div class="g"><label class="full">Sheet<select id="rdLe">${rb.map(n=>`<option value="${E(n)}"${n===R.le?' selected':''}>${(R.L[n]||[]).length?'✓ ':''}${E(n)}</option>`).join('')}</select></label></div>
+  ${L.length?`<table class="sc"><tr><th>On</th><th>Type</th><th>Label (editable)</th></tr>${L.map((q,i)=>`<tr><td><input type="checkbox" data-li="${i}"${q.on?' checked':''}></td><td>${TY[q.ty]||q.ty}</td><td><input type="text" data-lt="${i}" value="${E(q.t)}"></td></tr>`).join('')}</table>`:'<div class="msg">Not labelled yet – click <b>🤖 AI label</b>. The AI reads each element\'s bars, geometry and type and writes bar callouts (with layer B/T/LK/V/H), level tags, detailing notes and the sheet title.</div>'}
+  <div class="rdpv" id="rdPv" title="Open in the drawing app">${dwSvgStr('rb:'+R.le)}</div>`}
+ else if(R.tab==='sn'){const sn=R.sn,L=dwSheets().filter(q=>q[0]!=='blank'),cat=k=>k.startsWith('rb:')?rdCat(EL.get(k.slice(3))):[0,'General'];
+  const PT=[['{PRJ}-{DISC}-{SER}{NN}','PB-S-101'],['{PRJ}-DWG-{DISC}-{SER}{NN}','PB-DWG-S-101'],['{PRJ}/{DISC}/{SER}/{NN}','PB/S/1/01'],['{PRJ}-{SER}{NN}','PB-101']];
+  h=`<div class="g"><label>Project code<input id="rdPrj" value="${E(sn.prj)}" placeholder="auto from drawing no. prefix"></label>
+  <label>Discipline<select id="rdDisc">${[['S','S – Structural'],['B','B – Bridge'],['C','C – Civil'],['R','R – Reinforcement']].map(([v,n])=>`<option value="${v}"${v===sn.disc?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="full">Numbering pattern<select id="rdPat">${PT.map(([v,x])=>`<option value="${v}"${v===sn.pat?' selected':''}>${E(v)}  (e.g. ${x})</option>`).join('')}</select></label></div>
+  <div class="rdbar">${ck('gen',sn.gen,'Also number the general sheets (GA, sections) – series 0')}</div>
+  <div class="rdbar"><button data-a="snAll">🤖 AI number sheets</button><button data-a="snClr">Clear numbers</button></div>
+  <div class="note" style="margin:4px 0">Series: 0 General · 1 Superstructure · 2 Substructure · 3 Foundations · 4 Barriers &amp; ancillary. Within a series sheets are ordered by support (chainage) and then by element (deck → girders → barriers → caps → columns → walls → footings).</div>
+  <table class="sc"><tr><th>Series</th><th>Sheet</th><th>Sheet No. (editable)</th></tr>${L.filter(q=>sn.gen||q[0].startsWith('rb:')||R.no[q[0]]).map(q=>{const c=cat(q[0]);return`<tr><td>${c[0]} · ${E(c[1])}</td><td>${E(rdTitle(q[0],q[1]))}</td><td><input type="text" data-sn="${E(q[0])}" value="${E(R.no[q[0]]||'')}" placeholder="auto"></td></tr>`}).join('')}</table>`}
+ else{const L=dwSheets().filter(q=>q[0]!=='blank'&&(R.inclG||q[0].startsWith('rb:'))),ks=rdKeys(),ml=rb.filter(n=>!(R.L[n]||[]).length).length;
+  h=`<div class="g"><label>Paper size<select id="rdPa">${['A3','A2','A1'].map(p=>`<option${p===DW.paper?' selected':''}>${p}</option>`).join('')}</select></label><span></span></div>
+  <div class="rdbar">${ck('inclG',R.inclG,'Include general sheets (GA, sections)')}<button data-a="selAll">Select all</button><button data-a="selNone">None</button></div>
+  <table class="sc"><tr><th></th><th>Sheet No.</th><th>Title</th><th>Labels</th><th>Mark-ups</th></tr>${L.map(q=>{const k=q[0],rbk=k.startsWith('rb:'),lab=rbk?(R.L[k.slice(3)]||[]).length:null;
+   return`<tr><td><input type="checkbox" data-sel="${E(k)}"${R.sel[k]!==false?' checked':''}></td><td>${E(R.no[k]||'auto')}</td><td>${E(rdTitle(k,q[1]))}</td><td>${lab==null?'–':lab?'🤖 '+lab:'<span style="color:#d29922">none</span>'}</td><td>${(DW.ann[k]||[]).length||''}</td></tr>`}).join('')}</table>
+  <div class="note" style="margin:4px 0">${ks.length} sheet${ks.length===1?'':'s'} selected.${ml?` ${ml} sheet${ml>1?'s are':' is'} not labelled yet${Object.keys(R.no).length?'':' and the set is not numbered'} – <b>Generate</b> runs AI labelling / numbering for them first.`:''}</div>
+  <button class="rdgo" data-a="gen">📄 Generate drawing sheets</button>
+  ${rdGridH?`<div class="rdbar" style="margin-top:8px"><button data-a="pdf">🖨 Print / save as PDF</button><button data-a="html">⬇ HTML drawing set</button><button data-a="csv">⬇ Drawing register (CSV)</button></div>${rdGridH}`:''}`}
+ box.innerHTML=h}
+function rdGen(){const R=DW.rd,ks=rdKeys();if(!ks.length){status('Select at least one sheet.','er');return}
+ for(const k of ks)if(k.startsWith('rb:')&&!(R.L[k.slice(3)]||[]).length)R.L[k.slice(3)]=rdAiLab(k.slice(3));
+ if(ks.some(k=>!R.no[k]))rdAiNo();dwStore();
+ rdGridH=`<div class="rdgrid">${ks.map(k=>{const sh=dwSheet(k);return`<figure data-k="${dwE(k)}" title="Open ${dwE(sh.no)} in the drawing app">${dwSvgStr(k)}<figcaption><b>${dwE(sh.no)}</b> · ${dwE(sh.title)}</figcaption></figure>`}).join('')}</div>`;
+ rdRender();status(`Generated ${ks.length} drawing sheet${ks.length>1?'s':''} (${DW.paper}) – click a sheet to open it, or Print / save as PDF.`,'ok')}
+$('rdTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;DW.rd.tab=b.dataset.t;dwStore();rdRender()});
+$('rdBox').addEventListener('toggle',()=>rdRender());
+$('rdBody').addEventListener('click',e=>{const R=DW.rd,f=e.target.closest('figure[data-k]');if(f){DW.key=f.dataset.k;dwOpenApp();return}
+ if(e.target.closest('#rdPv')){DW.key='rb:'+R.le;dwOpenApp();return}
+ const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,ks=dwSheets().map(q=>q[0]).filter(k=>k!=='blank');
+ if(a==='labAll')rdLabAll();else if(a==='labOne'){R.L[R.le]=rdAiLab(R.le);rdGridH='';dwStore()}else if(a==='labClr'){R.L={};rdGridH='';dwStore()}
+ else if(a==='snAll')rdAiNo();else if(a==='snClr'){R.no={};rdGridH='';dwStore()}
+ else if(a==='selAll'){ks.forEach(k=>delete R.sel[k]);dwStore()}else if(a==='selNone'){ks.forEach(k=>R.sel[k]=false);dwStore()}
+ else if(a==='gen'){rdGen();return}
+ else if(a==='pdf'){dwPrint(rdKeys());return}
+ else if(a==='html'){dl('reinforcement-drawings.html',rdHtmlSet(rdKeys()),'text/html');status('HTML drawing set downloaded.','ok');return}
+ else if(a==='csv'){const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['Sheet No.','Title','Paper','Revision','Status']].concat(rdKeys().map(k=>{const sh=dwSheet(k);return[sh.no,sh.title,DW.paper,DW.tb.rev,'PRELIMINARY']}));dl('drawing-register.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');return}
+ rdRender()});
+$('rdBody').addEventListener('change',e=>{const R=DW.rd,t=e.target;
+ if(t.dataset.o){if(t.dataset.o==='gen')R.sn.gen=t.checked;else if(t.dataset.o==='inclG')R.inclG=t.checked;else R.opt[t.dataset.o]=t.checked}
+ else if(t.id==='rdLe')R.le=t.value;
+ else if(t.dataset.li!=null){const q=(R.L[R.le]||[])[+t.dataset.li];if(q)q.on=t.checked}
+ else if(t.dataset.lt!=null){const q=(R.L[R.le]||[])[+t.dataset.lt];if(q)q.t=t.value}
+ else if(t.dataset.sn!=null){if(t.value.trim())R.no[t.dataset.sn]=t.value.trim();else delete R.no[t.dataset.sn]}
+ else if(t.dataset.sel!=null){if(t.checked)delete R.sel[t.dataset.sel];else R.sel[t.dataset.sel]=false}
+ else if(t.id==='rdPrj')R.sn.prj=t.value.trim();else if(t.id==='rdDisc')R.sn.disc=t.value;else if(t.id==='rdPat')R.sn.pat=t.value;
+ else if(t.id==='rdPa'){DW.paper=t.value;if($('dwPa'))$('dwPa').value=t.value}
+ else return;rdGridH='';dwStore();rdRender()});
+
 // ───────────────────────── exports ─────────────────────────
 function dl(name,data,type){
  const blob=data instanceof Blob?data:new Blob([data],{type:type||'application/octet-stream'});
@@ -2361,11 +2475,11 @@ const DEF={},DEFR={...RATES};
 $('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO,SW:{...SW.v,on:SW.on},FD:fdJson()},null,1),'application/json');status('Project saved.','ok')};
 $('bOpen').onclick=()=>$('fOpen').click();
 $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
+ try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};DW.rd=rdNorm(j.DW.rd);rdGridH='';Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
   GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);if(j.SW){swSetV(j.SW);swSave()}SWD=null;if(!$('fdApp').hidden)fdClose();FD=fdNorm(j.FD);FDS={};FDW=null;fdStore();fdNav();
   $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
  catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
-$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;if(!$('fdApp').hidden)fdClose();FD=fdNorm(null);FDS={};FDW=null;fdStore();fdNav();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
+$('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};DW.rd=rdNorm(null);rdGridH='';dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;if(!$('fdApp').hidden)fdClose();FD=fdNorm(null);FDS={};FDW=null;fdStore();fdNav();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
  const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
