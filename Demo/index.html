@@ -363,6 +363,20 @@ button.secOn{background:#1f6feb!important;color:#fff!important;border-color:#1f6
 #ribSub button.sub{margin-left:0;text-align:left}
 #ribSub button.sub.on{background:#12305a;border-color:#2f81f7}
 #app.nopn aside>#panel,#app.nopn aside>.nav{display:none}#app.nopn #steps{flex:1;overflow:auto;border-bottom:0}#ribH button.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
+#docPane{display:none}
+#steps.rib[data-g=dc]>#docPane{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+#app:has(#steps[data-g=dc]) aside>#panel,#app:has(#steps[data-g=dc]) aside>.nav{display:none}
+#app:has(#steps[data-g=dc]) #steps{flex:1;overflow:hidden;border-bottom:0}
+.dctb{display:flex;gap:4px;flex-wrap:wrap}.dctb button{padding:4px 8px;font-size:12px}.dctb input{flex:1;min-width:120px;padding:4px 8px;font-size:12px}
+.dcbc{font-size:12px;color:#8b949e;display:flex;flex-wrap:wrap;gap:2px;align-items:center}.dcbc a{color:#58a6ff;cursor:pointer}.dcbc a:hover{text-decoration:underline}
+.dctree{flex:1;min-height:120px;overflow:auto;border:1px solid #30363d;border-radius:6px;padding:4px;background:#0d1117}
+.dcr{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:5px;font-size:13px;cursor:pointer;user-select:none;border:1px solid transparent}
+.dcr:hover{background:#161b22}.dcr.on{background:#12305a;border-color:#2f81f7}.dcr.dov{background:#1f3d1f;border-color:#3fb950}
+.dcr>b{width:12px;font-weight:400;color:#8b949e;text-align:center}.dcr>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dcr>small{color:#8b949e;font-size:11px}
+.dcr>i{font-style:normal;display:none;gap:2px}.dcr:hover>i,.dcr.on>i{display:flex}.dcr>i button{padding:0 4px;font-size:11px;line-height:18px;background:none;border:1px solid transparent}.dcr>i button:hover{border-color:#30363d;background:#21262d}
+.dcr.dcd>span small{color:#8b949e;font-size:10px}
+.dcdrop{border:1px dashed #30363d;border-radius:6px;padding:8px;font-size:12px;color:#8b949e;text-align:center}.dcdrop.dov,#docPane.dov .dcdrop{border-color:#3fb950;color:#3fb950;background:#0f2a14}
+.dcempty{padding:12px;color:#8b949e;font-size:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -5841,6 +5855,7 @@ const RIB=[
  ['sw','💧','Drainage','Partha Drainage'],
  ['fd','🎬','4D','Partha 4D Simulation'],
  ['ca','💥','Clash','Partha Clash Automation'],
+ ['dc','📁','Documents','Project documents – folders and files'],
  ['ps','⚙️','Settings','Partha Settings']];
 let RIBG=localStorage.pbRib||'bd';
 function ribSubs(g){switch(g){
@@ -5848,6 +5863,75 @@ function ribSubs(g){switch(g){
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
  case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')]].map(([k,n,f])=>[k,n,f,false]);}return[]}
+// ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
+const DC={sel:'root',open:{root:true},q:''};
+let DCD=(()=>{try{return JSON.parse(localStorage.pbDocs)}catch(e){return null}})();
+if(!DCD||!DCD.f){DCD={f:[{id:'root',n:'Project documents',p:null}],d:[]};['01 Design basis','02 Survey & geotechnical','03 Calculations','04 Drawings','05 Reports','06 Correspondence'].forEach((n,i)=>DCD.f.push({id:'f'+i,n,p:'root'}))}
+const dcSave=()=>{localStorage.pbDocs=JSON.stringify(DCD)};
+const dcId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let dcDBp;const dcDB=()=>dcDBp||(dcDBp=new Promise((res,rej)=>{const r=indexedDB.open('pbDocs',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const dcPut=async(k,v)=>{const db=await dcDB();return new Promise((res,rej)=>{const t=db.transaction('b','readwrite');t.objectStore('b').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})};
+const dcGet=async k=>{const db=await dcDB();return new Promise((res,rej)=>{const r=db.transaction('b').objectStore('b').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})};
+const dcDelB=async k=>{const db=await dcDB();return new Promise(res=>{const t=db.transaction('b','readwrite');t.objectStore('b').delete(k);t.oncomplete=res;t.onerror=res})};
+const dcE=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dcSz=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';
+const dcIc=n=>{const e=(n.split('.').pop()||'').toLowerCase();return e==='pdf'?'📕':/^(png|jpe?g|gif|webp|bmp|svg|tiff?)$/.test(e)?'🖼':/^(xlsx?|csv|ods)$/.test(e)?'📊':/^(docx?|txt|rtf|md|odt)$/.test(e)?'📝':/^(dwg|dxf|dgn|ifc|std|sacs)$/.test(e)?'📐':/^(zip|rar|7z)$/.test(e)?'🗜':/^(mp4|mov|avi|webm)$/.test(e)?'🎞':/^(pptx?)$/.test(e)?'📽':'📄'};
+const dcCmp=(a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true});
+const dcKids=id=>DCD.f.filter(f=>f.p===id).sort(dcCmp);
+const dcFiles=id=>DCD.d.filter(f=>f.p===id).sort(dcCmp);
+const dcPath=id=>{const P=[];let f=DCD.f.find(x=>x.id===id);while(f){P.unshift(f);f=DCD.f.find(x=>x.id===f.p)}return P};
+const dcDesc=id=>[id,...dcKids(id).flatMap(k=>dcDesc(k.id))];
+const dcBtnD='<i><button data-a="op" title="Open">👁</button><button data-a="dl" title="Download">⬇</button><button data-a="rn" title="Rename">✏️</button><button data-a="del" title="Delete">🗑</button></i>';
+function dcFolderRow(f,lv){const o=!!DC.open[f.id],k=dcKids(f.id).length+dcFiles(f.id).length;
+ return `<div class="dcr dcf${DC.sel===f.id?' on':''}" data-f="${f.id}" draggable="${f.id!=='root'}" style="padding-left:${4+lv*14}px"><b data-tg>${k?(o?'▾':'▸'):''}</b><span>${f.id==='root'?'🗂':o?'📂':'📁'} ${dcE(f.n)}</span><small>${k||''}</small><i><button data-a="nf" title="New sub-folder">➕📁</button><button data-a="up" title="Upload documents here">⬆</button><button data-a="rn" title="Rename">✏️</button>${f.id==='root'?'':'<button data-a="del" title="Delete folder and its contents">🗑</button>'}</i></div>`+
+  (o?dcKids(f.id).map(c=>dcFolderRow(c,lv+1)).join('')+dcFiles(f.id).map(d=>`<div class="dcr dcd" data-d="${d.id}" draggable="true" style="padding-left:${18+(lv+1)*14}px" title="${dcE(d.n)} · ${dcSz(d.s)} · added ${new Date(d.at).toLocaleString()}"><span>${dcIc(d.n)} ${dcE(d.n)}</span><small>${dcSz(d.s)}</small>${dcBtnD}</div>`).join(''):'')}
+function dcRender(keepQ){const P=$('docPane');if(!P)return;if(!DCD.f.find(f=>f.id===DC.sel))DC.sel='root';const cur=DCD.f.find(f=>f.id===DC.sel);
+ let body;if(DC.q){const q=DC.q.toLowerCase(),M=DCD.d.filter(d=>d.n.toLowerCase().includes(q)).sort(dcCmp);
+  body=M.length?M.map(d=>`<div class="dcr dcd" data-d="${d.id}" draggable="true" title="${dcE(d.n)}"><span>${dcIc(d.n)} ${dcE(d.n)}<small style="display:block">${dcE(dcPath(d.p).map(f=>f.n).join(' / '))}</small></span><small>${dcSz(d.s)}</small>${dcBtnD}</div>`).join(''):'<div class="dcempty">No documents match “'+dcE(DC.q)+'”.</div>'}
+ else body=dcFolderRow(DCD.f.find(f=>f.id==='root'),0);
+ const tot=DCD.d.reduce((a,d)=>a+d.s,0);
+ const tree=`<div class="dcbc">📍 ${dcPath(cur.id).map(f=>`<a data-bc="${f.id}">${dcE(f.n)}</a>`).join(' / ')}</div><div class="dctree">${body}</div><div class="dcdrop">⬇ Drop files here (or onto any folder) to add them to <b>${dcE(cur.n)}</b><br>${DCD.f.length-1} folders · ${DCD.d.length} documents · ${dcSz(tot)}</div>`;
+ if(keepQ&&P.querySelector('#dcBody')){P.querySelector('#dcBody').innerHTML=tree;return}
+ P.innerHTML=`<div class="dctb"><button data-a="nf" title="New folder inside the selected folder">📁➕ New folder</button><button data-a="up" title="Upload documents to the selected folder">⬆ Upload</button><button data-a="ex" title="Expand / collapse all folders">↕</button><input type="search" id="dcQ" placeholder="🔍 Search documents" value="${dcE(DC.q)}"></div><div id="dcBody" style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">${tree}</div><input type="file" id="dcIn" multiple hidden>`}
+async function dcAdd(files,pid){pid=pid||DC.sel;let n=0;for(const f of files){const id='d'+dcId();try{await dcPut(id,f)}catch(e){status('Could not store '+f.name+': '+e.message,'er');continue}
+ DCD.d.push({id,n:f.name,p:pid,s:f.size,t:f.type,at:Date.now()});n++}
+ dcSave();DC.open[pid]=true;dcPath(pid).forEach(f=>DC.open[f.id]=true);dcRender(1);if(n)status(`${n} document${n>1?'s':''} added to “${DCD.f.find(f=>f.id===pid).n}”.`,'ok')}
+async function dcOpenDoc(d,dl){const b=await dcGet(d.id);if(!b){status('The file body for '+d.n+' is missing.','er');return}
+ const u=URL.createObjectURL(b instanceof Blob?b:new Blob([b],{type:d.t}));if(dl){const a=document.createElement('a');a.href=u;a.download=d.n;document.body.appendChild(a);a.click();a.remove()}else window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function dcNewFolder(pid){const n=(prompt('New folder name:','New folder')||'').trim();if(!n)return;if(dcKids(pid).some(f=>f.n.toLowerCase()===n.toLowerCase())){status('A folder named “'+n+'” already exists here.','er');return}
+ const id='f'+dcId();DCD.f.push({id,n,p:pid});DC.open[pid]=true;DC.sel=id;dcSave();dcRender(1)}
+function dcDelete(kind,id){if(kind==='d'){const d=DCD.d.find(x=>x.id===id);if(!d||!confirm('Delete the document “'+d.n+'”?'))return;DCD.d=DCD.d.filter(x=>x!==d);dcDelB(id)}
+ else{const f=DCD.f.find(x=>x.id===id),ids=dcDesc(id),D=DCD.d.filter(d=>ids.includes(d.p));if(!confirm(`Delete the folder “${f.n}”${ids.length>1||D.length?` with ${ids.length-1} sub-folder(s) and ${D.length} document(s)`:''}?`))return;
+  DCD.f=DCD.f.filter(x=>!ids.includes(x.id));DCD.d=DCD.d.filter(d=>!ids.includes(d.p));D.forEach(d=>dcDelB(d.id));if(ids.includes(DC.sel))DC.sel=f.p}
+ dcSave();dcRender(1)}
+function dcRename(kind,id){const o=(kind==='d'?DCD.d:DCD.f).find(x=>x.id===id);if(!o)return;const n=(prompt('Rename to:',o.n)||'').trim();if(!n||n===o.n)return;o.n=n;dcSave();dcRender(1)}
+function dcMove(kind,id,to){if(kind==='d'){const d=DCD.d.find(x=>x.id===id);if(d&&d.p!==to){d.p=to;status('Moved “'+d.n+'”.','ok')}}
+ else{if(id==='root'||dcDesc(id).includes(to)){status('A folder cannot be moved into itself.','er');return}const f=DCD.f.find(x=>x.id===id);if(f&&f.p!==to){f.p=to;status('Moved folder “'+f.n+'”.','ok')}}
+ DC.open[to]=true;dcSave();dcRender(1)}
+$('steps').insertAdjacentHTML('beforeend','<div id="docPane"></div>');
+(()=>{const P=$('docPane');
+ P.addEventListener('click',e=>{const bc=e.target.closest('[data-bc]');if(bc){DC.sel=bc.dataset.bc;DC.q='';dcRender();return}
+  const btn=e.target.closest('button[data-a]'),row=e.target.closest('.dcr'),a=btn&&btn.dataset.a;
+  const fid=row&&row.dataset.f,did=row&&row.dataset.d;
+  if(a==='nf')return dcNewFolder(fid||DC.sel);
+  if(a==='up'){if(fid)DC.sel=fid;$('dcIn').click();return}
+  if(a==='ex'){const all=DCD.f.every(f=>DC.open[f.id]||!dcKids(f.id).length&&!dcFiles(f.id).length);DC.open={root:true};if(!all)DCD.f.forEach(f=>DC.open[f.id]=true);dcRender(1);return}
+  if(a==='rn')return dcRename(did?'d':'f',did||fid);
+  if(a==='del')return dcDelete(did?'d':'f',did||fid);
+  const d=did&&DCD.d.find(x=>x.id===did);
+  if(a==='op'||a==='dl')return d&&dcOpenDoc(d,a==='dl');
+  if(fid){if(e.target.closest('[data-tg]')||DC.sel===fid)DC.open[fid]=!DC.open[fid];else DC.open[fid]=true;DC.sel=fid;dcRender(1);return}
+  if(d)dcOpenDoc(d)});
+ P.addEventListener('input',e=>{if(e.target.id==='dcQ'){DC.q=e.target.value.trim();dcRender(1)}});
+ P.addEventListener('change',e=>{if(e.target.id==='dcIn'&&e.target.files.length){dcAdd([...e.target.files]);e.target.value=''}});
+ P.addEventListener('dragstart',e=>{const r=e.target.closest('.dcr');if(!r)return;e.dataTransfer.setData('text/pb-doc',JSON.stringify(r.dataset.d?['d',r.dataset.d]:['f',r.dataset.f]));e.dataTransfer.effectAllowed='move'});
+ const clr=()=>{P.classList.remove('dov');P.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'))};
+ P.addEventListener('dragover',e=>{e.preventDefault();clr();const r=e.target.closest('.dcf');if(r)r.classList.add('dov');else P.classList.add('dov')});
+ P.addEventListener('dragleave',e=>{if(!P.contains(e.relatedTarget))clr()});
+ P.addEventListener('drop',e=>{e.preventDefault();clr();const r=e.target.closest('.dcf'),to=r?r.dataset.f:DC.sel;
+  if(e.dataTransfer.files&&e.dataTransfer.files.length){dcAdd([...e.dataTransfer.files],to);return}
+  const m=e.dataTransfer.getData('text/pb-doc');if(m){const[k,id]=JSON.parse(m);dcMove(k,id,to)}});
+ dcRender()})();
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
  if(RIBG==='wf'&&!wfOn)RIBG='bd';
