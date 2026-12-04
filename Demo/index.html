@@ -443,6 +443,34 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 .tbkrev th{text-align:left;color:#8b949e;font-weight:normal;padding:2px}
 .tbkrev td{padding:2px}.tbkrev input{width:100%;margin:0}
 #psTB code{background:#21262d;padding:0 3px;border-radius:3px;font-size:11px}
+#psIS{padding:4px 2px;color:#e6edf3;font-size:13px}
+#psIS code{background:#21262d;padding:0 4px;border-radius:3px;font-size:12px}
+#psIS fieldset{border:1px solid #30363d;border-radius:8px;margin:0 0 10px;padding:8px 10px 10px;background:#0d1117}
+#psIS legend{font-weight:bold;padding:0 6px;color:#f0b5ec}
+.tbkr>label.isfull,.isfull{display:flex;flex-direction:column;font-size:12px;color:#8b949e;gap:3px;margin:6px 0}
+.isfull textarea{font-family:Consolas,monospace;font-size:13px;width:100%;box-sizing:border-box}
+.isnav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;counter-reset:x}
+.isnav button{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:18px;font-size:12px;background:#161b22;border:1px solid #30363d;color:#c9d1d9}
+.isnav button em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#30363d;font-weight:bold;font-size:11px}
+.isnav button.dn em{background:#238636;color:#fff}.isnav button.bad em{background:#da3633;color:#fff}
+.isnav button.on{background:#a3149a;border-color:#ff00ff;color:#fff}.isnav button.on em{background:#ff00ff;color:#fff}
+.isbody{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 14px;min-height:200px}
+.isbody h3{margin:0 0 8px;color:#f0b5ec;font-size:16px}
+.isft{display:flex;gap:8px;margin-top:10px}
+#psIS button.pri{background:#a3149a;border-color:#d946c8;color:#fff;font-weight:bold}
+.istip{background:#1c2a3a;border-left:3px solid #2f81f7;padding:6px 10px;border-radius:4px;margin:8px 0;color:#c9d1d9}
+.iserr{color:#ff7b72;margin:6px 0}.isok{color:#56d364;margin:6px 0}
+.iseg{margin-top:10px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px}
+.isseg{display:inline-flex;flex-direction:column;align-items:center;padding:3px 6px;border-radius:4px;background:#21262d}
+.isseg b{font-family:Consolas,monospace;font-size:16px}.isseg i{font-style:normal;font-size:10px;color:#8b949e}
+.isseg.on{background:#a3149a;outline:2px solid #ff00ff}.isseg.on i{color:#fff}
+.issep{font-size:16px;font-weight:bold;padding:3px 1px}
+.isgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:3px 10px;margin:6px 0}
+.isck{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}.isck input{width:auto;margin:0}.isck b{font-family:Consolas,monospace;min-width:22px}
+.isfld td,.isfld th{padding:3px 6px;border-bottom:1px solid #21262d}
+.iscde{padding:1px 8px;border-radius:10px;font-size:11px;font-weight:bold}.iscde.WIP{background:#9e6a03}.iscde.Shared{background:#1f6feb}.iscde.Published{background:#238636}
+.isnext{font-family:Consolas,monospace;font-size:16px;color:#ff9bf5}
+.iswd td{opacity:.5;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -903,9 +931,9 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 </div>
 
 <div id="psApp" hidden>
-  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button><button data-p="tb">📐 Title block</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
+  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button><button data-p="tb">📐 Title block</button><button data-p="iso">🔢 Doc numbering</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="psBody"><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
-  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div><div id="psTB" hidden></div></div>
+  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div><div id="psTB" hidden></div><div id="psIS" hidden></div></div>
 </div>
 <div id="caApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#ff7b72">💥 Partha Clash Automation</b><div id="caTabs"><button data-t="tests">🧪 Clash tests</button><button data-t="res">📊 Results</button><button data-t="3d" title="3D clash viewer – clashing elements and clash markers in the model">🧊 3D</button><button data-t="mx">🧮 Matrix</button><button data-t="sets">🎯 Search sets</button><button data-t="util">🔧 Models &amp; utilities</button><button data-t="iss">🎫 Issue tracker <span class="usn">0</span></button></div><span style="flex:1"></span><label class="cack" title="Clash tests are checked out / locked per user; rights come from Partha Settings › Users">👤 <select id="caMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="caApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="caClose" class="dwy">✕ Close</button></div>
@@ -5226,7 +5254,7 @@ function usSave(){const el=$('psUS'),f=usF,t=f.t,v=id=>{const e=$(id);return e?e
   const o=e||{id:usId('r_')};Object.assign(o,{name,desc:v('ufDesc'),perms:P});if(!e)US.roles.push(o)}
  else{const o=e||{id:usId('g_')};Object.assign(o,{name,desc:v('ufDesc'),members:cks('mem')});if(!e)US.groups.push(o)}
  status(`${e?'Updated':'Created'} ${t.slice(0,-1)} “${name}”.`,'ok');usF=null;usStore();usRender()}
-function psTab(p){$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTB').hidden=p!=='tb';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else if(p==='tb')tbkRender();else wfRender()}
+function psTab(p){$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTB').hidden=p!=='tb';$('psIS').hidden=p!=='iso';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else if(p==='tb')tbkRender();else if(p==='iso')isRender();else wfRender()}
 $('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)psTab(b.dataset.p)});
 $('psUS').addEventListener('click',e=>{const tb=e.target.closest('button[data-ut]');if(tb){usT=tb.dataset.ut;usF=null;usSel.clear();usQ='';usRender();return}
  const b=e.target.closest('button[data-u]');if(!b)return;const a=b.dataset.u,id=b.dataset.v;
@@ -5934,7 +5962,7 @@ function ribSubs(g){switch(g){
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
  case'cm':return CMTABS.map(([k,n])=>[k,n,()=>cmOpen(k),!$('cmApp').hidden&&CM.tab===k]);
- case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')],['tb','📐 Title block',()=>{psOpen();psTab('tb')}]].map(([k,n,f])=>[k,n,f,false]);}return[]}
+ case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')],['tb','📐 Title block',()=>{psOpen();psTab('tb')}],['iso','🔢 Doc numbering',()=>{psOpen();psTab('iso')}]].map(([k,n,f])=>[k,n,f,false]);}return[]}
 // ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
 const DC={sel:'root',open:{root:true},q:''};
 let DCD=(()=>{try{return JSON.parse(localStorage.pbDocs)}catch(e){return null}})();
@@ -6819,6 +6847,102 @@ $('psTB').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'
  else if(a==='revbump'){if(RV.length||DW.tb.rev)DW.tb.rev=RV.length&&RV[RV.length-1].rev===DW.tb.rev?tbkBump(DW.tb.rev):DW.tb.rev||'P1';RV.push({rev:DW.tb.rev,date:tbkDate(),desc:'',by:DW.tb.by||''});status('Revision '+DW.tb.rev+' issued – add a description in the revision history.','ok')}
  else if(a==='reset'){if(!confirm('Reset branding, status, numbering, layout and template to defaults? (Project details and revisions are kept.)'))return;TBK=JSON.parse(JSON.stringify(TBK0))}
  else return;tbkApply(true)});
+
+// ===== Partha Settings → ISO 19650 document numbering wizard =====
+const ISTY=[['AF','Animation file'],['BQ','Bill of quantities'],['CA','Calculations'],['CM','Combined model'],['CO','Correspondence'],['CP','Cost plan'],['CR','Clash rendition'],['DB','Database'],['DR','Drawing'],['FN','File note'],['HS','Health & safety'],['IE','Information exchange file'],['M2','2D model'],['M3','3D model'],['MI','Minutes / action notes'],['MR','Model rendition'],['MS','Method statement'],['PP','Presentation'],['PR','Programme'],['RD','Room data sheet'],['RI','Request for information'],['RP','Report'],['SA','Schedule of accommodation'],['SH','Schedule'],['SN','Snagging list'],['SP','Specification'],['SU','Survey'],['VS','Visualisation']];
+const ISRO=[['A','Architect'],['B','Building surveyor'],['C','Civil engineer'],['D','Drainage, highways engineer'],['E','Electrical engineer'],['F','Facilities manager'],['G','Geographical & land surveyor'],['H','Heating & ventilation designer'],['I','Interior designer'],['K','Client'],['L','Landscape architect'],['M','Mechanical engineer'],['P','Public health engineer'],['Q','Quantity surveyor'],['S','Structural engineer'],['T','Town & country planner'],['W','Contractor'],['X','Subcontractor'],['Y','Specialist designer'],['Z','General (non-disciplinary)']];
+const ISST=[['S0','Work in progress','WIP'],['S1','Suitable for coordination','Shared'],['S2','Suitable for information','Shared'],['S3','Suitable for review & comment','Shared'],['S4','Suitable for stage approval','Shared'],['S6','Suitable for PIM authorisation','Shared'],['S7','Suitable for AIM authorisation','Shared'],['A1','Authorised & accepted','Published'],['B1','Partially signed-off, with comments','Published'],['CR','As constructed record','Published']];
+const ISSTEPS=[['intro','Overview'],['prj','Project'],['org','Originator'],['vol','Volume / system'],['lvl','Level / location'],['typ','Information type'],['rol','Role'],['num','Number'],['st','Status & revision'],['rev','Review & apply'],['gen','Allocate numbers']];
+const ISRULE={prj:[2,6],org:[3,6],vol:[1,2],lvl:[2,2],typ:[2,2],rol:[1,2]};
+const IS0={step:0,prj:'PB01',prjN:'',org:'PAR = Partha Engineering',vol:'ZZ = All volumes / whole project\nXX = No volume applies\nB1 = Bridge 1 superstructure\nS1 = Substructure',lvl:'ZZ = Multiple levels\nXX = No level applies\nDK = Deck level\nFD = Foundation',typ:['CA','DR','M3','RP','SP','SH','RI','MI','CO','SU'],typC:'',rol:['C','S','D','G','K','W','Z'],rolC:'',dig:4,cnt:'type',stD:'S0',revP:'P01',revC:'C01',reg:[],g:{}};
+let ISO=(()=>{const d=()=>JSON.parse(JSON.stringify(IS0));try{return Object.assign(d(),JSON.parse(localStorage.pbISO||'{}'))}catch(_){return d()}})();
+function isSave(){try{localStorage.pbISO=JSON.stringify(ISO)}catch(_){}}
+const isUp=v=>String(v||'').trim().toUpperCase().replace(/\s+/g,'');
+function isList(txt){return String(txt||'').split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^([A-Za-z0-9]+)\s*(?:[=:–-]\s*(.*))?$/);return m?[m[1].toUpperCase(),(m[2]||'').trim()]:[l.toUpperCase(),'']})}
+function isCodes(k){if(k==='typ')return ISTY.filter(x=>ISO.typ.includes(x[0])).concat(isList(ISO.typC));if(k==='rol')return ISRO.filter(x=>ISO.rol.includes(x[0])).concat(isList(ISO.rolC));return isList(ISO[k])}
+function isErr(k){const E=[],R=ISRULE[k];if(!R)return E;
+ if(k==='prj'){const v=isUp(ISO.prj);if(!/^[A-Z0-9]+$/.test(v))E.push('Use letters and digits only.');if(v.length<R[0]||v.length>R[1])E.push(`Project code should be ${R[0]}–${R[1]} characters.`);return E}
+ const L=isCodes(k),seen={};if(!L.length)E.push('Add at least one code.');
+ for(const[c]of L){if(!/^[A-Z0-9]+$/.test(c))E.push(`“${c}” – use letters and digits only (no separators).`);else if(c.length<R[0]||c.length>R[1])E.push(`“${c}” should be ${R[0]===R[1]?R[0]:R[0]+'–'+R[1]} characters.`);if(seen[c])E.push(`“${c}” is listed twice.`);seen[c]=1}return E}
+function isFirst(){const g=k=>(isCodes(k)[0]||['??'])[0],t=isCodes('typ');return{prj:isUp(ISO.prj)||'??',org:g('org'),vol:g('vol'),lvl:g('lvl'),typ:(t.find(x=>x[0]==='DR')||t[0]||['??'])[0],rol:g('rol')}}
+function isFmt(p,n){return[p.prj,p.org,p.vol,p.lvl,p.typ,p.rol,String(n).padStart(+ISO.dig||4,'0')].join('-')}
+function isEgHtml(cur){const f=isFirst(),P=[['prj',f.prj,'Project'],['org',f.org,'Originator'],['vol',f.vol,'Volume'],['lvl',f.lvl,'Level'],['typ',f.typ,'Type'],['rol',f.rol,'Role'],['num','1'.padStart(+ISO.dig||4,'0'),'Number']];
+ return'<span class="tbkmut">Example: </span>'+P.map(([q,v,n])=>`<span class="isseg${q===cur?' on':''}"><b>${dwE(v)}</b><i>${n}</i></span>`).join('<span class="issep">-</span>')}
+function isErrHtml(k){const E=isErr(k);return E.length?`<div class="iserr">⚠ ${E.map(dwE).join('<br>⚠ ')}</div>`:(ISRULE[k]?'<div class="isok">✓ Looks good</div>':'')}
+function isParse(str){const q=String(str||'').trim().toUpperCase().split('-'),E=[];if(q.length!==7)return['Expected 7 fields separated by “-” (found '+q.length+').'];
+ if(q[0]!==isUp(ISO.prj))E.push(`Project “${q[0]}” ≠ ${isUp(ISO.prj)}`);
+ [['org',1,'Originator'],['vol',2,'Volume'],['lvl',3,'Level'],['typ',4,'Type'],['rol',5,'Role']].forEach(([k,i,n])=>{if(!isCodes(k).some(x=>x[0]===q[i]))E.push(`${n} “${q[i]}” is not in the project standard`)});
+ if(!/^\d+$/.test(q[6])||q[6].length!==+ISO.dig)E.push(`Number “${q[6]}” should be ${ISO.dig} digits`);return E}
+function isKey(q){return ISO.cnt==='proj'?q[0]:ISO.cnt==='type'?[q[0],q[1],q[4]].join('-'):q.slice(0,6).join('-')}
+function isNext(p){const k=isKey([p.prj,p.org,p.vol,p.lvl,p.typ,p.rol]);let mx=0;for(const r of ISO.reg){const q=String(r.no).split('-');if(q.length===7&&isKey(q)===k)mx=Math.max(mx,+q[6]||0)}return mx+1}
+function isG(){const g=ISO.g||(ISO.g={}),f=isFirst();for(const k of['org','vol','lvl','typ','rol'])if(!isCodes(k).some(x=>x[0]===g[k]))g[k]=f[k];return g}
+function isRender(){const el=$('psIS');if(!el)return;const E=dwE,s=ISO.step=Math.max(0,Math.min(ISSTEPS.length-1,+ISO.step||0)),k=ISSTEPS[s][0],ok=i=>!isErr(ISSTEPS[i][0]).length;
+ const nav=`<div class="isnav">${ISSTEPS.map(([q,n],i)=>`<button data-is="${i}" class="${i===s?'on':''}${i<s&&ok(i)?' dn':''}${ISRULE[q]&&!ok(i)?' bad':''}" title="${E(n)}"><em>${ISRULE[q]&&!ok(i)?'!':i<s?'✓':i}</em><span>${E(n)}</span></button>`).join('')}</div>`;
+ const ta=(f,rows=6)=>`<textarea data-f="${f}" rows="${rows}" spellcheck="false" placeholder="CODE = Description (one per line)">${E(ISO[f]||'')}</textarea>`;
+ const grid=(arr,L)=>`<div class="isgrid">${L.map(([c,n])=>`<label class="isck"><input type="checkbox" data-arr="${arr}" value="${c}"${ISO[arr].includes(c)?' checked':''}><b>${c}</b> ${E(n)}</label>`).join('')}</div><div class="tbkr"><button data-ia="all" data-k="${arr}">Select all</button><button data-ia="none" data-k="${arr}">Clear</button></div>`;
+ const tip=t=>`<div class="istip">💡 ${t}</div>`;let b='';
+ if(k==='intro')b=`<p>ISO 19650-2 (with the UK National Annex) gives every information container – drawing, model, report, calc, RFI – a <b>unique ID made of fields separated by hyphens</b>. This wizard walks you through setting up the project's <b>information naming standard</b>, then lets you allocate numbers and keep a register.</p>
+ <table class="tbkrev isfld"><tr><th>#</th><th>Field</th><th>Length</th><th>What it identifies</th></tr>
+ <tr><td>1</td><td><b>Project</b></td><td>2–6</td><td>The project or programme</td></tr><tr><td>2</td><td><b>Originator</b></td><td>3–6</td><td>The organisation that produced the information</td></tr>
+ <tr><td>3</td><td><b>Volume / system</b></td><td>1–2</td><td>Physical or functional breakdown (ZZ = all, XX = none)</td></tr><tr><td>4</td><td><b>Level / location</b></td><td>2</td><td>Level or location (ZZ = multiple, XX = none)</td></tr>
+ <tr><td>5</td><td><b>Type</b></td><td>2</td><td>Type of information, e.g. DR drawing, M3 3D model</td></tr><tr><td>6</td><td><b>Role</b></td><td>1–2</td><td>Discipline, e.g. S structural, C civil</td></tr><tr><td>7</td><td><b>Number</b></td><td>4–6</td><td>Sequential number</td></tr></table>
+ ${tip('<b>Status</b> (S0–S7, A, B, CR) and <b>revision</b> (P01, C01…) are <b>metadata</b> held alongside the file – they are <u>not</u> part of the file name. Step 8 sets them up.')}
+ <div class="tbkr"><button data-ia="reset">↺ Start again with defaults</button></div>`;
+ else if(k==='prj')b=`<div class="tbkr"><label>Project code<input data-f="prj" value="${E(ISO.prj)}" maxlength="6" placeholder="PB01"></label><label style="flex:2">Project name (for the standard)<input data-f="prjN" value="${E(ISO.prjN)}" placeholder="e.g. River crossing bridge"></label></div>${tip('Agreed by the appointing party and recorded in the project information standard. Keep it short and unique across the client\'s portfolio – letters and digits only.')}`;
+ else if(k==='org')b=`<label class="isfull">Originator codes – one per appointed organisation${ta('org',5)}</label>${tip('Each appointed party (lead designer, contractor, specialists…) gets a unique 3–6 character code. Example: <code>PAR = Partha Engineering</code>, <code>ABC = ABC Contractors</code>.')}`;
+ else if(k==='vol')b=`<label class="isfull">Volume / system codes${ta('vol')}</label>${tip('Break the asset into manageable volumes defined in the information delivery plan – e.g. per span, abutment, approach. Always keep <code>ZZ</code> (all volumes) and <code>XX</code> (not applicable).')}`;
+ else if(k==='lvl')b=`<label class="isfull">Level / location codes${ta('lvl')}</label>${tip('For buildings use storeys (<code>00</code>, <code>01</code>, <code>B1</code>, <code>RF</code>). For linear assets such as bridges use locations (deck, pier, foundation). Keep <code>ZZ</code> (multiple) and <code>XX</code> (none).')}`;
+ else if(k==='typ')b=`<p>Tick the information types this project will produce (UK National Annex codes):</p>${grid('typ',ISTY)}<label class="isfull">Additional project-specific types (optional)${ta('typC',2)}</label>`;
+ else if(k==='rol')b=`<p>Tick the roles / disciplines on this project (UK National Annex codes):</p>${grid('rol',ISRO)}<label class="isfull">Additional roles (optional, 1–2 characters)${ta('rolC',2)}</label>`;
+ else if(k==='num')b=`<div class="tbkr"><label>Number of digits<select data-f="dig">${[4,5,6].map(n=>`<option${+ISO.dig===n?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label style="flex:2">Numbering runs…<select data-f="cnt">${[['type','Per originator + type (e.g. each firm\'s drawings 0001, 0002…)'],['full','Per full field combination'],['proj','One sequence for the whole project']].map(([q,n])=>`<option value="${q}"${ISO.cnt===q?' selected':''}>${E(n)}</option>`).join('')}</select></label></div>
+  ${tip('The UK National Annex recommends 6 digits; 4 is common on smaller projects. Never re-use a number once allocated – withdrawn containers keep theirs.')}`;
+ else if(k==='st')b=`<table class="tbkrev"><tr><th>Code</th><th>Status / suitability</th><th>CDE state</th></tr>${ISST.map(([c,n,w])=>`<tr><td><b>${c}</b></td><td>${E(n)}</td><td><span class="iscde ${w}">${w}</span></td></tr>`).join('')}</table>
+  <div class="tbkr"><label>Default status for new containers<select data-f="stD">${ISST.map(([c,n])=>`<option value="${c}"${ISO.stD===c?' selected':''}>${c} – ${E(n)}</option>`).join('')}</select></label>
+  <label style="max-width:150px">First preliminary rev.<input data-f="revP" value="${E(ISO.revP)}"></label><label style="max-width:150px">First contractual rev.<input data-f="revC" value="${E(ISO.revC)}"></label></div>
+  ${tip('<b>P01, P02…</b> = preliminary revisions while Shared (S-codes); WIP versions add a point, e.g. <code>P01.1</code>. <b>C01, C02…</b> = contractual revisions once Published (A-codes).')}`;
+ else if(k==='rev'){const bad=ISSTEPS.map((q,i)=>[q,i]).filter(([q])=>isErr(q[0]).length);
+  b=`<table class="tbkrev"><tr><th>Field</th><th>Codes</th><th></th></tr>${[['prj','Project'],['org','Originator'],['vol','Volume / system'],['lvl','Level / location'],['typ','Type'],['rol','Role']].map(([q,n])=>`<tr><td><b>${n}</b></td><td>${q==='prj'?E(isUp(ISO.prj))+(ISO.prjN?' – '+E(ISO.prjN):''):isCodes(q).map(([c,d])=>`<code title="${E(d)}">${E(c)}</code>`).join(' ')}</td><td>${isErr(q).length?'<span class="iserr">⚠</span>':'✓'}</td></tr>`).join('')}
+  <tr><td><b>Number</b></td><td>${ISO.dig} digits, ${E({type:'per originator + type',full:'per field combination',proj:'project-wide'}[ISO.cnt])}</td><td>✓</td></tr><tr><td><b>Status / rev.</b></td><td>New: ${E(ISO.stD)} · ${E(ISO.revP)} → ${E(ISO.revC)}</td><td>✓</td></tr></table>
+  ${bad.length?`<div class="iserr">⚠ Fix: ${bad.map(([q,i])=>`<a href="#" data-is="${i}">${E(q[1])}</a>`).join(', ')}</div>`:'<div class="isok">✓ Your naming standard is complete.</div>'}
+  <div class="tbkr"><button data-ia="tb" class="pri">📐 Use for title block / drawing numbers</button><button data-ia="std">⬇ Download naming standard (CSV)</button></div>
+  ${tip('“Use for title block” switches Settings → 📐 Title block to ISO numbering so every sheet in Step 9 gets a compliant number.')}`}
+ else if(k==='gen'){const g=isG(),sel=(f,n)=>`<label>${n}<select data-g="${f}">${isCodes(f).map(([c,d])=>`<option value="${E(c)}"${g[f]===c?' selected':''}>${E(c)}${d?' – '+E(d):''}</option>`).join('')}</select></label>`,p=Object.assign({prj:isUp(ISO.prj)},g),nx=isFmt(p,isNext(p));
+  b=`<fieldset><legend>➕ Allocate a new number</legend><div class="tbkr">${sel('org','Originator')}${sel('vol','Volume')}${sel('lvl','Level')}</div><div class="tbkr">${sel('typ','Type')}${sel('rol','Role')}</div>
+  <div class="tbkr"><label style="flex:3">Title<input data-g="title" value="${E(g.title||'')}" placeholder="e.g. General arrangement – elevation"></label></div>
+  <div class="tbkr"><span>Next number: <b class="isnext">${E(nx)}</b></span><span style="flex:1"></span><button data-ia="alloc" class="pri">Allocate &amp; add to register</button></div></fieldset>
+  <fieldset><legend>🔍 Check a name</legend><div class="tbkr"><label style="flex:3">Paste a file name / number<input data-v="1" placeholder="${E(nx)}"></label></div><div id="isVal"></div></fieldset>
+  <fieldset><legend>📒 Register (${ISO.reg.length})</legend><table class="tbkrev"><tr><th>Number</th><th>Title</th><th>Status</th><th>Rev</th><th>Date</th><th></th></tr>
+  ${ISO.reg.map((r,j)=>`<tr${r.wd?' class="iswd"':''}><td><code>${E(r.no)}</code></td><td><input data-r="${j}:title" value="${E(r.title||'')}"></td><td><select data-r="${j}:st">${ISST.map(([c])=>`<option${r.st===c?' selected':''}>${c}</option>`).join('')}</select></td><td><input data-r="${j}:rev" value="${E(r.rev||'')}" style="width:60px"></td><td>${E(r.date||'')}</td><td><button data-ia="del" data-i="${j}" title="${r.wd?'Restore':'Withdraw (the number is never re-used)'}">${r.wd?'↺':'✕'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="tbkmut">No numbers allocated yet.</td></tr>'}</table>
+  <div class="tbkr"><button data-ia="csv">⬇ Export register (CSV)</button></div></fieldset>`}
+ el.innerHTML=nav+`<div class="isbody"><h3>Step ${s} of ${ISSTEPS.length-1} · ${E(ISSTEPS[s][1])}</h3>${b}<div id="isErr">${isErrHtml(k)}</div>${k==='gen'||k==='intro'?'':`<div class="iseg">${isEgHtml(k)}</div>`}</div>
+ <div class="isft"><button data-ia="prev"${s?'':' disabled'}>◀ Back</button><span style="flex:1"></span>${s<ISSTEPS.length-1?`<button data-ia="next" class="pri">${s?'Next':'Start'} ▶</button>`:''}</div>`}
+$('psIS').addEventListener('input',e=>{const el=e.target,d=el.dataset;
+ if(d.f&&el.tagName!=='SELECT'){ISO[d.f]=el.value;isSave();const k=ISSTEPS[ISO.step][0];$('isErr').innerHTML=isErrHtml(k);const q=document.querySelector('#psIS .iseg');if(q)q.innerHTML=isEgHtml(k)}
+ else if(d.g==='title'){isG().title=el.value;isSave()}
+ else if(d.r&&el.tagName==='INPUT'){const[j,f]=d.r.split(':');if(ISO.reg[+j]){ISO.reg[+j][f]=el.value;isSave()}}
+ else if(d.v){const v=el.value.trim().replace(/\.[a-z0-9]{1,5}$/i,''),E=v?isParse(v):[];$('isVal').innerHTML=!v?'':E.length?`<div class="iserr">⚠ ${E.map(dwE).join('<br>⚠ ')}</div>`:`<div class="isok">✓ ${dwE(v.toUpperCase())} complies with the project standard${ISO.reg.some(r=>r.no===v.toUpperCase())?' and is in the register':' (not yet in the register)'}.</div>`}});
+$('psIS').addEventListener('change',e=>{const el=e.target,d=el.dataset;
+ if(d.arr){const A=ISO[d.arr],i=A.indexOf(el.value);if(el.checked&&i<0)A.push(el.value);else if(!el.checked&&i>=0)A.splice(i,1)}
+ else if(d.f&&el.tagName==='SELECT')ISO[d.f]=d.f==='dig'?+el.value:el.value;
+ else if(d.g&&el.tagName==='SELECT')isG()[d.g]=el.value;
+ else if(d.r&&el.tagName==='SELECT'){const[j,f]=d.r.split(':');if(ISO.reg[+j])ISO.reg[+j][f]=el.value}
+ else return;isSave();isRender()});
+$('psIS').addEventListener('click',e=>{const n=e.target.closest('[data-is]');if(n){e.preventDefault();ISO.step=+n.dataset.is;isSave();isRender();return}
+ const b=e.target.closest('button[data-ia]');if(!b)return;const a=b.dataset.ia,k=ISSTEPS[ISO.step][0],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ if(a==='prev')ISO.step--;
+ else if(a==='next'){const E=isErr(k);if(E.length){status('Step '+ISO.step+': '+E[0],'er');return}ISO.step++}
+ else if(a==='all')ISO[b.dataset.k]=(b.dataset.k==='typ'?ISTY:ISRO).map(x=>x[0]);
+ else if(a==='none')ISO[b.dataset.k]=[];
+ else if(a==='reset'){if(!confirm('Reset the naming standard to the defaults? (The register of allocated numbers is kept.)'))return;const r=ISO.reg;ISO=JSON.parse(JSON.stringify(IS0));ISO.reg=r}
+ else if(a==='tb'){const f=isFirst();TBK.num='iso';TBK.isoPad=+ISO.dig;TBK.iso={prj:f.prj,org:f.org,vol:f.vol,lvl:f.lvl,typ:f.typ,rol:f.rol};tbkApply(false);status('Title block now numbers drawings as '+isFmt(f,1)+', …','ok');return}
+ else if(a==='std'){const R=[['Field','Code','Description'],['Project',isUp(ISO.prj),ISO.prjN]];for(const[f,n]of[['org','Originator'],['vol','Volume / system'],['lvl','Level / location'],['typ','Type'],['rol','Role']])for(const[c,d]of isCodes(f))R.push([n,c,d]);
+  R.push(['Number',ISO.dig+' digits',ISO.cnt]);for(const[c,n,w]of ISST)R.push(['Status',c,n+' ('+w+')']);dl('ISO19650-naming-standard.csv',R.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');return}
+ else if(a==='alloc'){const g=isG(),p=Object.assign({prj:isUp(ISO.prj)},g),no=isFmt(p,isNext(p));if(!String(g.title||'').trim()){status('Give the document a title first.','er');return}
+  ISO.reg.push({no,title:g.title.trim(),st:ISO.stD,rev:ISO.revP,date:new Date().toISOString().slice(0,10)});g.title='';status('Allocated '+no,'ok')}
+ else if(a==='del'){const r=ISO.reg[+b.dataset.i];if(!r)return;r.wd=!r.wd;status(r.no+(r.wd?' withdrawn – the number stays reserved and is never re-used.':' restored.'),'ok')}
+ else if(a==='csv'){const R=[['Number','Title','Status','CDE state','Revision','Date']].concat(ISO.reg.map(r=>[r.no,r.title,r.wd?'Withdrawn':r.st,r.wd?'Archived':(ISST.find(x=>x[0]===r.st)||[])[2]||'',r.rev,r.date]));dl('ISO19650-document-register.csv',R.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');return}
+ else return;isSave();isRender()});
 
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
