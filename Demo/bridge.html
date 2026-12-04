@@ -423,6 +423,26 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 .cmcalc{padding:0 4px!important;font-size:11px!important;opacity:.55}.cmcalc.on{opacity:1;border-color:#58a6ff!important;background:#0c2d6b!important}.cmscr{overflow:auto;max-width:100%}.cmbud input,.cmbud select{padding:1px 4px}
 .cmfc input[type=number]{width:80px}.cmfc input:not([type]){min-width:140px}.cmfc th:nth-child(-n+3),.cmfc td:nth-child(-n+3){position:sticky;background:#0d1117;z-index:1}.cmfc th:nth-child(1),.cmfc td:nth-child(1){left:0}.cmfc th:nth-child(2),.cmfc td:nth-child(2){left:26px}.cmfc th:nth-child(3),.cmfc td:nth-child(3){left:120px}.cmfc .cmnow{background:#2b211155}.cmfc td button{padding:0 4px!important;font-size:10px!important;margin-top:2px}
 .cmchart{border:1px solid #30363d;border-radius:8px;padding:6px 8px;margin:8px 0}.cmol{margin:4px 0 6px 18px;line-height:1.8}.cmol code{background:#161b22;padding:0 4px;border-radius:4px}
+
+#psTB{padding:4px 2px;color:#e6edf3;container-type:inline-size}
+.tbkg{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.tbkside{order:-1;z-index:2}@container (min-width:860px){.tbkg{grid-template-columns:minmax(360px,1fr) minmax(320px,1fr)}.tbkside{order:2}}
+.tbkside{position:sticky;top:0;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px}
+#tbkPv{margin-top:8px}
+#psTB fieldset{border:1px solid #30363d;border-radius:8px;margin:0 0 10px;padding:8px 10px 10px;background:#0d1117}
+#psTB legend{font-weight:bold;padding:0 6px;color:#f0b5ec}
+.tbkr{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0}
+.tbkr>label{display:flex;flex-direction:column;flex:1;min-width:110px;font-size:12px;color:#8b949e;gap:2px}
+.tbkr>label.tbkck{flex-direction:row;align-items:center;flex:0 0 auto;min-width:0;color:#e6edf3;gap:5px;white-space:nowrap}.tbkck input{width:auto;margin:0}
+.tbkr input[type=color]{height:30px;padding:1px;width:70px}
+.tbkiso>label{min-width:70px}
+.tbkmut{font-size:12px;color:#8b949e;margin-top:4px}
+.tbkhint{margin:0 0 10px;font-size:13px;color:#c9d1d9}
+.tbklogo{max-height:30px;max-width:120px;background:#fff;border-radius:3px;padding:2px}
+.tbkrev{width:100%;border-collapse:collapse;font-size:12px}
+.tbkrev th{text-align:left;color:#8b949e;font-weight:normal;padding:2px}
+.tbkrev td{padding:2px}.tbkrev input{width:100%;margin:0}
+#psTB code{background:#21262d;padding:0 3px;border-radius:3px;font-size:11px}
 </style>
 </head>
 <body>
@@ -883,9 +903,9 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 </div>
 
 <div id="psApp" hidden>
-  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
+  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button><button data-p="tb">📐 Title block</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="psBody"><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
-  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div></div>
+  <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div><div id="psTB" hidden></div></div>
 </div>
 <div id="caApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#ff7b72">💥 Partha Clash Automation</b><div id="caTabs"><button data-t="tests">🧪 Clash tests</button><button data-t="res">📊 Results</button><button data-t="3d" title="3D clash viewer – clashing elements and clash markers in the model">🧊 3D</button><button data-t="mx">🧮 Matrix</button><button data-t="sets">🎯 Search sets</button><button data-t="util">🔧 Models &amp; utilities</button><button data-t="iss">🎫 Issue tracker <span class="usn">0</span></button></div><span style="flex:1"></span><label class="cack" title="Clash tests are checked out / locked per user; rights come from Partha Settings › Users">👤 <select id="caMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="caApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="caClose" class="dwy">✕ Close</button></div>
@@ -2328,15 +2348,15 @@ const dwVt=(box,t,M)=>{const x=f2(box[0]+box[2]/2),y=Math.min(box[1]+box[3],M.yb
 function dwSegs(M){const D=RS.D,zt=0.9+D.br.h,segs=[D.br.w];if(D.sw>0)segs.push(D.sw);segs.push(D.sh);for(let i=0;i<D.n;i++)segs.push(D.lw);segs.push(D.sh);if(D.sw>0)segs.push(D.sw);segs.push(D.br.w);
  let y=-D.W/2,o='';const Y=M.Y(zt);for(const w of segs)if(w>0){o+=dwHd(M.X(y),M.X(y+w),Y,fx(w,2));y+=w}
  return o+dwHd(M.X(-D.W/2),M.X(D.W/2),Y-5,'DECK WIDTH '+fx(D.W,2))}
-function dwFrame(W,H,title,no,scale){const x1=W-10,y1=H-10,tw=180,th=36,x0=x1-tw,y0=y1-th,t=DW.tb,dt=new Date().toISOString().slice(0,10);
+function dwFrame0(W,H,title,no,scale){const x1=W-10,y1=H-10,tw=180,th=36,x0=x1-tw,y0=y1-th,t=DW.tb,dt=new Date().toISOString().slice(0,10);
  const cell=(x,y,w,h,lab,val,fs=2.8,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="0.25"/><text x="${x+1}" y="${y+2.2}" font-size="1.7" fill="#666">${lab}</text><text x="${x+1.5}" y="${f2(y+h-1.6)}" font-size="${fs}"${b?' font-weight="bold"':''}>${dwE(val)}</text>`;
  return`<rect x="20" y="10" width="${W-30}" height="${H-20}" fill="none" stroke="#000" stroke-width="0.5"/><rect x="${x0}" y="${y0}" width="${tw}" height="${th}" fill="#fff"/>`+
   `<rect x="${x0}" y="${y0}" width="40" height="9" fill="#0b2545"/><text x="${x0+20}" y="${y0+6.2}" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">ParthaBridge</text>`+
   cell(x0+40,y0,90,9,'PROJECT',t.prj)+cell(x0+130,y0,50,9,'CLIENT',t.cli)+cell(x0,y0+9,tw,13,'DRAWING TITLE',title.toUpperCase(),4.2,true)+
   cell(x0,y0+22,50,7,'DRAWING NO.',no,2.6,true)+cell(x0+50,y0+22,16,7,'REV',t.rev)+cell(x0+66,y0+22,64,7,'SCALE @ '+DW.paper,scale,2.2)+cell(x0+130,y0+22,50,7,'DATE',dt)+
   cell(x0,y0+29,45,7,'DRAWN',t.by)+cell(x0+45,y0+29,45,7,'CHECKED',t.chk)+cell(x0+90,y0+29,90,7,'STATUS','PRELIMINARY – NOT FOR CONSTRUCTION',2.2,true)}
-function dwSheet(key){const P=PAPER[DW.paper]||PAPER.A3,[W,H]=P,cx=25,cy=15,cw=W-40,ch=H-10-36-4-cy,vps=[];let b='',title='Blank sheet',scale='–';
- const L=dwSheets(),idx=Math.max(0,L.findIndex(q=>q[0]===key)),no=(DW.rd&&DW.rd.no&&DW.rd.no[key])||DW.tb.no+String(idx+1).padStart(3,'0');
+function dwSheet(key){const P=PAPER[DW.paper]||PAPER.A3,[W,H]=P,cx=25,cy=15,cw=W-40,ch=H-10-tbkH(W)-4-cy,vps=[];let b='',title='Blank sheet',scale='–';
+ const L=dwSheets(),idx=Math.max(0,L.findIndex(q=>q[0]===key)),no=(DW.rd&&DW.rd.no&&DW.rd.no[key])||tbkNo(idx+1);
  const view=(rec,box,vx,t,mm)=>{const M=dwFit(rec,box,vx);if(!M)return null;vps.push({box,s:M.s,sv:M.sv,mm:!!mm});b+=dwDraw(rec,M)+dwVt(box,t,M);return M};
  const lines=(x,y,arr,fs=2.5)=>arr.filter(Boolean).map((t,k)=>`<text x="${f2(x)}" y="${f2(y+k*fs*1.7)}" font-size="${fs}"${k===0?' font-weight="bold" text-decoration="underline"':''}>${dwE(t)}</text>`).join('');
  if(key!=='blank'&&!RS){title=L[idx]?L[idx][1]:'Drawing';b=`<text x="${W/2}" y="${H/2}" font-size="6" text-anchor="middle" fill="#888">Define an alignment (Step 0) to generate this drawing</text>`}
@@ -2593,7 +2613,7 @@ $('rdBody').addEventListener('click',e=>{const R=DW.rd,f=e.target.closest('figur
  else if(a==='gen'){rdGen();return}
  else if(a==='pdf'){dwPrint(rdKeys());return}
  else if(a==='html'){dl('reinforcement-drawings.html',rdHtmlSet(rdKeys()),'text/html');status('HTML drawing set downloaded.','ok');return}
- else if(a==='csv'){const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['Sheet No.','Title','Paper','Revision','Status']].concat(rdKeys().map(k=>{const sh=dwSheet(k);return[sh.no,sh.title,DW.paper,DW.tb.rev,'PRELIMINARY']}));dl('drawing-register.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');return}
+ else if(a==='csv'){const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['Sheet No.','Title','Paper','Revision','Status']].concat(rdKeys().map(k=>{const sh=dwSheet(k);return[sh.no,sh.title,DW.paper,DW.tb.rev,tbkStatus()]}));dl('drawing-register.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');return}
  rdRender()});
 $('rdBody').addEventListener('change',e=>{const R=DW.rd,t=e.target;
  if(t.dataset.o){if(t.dataset.o==='gen')R.sn.gen=t.checked;else if(t.dataset.o==='inclG')R.inclG=t.checked;else R.opt[t.dataset.o]=t.checked}
@@ -5206,7 +5226,7 @@ function usSave(){const el=$('psUS'),f=usF,t=f.t,v=id=>{const e=$(id);return e?e
   const o=e||{id:usId('r_')};Object.assign(o,{name,desc:v('ufDesc'),perms:P});if(!e)US.roles.push(o)}
  else{const o=e||{id:usId('g_')};Object.assign(o,{name,desc:v('ufDesc'),members:cks('mem')});if(!e)US.groups.push(o)}
  status(`${e?'Updated':'Created'} ${t.slice(0,-1)} “${name}”.`,'ok');usF=null;usStore();usRender()}
-function psTab(p){$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else wfRender()}
+function psTab(p){$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTB').hidden=p!=='tb';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else if(p==='tb')tbkRender();else wfRender()}
 $('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)psTab(b.dataset.p)});
 $('psUS').addEventListener('click',e=>{const tb=e.target.closest('button[data-ut]');if(tb){usT=tb.dataset.ut;usF=null;usSel.clear();usQ='';usRender();return}
  const b=e.target.closest('button[data-u]');if(!b)return;const a=b.dataset.u,id=b.dataset.v;
@@ -5914,7 +5934,7 @@ function ribSubs(g){switch(g){
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
  case'cm':return CMTABS.map(([k,n])=>[k,n,()=>cmOpen(k),!$('cmApp').hidden&&CM.tab===k]);
- case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')]].map(([k,n,f])=>[k,n,f,false]);}return[]}
+ case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')],['tb','📐 Title block',()=>{psOpen();psTab('tb')}]].map(([k,n,f])=>[k,n,f,false]);}return[]}
 // ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
 const DC={sel:'root',open:{root:true},q:''};
 let DCD=(()=>{try{return JSON.parse(localStorage.pbDocs)}catch(e){return null}})();
@@ -6694,6 +6714,111 @@ function cmChange(t){const d=t.dataset,ck=t.type==='checkbox';let v=t.type==='nu
  $('cmMe').onchange=e=>{CM.me=e.target.value;cmSave();cmRender();status('Acting as '+CM.me+' – '+cmMine().length+' item(s) waiting for your approval.','ok')};
  $('cmClose').onclick=cmClose;
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cmApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))cmClose()})})();
+
+// ===== Partha Settings → Title block integration =====
+const TBKST=['PRELIMINARY – NOT FOR CONSTRUCTION','FOR INFORMATION','FOR TENDER','FOR APPROVAL','FOR CONSTRUCTION','AS-BUILT','S0 – WORK IN PROGRESS','S1 – SUITABLE FOR COORDINATION','S2 – SUITABLE FOR INFORMATION','S3 – FOR REVIEW & COMMENT','S4 – FOR STAGE APPROVAL','A1 – AUTHORISED FOR CONSTRUCTION','CR – AS CONSTRUCTED RECORD'];
+const TBK0={org:'ParthaBridge',logo:'',showLogo:true,hdr:'#0b2545',hdrTx:'#f2c94c',st:TBKST[0],stC:'',showAppr:false,dateF:'iso',size:'std',num:'pref',pad:3,isoPad:4,iso:{prj:'PB01',org:'PAR',vol:'ZZ',lvl:'XX',typ:'DR',rol:'S'},showRevs:false,revRows:3,useSvg:false,svg:'',svgName:'',svgW:180};
+const TBKPH=['ORG','LOGO','PROJECT','CLIENT','TITLE','NUMBER','REV','SCALE','PAPER','DATE','DRAWN','CHECKED','APPROVED','STATUS','REV1','REV1_DATE','REV1_DESC','REV1_BY'];
+let TBK=(()=>{const d=()=>JSON.parse(JSON.stringify(TBK0));try{const j=JSON.parse(localStorage.pbTB||'null');return j?Object.assign(d(),j,{iso:Object.assign(d().iso,j.iso||{})}):d()}catch(_){return d()}})();
+function tbkSave(){try{localStorage.pbTB=JSON.stringify(TBK)}catch(e){status('Title block settings are too large to save – use a smaller logo / template file.','er')}}
+function tbkStatus(){return String((TBK.st==='custom'?TBK.stC:TBK.st)||'')}
+function tbkDate(d=new Date()){const p=n=>String(n).padStart(2,'0'),D=p(d.getDate()),M=p(d.getMonth()+1),Y=d.getFullYear(),MN='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()];
+ return({dmy:`${D}/${M}/${Y}`,mdy:`${M}/${D}/${Y}`,dmon:`${D} ${MN} ${Y}`})[TBK.dateF]||`${Y}-${M}-${D}`}
+function tbkNo(n){if(TBK.num==='iso'){const i=TBK.iso;return[i.prj,i.org,i.vol,i.lvl,i.typ,i.rol].map(v=>String(v||'').trim().toUpperCase().replace(/\s+/g,'')).filter(Boolean).concat(String(n).padStart(Math.max(1,+TBK.isoPad||4),'0')).join('-')}
+ return String(DW.tb.no||'')+String(n).padStart(Math.max(1,+TBK.pad||3),'0')}
+function tbkTpl(){if(!TBK.useSvg||!TBK.svg)return null;const m=TBK.svg.match(/viewBox\s*=\s*["']\s*([-\d.eE]+)[\s,]+([-\d.eE]+)[\s,]+([-\d.eE]+)[\s,]+([-\d.eE]+)/i);let vb=m?m.slice(1).map(Number):null;
+ if(!vb||!(vb[2]>0&&vb[3]>0)){const w=parseFloat((TBK.svg.match(/<svg[^>]*\swidth\s*=\s*["']([\d.]+)/i)||[])[1]),h=parseFloat((TBK.svg.match(/<svg[^>]*\sheight\s*=\s*["']([\d.]+)/i)||[])[1]);vb=w>0&&h>0?[0,0,w,h]:[0,0,180,36]}
+ const inner=((TBK.svg.match(/<svg[^>]*>([\s\S]*)<\/svg>/i)||[0,TBK.svg])[1]).replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'');return{vb,inner}}
+function tbkW(W){const T=tbkTpl(),mx=W-30;if(T)return Math.min(mx,Math.max(40,+TBK.svgW||180));return TBK.size==='full'?mx:TBK.size==='wide'?Math.min(mx,240):Math.min(mx,180)}
+function tbkTH(W){const T=tbkTpl();return T?tbkW(W)*T.vb[3]/T.vb[2]:36}
+function tbkRH(){return TBK.showRevs?4+4*Math.max(1,+TBK.revRows||3):0}
+function tbkH(W){return tbkTH(W)+tbkRH()}
+function tbkRevs(){return Array.isArray(DW.tb.revs)?DW.tb.revs:(DW.tb.revs=[])}
+function tbkBump(r){r=String(r||'').trim();const m=r.match(/^(.*?)(\d+)$/);if(m)return m[1]+String(+m[2]+1).padStart(m[2].length,'0');if(/^[A-Y]$/i.test(r))return String.fromCharCode(r.charCodeAt(0)+1);return r?r+'1':'P1'}
+function dwFrame(W,H,title,no,scale){const t=DW.tb,tw=tbkW(W),th=tbkTH(W),x1=W-10,y1=H-10,x0=x1-tw,y0=y1-th,k=tw/180,X=v=>+f2(x0+v*k),L=v=>+f2(v*k),dt=tbkDate(),st=tbkStatus(),T=tbkTpl();
+ const cell=(x,y,w,h,lab,val,fs=2.8,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="0.25"/><text x="${f2(x+1)}" y="${f2(y+2.2)}" font-size="1.7" fill="#666">${lab}</text><text x="${f2(x+1.5)}" y="${f2(y+h-1.6)}" font-size="${fs}"${b?' font-weight="bold"':''}>${dwE(val)}</text>`;
+ let o=`<rect x="20" y="10" width="${W-30}" height="${H-20}" fill="none" stroke="#000" stroke-width="0.5"/>`;
+ const RV=tbkRevs();
+ if(TBK.showRevs){const n=Math.max(1,+TBK.revRows||3),yR=y0-4-4*n,rows=RV.slice(-n).reverse(),C=[[0,14,'REV','rev'],[14,26,'DATE','date'],[40,110,'DESCRIPTION','desc'],[150,30,'BY','by']];
+  o+=`<rect x="${x0}" y="${yR}" width="${tw}" height="${4+4*n}" fill="#fff" stroke="#000" stroke-width="0.25"/><rect x="${x0}" y="${yR}" width="${tw}" height="4" fill="#e8e8e8"/>`;
+  for(const[cx,cw,lab]of C)o+=`<rect x="${X(cx)}" y="${yR}" width="${L(cw)}" height="${4+4*n}" fill="none" stroke="#000" stroke-width="0.2"/><text x="${f2(X(cx)+1)}" y="${f2(yR+2.9)}" font-size="1.8" font-weight="bold">${lab}</text>`;
+  for(let i=0;i<n;i++){const y=yR+4+4*i,r=rows[i];o+=`<line x1="${x0}" y1="${y}" x2="${x0+tw}" y2="${y}" stroke="#000" stroke-width="0.15"/>`;if(r)for(const[cx,,,f]of C)o+=`<text x="${f2(X(cx)+1)}" y="${f2(y+2.9)}" font-size="2">${dwE(r[f]||'')}</text>`}}
+ if(T){const r1=RV[RV.length-1]||{},V={ORG:TBK.org,LOGO:TBK.logo,PROJECT:t.prj,CLIENT:t.cli,TITLE:String(title).toUpperCase(),NUMBER:no,REV:t.rev,SCALE:scale,PAPER:DW.paper,DATE:dt,DRAWN:t.by,CHECKED:t.chk,APPROVED:t.appr||'',STATUS:st,REV1:r1.rev||'',REV1_DATE:r1.date||'',REV1_DESC:r1.desc||'',REV1_BY:r1.by||''};
+  const inner=T.inner.replace(/\{\{\s*([A-Z0-9_]+)\s*\}\}/g,(m,q)=>q in V?dwE(V[q]??''):m);
+  return o+`<rect x="${x0}" y="${f2(y0)}" width="${tw}" height="${f2(th)}" fill="#fff"/><svg x="${x0}" y="${f2(y0)}" width="${tw}" height="${f2(th)}" viewBox="${T.vb.join(' ')}" preserveAspectRatio="none" overflow="hidden">${inner}</svg><rect x="${x0}" y="${f2(y0)}" width="${tw}" height="${f2(th)}" fill="none" stroke="#000" stroke-width="0.35"/>`}
+ o+=`<rect x="${x0}" y="${y0}" width="${tw}" height="${th}" fill="#fff"/>`;
+ if(TBK.showLogo&&TBK.logo)o+=`<rect x="${x0}" y="${y0}" width="${L(40)}" height="9" fill="#fff" stroke="#000" stroke-width="0.25"/><image href="${dwE(TBK.logo)}" x="${f2(x0+.5)}" y="${y0+.5}" width="${f2(L(40)-1)}" height="8" preserveAspectRatio="xMidYMid meet"/>`;
+ else o+=`<rect x="${x0}" y="${y0}" width="${L(40)}" height="9" fill="${dwE(TBK.hdr)}"/><text x="${X(20)}" y="${y0+6.2}" font-size="${Math.min(3.8,L(40)*1.6/Math.max(6,String(TBK.org).length))}" font-weight="bold" fill="${dwE(TBK.hdrTx)}" text-anchor="middle">${dwE(TBK.org||'')}</text>`;
+ o+=cell(X(40),y0,L(90),9,'PROJECT',t.prj)+cell(X(130),y0,L(50),9,'CLIENT',t.cli)+cell(x0,y0+9,tw,13,'DRAWING TITLE',String(title).toUpperCase(),4.2,true)+
+  cell(x0,y0+22,L(50),7,'DRAWING NO.',no,2.6,true)+cell(X(50),y0+22,L(16),7,'REV',t.rev)+cell(X(66),y0+22,L(64),7,'SCALE @ '+DW.paper,scale,2.2)+cell(X(130),y0+22,L(50),7,'DATE',dt);
+ o+=TBK.showAppr?cell(x0,y0+29,L(30),7,'DRAWN',t.by)+cell(X(30),y0+29,L(30),7,'CHECKED',t.chk)+cell(X(60),y0+29,L(30),7,'APPROVED',t.appr||'')+cell(X(90),y0+29,L(90),7,'STATUS',st,2.2,true)
+  :cell(x0,y0+29,L(45),7,'DRAWN',t.by)+cell(X(45),y0+29,L(45),7,'CHECKED',t.chk)+cell(X(90),y0+29,L(90),7,'STATUS',st,2.2,true);
+ return o}
+function tbkStarter(){const c=(x,y,w,h,lab,ph,fs=2.8,b)=>`  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="0.25"/><text x="${x+1}" y="${y+2.2}" font-size="1.7" fill="#666">${lab}</text><text x="${x+1.5}" y="${f2(y+h-1.6)}" font-size="${fs}"${b?' font-weight="bold"':''}>{{${ph}}}</text>\n`;
+ return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ParthaBridge title block template. Units = mm (viewBox 0 0 180 36).\n Placeholders: ${TBKPH.map(p=>'{{'+p+'}}').join(' ')}\n Use <image href="{{LOGO}}" .../> for your company logo. -->\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 36" width="180mm" height="36mm" font-family="Arial">\n  <rect x="0" y="0" width="40" height="9" fill="#0b2545"/><text x="20" y="6.2" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">{{ORG}}</text>\n`+
+  c(40,0,90,9,'PROJECT','PROJECT')+c(130,0,50,9,'CLIENT','CLIENT')+c(0,9,180,13,'DRAWING TITLE','TITLE',4.2,true)+c(0,22,50,7,'DRAWING NO.','NUMBER',2.6,true)+c(50,22,16,7,'REV','REV')+c(66,22,64,7,'SCALE','SCALE',2.2)+c(130,22,50,7,'DATE','DATE')+
+  c(0,29,30,7,'DRAWN','DRAWN')+c(30,29,30,7,'CHECKED','CHECKED')+c(60,29,30,7,'APPROVED','APPROVED')+c(90,29,90,7,'STATUS','STATUS',2.2,true)+`</svg>\n`}
+function tbkPv(){const el=$('tbkPv');if(!el)return;const[W,H]=PAPER[DW.paper]||PAPER.A3,tw=tbkW(W),h=tbkH(W),fr=dwFrame(W,H,'General arrangement – sample sheet',tbkNo(1),'1:200');
+ el.innerHTML=`<svg viewBox="${f2(W-12-tw)} ${f2(H-12-h)} ${f2(tw+4)} ${f2(h+4)}" style="width:100%;height:auto;background:#fff;border-radius:4px" font-family="Arial">${fr}</svg>`;
+ const n=$('tbkNoEg');if(n)n.textContent=[1,2,3].map(tbkNo).join(',  ')}
+let tbkT=0;
+function tbkApply(full){tbkSave();try{dwStore()}catch(_){};clearTimeout(tbkT);tbkT=setTimeout(()=>{try{dwRender()}catch(_){}},300);if(full)tbkRender();else tbkPv()}
+function tbkRender(){const el=$('psTB');if(!el)return;const t=DW.tb,E=dwE,i=TBK.iso,RV=tbkRevs();
+ const tx=(lab,a,v,ph='',w='')=>`<label${w?` style="${w}"`:''}>${lab}<input ${a} value="${E(v??'')}" placeholder="${E(ph)}"></label>`,ck=(lab,k,tip='')=>`<label class="tbkck" title="${E(tip)}"><input type="checkbox" data-k="${k}"${TBK[k]?' checked':''}> ${lab}</label>`,
+  sel=(lab,a,v,O)=>`<label>${lab}<select ${a}>${O.map(([q,n])=>`<option value="${E(q)}"${q===v?' selected':''}>${E(n)}</option>`).join('')}</select></label>`;
+ el.innerHTML=`<div class="tbkg"><div>
+ <p class="tbkhint">📐 Set up your company title block once – it is used on every sheet in <b>Step 9 · Drawings</b>, in PDF/print output and in the drawing register. Project fields stay in sync with the Step 9 inputs.</p>
+ <fieldset><legend>🏢 Organisation &amp; branding</legend><div class="tbkr">${tx('Company / organisation','data-k="org"',TBK.org,'Your company')}
+  <label>Logo image<input type="file" accept="image/*" data-f="logo"></label></div>
+  <div class="tbkr">${ck('Show logo','showLogo','Use the uploaded logo in the top-left cell (otherwise the company name on the brand colour)')}${TBK.logo?`<img src="${E(TBK.logo)}" class="tbklogo" alt="logo"><button data-a="logox">✕ Remove logo</button>`:'<span class="tbkmut">No logo uploaded – company name is shown instead.</span>'}</div>
+  <div class="tbkr"><label>Brand colour<input type="color" data-k="hdr" value="${E(TBK.hdr)}"></label><label>Brand text colour<input type="color" data-k="hdrTx" value="${E(TBK.hdrTx)}"></label></div></fieldset>
+ <fieldset><legend>📋 Project details <span class="tbkmut">(shared with Step 9)</span></legend>
+  <div class="tbkr">${tx('Project','data-d="prj"',t.prj)}${tx('Client','data-d="cli"',t.cli)}</div>
+  <div class="tbkr">${tx('Drawn by','data-d="by"',t.by,'Initials')}${tx('Checked by','data-d="chk"',t.chk,'Initials')}${tx('Approved by','data-d="appr"',t.appr,'Initials')}${tx('Revision','data-d="rev"',t.rev,'P1','max-width:90px')}</div>
+  <div class="tbkr">${ck('Show “Approved” box','showAppr','Adds an APPROVED cell to the bottom row')}</div></fieldset>
+ <fieldset><legend>🚦 Status &amp; date</legend><div class="tbkr">${sel('Drawing status','data-k="st"',TBK.st,TBKST.map(q=>[q,q]).concat([['custom','Custom…']]))}
+  ${TBK.st==='custom'?tx('Custom status','data-k="stC"',TBK.stC,'e.g. ISSUED FOR CHECKING'):''}
+  ${sel('Date format','data-k="dateF"',TBK.dateF,[['iso','2026-12-01 (ISO)'],['dmy','01/12/2026'],['mdy','12/01/2026'],['dmon','01 Dec 2026']])}</div>
+  <div class="tbkmut">S0–S4 / A1 / CR are ISO 19650 (UK NA) suitability codes.</div></fieldset>
+ <fieldset><legend>🔢 Drawing numbering</legend><div class="tbkr">${sel('Scheme','data-k="num"',TBK.num,[['pref','Prefix + sequence'],['iso','ISO 19650 container name']])}
+  ${TBK.num==='iso'?`<label style="max-width:90px">Digits<input type="number" min="1" max="8" data-k="isoPad" value="${TBK.isoPad}"></label>`:tx('Prefix','data-d="no"',t.no,'PB-DWG-')+`<label style="max-width:90px">Digits<input type="number" min="1" max="8" data-k="pad" value="${TBK.pad}"></label>`}</div>
+  ${TBK.num==='iso'?`<div class="tbkr tbkiso">${[['prj','Project','PB01'],['org','Originator','PAR'],['vol','Volume','ZZ'],['lvl','Level','XX'],['typ','Type','DR'],['rol','Role','S']].map(([q,n,p])=>tx(n,`data-ki="${q}"`,i[q],p)).join('')}</div>`:''}
+  <div class="tbkmut">e.g. <b id="tbkNoEg"></b></div>
+  ${DW.rd&&DW.rd.no&&Object.keys(DW.rd.no).length?`<div class="tbkr"><span class="tbkmut">${Object.keys(DW.rd.no).length} drawing(s) have numbers set in the drawing register, which override this scheme.</span><button data-a="renum">↻ Renumber all with this scheme</button></div>`:''}</fieldset>
+ <fieldset><legend>📏 Layout</legend><div class="tbkr">${sel('Title block width','data-k="size"',TBK.size,[['std','Standard – 180 mm'],['wide','Wide – 240 mm'],['full','Full sheet width']])}
+  ${ck('Revision history table','showRevs','Draws a revision table directly above the title block')}${TBK.showRevs?`<label style="max-width:90px">Rows<input type="number" min="1" max="10" data-k="revRows" value="${TBK.revRows}"></label>`:''}</div></fieldset>
+ <fieldset><legend>🕘 Revision history</legend>
+  <table class="tbkrev"><tr><th>Rev</th><th>Date</th><th>Description</th><th>By</th><th></th></tr>${RV.map((r,j)=>`<tr>${['rev','date','desc','by'].map(f=>`<td><input data-r="${j}:${f}" value="${E(r[f]||'')}"></td>`).join('')}<td><button data-a="revdel" data-i="${j}" title="Delete row">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="tbkmut">No revisions recorded yet.</td></tr>'}</table>
+  <div class="tbkr"><button data-a="revadd">＋ Record current revision</button><button data-a="revbump" title="Bump the revision (P1→P2, C01→C02, A→B) and record it">⤴ Issue next revision</button></div></fieldset>
+ <fieldset><legend>🧩 Company SVG template <span class="tbkmut">(optional – replaces the built-in layout)</span></legend>
+  <div class="tbkr"><label>Upload template (.svg)<input type="file" accept=".svg,image/svg+xml" data-f="svg"></label><button data-a="svgdl">⬇ Download starter template</button></div>
+  ${TBK.svg?`<div class="tbkr">${ck('Use this template','useSvg')}<span class="tbkmut">📄 ${E(TBK.svgName||'template.svg')}</span><label style="max-width:120px">Width on sheet (mm)<input type="number" min="40" max="840" data-k="svgW" value="${TBK.svgW}"></label><button data-a="svgx">✕ Remove</button></div>`:''}
+  <div class="tbkmut">Placeholders: ${TBKPH.map(p=>`<code>{{${p}}}</code>`).join(' ')}</div></fieldset>
+ <div class="tbkr"><button data-a="reset" title="Restore default branding / numbering (project details and revisions are kept)">↺ Reset title block settings</button></div>
+ </div><div class="tbkside"><b>Live preview</b> <span class="tbkmut">(${E(DW.paper)} sheet)</span><div id="tbkPv"></div></div></div>`;
+ tbkPv()}
+function tbkSet(e,full){const el=e.target,v=el.type==='checkbox'?el.checked:el.type==='number'?+el.value:el.value;
+ if(el.dataset.k)TBK[el.dataset.k]=v;
+ else if(el.dataset.ki)TBK.iso[el.dataset.ki]=v;
+ else if(el.dataset.d)DW.tb[el.dataset.d]=v;
+ else if(el.dataset.r){const[j,f]=el.dataset.r.split(':');const r=tbkRevs()[+j];if(r)r[f]=v}
+ else return;tbkApply(full)}
+$('psTB').addEventListener('input',e=>{if(e.target.type==='file')return;if(e.target.tagName==='INPUT'&&!['checkbox','color'].includes(e.target.type))tbkSet(e,false)});
+$('psTB').addEventListener('change',e=>{const el=e.target;if(el.type==='file'){const f=el.files&&el.files[0];if(!f)return;const k=el.dataset.f;
+  if(f.size>(k==='logo'?1.5e6:2e6)){status('File is too large – please use a file under '+(k==='logo'?'1.5':'2')+' MB.','er');el.value='';return}
+  const rd=new FileReader();rd.onload=()=>{if(k==='logo'){TBK.logo=rd.result;TBK.showLogo=true}else{const tx=String(rd.result);if(!/<svg[\s>]/i.test(tx)){status('That file is not an SVG.','er');return}TBK.svg=tx;TBK.svgName=f.name;TBK.useSvg=true;const vb=tx.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)/i);if(vb&&+vb[1]>=40&&+vb[1]<=840)TBK.svgW=+vb[1]}
+   tbkApply(true);status(k==='logo'?'Logo added to the title block.':'Title block template “'+f.name+'” applied.','ok')};k==='logo'?rd.readAsDataURL(f):rd.readAsText(f);return}
+ if(el.tagName==='SELECT'||['checkbox','color','number'].includes(el.type))tbkSet(e,el.type!=='color'&&el.type!=='number'||el.dataset.k==='revRows')});
+$('psTB').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,RV=tbkRevs();
+ if(a==='logox'){TBK.logo='';TBK.showLogo=true}
+ else if(a==='svgx'){TBK.svg='';TBK.svgName='';TBK.useSvg=false}
+ else if(a==='svgdl'){dl('titleblock-template.svg',tbkStarter(),'image/svg+xml');return}
+ else if(a==='renum'){if(!confirm('Clear the drawing-register numbers so every drawing uses the title block numbering scheme?'))return;DW.rd.no={};try{rdGridH=''}catch(_){};status('All drawings renumbered with the title block scheme.','ok')}
+ else if(a==='revdel')RV.splice(+b.dataset.i,1);
+ else if(a==='revadd')RV.push({rev:DW.tb.rev||'P1',date:tbkDate(),desc:RV.length?'':'First issue',by:DW.tb.by||''});
+ else if(a==='revbump'){if(RV.length||DW.tb.rev)DW.tb.rev=RV.length&&RV[RV.length-1].rev===DW.tb.rev?tbkBump(DW.tb.rev):DW.tb.rev||'P1';RV.push({rev:DW.tb.rev,date:tbkDate(),desc:'',by:DW.tb.by||''});status('Revision '+DW.tb.rev+' issued – add a description in the revision history.','ok')}
+ else if(a==='reset'){if(!confirm('Reset branding, status, numbering, layout and template to defaults? (Project details and revisions are kept.)'))return;TBK=JSON.parse(JSON.stringify(TBK0))}
+ else return;tbkApply(true)});
 
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
