@@ -547,6 +547,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #fmApp .fmhint{position:absolute;left:56px;top:10px;background:#161b22ee;border:1px solid #30363d;border-radius:6px;padding:6px 10px;color:#e6edf3;font-size:12.5px;z-index:2;max-width:60%}
 #fmApp .fmopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}#fmApp .fmopt{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:2px;font-size:11.5px}
 #fmApp .fmopt svg{width:100%;height:130px;background:#0d1117;border-radius:4px}#fmApp .fmopt b{color:#e6edf3;font-size:12.5px}#fmApp .fmopt span{color:#8b949e}
+#fmApp .fmwr{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:6px 0}#fmApp .fmrose{width:230px;flex:none;background:#0d1117;border:1px solid #30363d;border-radius:8px}#fmApp .fmrose path:hover{opacity:.75}
 @media(max-width:900px){#fmApp .fmw{flex-direction:column}#fmApp .fmhost{min-height:55vh}#fmApp .fmp{max-width:none;flex:1 1 auto;border-left:0}}
 
 .pbbmc a{width:34px!important;height:34px!important;line-height:34px!important;font-size:19px;text-align:center;background:#161b22!important;color:#e6edf3!important}
@@ -7355,7 +7356,7 @@ $('psHM').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(
 const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp',fm:'fmApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],fm:['fmApp'],ps:['psApp'],dc:[]};let MHG=null;
 const MHC=['#2f81f7','#a371f7','#db6d28','#3fb950','#d29922','#ff00ff','#39c5cf','#f85149','#2ea043','#bc8cff','#e3b341','#58a6ff'];
 const MHD={
- fm:{design:['🏗','Site boundary, building massing, zoning and location'],gen:['✨','Generate and rank many massing options in seconds'],ctx:['🌍','Load surrounding buildings and roads from OpenStreetMap'],sun:['☀','Real-time sun position and shadows for any date and time'],hrs:['🌤','Direct sun hours on the ground (BRE 2 h test)'],sky:['🔆','Sky view factor / daylight potential'],wind:['🌬','Indicative pedestrian wind comfort (Lawson)'],noise:['🔊','Road traffic noise map'],area:['📐','GFA, FAR, coverage, dwellings and compliance'],prop:['🗂','Save, open and compare design proposals']},
+ fm:{design:['🏗','Site boundary, building massing, zoning and location'],gen:['✨','Generate and rank many massing options in seconds'],ctx:['🌍','Load surrounding buildings and roads from OpenStreetMap'],sun:['☀','Real-time sun position and shadows for any date and time'],hrs:['🌤','Direct sun hours on the ground (BRE 2 h test)'],sky:['🔆','Sky view factor / daylight potential'],wind:['🌬','Wind rose, rapid & detailed (CFD) wind, comfort criteria and streamlines'],noise:['🔊','Road traffic noise map'],area:['📐','GFA, FAR, coverage, dwellings and compliance'],prop:['🗂','Save, open and compare design proposals']},
  bd:{0:['🛣','Draw the road alignment on the map and terrain'],1:['🏗','Soil data, boreholes, piles and footings'],2:['🗼','Pier type, size and layout'],3:['🌉','Spans, girders and superstructure section'],4:['🟫','Deck slab, surfacing and cross-fall'],5:['🚧','Traffic barriers and parapets'],6:['⚖','Design loads and load combinations'],7:['🔩','Reinforcement design and drawings'],8:['📏','Bar bending schedule from the reinforcement'],9:['📐','General arrangement and detail drawings'],10:['📋','Design summary and quantities'],11:['📤','Export model, IFC and reports']},
  sw:{m3:['🧊','Model pipes, pits and channels in 3D on the terrain'],catch:['🗺','Catchment areas and runoff coefficients'],rain:['🌧','Design rainfall intensity and storm events'],deck:['🌉','Deck drainage – scuppers and gutter flow'],pipe:['🚰','Pipe sizing, capacity and hydraulic grade line'],chan:['〰','Open channels and culvert hydraulics'],river:['🌊','Waterway area, afflux and pier scour'],osd:['🛢','On-site detention storage sizing'],sum:['📋','Drainage results summary and report']},
  fd:{sch:['📅','Import a Primavera P6 or MS Project XML schedule'],map:['🔗','Link activities to 3D elements – manual, auto or AI'],sim:['▶','Play the construction sequence in 3D'],vid:['🎥','Record the 4D simulation as an MP4 video']},
@@ -7447,7 +7448,7 @@ function fmInit(){if(FV)return FV;
  const hint=document.createElement('div');hint.className='fmhint';hint.hidden=true;el.append(ui,hint);
  FV={el,ren,sc,cam,ctl,sun,hemi,gnd,G,ui,hint,tool:'nav',pts:[],mv:null,satK:null,ctxK:null,drag:null};
  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
- ren.setAnimationLoop(()=>{if(!el.isConnected||$('fmApp').hidden)return;ctl.update();fmT3Tick();ren.render(sc,cam)});
+ ren.setAnimationLoop(()=>{if(!el.isConnected||$('fmApp').hidden)return;ctl.update();fmT3Tick();fmWTick();ren.render(sc,cam)});
  const rc=new THREE.Raycaster(),m2=new THREE.Vector2(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
  const ray=e=>{const r=ren.domElement.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(m2,cam)};
  const gp=e=>{ray(e);if(!rc.ray.intersectPlane(pl,hit))return null;return[Math.round(hit.x*2)/2,Math.round(hit.z*2)/2]};
@@ -7545,10 +7546,10 @@ async function fmRun(kind){fmInit();if(FM.lat==null){status('Set a site location
      let L=s.db-10*Math.log10(Math.max(m,5)/10);if(m>8){const dx=(px-x)/m,dz=(pz-z)/m;if(fmBlocked(x,z,dx,dz,0,O,1.5,m-3))L-=10}if(m<400)e+=10**(L/10)}v[k]=e?10*Math.log10(e):30}}
   if(performance.now()-t0>30){if(pr)pr.textContent=`Computing… ${Math.round(j/nz*100)}%`;await new Promise(r=>setTimeout(r));t0=performance.now()}}
  if(job!==FMJOB)return;FM.res={kind,G:Gd,v,ins};fmOverlay();FM.last[kind]=fmStats();fmSave();fmRender()}
-function fmStats(){const R=FM.res;if(!R)return null;const{v,ins,kind}=R;let n=0,s=0,a=0,b2=0;for(let k=0;k<v.length;k++){if(!ins[k]||isNaN(v[k]))continue;n++;s+=v[k];
+function fmStats(){const R=FM.res;if(!R)return null;if(R.W)return fmWStats();const{v,ins,kind}=R;let n=0,s=0,a=0,b2=0;for(let k=0;k<v.length;k++){if(!ins[k]||isNaN(v[k]))continue;n++;s+=v[k];
   if(kind==='hrs'&&v[k]>=2)a++;if(kind==='sky'&&v[k]>=50)a++;if(kind==='wind'&&v[k]>=6)a++;if(kind==='wind'&&v[k]<4)b2++;if(kind==='noise'&&v[k]>55)a++;if(kind==='noise'&&v[k]>65)b2++}
  return{n,mean:n?s/n:0,pa:n?a/n*100:0,pb:n?b2/n*100:0,at:new Date().toLocaleString()}}
-function fmColor(kind,x){if(kind==='hrs')return fmRamp(FMPAL.hrs,x);if(kind==='sky')return fmRamp(FMPAL.sky,x);if(kind==='wind')return fmHex(fmCls(FMWC,x)[1]);return fmHex(fmCls(FMNC,x)[1])}
+function fmColor(kind,x){if(kind==='hrs')return fmRamp(FMPAL.hrs,x);if(kind==='sky')return fmRamp(FMPAL.sky,x);if(kind==='wind')return FM.res&&FM.res.W?fmWColor(x):fmHex(fmCls(FMWC,x)[1]);return fmHex(fmCls(FMNC,x)[1])}
 function fmOverlay(){const V=fmInit(),R=FM.res;fmClr(V.G.ana);if(!R)return;const{G:{b,c,nx,nz},v,kind}=R,cv=document.createElement('canvas');cv.width=nx;cv.height=nz;const x=cv.getContext('2d'),im=x.createImageData(nx,nz);
  for(let k=0;k<v.length;k++){if(isNaN(v[k]))continue;const[r,g,bl]=fmColor(kind,v[k]);im.data.set([r,g,bl,R.ins[k]?235:120],k*4)}x.putImageData(im,0,0);
  const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.NearestFilter;if('colorSpace'in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
@@ -7673,6 +7674,146 @@ function fmSrch(){const el=FV.el;let p=el.querySelector('.fmsrch');if(p){p.remov
  p.addEventListener('pointerdown',e=>e.stopPropagation());
  recent();setTimeout(()=>inp.focus(),30)}
 
+// ----- Partha Forma wind: climate wind rose, rapid & detailed (2D lattice-Boltzmann) wind, comfort criteria, streamlines -----
+const FMWS={
+ lawson:{n:'Lawson LDDC',p:5,ok:1,c:[[4,'#2f9e44','A Sitting'],[6,'#94d82d','B Standing'],[8,'#fcc419','C Strolling'],[10,'#ff922b','D Business walking'],[1e9,'#f03e3e','E Uncomfortable']],s:[15,.025]},
+ col:{n:'Lawson – City of London (2019)',p:5,ok:2,c:[[2.5,'#1b7a35','Frequent sitting'],[4,'#69db7c','Occasional sitting'],[6,'#fcc419','Standing'],[8,'#ff922b','Walking'],[1e9,'#f03e3e','Uncomfortable']],s:[15,.022]},
+ dav:{n:'Davenport',p:1.5,ok:1,c:[[3.6,'#2f9e44','Sitting'],[5.3,'#94d82d','Standing'],[7.6,'#fcc419','Walking'],[9.8,'#ff922b','Fast walking'],[1e9,'#f03e3e','Uncomfortable']],s:[15.1,.01]},
+ nen:{n:'NEN 8100 (Dutch)',nen:5,ok:1,c:[[2.5,'#2f9e44','A Good'],[5,'#94d82d','B Good / moderate'],[10,'#fcc419','C Moderate'],[20,'#ff922b','D Poor'],[1e9,'#f03e3e','E Bad']],s:[15,.3]}};
+const FMWR=[[0,'#1c3f95'],[1.5,'#2f80c9'],[3,'#2f9e44'],[4.5,'#94d82d'],[6,'#fcc419'],[8,'#ff922b'],[10,'#f03e3e'],[14,'#862e9c']];
+const FMWB=[[2,'#4dabf7'],[4,'#38d9a9'],[6,'#94d82d'],[8,'#fcc419'],[10,'#ff922b'],[99,'#f03e3e']];
+Object.assign(FM.wind,Object.assign({mode:'rapid',nd:8,sc:'lawson',yrs:3,view:'comfort',stream:true,res:'std',ter:'sub'},FM.wind));
+const FMWT={open:[1,'Open / coastal'],sub:[.82,'Suburban'],urb:[.68,'Dense urban']},fmWTf=()=>(FMWT[FM.wind.ter]||FMWT.sub)[0];
+const fmWSc=()=>FMWS[FM.wind.sc]||FMWS.lawson;
+const fmWDir=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((+d%360)+360)%360/22.5)%16];
+const fmWK=()=>FM.lat.toFixed(2)+', '+FM.lon.toFixed(2);
+function fmWCl(){const c=FM.wind.cl;return c&&FM.lat!=null&&c.k===fmWK()?c:null}
+// historical hourly wind (ERA5 reanalysis) from Open-Meteo → 36 direction bins × 51 speed bins (0.5 m/s)
+async function fmWClim(ui){if(FM.lat==null)return null;const yrs=+FM.wind.yrs||3,Y=new Date().getFullYear()-1,y0=Y-yrs+1,p=t=>{const e=$('fmProg');if(e)e.textContent=t};
+ p(`Loading ${yrs} year${yrs>1?'s':''} of hourly wind (${y0}–${Y}) from Open-Meteo / ERA5 …`);
+ try{const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${FM.lat.toFixed(3)}&longitude=${FM.lon.toFixed(3)}&start_date=${y0}-01-01&end_date=${Y}-12-31&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=UTC`);
+  if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json(),U=j.hourly.wind_speed_10m,D=j.hourly.wind_direction_10m,h=Array.from({length:36},()=>new Array(51).fill(0));let n=0,s=0,calm=0,h10=0;
+  for(let i=0;i<U.length;i++){const u=U[i],d=D[i];if(u==null||d==null)continue;n++;s+=u;if(u<1)calm++;if(u>=10)h10++;h[Math.floor(((d%360)+360)%360/10)%36][Math.min(50,Math.floor(u/.5))]++}
+  if(!n)throw Error('no data');const sec=new Array(16).fill(0);h.forEach((row,b)=>{sec[Math.round((b*10+5)/22.5)%16]+=row.reduce((a,c)=>a+c,0)});
+  FM.wind.cl={k:fmWK(),y0,y1:Y,n,h,mean:s/n,calm:calm/n*100,h10:h10/n*100,pd:sec.indexOf(Math.max(...sec))*22.5};fmSave();p('');
+  status(`Wind climate loaded – ${fmN(n)} hours, mean ${fmN(s/n,1)} m/s, prevailing from ${fmWDir(FM.wind.cl.pd)}`,'ok');if(ui)fmRender();return FM.wind.cl}
+ catch(e){p('');status('Climate data failed ('+e.message+') – using a uniform Weibull wind climate from the reference speed','wn');return null}}
+// direction sectors with probability-weighted speed distribution; E[k] = P(sector & U ≥ 0.5k)
+function fmWSect(nd,cl){const S=Array.from({length:nd},(_,d)=>({deg:Math.round(d*360/nd*10)/10,c:new Float64Array(51),E:new Float64Array(52),f:0,m:0}));
+ if(cl)cl.h.forEach((row,b)=>{const s=S[Math.round((b*10+5)/(360/nd))%nd];row.forEach((n,k)=>{s.c[k]+=n/cl.n})});
+ else{const c=(+FM.wind.v||5)/.886,sv=u=>Math.exp(-((u/c)**2));S.forEach(s=>{for(let k=0;k<50;k++)s.c[k]=(sv(k*.5)-sv(k*.5+.5))/nd;s.c[50]=sv(25)/nd})}
+ S.forEach(s=>{for(let k=50;k>=0;k--){s.E[k]=s.E[k+1]+s.c[k];s.f+=s.c[k];s.m+=s.c[k]*(k*.5+.25)}s.m=s.f?s.m/s.f:0});return S}
+function fmWEx(s,u){const x=u/.5;if(x>=51)return 0;const i=Math.floor(x),t=x-i;return s.E[i]*(1-t)+s.E[i+1]*t}
+function fmWCls(sc,P){if(P(sc.s[0])>sc.s[1])return sc.c.length;if(sc.nen){const e=P(sc.nen);return sc.c.findIndex(c=>e<c[0])}
+ for(let i=0;i<sc.c.length;i++)if(P(sc.c[i][0])<=sc.p)return i;return sc.c.length-1}
+function fmWPre(O,deg){const s=FM.wind.dir;FM.wind.dir=deg;const W=fmWindPre(O);FM.wind.dir=s;W.v=.8;return W}
+// 2D D2Q9 lattice-Boltzmann (BGK) at pedestrian level, domain rotated so the wind blows along +x; returns time-averaged speed ratio
+async function fmLBM(G,O,deg,maxC,job,prog){const a=deg*Math.PI/180,f=[-Math.sin(a),Math.cos(a)],n=[-f[1],f[0]],b=G.b;let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
+ [[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].forEach(([x,z])=>{const X=x*f[0]+z*f[1],Y=x*n[0]+z*n[1];X0=Math.min(X0,X);X1=Math.max(X1,X);Y0=Math.min(Y0,Y);Y1=Math.max(Y1,Y)});
+ const sp=Math.max(X1-X0,Y1-Y0);X0-=Math.max(60,sp*.35);X1+=Math.max(120,sp*.7);Y0-=Math.max(40,sp*.25);Y1+=Math.max(40,sp*.25);
+ const cl=Math.max(G.c*.75,Math.sqrt((X1-X0)*(Y1-Y0)/maxC)),nx=Math.ceil((X1-X0)/cl),ny=Math.ceil((Y1-Y0)/cl),N=nx*ny,sol=new Uint8Array(N);
+ O.forEach(o=>{if(o.h<4)return;let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;o.p.forEach(([x,z])=>{const X=(x*f[0]+z*f[1]-X0)/cl,Y=(x*n[0]+z*n[1]-Y0)/cl;a0=Math.min(a0,X);a1=Math.max(a1,X);b0=Math.min(b0,Y);b1=Math.max(b1,Y)});
+  const i0=Math.max(0,Math.floor(a0)),i1=Math.min(nx-1,Math.ceil(a1)),j0=Math.max(0,Math.floor(b0)),j1=Math.min(ny-1,Math.ceil(b1));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const X=X0+(i+.5)*cl,Y=Y0+(j+.5)*cl;if(fmIn(X*f[0]+Y*n[0],X*f[1]+Y*n[1],o.p))sol[j*nx+i]=1}});
+ const u0=.08,ex=[0,1,0,-1,0,1,-1,-1,1],ey=[0,0,1,0,-1,1,1,-1,-1],w=[4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36],op=[0,3,4,1,2,7,8,5,6],tq=new Float64Array(9),fq=new Float64Array(9);
+ const fe=w.map((wq,q)=>{const eu=3*ex[q]*u0;return wq*(1+eu+.5*eu*eu-1.5*u0*u0)});const TL=[.56,.62,.8],xs0=Math.floor(nx*.82),sg=new Float32Array(nx);for(let x=xs0;x<nx;x++)sg[x]=2.5*((x-xs0)/(nx-xs0))**2;let ti=0,tau=TL[0],A=new Float32Array(9*N),B=new Float32Array(9*N);
+ const sx=new Float32Array(N),sy=new Float32Array(N),steps=Math.round(Math.min(4500,Math.max(1500,1.5*nx/u0))),avg0=Math.round(steps*.55),ck=[(ny>>1)*nx+(nx>>1),(ny>>1)*nx+nx-2,nx+(nx>>1)];
+ const init=()=>{for(let q=0;q<9;q++)A.fill(fe[q],q*N,(q+1)*N);sx.fill(0);sy.fill(0)};init();let navg=0,t0=performance.now();
+ for(let s=0;s<steps;s++){const av=s>=avg0;
+  for(let y=0;y<ny;y++){const ry=y*nx;for(let x=0;x<nx;x++){const i=ry+x;if(sol[i])continue;  let r=0,mx=0,my=0,ox=0,oy=0;
+      if(x===nx-1){let nr=0;for(let q=0;q<9;q++){const v=A[q*N+i-1];nr+=v;ox+=v*ex[q];oy+=v*ey[q]}ox=Math.max(0,ox/nr);oy/=nr}
+      for(let q=0;q<9;q++){const xs=x-ex[q],ys=y-ey[q];let v;if(xs<0||ys<0||ys>=ny)v=fe[q];else if(xs>=nx){const eu=3*(ex[q]*ox+ey[q]*oy);v=w[q]*(1+eu+.5*eu*eu-1.5*(ox*ox+oy*oy))}else{const j=ys*nx+xs;v=sol[j]?A[op[q]*N+i]:A[q*N+j]}tq[q]=v;r+=v;mx+=v*ex[q];my+=v*ey[q]}
+    const ux=mx/r,uy=my/r,u2=1.5*(ux*ux+uy*uy);
+    let pxx=0,pyy=0,pxy=0;for(let q=0;q<9;q++){const eu=3*(ex[q]*ux+ey[q]*uy),e=w[q]*r*(1+eu+.5*eu*eu-u2),d=tq[q]-e;fq[q]=e;pxx+=ex[q]*ex[q]*d;pyy+=ey[q]*ey[q]*d;pxy+=ex[q]*ey[q]*d}
+    const Q=Math.sqrt(pxx*pxx+pyy*pyy+2*pxy*pxy),tl=tau+sg[x],om=2/(tl+Math.sqrt(tl*tl+.7*Q/r));
+    for(let q=0;q<9;q++)B[q*N+i]=tq[q]+om*(fq[q]-tq[q])
+    if(av){sx[i]+=ux;sy[i]+=uy}}}
+  const T=A;A=B;B=T;if(av)navg++;
+  if(performance.now()-t0>28){if(job!==FMJOB)return null;
+   let bad=false;for(let i=0;i<N;i+=97)if(!(A[i]<5&&A[i]>-1)){bad=true;break}if(bad){if(++ti>=TL.length)return null;tau=TL[ti];init();navg=0;s=-1}
+   prog(Math.max(0,s)/steps);await new Promise(r=>setTimeout(r));t0=performance.now()}}
+ const ux=new Float32Array(N),uy=new Float32Array(N);for(let i=0;i<N;i++)if(!sol[i]){ux[i]=sx[i]/navg/u0;uy[i]=sy[i]/navg/u0}
+ const F={nx,ny,cl,X0,Y0,f,n,ux,uy,sol},K=new Float32Array(G.nx*G.nz).fill(NaN);
+ for(let j=0;j<G.nz;j++){const z=b[1]+(j+.5)*G.c;for(let i=0;i<G.nx;i++){const x=b[0]+(i+.5)*G.c,v=fmWSamp(F,(x*f[0]+z*f[1]-X0)/cl,(x*n[0]+z*n[1]-Y0)/cl);K[j*G.nx+i]=v?Math.min(2.4,.8*Math.hypot(v[0],v[1])):.2}}
+ return{K,F}}
+function fmWSamp(F,gx,gy){const x=gx-.5,y=gy-.5,i=Math.floor(x),j=Math.floor(y),tx=x-i,ty=y-j;let s=0,u=0,v=0;
+ for(let bb=0;bb<2;bb++)for(let aa=0;aa<2;aa++){const ii=i+aa,jj=j+bb;if(ii<0||jj<0||ii>=F.nx||jj>=F.ny)continue;const k=jj*F.nx+ii;if(F.sol[k])continue;const wt=(aa?tx:1-tx)*(bb?ty:1-ty);s+=wt;u+=wt*F.ux[k];v+=wt*F.uy[k]}
+ return s>1e-6?[u/s,v/s]:null}
+async function fmWRun(){fmInit();if(FM.lat==null){status('Set a site location first','err');return}
+ const W=FM.wind,job=++FMJOB,G=fmGrid(),{b,c,nx,nz}=G,O=fmObs(b,320),pr=t=>{const e=$('fmProg');if(e)e.textContent=t},yl=()=>new Promise(r=>setTimeout(r));fmWStop();
+ let cl=fmWCl();if(!cl){cl=await fmWClim(false);if(job!==FMJOB)return}
+ const nd=+W.nd||8,S=fmWSect(nd,cl),N=nx*nz,ok=new Uint8Array(N),ins=new Uint8Array(N),bp=FM.b.filter(x=>x.pts.length>2),det=W.mode==='detailed';let t0=performance.now();
+ for(let j=0;j<nz;j++){const z=b[1]+(j+.5)*c;for(let i=0;i<nx;i++){const x=b[0]+(i+.5)*c,k=j*nx+i;if(bp.some(q=>fmIn(x,z,q.pts))||O.some(o=>!o.id&&fmIn(x,z,o.p)))continue;ok[k]=1;ins[k]=FM.site.length>2?(fmIn(x,z,FM.site)?1:0):1}
+  if(performance.now()-t0>30){pr(`Preparing grid… ${Math.round(j/nz*100)}%`);await yl();if(job!==FMJOB)return;t0=performance.now()}}
+ const K=[],F=[],T0=performance.now();
+ for(let d=0;d<nd;d++){const deg=S[d].deg;
+  if(det){const r=await fmLBM(G,O,deg,W.res==='fine'?52000:26000,job,p=>pr(`🌀 Detailed wind (2D CFD): direction ${d+1}/${nd} – from ${fmWDir(deg)} ${deg}° … ${Math.round(p*100)} %`));
+   if(job!==FMJOB)return;if(!r){pr('');status('CFD solver became unstable – try a coarser grid or Rapid wind','err');return}K.push(r.K);F.push(r.F)}
+  else{const a=new Float32Array(N).fill(NaN),P=fmWPre(O,deg);for(let k=0;k<N;k++)if(ok[k])a[k]=fmWindAt(b[0]+(k%nx+.5)*c,b[1]+(Math.floor(k/nx)+.5)*c,P);K.push(a);F.push(null);pr(`⚡ Rapid wind: direction ${d+1}/${nd}`);await yl();if(job!==FMJOB)return}}
+ FM.res={kind:'wind',G,v:new Float32Array(N).fill(NaN),ins,W:{mode:W.mode,S,K,F,ok,clim:cl?`ERA5 ${cl.y0}–${cl.y1}`:'Weibull (no climate data)',sec:(performance.now()-T0)/1000}};
+ fmWEval();FM.wind.view=/^d\d+$/.test(FM.wind.view)&&+FM.wind.view.slice(1)>=nd?'comfort':FM.wind.view;fmWShow();FM.last.wind=fmWStats();fmSave();fmRender();
+ status(`${det?'Detailed':'Rapid'} wind finished – ${nd} directions in ${fmN(FM.res.W.sec,1)} s`,'ok')}
+function fmWEval(){const R=FM.res,W=R.W,sc=fmWSc(),N=R.ins.length,nd=W.K.length,cls=new Uint8Array(N).fill(255),spd=new Float32Array(N).fill(NaN),Kk=new Float64Array(nd),tf=fmWTf();
+ for(let k=0;k<N;k++){if(!W.ok[k])continue;let m=0;for(let d=0;d<nd;d++){const v=W.K[d][k];Kk[d]=(isNaN(v)?.2:Math.max(.05,v))*tf;m+=W.S[d].f*W.S[d].m*Kk[d]}spd[k]=m;
+  cls[k]=fmWCls(sc,u=>{let s=0;for(let d=0;d<nd;d++)s+=fmWEx(W.S[d],u/Kk[d]);return s*100})}
+ W.cls=cls;W.spd=spd;W.sck=FM.wind.sc+FM.wind.ter}
+function fmWDi(){const R=FM.res,vw=FM.wind.view||'comfort';if(!R||!R.W)return-1;const i=/^d\d+$/.test(vw)?+vw.slice(1):-1;return i<R.W.K.length?i:-1}
+function fmWShow(){const R=FM.res;if(!R||!R.W)return;if(R.W.sck!==FM.wind.sc+FM.wind.ter)fmWEval();const W=R.W,vw=FM.wind.view||'comfort',di=fmWDi(),V=(+FM.wind.v||5)*fmWTf(),v=R.v;
+ R.vk=di>=0||vw==='speed'?'spd':'cls';for(let k=0;k<v.length;k++)v[k]=!W.ok[k]?NaN:di>=0?(isNaN(W.K[di][k])?.2:W.K[di][k])*V:vw==='speed'?W.spd[k]:W.cls[k];
+ fmOverlay();fmWStream()}
+function fmWColor(x){if(FM.res.vk==='cls'){const sc=fmWSc();return fmHex(x>=sc.c.length?'#862e9c':sc.c[x][1])}return fmRamp(FMWR,x)}
+function fmWStats(){const R=FM.res,W=R.W,sc=fmWSc(),nc=sc.c.length;let n=0,s=0,c0=0,ok=0,un=0,us=0;
+ for(let k=0;k<R.ins.length;k++){if(!R.ins[k]||!W.ok[k])continue;n++;s+=W.spd[k];const c=W.cls[k];if(c===0)c0++;if(c<=sc.ok)ok++;if(c>=nc-1)un++;if(c===nc)us++}
+ const q=x=>n?x/n*100:0,dk=W.K.map(a=>{let t=0,m=0,h=0;for(let k=0;k<a.length;k++)if(R.ins[k]&&W.ok[k]&&!isNaN(a[k])){t+=a[k];m++;if(a[k]>1)h++}return[m?t/m:0,m?h/m*100:0]});
+ const wi=W.S.reduce((bi,s,d)=>s.f*dk[d][0]>W.S[bi].f*dk[bi][0]?d:bi,0);
+ return{n,mean:n?s/n:0,p0:q(c0),pb:q(ok),pa:q(un),ps:q(us),sc:sc.n,mode:W.mode,wd:W.S[wi].deg,dk,at:new Date().toLocaleString()}}
+// ----- animated streamlines through the detailed (CFD) velocity field -----
+let FMS=null;
+function fmWStop(){if(FMS){if(FMS.m.parent)FMS.m.parent.remove(FMS.m);FMS.m.geometry.dispose();FMS.m.material.dispose()}FMS=null}
+function fmWStream(){fmWStop();const R=FM.res;if(!FV||!R||!R.W||!FM.wind.stream)return;let di=fmWDi();if(di<0)di=R.W.S.reduce((bi,s,d)=>s.f>R.W.S[bi].f?d:bi,0);const F=R.W.F[di];if(!F)return;
+ const n=Math.min(2600,Math.max(500,Math.round(F.nx*F.ny/12))),T=12,g=new THREE.BufferGeometry(),pos=new Float32Array(n*(T-1)*6),col=new Float32Array(n*(T-1)*6);
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));m.frustumCulled=false;m.renderOrder=6;FV.G.ana.add(m);
+ FMS={m,F,n,T,P:new Float32Array(n*T*2),A:new Float32Array(n),L:new Float32Array(n),pos,col,di};for(let i=0;i<n;i++)fmWSpawn(i,Math.random()*120)}
+function fmWSpawn(i,age){const S=FMS,F=S.F;let x=0,y=0;for(let t=0;t<12;t++){x=Math.random()*F.nx;y=Math.random()*F.ny;if(!F.sol[Math.floor(y)*F.nx+Math.floor(x)])break}
+ for(let t=0;t<S.T;t++){S.P[(i*S.T+t)*2]=x;S.P[(i*S.T+t)*2+1]=y}S.A[i]=age||0;S.L[i]=90+Math.random()*160}
+function fmWTick(){const S=FMS;if(!S)return;if(!S.m.parent||!FM.res||!FM.res.W){FMS=null;return}const F=S.F,T=S.T,P=S.P,V=(+FM.wind.v||5)*fmWTf();let o=0;
+ for(let i=0;i<S.n;i++){const b=i*T*2;for(let t=T-1;t>0;t--){P[b+t*2]=P[b+t*2-2];P[b+t*2+1]=P[b+t*2-1]}
+  const v=fmWSamp(F,P[b],P[b+1]),sp=v?Math.hypot(v[0],v[1]):0;if(v){P[b]+=v[0]*.9;P[b+1]+=v[1]*.9}S.A[i]++;
+  const gx=P[b],gy=P[b+1];if(!v||sp<.01||gx<0||gy<0||gx>=F.nx||gy>=F.ny||F.sol[Math.floor(gy)*F.nx+Math.floor(gx)]||S.A[i]>S.L[i])fmWSpawn(i);
+  const c=fmRamp(FMWR,.8*sp*V);for(let t=0;t<T-1;t++){for(let e=0;e<2;e++){const X=F.X0+P[b+(t+e)*2]*F.cl,Y=F.Y0+P[b+(t+e)*2+1]*F.cl,k=o+e*3,fd=(.3+.7*(1-(t+e)/(T-1)))/255;
+    S.pos[k]=X*F.f[0]+Y*F.n[0];S.pos[k+1]=2;S.pos[k+2]=X*F.f[1]+Y*F.n[1];S.col[k]=c[0]*fd;S.col[k+1]=c[1]*fd;S.col[k+2]=c[2]*fd}o+=6}}
+ S.m.geometry.attributes.position.needsUpdate=true;S.m.geometry.attributes.color.needsUpdate=true}
+// ----- panel -----
+function fmWRose(cl){const nd=16,F=Array.from({length:nd},()=>new Array(FMWB.length).fill(0));
+ cl.h.forEach((row,b)=>{const d=Math.round((b*10+5)/22.5)%nd;row.forEach((c,k)=>{F[d][FMWB.findIndex(x=>k*.5+.25<x[0])]+=c/cl.n*100})});
+ const tot=F.map(r=>r.reduce((a,c)=>a+c,0)),mx=Math.max(...tot),st=mx>16?5:mx>8?2.5:mx>4?1:.5,rm=Math.ceil(mx/st)*st,R=86,cx=110,cy=108,sc=R/rm,pt=(r,a)=>(cx+r*Math.sin(a*Math.PI/180)).toFixed(1)+' '+(cy-r*Math.cos(a*Math.PI/180)).toFixed(1);
+ let h=`<svg viewBox="0 0 220 236" class="fmrose">`;for(let r=st;r<=rm+1e-9;r+=st)h+=`<circle cx="${cx}" cy="${cy}" r="${(r*sc).toFixed(1)}" fill="none" stroke="#30363d"/><text x="${cx+3}" y="${(cy-r*sc+9).toFixed(1)}" fill="#6e7681" font-size="7">${r} %</text>`;
+ h+=`<path d="M${cx} ${cy-R}V${cy+R}M${cx-R} ${cy}H${cx+R}" stroke="#30363d"/>`+[['N',0],['E',90],['S',180],['W',270]].map(([l,a])=>`<text x="${pt(R+9,a).split(' ')[0]}" y="${+pt(R+9,a).split(' ')[1]+3}" text-anchor="middle" fill="#c9d1d9" font-size="10" font-weight="bold">${l}</text>`).join('');
+ F.forEach((row,d)=>{let r0=0;const a0=d*22.5-9.5,a1=d*22.5+9.5;row.forEach((p,bi)=>{if(p<=0)return;const r1=r0+p*sc;
+  h+=`<path d="M${pt(r0,a0)}L${pt(r1,a0)}A${r1.toFixed(1)} ${r1.toFixed(1)} 0 0 1 ${pt(r1,a1)}L${pt(r0,a1)}${r0>0?`A${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${pt(r0,a0)}`:''}Z" fill="${FMWB[bi][1]}" stroke="#0d1117" stroke-width=".4"><title>From ${fmWDir(d*22.5)}: ${fmN(tot[d],1)} % of hours</title></path>`;r0=r1})});
+ return h+FMWB.map(([v,c],i)=>`<rect x="${4+i*36}" y="222" width="8" height="8" fill="${c}"/><text x="${14+i*36}" y="229" fill="#8b949e" font-size="7">${i?FMWB[i-1][0]:0}${v<99?'–'+v:'+'}</text>`).join('')+`<text x="216" y="229" fill="#8b949e" font-size="7" text-anchor="end">m/s</text></svg>`}
+function fmWLeg(){const R=FM.res&&FM.res.W?FM.res:null,sc=fmWSc();if(R&&R.vk==='spd')return FMWR.map(([v,c])=>`<span><i class="co3sw" style="background:${c}"></i>${v} m/s</span>`).join('');
+ return sc.c.map(([v,c,n],i)=>`<span><i class="co3sw" style="background:${c}"></i>${n} (${sc.nen?(v<1e9?'P(>5 m/s) < '+v+' %':'≥ 20 %'):(v<1e9?'≤ '+v:'> '+sc.c[i-1][0])+' m/s'})</span>`).join('')+`<span><i class="co3sw" style="background:#862e9c"></i>Unsafe (${sc.s[0]} m/s > ${sc.s[1]} %)</span>`}
+function fmWindP(kp,inp){const W=FM.wind,R=FM.res&&FM.res.kind==='wind'&&FM.res.W?FM.res:null,S=R?fmWStats():FM.last.wind,cl=fmWCl(),sc=fmWSc(),di=fmWDi();
+ const sel=(k,l,o)=>`<label>${l}<select data-f="wind.${k}">${o.map(([v,n])=>`<option value="${v}"${String(W[k])===String(v)?' selected':''}>${n}</option>`).join('')}</select></label>`;
+ let h=`<h3>🌬 Wind analysis</h3><p class="fmmut">Pedestrian-level wind comfort using historical climate data. <b>Rapid wind</b> gives an instant rule-based estimate; <b>Detailed wind</b> runs a 2D lattice-Boltzmann CFD solve at pedestrian height for each wind direction and animates streamlines. Results are combined with the wind rose and classified by the chosen comfort criteria. <i>Indicative early-stage results – not a substitute for 3D CFD or a wind tunnel study.</i></p>
+ <h3>🧭 Climate – wind rose</h3><div class="fmwr">${cl?fmWRose(cl):'<p class="fmmut" style="width:220px">No climate data for this location yet – load it, or it will be loaded automatically when you run.</p>'}<div style="flex:1;min-width:220px">
+ ${cl?`<div class="fmkpi">${kp('Mean speed @10 m',fmN(cl.mean,1)+' m/s')}${kp('Prevailing from',fmWDir(cl.pd)+' ('+cl.pd+'°)')}${kp('Calm (< 1 m/s)',fmN(cl.calm,1)+' %')}${kp('Strong (≥ 10 m/s)',fmN(cl.h10,1)+' %')}</div><p class="fmmut">ERA5 reanalysis via Open-Meteo · ${cl.y0}–${cl.y1} · ${fmN(cl.n)} hourly records at ${cl.k}</p>`:''}
+ <div class="fmrow">${sel('yrs','Climate period',[[1,'Last year'],[3,'Last 3 years'],[5,'Last 5 years'],[10,'Last 10 years']])}</div><div class="tbkr"><button data-a="wcl">⬇ ${cl?'Reload':'Load'} climate data</button>${cl?'<button data-a="wpre">Use prevailing as single direction</button>':''}</div></div></div>
+ <h3>⚙ Simulation</h3><div class="fmrow">${sel('mode','Analysis type',[['rapid','⚡ Rapid wind (instant estimate)'],['detailed','🌀 Detailed wind (2D CFD)']])}${sel('nd','Wind directions',[[8,'8 (45°)'],[12,'12 (30°)'],[16,'16 (22.5°)']])}${sel('sc','Comfort criteria',Object.entries(FMWS).map(([k,s])=>[k,s.n]))}${sel('ter','Site exposure',Object.entries(FMWT).map(([k,t])=>[k,t[1]]))}</div>
+ <div class="fmrow">${W.mode==='detailed'?sel('res','CFD resolution',[['std','Standard (~26k cells)'],['fine','Fine (~52k cells, slower)']]):''}${inp('wind.v','Ref. speed @10 m (m/s)',W.v,'step="0.5"')}${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>
+ <div class="tbkr"><button class="dwy" data-a="run" data-k="wind">▶ Run ${W.mode==='detailed'?'detailed':'rapid'} wind</button>${R?'<button data-a="clr">Hide result</button>':''}</div>`;
+ if(R){const Wr=R.W,dk=S.dk||[];h+=`<h3>📊 Results <span class="fmmut">(${Wr.mode==='detailed'?'Detailed 2D CFD':'Rapid'} · ${Wr.S.length} directions · ${Wr.clim} · ${fmN(Wr.sec,1)} s)</span></h3>
+  <div class="fmrow"><label style="flex:1">Show<select data-f="wind.view"><option value="comfort"${FM.wind.view==='comfort'?' selected':''}>Annual comfort – ${sc.n}</option><option value="speed"${FM.wind.view==='speed'?' selected':''}>Annual mean wind speed at 1.5 m</option>${Wr.S.map((s,i)=>`<option value="d${i}"${di===i?' selected':''}>Wind from ${fmWDir(s.deg)} ${s.deg}° @ ${W.v} m/s – speed map (${fmN(s.f*100,1)} % of time)</option>`).join('')}</select></label>
+  ${Wr.F[0]?`<label class="cack"><input type="checkbox" data-f="wind.stream" ${W.stream?'checked':''}> Animated streamlines${di<0?' (prevailing direction)':''}</label>`:''}</div>`}
+ h+=`<div class="co3leg">${fmWLeg()}</div>`;
+ if(S&&S.sc){h+=`<div class="fmkpi">${kp('Best class: '+sc.c[0][2],fmN(S.p0,0)+' %')}${kp('Comfortable (≤ '+sc.c[sc.ok][2]+')',fmN(S.pb,0)+' %',S.pb>=70?'ok':'')}${kp('Uncomfortable',fmN(S.pa,0)+' %',S.pa>5?'bad':'ok')}${kp('Unsafe',fmN(S.ps,1)+' %',S.ps>0?'bad':'ok')}${kp('Mean speed @1.5 m',fmN(S.mean,1)+' m/s')}${kp('Critical direction',fmWDir(S.wd)+' '+S.wd+'°')}</div>
+  <p class="fmmut">${R?'Showing on the 3D model':'Last run'} · ${dwE(S.at||'')} · ${S.n} grid points on the site · ${dwE(S.sc)}</p>`;
+  if(R&&S.dk)h+=`<table class="fmt"><tr><th>Wind from</th><th>% of time</th><th>Mean @10 m</th><th>Site speed ratio</th><th>Site accelerated (&gt;1.0)</th></tr>${R.W.S.map((s,i)=>`<tr data-wv="d${i}" class="${di===i?'on':''}" style="cursor:pointer"><td>${fmWDir(s.deg)} ${s.deg}°</td><td>${fmN(s.f*100,1)}</td><td>${fmN(s.m,1)} m/s</td><td>${fmN(S.dk[i][0],2)}</td><td>${fmN(S.dk[i][1],0)} %</td></tr>`).join('')}</table>`}
+ else if(S)h+=`<div class="fmkpi">${kp('Sitting / standing',fmN(S.pb,0)+' %')}${kp('≥ business walking',fmN(S.pa,0)+' %')}</div>`;
+ return h}
+
 // ----- Partha Forma UI -----
 function fmLoc(){if(FM.lat!=null)return;let c=null;try{c=map.getCenter()}catch(_){}FM.lat=c?+c.lat.toFixed(6):51.5074;FM.lon=c?+c.lng.toFixed(6):-.1278;fmSave()}
 function fmOpen(tab){fmLoc();$('fmApp').hidden=false;if(tab&&tab!=='home')FM.tab=tab;const V=fmInit(),h=$('fmHost');if(h&&V.el.parentNode!==h){h.appendChild(V.el);fmBuild();setTimeout(()=>fmFit(),30)}
@@ -7719,29 +7860,31 @@ function fmRender(){const b=$('fmP');if(!b)return;$('fmTabs').innerHTML=FMTABS.m
  case'hrs':h=fmAnaP('hrs','🌤 Sun hours','Direct sun hours on the ground (1 m) across the day. BRE guidance: at least 50 % of amenity space should receive ≥ 2 h sun on 21 March.',`<div class="fmrow"><label>Date<select data-f="hrsD">${[[80,'21 Mar (BRE)'],[172,'21 Jun'],[355,'21 Dec']].map(([d,n])=>`<option value="${d}"${+FM.hrsD===d?' selected':''}>${n}</option>`).join('')}</select></label>${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,
   S=>kp('Mean sun hours',fmN(S.mean,1)+' h')+kp('Site ≥ 2 h sun',fmN(S.pa,0)+' %',S.pa>=50?'ok':'bad'));break;
  case'sky':h=fmAnaP('sky','🔆 Daylight potential','Sky view factor at ground level – the share of the (cosine-weighted) sky dome visible from each point.',`<div class="fmrow">${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,S=>kp('Mean sky view',fmN(S.mean,0)+' %')+kp('Area ≥ 50 % sky',fmN(S.pa,0)+' %'));break;
- case'wind':h=fmAnaP('wind','🌬 Wind comfort','<b>Indicative only – not CFD.</b> Rule-based wake sheltering, corner acceleration and stagnation, classified by Lawson comfort criteria.',`<div class="fmrow">${inp('wind.dir','Wind from (° from N)',FM.wind.dir)}${inp('wind.v','Ref. speed @10 m (m/s)',FM.wind.v,'step="0.5"')}${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,
-  S=>kp('Sitting / standing (<4 m/s)',fmN(S.pb,0)+' %')+kp('≥ business walking',fmN(S.pa,0)+' %',S.pa>10?'bad':'ok'));break;
+ case'wind':h=fmWindP(kp,inp);break;
  case'noise':h=fmAnaP('noise','🔊 Road noise','Simplified line-source propagation (−3 dB per doubling of distance) with −10 dB screening behind buildings. Draw roads (🛣) or load context.',`<div class="fmrow">${inp('rdb','New road level @10 m (dB)',FM.rdb)}${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,
   S=>kp('Mean level',fmN(S.mean,0)+' dB')+kp('Site > 55 dB',fmN(S.pa,0)+' %',S.pa>50?'bad':'ok')+kp('Site > 65 dB',fmN(S.pb,0)+' %',S.pb>10?'bad':'ok'));break;
  case'area':{const ok=(c)=>c?'ok':'bad';h=`<h3>📐 Area metrics</h3><div class="fmkpi">${kp('Site area',fmN(m.A)+' m²')}${kp('Footprint',fmN(m.fp)+' m²')}${kp('GFA',fmN(m.gfa)+' m²')}${kp('FAR / max '+Z.far,fmN(m.far,2),ok(m.far<=+Z.far))}${kp('Coverage / max '+Z.cov+' %',fmN(m.cov,0)+' %',ok(m.cov<=+Z.cov))}${kp('Max height / '+Z.hmax+' m',fmN(m.hm,1)+' m',ok(m.hm<=+Z.hmax))}${kp('Setback breaches',m.bad,ok(!m.bad))}${kp('Dwellings ≈',fmN(m.units))}${kp('People ≈',fmN(m.ppl))}${kp('Parking ≈',fmN(m.park))}${kp('Open space',fmN(m.open)+' m²')}</div>
   <table class="fmt"><tr><th>Use</th><th>GFA m²</th><th>%</th></tr>${Object.entries(m.by).map(([k,v])=>`<tr><td><i class="co3sw" style="background:${FMU[k][1]}"></i>${FMU[k][0]}</td><td>${fmN(v)}</td><td>${fmN(v/m.gfa*100,0)}</td></tr>`).join('')}</table>
   <h3>Assumptions</h3><div class="fmrow">${inp('zone.eff','Net:gross',Z.eff,'step="0.01"')}${inp('zone.unit','Avg dwelling (m² NIA)',Z.unit)}${inp('zone.ppl','People / dwelling',Z.ppl,'step="0.1"')}${inp('zone.pr','Parking / dwelling',Z.pr,'step="0.1"')}</div>`;break}
  case'prop':h=`<h3>🗂 Proposals</h3><div class="fmrow"><input id="fmPn" placeholder="Proposal name" style="flex:1"><button class="dwy" data-a="psave">💾 Save current</button></div>
-  <table class="fmt"><tr><th>Proposal</th><th>Bldgs</th><th>GFA m²</th><th>FAR</th><th>Cover %</th><th>Max H</th><th>Dwellings</th><th>Sun ≥2h</th><th>Wind ≥D</th><th>&gt;55 dB</th><th></th></tr>
+  <table class="fmt"><tr><th>Proposal</th><th>Bldgs</th><th>GFA m²</th><th>FAR</th><th>Cover %</th><th>Max H</th><th>Dwellings</th><th>Sun ≥2h</th><th>Wind uncomf.</th><th>&gt;55 dB</th><th></th></tr>
   ${FM.props.map((p,i)=>`<tr><td><b>${E(p.n)}</b><br><span class="fmmut">${E(p.at)}</span></td><td>${p.m.n}</td><td>${fmN(p.m.gfa)}</td><td>${fmN(p.m.far,2)}</td><td>${fmN(p.m.cov,0)}</td><td>${fmN(p.m.hm,0)}</td><td>${fmN(p.m.units)}</td><td>${p.l.hrs?fmN(p.l.hrs.pa,0)+' %':'–'}</td><td>${p.l.wind?fmN(p.l.wind.pa,0)+' %':'–'}</td><td>${p.l.noise?fmN(p.l.noise.pa,0)+' %':'–'}</td><td><button data-a="pload" data-k="${i}">Open</button><button data-a="pdel" data-k="${i}">🗑</button></td></tr>`).join('')||'<tr><td colspan="11" class="fmmut">No proposals saved yet.</td></tr>'}</table>`;break}
  b.innerHTML=h+'<p id="fmProg" class="fmmut"></p>'}
 function fmSet(path,v){const k=path.split('.');let o=FM;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
 function fmProp(n,bs,site){FM.props.push({n:n||'Proposal '+(FM.props.length+1),at:new Date().toLocaleString(),b:JSON.parse(JSON.stringify(bs)),site:JSON.parse(JSON.stringify(site)),roads:JSON.parse(JSON.stringify(FM.roads)),m:fmMetrics(bs,site),l:JSON.parse(JSON.stringify(FM.last))});fmSave();fmRender()}
 (()=>{$('fmClose').onclick=fmClose;
  $('fmTabs').addEventListener('click',e=>{const t=e.target.closest('button[data-t]');if(t){FM.tab=t.dataset.t;fmSave();fmRender();setTimeout(ribRender,60)}});
- const P=$('fmP');P.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){const v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?null:+t.value):(/^(hrsD)$/.test(t.dataset.f)?+t.value:t.value);fmSet(t.dataset.f,v);
+ const P=$('fmP');P.addEventListener('change',e=>{const t=e.target;if(/^wind\.(sc|view|stream|yrs|ter)$/.test(t.dataset.f||'')){fmSet(t.dataset.f,t.type==='checkbox'?t.checked:t.value);fmSave();
+   if(t.dataset.f!=='wind.yrs'&&FM.res&&FM.res.W){fmWShow();FM.last.wind=fmWStats();fmSave()}fmRender();return}
+  if(t.dataset.f){const v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?null:+t.value):(/^(hrsD)$/.test(t.dataset.f)?+t.value:t.value);fmSet(t.dataset.f,v);
    if(/^t3\./.test(t.dataset.f)){fmSave();fmT3();fmRender();return}if(t.dataset.f==='bm'){FM.sat=FM.bm!=='none';fmSat();fmTB()}if(/^(lat|lon)$/.test(t.dataset.f)){FM.ctx=[];FM.croads=[];if(FV)FV.satK=null}if(/^(grid|hrsD|wind|rdb|lat|lon|tz|hideIn)/.test(t.dataset.f))fmDirty();fmSave();fmBuild();fmRender()}
   else if(t.dataset.b){const b=FM.b.find(x=>x.id===FM.sel);if(b){b[t.dataset.b]=t.type==='number'?Math.max(t.dataset.b==='fl'?1:.1,+t.value||1):t.value;fmDirty();fmSave();fmBld();fmRender()}}});
  P.addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.f){fmSet(t.dataset.f,+t.value);fmSunSet();const l=t.closest('label').querySelector('b');if(l)l.textContent=t.dataset.f==='sun.d'?fmDoy(+t.value):String(Math.floor(+t.value)).padStart(2,'0')+':'+String(Math.round(+t.value%1*60)).padStart(2,'0')}});
  P.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fmQ')P.querySelector('[data-a=geo]').click()});
- P.addEventListener('click',async e=>{const r=e.target.closest('tr[data-sel]');if(r){FM.sel=+r.dataset.sel;fmBld();fmRender();return}const t=e.target.closest('button[data-a]');if(!t)return;const a=t.dataset.a,k=t.dataset.k,sel=FM.b.find(x=>x.id===FM.sel);
+ P.addEventListener('click',async e=>{const r=e.target.closest('tr[data-sel]');if(r){FM.sel=+r.dataset.sel;fmBld();fmRender();return}const wv=e.target.closest('tr[data-wv]');if(wv){FM.wind.view=wv.dataset.wv;fmSave();fmWShow();fmRender();return}const t=e.target.closest('button[data-a]');if(!t)return;const a=t.dataset.a,k=t.dataset.k,sel=FM.b.find(x=>x.id===FM.sel);
   const reb=()=>{fmDirty();fmSave();fmBuild();fmRender()},loc=(la,lo)=>{FM.lat=+(+la).toFixed(6);FM.lon=+(+lo).toFixed(6);FM.ctx=[];FM.croads=[];if(FV)FV.satK=null;reb();fmFit()};
-  if(a==='run')fmRun(k);else if(a==='clr'){FM.res=null;fmClr(FV.G.ana);fmRender()}else if(a==='sample')fmSample();else if(a==='ctx')fmCtx();else if(a==='gen')fmGenerate();
+  if(a==='run'){if(k==='wind')fmWRun();else fmRun(k)}else if(a==='wcl')fmWClim(true);
+  else if(a==='wpre'){const c=fmWCl();if(c){FM.wind.dir=c.pd;FM.wind.v=+c.mean.toFixed(1);fmDirty();fmSave();fmRender()}}else if(a==='clr'){FM.res=null;fmClr(FV.G.ana);fmRender()}else if(a==='sample')fmSample();else if(a==='ctx')fmCtx();else if(a==='gen')fmGenerate();
   else if(a==='seed'){FM.gen.seed=(+FM.gen.seed||1)+1;fmSave();fmGenerate()}else if(a==='clrb'){FM.b=[];FM.sel=null;reb()}else if(a==='clrs'){FM.site=[];reb()}else if(a==='clrr'){FM.roads=[];reb()}else if(a==='clrc'){FM.ctx=[];FM.croads=[];reb()}
   else if(a==='mapc'){try{const c=map.getCenter();loc(c.lat,c.lng)}catch(_){status('2D map not available','err')}}
   else if(a==='geo'){const q=$('fmQ').value.trim();if(!q)return;try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();if(j[0])fmGoTo(j[0].lat,j[0].lon,j[0].display_name.split(', ')[0]);else status('Place not found','err')}catch(_){status('Search failed','err')}}
