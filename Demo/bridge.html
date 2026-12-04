@@ -7,7 +7,10 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+"3d-tiles-renderer":"https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.3.46/src/index.js",
+"3d-tiles-renderer/plugins":"https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.3.46/src/plugins/index.js"}}
 </script>
 <style>
 :root{--bg:#0d1117;--pn:#161b22;--bd:#30363d;--tx:#e6edf3;--mu:#8b949e;--ac:#2f81f7;--ok:#3fb950;--wn:#d29922;--er:#f85149;--hl:#f0883e}
@@ -1931,16 +1934,16 @@ window.pbMap=k=>PBMAPS.find(m=>m.k===k)||PBMAPS[0];
 window.pbTile=(u,z,x,y)=>u.replace('{s}','abc'[(x+y)%3]).replace('{z}',z).replace('{x}',x).replace('{y}',y);
 window.pbT=(lat,lon,z)=>{const n=2**z,la=lat*Math.PI/180;return[Math.floor((lon+180)/360*n),Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n)]};
 // Dropdown: host = positioned container, btn = anchor; cur() -> key, pick(key), ll() -> [lat,lon] for previews
-window.pbBmMenu=(host,btn,cur,pick,ll,up)=>{let m=document.querySelector('body>.pbbm');if(m){const same=m._btn===btn;m.remove();if(same)return}
+window.pbBmMenu=(host,btn,cur,pick,ll,up,ext)=>{let m=document.querySelector('body>.pbbm');if(m){const same=m._btn===btn;m.remove();if(same)return}
  m=document.createElement('div');m.className='pbbm'+(up?' up':'');const c=cur(),[la,lo]=ll()||[51.53,-0.124];let g='';
  m.innerHTML='<div class="pbbmh">🗺 Basemap <small>— global map layers</small></div>'+PBMAPS.map(b=>{const z=Math.min(b.mz,12),[x,y]=pbT(la,lo,z);
   const h=(b.g!==g?`<div class="pbbmg">${g=b.g}</div>`:'');
   const th=b.u?`<span class="pbbmt" style="background-image:url('${pbTile(b.u,z,x,y)}')${b.ov?`;--ov:url('${pbTile(b.ov,z,x,y)}')`:''}">${b.ov?'<i></i>':''}</span>`:'<span class="pbbmt pbbm0">∅</span>';
-  return h+`<button data-bm="${b.k}" class="${b.k===c?'on':''}" title="${b.a.replace(/"/g,'&quot;')}">${th}<span>${b.n}${b.mz<17?`<small> · max z${b.mz}</small>`:''}</span>${b.k===c?'<b>✓</b>':''}</button>`}).join('');
+  return h+`<button data-bm="${b.k}" class="${b.k===c?'on':''}" title="${b.a.replace(/"/g,'&quot;')}">${th}<span>${b.n}${b.mz<17?`<small> · max z${b.mz}</small>`:''}</span>${b.k===c?'<b>✓</b>':''}</button>`}).join('')+(ext?ext.html:'');
  const r=btn.getBoundingClientRect(),W=innerWidth,H=innerHeight;m._btn=btn;
  if(up){m.style.right=Math.max(4,W-r.right)+'px';m.style.bottom=(H-r.top+6)+'px';m.style.maxHeight=Math.min(560,r.top-16)+'px'}else{const t=Math.max(4,Math.min(r.top-40,H-300));m.style.left=Math.min(r.right+6,W-310)+'px';m.style.top=t+'px';m.style.maxHeight=Math.min(560,H-t-10)+'px'}
  document.body.appendChild(m);['pointerdown','wheel','dblclick','mousedown','click'].forEach(ev=>m.addEventListener(ev,e=>e.stopPropagation()));
- m.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;pick(b.dataset.bm);m.remove()});
+ m.addEventListener('click',e=>{const t=e.target.closest('[data-t3]');if(t&&ext){ext.pick(t.dataset.t3);m.remove();return}const b=e.target.closest('[data-bm]');if(!b)return;pick(b.dataset.bm);m.remove()});
  setTimeout(()=>{const off=e=>{if(!m.contains(e.target)&&e.target!==btn&&!btn.contains(e.target)){m.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)};
 
 const LF=window.L;
@@ -7444,7 +7447,7 @@ function fmInit(){if(FV)return FV;
  const hint=document.createElement('div');hint.className='fmhint';hint.hidden=true;el.append(ui,hint);
  FV={el,ren,sc,cam,ctl,sun,hemi,gnd,G,ui,hint,tool:'nav',pts:[],mv:null,satK:null,ctxK:null,drag:null};
  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
- ren.setAnimationLoop(()=>{if(!el.isConnected||$('fmApp').hidden)return;ctl.update();ren.render(sc,cam)});
+ ren.setAnimationLoop(()=>{if(!el.isConnected||$('fmApp').hidden)return;ctl.update();fmT3Tick();ren.render(sc,cam)});
  const rc=new THREE.Raycaster(),m2=new THREE.Vector2(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
  const ray=e=>{const r=ren.domElement.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(m2,cam)};
  const gp=e=>{ray(e);if(!rc.ray.intersectPlane(pl,hit))return null;return[Math.round(hit.x*2)/2,Math.round(hit.z*2)/2]};
@@ -7463,7 +7466,7 @@ function fmInit(){if(FV)return FV;
   P.push(p);if(FV.tool==='rect'&&P.length===2){fmFinish();return}fmDraw()});
  cv.addEventListener('dblclick',e=>{if(FV.tool!=='nav'&&FV.pts.length){if(FV.tool!=='road'&&FV.pts.length>1)FV.pts.pop();fmFinish()}});
  ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tool)fmTool(b.dataset.tool);
-  else if(b.dataset.v==='bm'){pbBmMenu(el,b,()=>FM.bm,k=>{FM.bm=k;FM.sat=k!=='none';fmSave();fmSat();fmTB();if(FM.tab==='ctx')fmRender()},()=>FM.lat!=null?[FM.lat,FM.lon]:null,false)}else if(b.dataset.v==='fit')fmFit();else if(b.dataset.v==='top')fmFit(true);fmTB()});
+  else if(b.dataset.v==='bm'){const c=fmT3C();pbBmMenu(el,b,()=>FM.bm,k=>{FM.bm=k;FM.sat=k!=='none';fmSave();fmSat();fmTB();if(FM.tab==='ctx')fmRender()},()=>FM.lat!=null?[FM.lat,FM.lon]:null,false,{html:'<div class="pbbmg">Cesium 3D Tiles (3D view)</div>'+FMT3.map(([k,n,id])=>`<button data-t3="${k}" class="${c.src===k?'on':''}"><span class="pbbmt pbbm0" style="background:#1b2a3a;color:#6cb6ff">${k==='off'?'∅':'🧊'}</span><span>${n}${id?`<small> · ion ${id}</small>`:''}</span>${c.src===k?'<b>✓</b>':''}</button>`).join('')+'<button data-t3="cfg"><span class="pbbmt pbbm0" style="background:#21262d;color:#e6edf3">⚙</span><span>3D Tiles settings & ion token…</span></button>',pick:k=>{if(k!=='cfg'){c.src=k;fmSave();fmT3()}if(k==='cfg'||(k!=='off'&&(k==='url'?!c.url:!c.tok)||k==='ion')){FM.tab='ctx';fmSave();setTimeout(ribRender,60)}fmRender()}})}else if(b.dataset.v==='fit')fmFit();else if(b.dataset.v==='top')fmFit(true);fmTB()});
  addEventListener('keydown',e=>{if(!FV||$('fmApp').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(e.key==='Escape'&&FV.tool!=='nav'){FV.pts=[];fmTool('nav');e.stopImmediatePropagation()}else if(e.key==='Enter'&&FV.pts.length)fmFinish();
   else if((e.key==='Delete'||e.key==='Backspace')&&FM.sel){FM.b=FM.b.filter(b=>b.id!==FM.sel);FM.sel=null;fmDirty();fmSave();fmBld();fmRender()}},true);
@@ -7498,11 +7501,11 @@ function fmBuild(){const V=fmInit();fmBld();fmClr(V.G.site);fmClr(V.G.road);
  const ck=FM.ctx.length+':'+FM.croads.length+':'+FM.hideIn+':'+FM.site.length;if(V.ctxK!==ck){V.ctxK=ck;fmClr(V.G.ctx);
   const mat=new THREE.MeshStandardMaterial({color:0xf0f0ee,roughness:.95});FM.ctx.forEach(c=>{if(!fmCtxHid(c)&&c.p.length>2)V.G.ctx.add(fmPrism(c.p,c.h,mat))});
   FM.croads.forEach(r=>V.G.ctx.add(fmRib(r.pts,r.w||6,.04,0x8a8f96)))}
- fmSat();fmSunSet();fmDraw()}
+ fmSat();fmT3();fmSunSet();fmDraw()}
 function fmDraw(){if(!FV)return;const g=FV.G.draw;fmClr(g);const P=FV.mv?FV.pts.concat([FV.mv]):FV.pts;if(!P.length)return;
  let Q=P;if(FV.tool==='rect'&&P.length===2){const[a,b]=P;Q=[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]],[a[0],a[1]]]}
  g.add(fmLine(Q,.4,0x1f6feb,false));const pg=new THREE.BufferGeometry().setFromPoints(FV.pts.map(p=>new THREE.Vector3(p[0],.45,p[1])));g.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x1f6feb,size:6,sizeAttenuation:false})))}
-function fmSat(){const V=fmInit(),B=pbMap(FM.bm);V.G.sat.visible=!!B.u;V.gnd.material.color.setHex(B.k==='carto_dark'||B.k==='esri_dgray'?0x2b2f36:0xcfd5c8);V.el.dataset.attr=B.a;if(!B.u||FM.lat==null)return;const z=Math.min(17,B.mz),k=B.k+'|'+FM.lat.toFixed(5)+','+FM.lon.toFixed(5);if(V.satK===k)return;V.satK=k;fmClr(V.G.sat);
+function fmSat(){const V=fmInit(),B=pbMap(FM.bm);V.G.sat.visible=!!B.u;V.gnd.material.color.setHex(B.k==='carto_dark'||B.k==='esri_dgray'?0x2b2f36:0xcfd5c8);fmT3Vis();if(!B.u||FM.lat==null)return;const z=Math.min(17,B.mz),k=B.k+'|'+FM.lat.toFixed(5)+','+FM.lon.toFixed(5);if(V.satK===k)return;V.satK=k;fmClr(V.G.sat);
  const n=2**z,[tx,ty]=pbT(FM.lat,FM.lon,z),R=Math.max(1,Math.ceil(3/2**(17-z)));
  const lon=x=>x/n*360-180,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,ld=new THREE.TextureLoader();ld.setCrossOrigin('anonymous');
  const tex=(url,mat,m)=>ld.load(url,t=>{if(V.satK!==k)return;if('colorSpace'in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.visible=true},undefined,()=>{});
@@ -7594,6 +7597,53 @@ async function fmGenerate(){if(FM.site.length<3){status('Draw a site boundary fi
   o.b.forEach((b,k)=>{b.n='B'+(k+1)});o.m=fmMetrics(o.b,FM.site);o.sun=fmQuickSun(o.b);const tg=(+FM.zone.far||0)*o.m.A;o.score=Math.round(50*Math.min(1,tg?o.m.gfa/tg:1)+35*o.sun/100+15*(o.m.bad?0:1));O.push(o)}
  O.sort((a,b)=>b.score-a.score);FM.opts=O;FM.gmsg=O.length?`${O.length} options generated – ranked by score (GFA vs target 50 %, sun on open space 35 %, setback compliance 15 %).`:'No option fits – reduce setback, footprint or spacing.';fmRender()}
 
+// ----- Cesium 3D Tiles in Partha Forma (3d-tiles-renderer, Cesium ion) -----
+const FMT3=[['off','Off',null],['osm','Cesium OSM Buildings',96188],['google','Google Photorealistic 3D Tiles',2275207],['ion','My Cesium ion asset (ID)',null],['url','Custom tileset.json URL',null]];
+let FT=null;
+function fmT3C(){FM.t3=Object.assign({src:'off',tok:'',aid:'',url:'',dy:0,hideCtx:true,err:8},FM.t3||{});return FM.t3}
+function fmT3Msg(m,er){const c=fmT3C();c.msg=m;c.er=!!er;const e=document.getElementById('fmT3Msg');if(e){e.textContent=m;e.style.color=er?'#f85149':'#8b949e'}}
+function fmT3Vis(){if(!FV)return;const c=fmT3C(),on=!!FT&&c.src!=='off',B=pbMap(FM.bm);
+ FV.G.ctx.visible=!(on&&c.hideCtx);FV.G.sat.visible=!!B.u&&!(on&&c.src==='google');
+ FV.el.dataset.attr=[B.a,on?(c.src==='google'?'Google · Cesium ion':c.src==='osm'?'Cesium OSM Buildings © OpenStreetMap contributors':'Cesium ion / 3D Tiles'):''].filter(Boolean).join(' | ')}
+function fmT3Ground(){if(!FT)return;const rc=new THREE.Raycaster(),hs=[];FT.wrap.updateMatrixWorld(true);
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){rc.set(new THREE.Vector3(i*60,4000,j*60),new THREE.Vector3(0,-1,0));const h=rc.intersectObject(FT.tiles.group,true)[0];if(h)hs.push(h.point.y-FT.wrap.position.y)}
+ if(hs.length<3)return false;hs.sort((a,b)=>a-b);FT.g0=hs[Math.floor(hs.length*.1)];fmT3Pos();return true}
+function fmT3Pos(){if(!FT)return;FT.wrap.position.y=-(FT.g0||0)+(+fmT3C().dy||0)}
+async function fmT3(){const V=fmInit(),c=fmT3C(),d=FMT3.find(x=>x[0]===c.src)||FMT3[0],id=c.src==='ion'?(+c.aid||null):d[2],k=[c.src,c.tok,id,c.url,FM.lat,FM.lon].join('|');
+ if(FT&&FT.k===k){FT.tiles.errorTarget=+c.err||8;fmT3Pos();fmT3Vis();return}
+ if(FT){V.sc.remove(FT.wrap);try{FT.tiles.dispose()}catch(_){}FT=null}fmT3Vis();
+ if(c.src==='off'){fmT3Msg('');return}if(FM.lat==null){fmT3Msg('Set the site location first.',1);return}
+ if(c.src==='url'?!/^https?:\/\//.test(c.url):!c.tok){fmT3Msg(c.src==='url'?'Enter a tileset.json URL.':'Enter your Cesium ion access token (ion.cesium.com → Access Tokens).',1);return}
+ if(c.src==='ion'&&!id){fmT3Msg('Enter a Cesium ion asset ID.',1);return}
+ if(c.src!=='url'){fmT3Msg('Checking Cesium ion access…');try{const r=await fetch(`https://api.cesium.com/v1/assets/${id}/endpoint?access_token=${encodeURIComponent(c.tok)}`);if(!r.ok){const j=await r.json().catch(()=>({}));fmT3Msg(`Cesium ion: ${j.message||('HTTP '+r.status)}`+(r.status===401?' – check the access token.':r.status===404||r.status===403?` – add asset ${id} to My Assets in ion and allow it for this token.`:''),1);return}}catch(e){fmT3Msg('Cannot reach Cesium ion: '+e.message,1);return}}
+ fmT3Msg('Loading 3D Tiles library…');let L,P,DL;
+ try{[L,P,{DRACOLoader:DL}]=await Promise.all([import('3d-tiles-renderer'),import('3d-tiles-renderer/plugins'),import('three/addons/loaders/DRACOLoader.js')])}catch(e){fmT3Msg('Could not load 3D Tiles library: '+e.message,1);return}
+ if(k!==[c.src,c.tok,id,c.url,FM.lat,FM.lon].join('|')||FT)return;
+ const t=new L.TilesRenderer(c.src==='url'?c.url:undefined);
+ if(c.src!=='url')t.registerPlugin(new L.CesiumIonAuthPlugin({apiToken:c.tok,assetId:id,autoRefreshToken:true}));
+ const dr=new DL().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');t.registerPlugin(new P.GLTFExtensionsPlugin({dracoLoader:dr}));
+ t.errorTarget=+c.err||8;t.setCamera(V.cam);t.setResolutionFromRenderer(V.cam,V.ren);
+ const E=t.ellipsoid,r=Math.PI/180,M=new THREE.Matrix4();E.getEastNorthUpFrame(FM.lat*r,FM.lon*r,M);
+ M.multiply(new THREE.Matrix4().set(1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1)).invert().decompose(t.group.position,t.group.quaternion,t.group.scale);
+ const wrap=new THREE.Group();wrap.add(t.group);V.sc.add(wrap);FT={k,tiles:t,wrap,g0:0,n:0,gok:false};
+ t.addEventListener('load-model',({scene})=>{scene.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});
+  FT.n++;if(!FT.gok||FT.n%25===0){clearTimeout(FT.gt);FT.gt=setTimeout(()=>{if(fmT3Ground())FT.gok=true},400)}fmT3Msg(`3D Tiles: ${FT.n} tiles loaded`)});
+ t.addEventListener('load-tile-set',()=>fmT3Msg('3D Tiles: tileset loaded – streaming tiles…'));
+ fmT3Msg('Connecting to '+(c.src==='url'?'tileset':'Cesium ion asset '+id)+'…');fmT3Vis()}
+function fmT3Tick(){if(FT){FT.tiles.setCamera(FV.cam);FT.tiles.setResolutionFromRenderer(FV.cam,FV.ren);FV.cam.updateMatrixWorld();FT.tiles.update()}}
+async function fmT3List(){const c=fmT3C();if(!c.tok){fmT3Msg('Enter your Cesium ion token first.',1);return}fmT3Msg('Listing your ion assets…');
+ try{const j=await(await fetch('https://api.cesium.com/v1/assets?limit=200&access_token='+encodeURIComponent(c.tok))).json();if(!j.items)throw new Error(j.message||'no access (token needs assets:list scope)');
+  FM.t3.list=j.items.filter(a=>a.type==='3DTILES').map(a=>({id:a.id,n:a.name}));fmSave();fmRender();fmT3Msg(FM.t3.list.length+' 3D Tiles assets found in your ion account')}catch(e){fmT3Msg('Could not list assets: '+e.message+' – enter the asset ID manually.',1)}}
+function fmT3Panel(){const c=fmT3C(),L=c.list||[];
+ return`<h3>🧊 Cesium 3D Tiles</h3><p class="fmmut">Streams real 3D city models into the view (Cesium ion). Use an access token from <a href="https://ion.cesium.com/tokens" target="_blank" rel="noopener">ion.cesium.com/tokens</a>; for Google Photorealistic add asset 2275207 to <i>My Assets</i> first. Stored only in this browser.</p>
+ <div class="fmrow"><label>Layer<select data-f="t3.src">${FMT3.map(([k,n,id])=>`<option value="${k}" ${c.src===k?'selected':''}>${n}${id?' ('+id+')':''}</option>`).join('')}</select></label>
+ <label>Cesium ion access token<input type="password" data-f="t3.tok" value="${(c.tok||'').replace(/"/g,'&quot;')}" placeholder="eyJhbGciOi…" autocomplete="off"></label></div>
+ ${c.src==='ion'?`<div class="fmrow"><label>Asset ID<input type="number" data-f="t3.aid" value="${c.aid||''}"></label>${L.length?`<label>Your 3D Tiles assets<select data-f="t3.aid"><option value="">–</option>${L.map(a=>`<option value="${a.id}" ${+c.aid===a.id?'selected':''}>${a.id} – ${a.n}</option>`).join('')}</select></label>`:''}<button data-a="t3list" style="align-self:end">📋 List my assets</button></div>`:''}
+ ${c.src==='url'?`<label>tileset.json URL<input data-f="t3.url" value="${(c.url||'').replace(/"/g,'&quot;')}" placeholder="https://…/tileset.json"></label>`:''}
+ <div class="fmrow"><label>Vertical offset (m)<input type="number" step="0.5" data-f="t3.dy" value="${c.dy}"></label><label>Detail<select data-f="t3.err">${[[4,'High'],[8,'Medium'],[16,'Low (fast)']].map(([v,n])=>`<option value="${v}" ${+c.err===v?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="cack"><input type="checkbox" data-f="t3.hideCtx" ${c.hideCtx?'checked':''}> Hide OSM context blocks</label></div>
+ <div class="tbkr"><button class="dwy" data-a="t3go">🧊 Load / refresh 3D Tiles</button><button data-a="t3gnd">⤓ Snap to ground</button></div><p class="fmmut" id="fmT3Msg" style="color:${c.er?'#f85149':'#8b949e'}">${c.msg||''}</p>`}
+
 // ----- Partha Forma UI -----
 function fmLoc(){if(FM.lat!=null)return;let c=null;try{c=map.getCenter()}catch(_){}FM.lat=c?+c.lat.toFixed(6):51.5074;FM.lon=c?+c.lng.toFixed(6):-.1278;fmSave()}
 function fmOpen(tab){fmLoc();$('fmApp').hidden=false;if(tab&&tab!=='home')FM.tab=tab;const V=fmInit(),h=$('fmHost');if(h&&V.el.parentNode!==h){h.appendChild(V.el);fmBuild();setTimeout(()=>fmFit(),30)}
@@ -7632,7 +7682,7 @@ function fmRender(){const b=$('fmP');if(!b)return;$('fmTabs').innerHTML=FMTABS.m
    <div class="tbkr"><button class="dwy" data-a="apply" data-k="${i}">Apply</button><button data-a="osave" data-k="${i}">Save as proposal</button></div></div>`}).join('')}</div>`;break}
  case'ctx':h=`<h3>🌍 Surrounding context</h3><p class="fmmut">Loads existing buildings (height from OSM height / levels tags, else 9 m) and roads from OpenStreetMap around the site. Roads become noise sources by road class.</p>
   <div class="fmrow">${inp('ctxR','Radius (m)',FM.ctxR,'min="50" max="800"')}<label class="cack"><input type="checkbox" data-f="hideIn" ${FM.hideIn?'checked':''}> Remove existing buildings inside the site</label><label>Basemap<select data-f="bm">${PBMAPS.map(b=>`<option value="${b.k}" ${FM.bm===b.k?'selected':''}>${b.g} – ${b.n}</option>`).join('')}</select></label></div>
-  <div class="tbkr"><button class="dwy" data-a="ctx">⬇ Load context</button><button data-a="clrc">Clear context</button></div><p class="fmmut">${FM.ctx.length} context buildings · ${FM.croads.length} context roads</p>`;break;
+  <div class="tbkr"><button class="dwy" data-a="ctx">⬇ Load context</button><button data-a="clrc">Clear context</button></div><p class="fmmut">${FM.ctx.length} context buildings · ${FM.croads.length} context roads</p>`+fmT3Panel();break;
  case'sun':{const s=FM.lat!=null?fmSun(+FM.sun.d,+FM.sun.t):null;h=`<h3>☀ Sun & shadows</h3><p class="fmmut">Real-time shadows from the solar position at the site (NOAA algorithm).</p>
   <label>Date: <b>${fmDoy(+FM.sun.d)}</b><input type="range" min="1" max="365" data-f="sun.d" value="${FM.sun.d}"></label><label>Time: <b>${String(Math.floor(FM.sun.t)).padStart(2,'0')}:${String(Math.round(FM.sun.t%1*60)).padStart(2,'0')}</b><input type="range" min="0" max="24" step="0.25" data-f="sun.t" value="${FM.sun.t}"></label>
   <div class="tbkr">${[[80,'21 Mar'],[172,'21 Jun'],[266,'23 Sep'],[355,'21 Dec']].map(([d,n])=>`<button data-a="sd" data-k="${d}">${n}</button>`).join('')}<button class="dwy" data-a="play">${FV&&FV.play?'⏸ Stop':'▶ Animate day'}</button></div>
@@ -7656,7 +7706,7 @@ function fmProp(n,bs,site){FM.props.push({n:n||'Proposal '+(FM.props.length+1),a
 (()=>{$('fmClose').onclick=fmClose;
  $('fmTabs').addEventListener('click',e=>{const t=e.target.closest('button[data-t]');if(t){FM.tab=t.dataset.t;fmSave();fmRender();setTimeout(ribRender,60)}});
  const P=$('fmP');P.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){const v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?null:+t.value):(/^(hrsD)$/.test(t.dataset.f)?+t.value:t.value);fmSet(t.dataset.f,v);
-   if(t.dataset.f==='bm'){FM.sat=FM.bm!=='none';fmSat();fmTB()}if(/^(lat|lon)$/.test(t.dataset.f)){FM.ctx=[];FM.croads=[];if(FV)FV.satK=null}if(/^(grid|hrsD|wind|rdb|lat|lon|tz|hideIn)/.test(t.dataset.f))fmDirty();fmSave();fmBuild();fmRender()}
+   if(/^t3\./.test(t.dataset.f)){fmSave();fmT3();fmRender();return}if(t.dataset.f==='bm'){FM.sat=FM.bm!=='none';fmSat();fmTB()}if(/^(lat|lon)$/.test(t.dataset.f)){FM.ctx=[];FM.croads=[];if(FV)FV.satK=null}if(/^(grid|hrsD|wind|rdb|lat|lon|tz|hideIn)/.test(t.dataset.f))fmDirty();fmSave();fmBuild();fmRender()}
   else if(t.dataset.b){const b=FM.b.find(x=>x.id===FM.sel);if(b){b[t.dataset.b]=t.type==='number'?Math.max(t.dataset.b==='fl'?1:.1,+t.value||1):t.value;fmDirty();fmSave();fmBld();fmRender()}}});
  P.addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.f){fmSet(t.dataset.f,+t.value);fmSunSet();const l=t.closest('label').querySelector('b');if(l)l.textContent=t.dataset.f==='sun.d'?fmDoy(+t.value):String(Math.floor(+t.value)).padStart(2,'0')+':'+String(Math.round(+t.value%1*60)).padStart(2,'0')}});
  P.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fmQ')P.querySelector('[data-a=geo]').click()});
@@ -7668,6 +7718,7 @@ function fmProp(n,bs,site){FM.props.push({n:n||'Proposal '+(FM.props.length+1),a
   else if(a==='geo'){const q=$('fmQ').value.trim();if(!q)return;try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();if(j[0])loc(j[0].lat,j[0].lon);else status('Place not found','err')}catch(_){status('Search failed','err')}}
   else if(a==='rot'&&sel){const c=fmCen(sel.pts),r=+k*Math.PI/180,C=Math.cos(r),S=Math.sin(r);sel.pts=sel.pts.map(([x,z])=>[+(c[0]+(x-c[0])*C-(z-c[1])*S).toFixed(2),+(c[1]+(x-c[0])*S+(z-c[1])*C).toFixed(2)]);reb()}
   else if(a==='dup'&&sel){fmAdd(sel.pts.map(([x,z])=>[x+10,z+10]),{fl:sel.fl,fh:sel.fh,use:sel.use,n:sel.n+' copy'});reb()}else if(a==='del'&&sel){FM.b=FM.b.filter(x=>x!==sel);FM.sel=null;reb()}
+  else if(a==='t3go'){if(FT)FT.k='';fmT3()}else if(a==='t3gnd'){if(!fmT3Ground())fmT3Msg('No 3D Tiles surface found under the site yet – wait for tiles to stream.',1)}else if(a==='t3list')fmT3List();
   else if(a==='sd'){FM.sun.d=+k;fmSave();fmSunSet();fmRender()}
   else if(a==='play'){if(FV.play){clearInterval(FV.play);FV.play=null}else FV.play=setInterval(()=>{if($('fmApp').hidden||FM.tab!=='sun'){clearInterval(FV.play);FV.play=null;return}FM.sun.t=(+FM.sun.t+.25)%24;fmSunSet();const r=P.querySelector('[data-f="sun.t"]');if(r){r.value=FM.sun.t;r.dispatchEvent(new Event('input',{bubbles:true}))}},120);fmRender()}
   else if(a==='apply'){const o=FM.opts[+k];FM.b=[];o.b.forEach(b=>fmAdd(JSON.parse(JSON.stringify(b.pts)),{fl:b.fl,fh:b.fh,use:b.use,n:b.n}));FM.sel=null;reb();status('Option #'+(+k+1)+' applied','ok')}
