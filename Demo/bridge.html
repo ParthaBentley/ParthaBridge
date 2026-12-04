@@ -482,6 +482,13 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 .coauto{display:block;font-size:10px;color:#56d364}#coApp .cack{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#8b949e;font-weight:normal}
 #coApp .istip{background:#1c2a3a;border-left:3px solid #2ea043;padding:6px 10px;border-radius:4px;margin:8px 0;color:#c9d1d9}#coApp .tbkmut{color:#8b949e;font-size:12px}
 #coApp .tbkr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}#coApp input[type=range]{width:100%!important}
+#coApp .co3w{display:flex;gap:12px;align-items:stretch;min-height:calc(100vh - 260px)}#coApp .co3host{flex:1 1 60%;min-width:300px;min-height:420px;position:relative;border:1px solid #30363d;border-radius:8px;overflow:hidden;background:#0d1117}
+#coApp .co3v{position:absolute;inset:0}#coApp .co3v canvas{width:100%!important;height:100%!important;display:block}#coApp .co3p{flex:0 1 430px;min-width:300px;overflow:auto}
+#coApp .co3tip{position:absolute;pointer-events:none;background:#161b22ee;border:1px solid #30363d;border-radius:6px;padding:6px 9px;font-size:12px;color:#e6edf3;max-width:230px;z-index:2}
+#coApp .co3sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}#coApp .co3leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#c9d1d9;margin:6px 0}
+#coApp .co3alert{background:#3d1214;border:1px solid #f85149;color:#ffa198;padding:6px 10px;border-radius:6px;margin:6px 0;font-weight:600}#coApp tr.co3r-bad td{background:#f8514914}
+#coApp .co3empty{padding:40px 20px;color:#8b949e;text-align:center}
+@media(max-width:900px){#coApp .co3w{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -6962,7 +6969,7 @@ $('psIS').addEventListener('click',e=>{const n=e.target.closest('[data-is]');if(
  else return;isSave();isRender()});
 
 // ===== Partha Carbon – embodied / capital carbon (EN 15978 modules A1–A5, PAS 2080) =====
-const COTABS=[['calc','🧮 Calculator'],['fac','📚 Factor library'],['sum','📊 Summary & reduction']];
+const COTABS=[['calc','🧮 Calculator'],['fac','📚 Factor library'],['sum','📊 Summary & reduction'],['v3','🧊 3D carbon view']];
 // Typical factors (ICE v3-style generic values, kgCO2e per unit) – replace with EPD values where available
 const COF0={
  c25:{n:'Concrete C25/30 (CEM I)',u:'m³',ef:250,d:2.4,g:'Concrete'},c32:{n:'Concrete C32/40 (CEM I)',u:'m³',ef:300,d:2.4,g:'Concrete'},c40:{n:'Concrete C40/50 (CEM I)',u:'m³',ef:340,d:2.4,g:'Concrete'},c50:{n:'Concrete C50/60 (CEM I)',u:'m³',ef:390,d:2.45,g:'Concrete'},
@@ -6977,8 +6984,8 @@ const COF0={
 const COTR={road:['Road (HGV, avg. laden)',0.107],rail:['Rail freight',0.028],sea:['Sea freight',0.016],none:['Not transported',0]};
 const COMAP={deck:'c40',pcg:'c50',cbox:'c50',steel:'steel',pt:'strand',sub:'c40',fdn:'c32',pile:'c32',rebar:'rebar',bar:'parapet',brg:'bearing',jnt:'joint',ws:'asph'};
 const COKM={c25:30,c32:30,c40:30,c50:50,c32g:30,c40g:30,c32f:30,rebar:200,rebarE:200,steel:300,steelE:300,plate:300,strand:300};
-const CO0={tab:'calc',lines:[],fac:{},a5e:4,inclA5:true,bud:'',area:0,w:{ggbs:0,eaf:false,eff:0,rail:false},note:''};
-let CO=(()=>{const d=()=>JSON.parse(JSON.stringify(CO0));try{const j=JSON.parse(localStorage.pbCO||'null');return j?Object.assign(d(),j,{w:Object.assign(d().w,j.w||{})}):d()}catch(_){return d()}})();
+const CO0={tab:'calc',lines:[],fac:{},a5e:4,inclA5:true,bud:'',area:0,w:{ggbs:0,eaf:false,eff:0,rail:false},note:'',lim:{},v3:{mode:'lim',amb:90,red:20,ter:true}};
+let CO=(()=>{const d=()=>JSON.parse(JSON.stringify(CO0));try{const j=JSON.parse(localStorage.pbCO||'null');return j?Object.assign(d(),j,{w:Object.assign(d().w,j.w||{}),v3:Object.assign(d().v3,j.v3||{}),lim:j.lim||{}}):d()}catch(_){return d()}})();
 function coSave(){try{localStorage.pbCO=JSON.stringify(CO)}catch(_){}}
 const coF=()=>Object.assign({},COF0,CO.fac);
 const coId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -7004,6 +7011,7 @@ function coRender(){const b=$('coBody');if(!b)return;const E=dwE,F=coF(),C=coCal
   <div class="cmk"><small>A5 Construction (waste + site)</small><b>${coN(C.a5w+C.a5e)}</b><span>${C.tot?coN((C.a5w+C.a5e)/C.tot*100,0):0}%</span></div>
   <div class="cmk"><small>Intensity</small><b>${A?coN(C.tot*1000/A,0):'–'} kgCO₂e/m²</b><span>deck area ${A?coN(A,0)+' m²':'n/a'}</span></div>
   ${+CO.bud?`<div class="cmk ${C.tot>+CO.bud?'bad':'ok'}"><small>Carbon budget</small><b>${coN(CO.bud)} t</b><span>${C.tot>+CO.bud?'⚠ over by '+coN(C.tot-CO.bud):'✓ '+coN(CO.bud-C.tot)+' t headroom'}</span></div>`:''}</div>`;
+ if(CO.tab==='v3'){co3Render(b,kpi,C);return}
  let h='';
  if(CO.tab==='calc'){const opt=m=>Object.entries(F).map(([k,f])=>`<option value="${k}"${k===m?' selected':''}>${E(f.n)} (${E(f.u)})</option>`).join('');
   h=kpi+`<h4>🧮 Embodied carbon by element <button data-a="imp" class="cago">↻ Import quantities from bridge design</button><button data-a="add">＋ Add line</button>
@@ -7049,6 +7057,10 @@ function coAct(a,x){const id=x.dataset.id,F=coF();
  else if(a==='frst'){if(!confirm('Restore all default factors? Your own materials are kept.'))return;for(const k in CO.fac)if(COF0[k])delete CO.fac[k]}
  else if(a==='wapply'){const W=CO.w;let n=0;for(const l of CO.lines){const f=F[l.m]||{};if(f.g==='Concrete'&&+W.ggbs){const t=+W.ggbs>=40?{c40:'c40g',c32:'c40g',c25:'c32g'}:{c32:'c32g',c25:'c32g'};if(t[l.m]){l.m=t[l.m];n++}}
   if(W.eaf&&l.m==='rebar'){l.m='rebarE';n++}if(W.eaf&&l.m==='steel'){l.m='steelE';n++}if(W.rail&&l.tr==='road'&&+l.km>100){l.tr='rail';n++}}status(n+' line(s) updated in the calculator.','ok');CO.tab='calc'}
+ else if(a==='v3fit'){co3Fit();return}
+ else if(a==='l3clr')CO.lim={};
+ else if(a==='l3red'||a==='l3bud'){const D=co3Data(coCalc()),s=Object.values(D.g).reduce((p,q)=>p+q,0),f=a==='l3red'?1-(+CO.v3.red||0)/100:(s?+CO.bud/s:0);
+  CO.lim={};for(const k in D.g)if(D.g[k]>0)CO.lim[k]=+(D.g[k]*f).toFixed(2)}
  else if(a==='csv'){const C=coCalc(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',R=[['Element','Material','Qty','Unit','Factor kgCO2e/unit','Source','Distance km','Transport','Waste %','A1-A3 tCO2e','A4 tCO2e','A5 waste tCO2e','Total tCO2e']];
   for(const r of C.R)R.push([r.l.el,r.f.n,r.l.q,r.f.u,r.f.ef,r.f.src||'Generic',r.l.km,(COTR[r.l.tr]||[''])[0],r.l.ws,r.a13.toFixed(3),r.a4.toFixed(3),r.a5w.toFixed(3),r.tot.toFixed(3)]);
   R.push(['A5 site energy','','','','','','','','',' ','',C.a5e.toFixed(3),C.a5e.toFixed(3)],['TOTAL','','','','','','','','',C.a13.toFixed(3),C.a4.toFixed(3),(C.a5w+C.a5e).toFixed(3),C.tot.toFixed(3)]);
@@ -7065,11 +7077,88 @@ function coAct(a,x){const id=x.dataset.id,F=coF();
  const ch=(el,fin)=>{const d=el.dataset,v=el.type==='checkbox'?el.checked:el.type==='number'||el.type==='range'?+el.value:el.value;
   if(d.l){const l=CO.lines.find(x=>x.id===el.closest('tr').dataset.id);if(!l)return;l[d.l]=v;if(d.l==='q'&&l.src==='auto')l.src='man';if(d.l==='m'&&COKM[v]!=null&&fin)l.km=COKM[v]}
   else if(d.fv){const k=el.closest('tr').dataset.f;CO.fac[k]=Object.assign({},coF()[k],CO.fac[k]||{},{[d.fv]:v})}
-  else if(d.c)CO[d.c]=v;else if(d.w)CO.w[d.w]=v;else return;coSave();if(fin)coRender()};
+  else if(d.c)CO[d.c]=v;else if(d.w)CO.w[d.w]=v;else if(d.lim)CO.lim[d.lim]=el.value===''?'':+el.value;else if(d.v3)CO.v3[d.v3]=el.type==='radio'?el.value:v;else return;coSave();if(fin)coRender()};
  b.addEventListener('input',e=>{const t=e.target;if(t.type==='range'){CO.w[t.dataset.w]=+t.value;const s=t.previousElementSibling;if(s)s.textContent=t.value+'%';return}if(t.tagName==='INPUT'&&t.type!=='checkbox'||t.tagName==='TEXTAREA')ch(t,false)});
  b.addEventListener('change',e=>ch(e.target,true));
  $('coClose').onclick=coClose;
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('coApp').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))coClose()})})();
+
+// ===== Partha Carbon – 3D carbon view (element groups coloured against carbon limits) =====
+const CO3G={deck:['Deck & surfacing',['DECK','SIDEWALK']],gird:['Girders / beams',['GIRDER']],bar:['Barriers & rails',['BARRIER','RAIL']],brg:['Bearings',['BEARING']],
+ sub:['Substructure (abutments, piers)',['ABUTMENT','WING','PIERCAP','COLUMN']],fdn:['Footings / pile caps',['FOOTING']],pile:['Piles',['PILE']]};
+const CO3CLS={};for(const[k,[,c]]of Object.entries(CO3G))c.forEach(x=>CO3CLS[x]=k);
+// quantity key / material → 3D group ('*' = reinforcement, shared over concrete groups; '' = not shown)
+const COG3K={deck:'deck',ws:'deck',jnt:'deck',pcg:'gird',cbox:'gird',steel:'gird',pt:'gird',sub:'sub',fdn:'fdn',pile:'pile',bar:'bar',brg:'brg',rebar:'*'};
+const COG3M={rebar:'*',rebarE:'*',strand:'gird',parapet:'bar',vrs:'bar',bearing:'brg',joint:'deck',asph:'deck',membr:'deck'};
+const co3g=l=>l.g3!=null?l.g3:(l.k&&COG3K[l.k]!=null?COG3K[l.k]:(COG3M[l.m]||''));
+const CO3C={ok:['#2ea043','Within limit'],amb:['#d29922','Approaching limit'],bad:['#f85149','Exceeds limit'],nl:['#6e7681','No limit set'],nd:['#30363d','No carbon data']};
+// carbon per group (rebar shared over concrete groups pro rata; A5 site energy pro rata)
+function co3Data(C){const g={},conc={};for(const k in CO3G)g[k]=0;let dist=0,un=0;
+ for(const r of C.R){const k=co3g(r.l);if(k==='*')dist+=r.tot;else if(g[k]!=null){g[k]+=r.tot;if(r.f.g==='Concrete')conc[k]=(conc[k]||0)+r.tot}else un+=r.tot}
+ const cs=Object.values(conc).reduce((a,b)=>a+b,0);if(dist){if(cs)for(const k in conc)g[k]+=dist*conc[k]/cs;else un+=dist}
+ const s=Object.values(g).reduce((a,b)=>a+b,0);if(C.a5e){if(s)for(const k in g)g[k]+=C.a5e*g[k]/s;else un+=C.a5e}
+ return{g,un,dist}}
+function co3St(c,lim){const V=CO.v3;if(!(c>0))return'nd';if(!(+lim>0))return'nl';const u=c/lim;return u>1?'bad':u>(+V.amb||90)/100?'amb':'ok'}
+const co3Hot=t=>{const a=new THREE.Color(0x2ea043),b=new THREE.Color(0xd29922),c=new THREE.Color(0xf85149);return t<.5?a.lerp(b,t*2):b.lerp(c,(t-.5)*2)};
+function co3Vol(o){const g=o.userData.geo;if(!g)return 0;if(g.t==='box')return g.lx*g.ly*Math.abs(g.h);if(g.t==='cyl')return Math.PI*g.d*g.d/4*Math.abs(g.h);
+ if(g.t==='sw'){let a=0;const p=g.pts;for(let i=0;i<p.length;i++){const[x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];a+=x1*y2-x2*y1}return Math.abs(a)/2*Math.abs(g.s1-g.s0)}return 0}
+let CO3=null;
+function co3Init(){if(CO3)return CO3;
+ const el=document.createElement('div');el.className='co3v';const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));el.appendChild(ren.domElement);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x0d1117);const cam=new THREE.PerspectiveCamera(45,1,0.1,20000);const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+ sc.add(new THREE.HemisphereLight(0xdfe8f5,0x3a2f24,1.1));const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(300,500,200);sc.add(sun);
+ const tip=document.createElement('div');tip.className='co3tip';tip.hidden=true;el.appendChild(tip);
+ CO3={el,ren,sc,cam,ctl,tip,grp:null,src:null,fit:true};
+ new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
+ ren.setAnimationLoop(()=>{if(!el.isConnected||$('coApp').hidden)return;ctl.update();ren.render(sc,cam)});
+ const rc=new THREE.Raycaster(),mv=new THREE.Vector2();
+ ren.domElement.addEventListener('pointermove',e=>{if(!CO3.grp)return;const r=ren.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mv,cam);
+  const h=rc.intersectObjects(CO3.grp.children,false).find(x=>x.object.userData.g3&&x.object.visible),o=h&&h.object;
+  CO3.grp.children.forEach(m=>m.material.emissive&&m.material.emissive.setHex(m===o?0x3a3a3a:0));
+  if(!o){tip.hidden=true;return}const u=o.userData,G=CO3G[u.g3][0],st=CO3C[u.st];
+  tip.innerHTML=`<b>${dwE(u.nm||u.cls)}</b><br>${dwE(G)}<br>≈ ${coN(u.c,2)} tCO₂e (element share by volume)<br>Group: ${coN(u.gc,1)} t${+u.lim>0?` / limit ${coN(u.lim,1)} t (${coN(u.gc/u.lim*100,0)}%)`:''}<br><span style="color:${st[0]}">● ${st[1]}</span>`;
+  tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+14,r.width-230)+'px';tip.style.top=(e.clientY-r.top+12)+'px'});
+ ren.domElement.addEventListener('pointerleave',()=>{tip.hidden=true});
+ return CO3}
+// copy the current bridge model (sharing geometry) into the carbon viewer
+function co3Build(){const V=co3Init();if(V.src===root&&V.grp)return true;
+ if(V.grp){V.grp.children.forEach(m=>m.material.dispose());V.sc.remove(V.grp);V.grp=null}V.src=root;if(!root)return false;
+ root.updateMatrixWorld(true);const g=new THREE.Group();
+ root.traverse(o=>{if(!o.isMesh||o.userData.geol||o.userData.swd)return;const t=o.userData.terrain,k=CO3CLS[o.userData.cls];if(!t&&!k)return;
+  const m=new THREE.Mesh(o.geometry,new THREE.MeshStandardMaterial({color:0x6e7681,roughness:.8,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:1}));
+  m.matrixAutoUpdate=false;m.matrix.copy(o.matrixWorld);m.userData={nm:o.userData.nm,cls:o.userData.cls,g3:t?null:k,ter:!!t,v:t?0:co3Vol(o)};g.add(m)});
+ V.grp=g;V.sc.add(g);V.fit=true;return true}
+function co3Fit(){const V=CO3;if(!V||!V.grp)return;const ms=V.grp.children.filter(m=>m.userData.g3);if(!ms.length)return;const b=new THREE.Box3();ms.forEach(m=>{m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrix))});
+ const c=b.getCenter(new THREE.Vector3()),r=Math.max(5,b.getSize(new THREE.Vector3()).length()/2);V.ctl.target.copy(c);V.cam.position.set(c.x+r*1.2,c.y+r*0.8,c.z+r*1.3);V.cam.far=Math.max(5000,r*20);V.cam.updateProjectionMatrix();V.fit=false}
+function co3Paint(D){const V=CO3;if(!V||!V.grp)return;const vs={};V.grp.children.forEach(m=>{const k=m.userData.g3;if(k)vs[k]=(vs[k]||0)+m.userData.v});
+ const mc=V.grp.children.map(m=>{const k=m.userData.g3;return k&&vs[k]?D.g[k]*m.userData.v/vs[k]:0}),mx=Math.max(1e-9,...mc);
+ V.grp.children.forEach((m,i)=>{const u=m.userData,M=m.material;
+  if(u.ter){m.visible=CO.v3.ter!==false;M.color.setHex(0x56704a);M.opacity=.35;M.depthWrite=false;return}
+  const k=u.g3,lim=CO.lim[k];u.c=mc[i];u.gc=D.g[k];u.lim=lim;u.st=co3St(u.gc,lim);
+  if(CO.v3.mode==='hot'&&u.c>0)M.color.copy(co3Hot(u.c/mx));else M.color.set(CO3C[u.st][0]);
+  M.opacity=u.st==='nd'?.35:1;M.depthWrite=M.opacity>.5;M.needsUpdate=true});
+ if(V.fit)co3Fit()}
+function co3Render(b,kpi,C){const E=dwE,D=co3Data(C),V=CO.v3,L=CO.lim;
+ const rows=Object.entries(CO3G).map(([k,[n]])=>{const c=D.g[k],st=co3St(c,L[k]),u=+L[k]>0&&c>0?c/L[k]*100:null;
+  return`<tr class="co3r-${st}"><td><i class="co3sw" style="background:${CO3C[st][0]}"></i>${E(n)}</td><td class="n">${coN(c,1)}</td><td><input class="n" type="number" min="0" step="any" data-lim="${k}" value="${+L[k]>0?E(L[k]):''}" placeholder="–" style="min-width:70px;width:80px!important"></td><td class="n">${u==null?'–':coN(u,0)+'%'}</td><td style="color:${CO3C[st][0]}">${st==='bad'?'⚠ ':''}${CO3C[st][1]}</td></tr>`}).join('');
+ const nb=Object.entries(CO3G).filter(([k])=>co3St(D.g[k],L[k])==='bad').length;
+ const un=CO.lines.filter(l=>!co3g(l));
+ b.innerHTML=kpi+`<div class="co3w"><div class="co3host" id="co3Host"></div><div class="co3p">
+ <h4>🧊 3D carbon view <button data-a="v3fit">⤢ Fit</button></h4>
+ <div class="tbkr"><label class="cack"><input type="radio" name="co3m" data-v3="mode" value="lim"${V.mode!=='hot'?' checked':''}> Limit check</label><label class="cack"><input type="radio" name="co3m" data-v3="mode" value="hot"${V.mode==='hot'?' checked':''}> Hotspot heat-map</label>
+ <label class="cack"><input type="checkbox" data-v3="ter"${V.ter!==false?' checked':''}> Terrain</label></div>
+ <div class="tbkr"><label class="cack">Amber from <input type="number" data-v3="amb" value="${E(V.amb)}" min="10" max="100" style="width:60px!important"> % of limit</label></div>
+ <div class="co3leg">${V.mode==='hot'?'<span><i class="co3sw" style="background:linear-gradient(90deg,#2ea043,#d29922,#f85149);width:60px"></i>low → high carbon per element</span>':Object.values(CO3C).map(([c,n])=>`<span><i class="co3sw" style="background:${c}"></i>${n}</span>`).join('')}</div>
+ ${nb?`<div class="co3alert">⚠ ${nb} element group${nb>1?'s exceed their carbon limits':' exceeds its carbon limit'}</div>`:''}
+ <div class="cmscr"><table class="sc"><tr><th>Element group</th><th class="n">tCO₂e</th><th class="n">Limit t</th><th class="n">Use</th><th>Status</th></tr>${rows}
+ ${D.un>0.005?`<tr><td class="tbkmut">Not shown in 3D</td><td class="n">${coN(D.un,1)}</td><td colspan="3"></td></tr>`:''}</table></div>
+ <div class="tbkr"><label class="cack">Target −<input type="number" data-v3="red" value="${E(V.red)}" min="0" max="90" style="width:55px!important">%</label><button data-a="l3red" title="Limit for each group = its current carbon minus the target %">Set limits from target</button>
+ ${+CO.bud?`<button data-a="l3bud" title="Split the carbon budget over the groups in proportion to their current carbon">Split budget ${coN(CO.bud,0)} t</button>`:''}<button data-a="l3clr">Clear limits</button></div>
+ ${un.length?`<h4>🔗 Lines not linked to 3D</h4><table class="sc">${un.map(l=>`<tr data-id="${l.id}"><td>${E(l.el)}</td><td><select data-l="g3"><option value="">– not shown –</option>${Object.entries(CO3G).map(([k,[n]])=>`<option value="${k}">${E(n)}</option>`).join('')}<option value="*">Reinforcement (share over concrete)</option></select></td></tr>`).join('')}</table>`:''}
+ <div class="istip">💡 Group carbon (A1–A5) comes from the 🧮 Calculator. Reinforcement is shared over concrete groups pro rata, and the per-element tooltip splits group carbon by element volume – indicative only.</div></div></div>`;
+ const host=$('co3Host');
+ if(!root||!co3Build()){host.innerHTML='<div class="co3empty">No 3D bridge model yet – define the alignment and terrain, then complete the bridge design steps to see the carbon view.</div>';return}
+ host.appendChild(CO3.el);CO3.tip.hidden=true;co3Paint(D)}
 
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
