@@ -544,6 +544,18 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #fmApp .fmopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}#fmApp .fmopt{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:2px;font-size:11.5px}
 #fmApp .fmopt svg{width:100%;height:130px;background:#0d1117;border-radius:4px}#fmApp .fmopt b{color:#e6edf3;font-size:12.5px}#fmApp .fmopt span{color:#8b949e}
 @media(max-width:900px){#fmApp .fmw{flex-direction:column}#fmApp .fmhost{min-height:55vh}#fmApp .fmp{max-width:none;flex:1 1 auto;border-left:0}}
+
+.pbbmc a{width:34px!important;height:34px!important;line-height:34px!important;font-size:19px;text-align:center;background:#161b22!important;color:#e6edf3!important}
+.pbbmc a:hover{background:#1f6feb!important}.leaflet-container.pbnobm{background:#e9ece4}
+.pbbm{position:fixed;z-index:100000;width:300px;overflow:auto;background:#161b22f5;border:1px solid #30363d;border-radius:8px;box-shadow:0 8px 24px #0009;padding:4px;color:#e6edf3;font:12.5px system-ui,sans-serif}
+.pbbmh{padding:6px 8px;font-weight:600;border-bottom:1px solid #30363d;margin-bottom:2px}.pbbmh small{color:#8b949e;font-weight:400}
+.pbbmg{padding:6px 8px 2px;color:#ffa657;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.pbbm button{display:flex;align-items:center;gap:8px;width:100%;padding:4px 6px;background:none;border:1px solid transparent;border-radius:6px;color:#e6edf3;text-align:left;cursor:pointer;font:inherit;height:auto!important}
+.pbbm button:hover{background:#21262d;border-color:#30363d}.pbbm button.on{background:#1f6feb33;border-color:#1f6feb}.pbbm button>span:nth-child(2){flex:1}.pbbm button small{color:#8b949e}.pbbm button b{color:#3fb950}
+.pbbmt{flex:0 0 44px;width:44px;height:44px;border-radius:5px;background:#30363d center/cover no-repeat;border:1px solid #30363d;position:relative;overflow:hidden}
+.pbbmt i{position:absolute;inset:0;background:var(--ov) center/cover no-repeat}.pbbm0{display:flex;align-items:center;justify-content:center;color:#8b949e;font-size:18px;background:#cfd5c8}
+#fmApp .fmv::after{content:attr(data-attr);position:absolute;right:6px;bottom:4px;font-size:10px;color:#e6edf3;background:#0d1117aa;padding:1px 5px;border-radius:3px;pointer-events:none}
+#fmApp .fmv[data-attr=""]::after{display:none}
 </style>
 </head>
 <body>
@@ -1893,13 +1905,55 @@ function doRecompute(fit){
 }
 
 // ───────────────────────── plan map ─────────────────────────
+// ───────────── global basemap catalogue (shared by plan map + Forma 3D) ─────────────
+window.PBMAPS=(()=>{const E=p=>`https://server.arcgisonline.com/ArcGIS/rest/services/${p}/MapServer/tile/{z}/{y}/{x}`,EA='© Esri, Maxar, Earthstar Geographics',OA='© OpenStreetMap contributors',CA=OA+' © CARTO';
+ return[
+ {k:'esri_img',g:'Imagery',n:'Satellite – Esri World Imagery',u:E('World_Imagery'),mz:19,a:EA},
+ {k:'esri_hyb',g:'Imagery',n:'Satellite hybrid (labels & borders)',u:E('World_Imagery'),ov:E('Reference/World_Boundaries_and_Places'),mz:19,a:EA},
+ {k:'s2',g:'Imagery',n:'Sentinel-2 cloudless 2021 (EOX)',u:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/g/{z}/{y}/{x}.jpg',mz:15,a:'Sentinel-2 cloudless – s2maps.eu by EOX (Copernicus Sentinel data 2021)'},
+ {k:'osm',g:'Streets',n:'OpenStreetMap Standard',u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',mz:19,a:OA},
+ {k:'osmhot',g:'Streets',n:'OpenStreetMap Humanitarian',u:'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',mz:19,a:OA+', HOT'},
+ {k:'carto_voy',g:'Streets',n:'CARTO Voyager',u:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',mz:19,a:CA},
+ {k:'esri_street',g:'Streets',n:'Esri World Street Map',u:E('World_Street_Map'),mz:19,a:'© Esri'},
+ {k:'cyclosm',g:'Streets',n:'CyclOSM (cycle & transport)',u:'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',mz:19,a:OA+', CyclOSM'},
+ {k:'otm',g:'Topographic & terrain',n:'OpenTopoMap (contours)',u:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',mz:17,a:OA+', SRTM | © OpenTopoMap'},
+ {k:'esri_topo',g:'Topographic & terrain',n:'Esri World Topographic',u:E('World_Topo_Map'),mz:19,a:'© Esri'},
+ {k:'esri_natgeo',g:'Topographic & terrain',n:'National Geographic World',u:E('NatGeo_World_Map'),mz:16,a:'© Esri, National Geographic'},
+ {k:'eox_terrain',g:'Topographic & terrain',n:'Terrain light (EOX)',u:'https://tiles.maps.eox.at/wmts/1.0.0/terrain-light_3857/default/g/{z}/{y}/{x}.jpg',mz:16,a:'Terrain light – EOX, '+OA},
+ {k:'esri_relief',g:'Topographic & terrain',n:'Esri Shaded Relief',u:E('World_Shaded_Relief'),mz:13,a:'© Esri'},
+ {k:'esri_ocean',g:'Topographic & terrain',n:'Esri Ocean / bathymetry',u:E('Ocean/World_Ocean_Base'),mz:13,a:'© Esri, GEBCO, NOAA'},
+ {k:'carto_light',g:'Canvas',n:'CARTO Positron (light)',u:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',mz:19,a:CA},
+ {k:'carto_dark',g:'Canvas',n:'CARTO Dark Matter',u:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',mz:19,a:CA},
+ {k:'esri_gray',g:'Canvas',n:'Esri Light Gray Canvas',u:E('Canvas/World_Light_Gray_Base'),mz:16,a:'© Esri'},
+ {k:'esri_dgray',g:'Canvas',n:'Esri Dark Gray Canvas',u:E('Canvas/World_Dark_Gray_Base'),mz:16,a:'© Esri'},
+ {k:'none',g:'Canvas',n:'No basemap (plain ground)',u:null,mz:19,a:''}]})();
+window.pbMap=k=>PBMAPS.find(m=>m.k===k)||PBMAPS[0];
+window.pbTile=(u,z,x,y)=>u.replace('{s}','abc'[(x+y)%3]).replace('{z}',z).replace('{x}',x).replace('{y}',y);
+window.pbT=(lat,lon,z)=>{const n=2**z,la=lat*Math.PI/180;return[Math.floor((lon+180)/360*n),Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n)]};
+// Dropdown: host = positioned container, btn = anchor; cur() -> key, pick(key), ll() -> [lat,lon] for previews
+window.pbBmMenu=(host,btn,cur,pick,ll,up)=>{let m=document.querySelector('body>.pbbm');if(m){const same=m._btn===btn;m.remove();if(same)return}
+ m=document.createElement('div');m.className='pbbm'+(up?' up':'');const c=cur(),[la,lo]=ll()||[51.53,-0.124];let g='';
+ m.innerHTML='<div class="pbbmh">🗺 Basemap <small>— global map layers</small></div>'+PBMAPS.map(b=>{const z=Math.min(b.mz,12),[x,y]=pbT(la,lo,z);
+  const h=(b.g!==g?`<div class="pbbmg">${g=b.g}</div>`:'');
+  const th=b.u?`<span class="pbbmt" style="background-image:url('${pbTile(b.u,z,x,y)}')${b.ov?`;--ov:url('${pbTile(b.ov,z,x,y)}')`:''}">${b.ov?'<i></i>':''}</span>`:'<span class="pbbmt pbbm0">∅</span>';
+  return h+`<button data-bm="${b.k}" class="${b.k===c?'on':''}" title="${b.a.replace(/"/g,'&quot;')}">${th}<span>${b.n}${b.mz<17?`<small> · max z${b.mz}</small>`:''}</span>${b.k===c?'<b>✓</b>':''}</button>`}).join('');
+ const r=btn.getBoundingClientRect(),W=innerWidth,H=innerHeight;m._btn=btn;
+ if(up){m.style.right=Math.max(4,W-r.right)+'px';m.style.bottom=(H-r.top+6)+'px';m.style.maxHeight=Math.min(560,r.top-16)+'px'}else{const t=Math.max(4,Math.min(r.top-40,H-300));m.style.left=Math.min(r.right+6,W-310)+'px';m.style.top=t+'px';m.style.maxHeight=Math.min(560,H-t-10)+'px'}
+ document.body.appendChild(m);['pointerdown','wheel','dblclick','mousedown','click'].forEach(ev=>m.addEventListener(ev,e=>e.stopPropagation()));
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;pick(b.dataset.bm);m.remove()});
+ setTimeout(()=>{const off=e=>{if(!m.contains(e.target)&&e.target!==btn&&!btn.contains(e.target)){m.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)};
+
 const LF=window.L;
 const map=LF.map('map',{zoomControl:true}).setView([56.8768,-5.4318],15);
-const bases={
- 'OpenTopoMap':LF.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap, © OSM'}),
- 'OpenStreetMap':LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
- 'Satellite (Esri)':LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'})};
-bases['Satellite (Esri)'].addTo(map);LF.control.layers(bases,null,{position:'bottomright'}).addTo(map);
+let pbBL=null,pbBO=null;
+function pbBase(k){const b=pbMap(k);try{localStorage.pbBase=b.k}catch(_){}if(pbBL)map.removeLayer(pbBL);if(pbBO)map.removeLayer(pbBO);pbBL=pbBO=null;
+ const o=z=>({maxZoom:20,maxNativeZoom:b.mz,subdomains:'abc',attribution:b.a,zIndex:z});
+ if(b.u)pbBL=LF.tileLayer(b.u,o(1)).addTo(map);if(b.ov)pbBO=LF.tileLayer(b.ov,Object.assign(o(2),{attribution:''})).addTo(map);
+ map.getContainer().classList.toggle('pbnobm',!b.u);const a=map.getContainer().querySelector('.pbbmc a');if(a)a.title='Basemap: '+b.n+' – click to change'}
+const PBBMC=LF.Control.extend({options:{position:'bottomright'},onAdd(){const d=LF.DomUtil.create('div','leaflet-bar pbbmc');d.innerHTML='<a href="#" role="button">🗺</a>';
+ LF.DomEvent.disableClickPropagation(d);LF.DomEvent.disableScrollPropagation(d);const a=d.firstChild;
+ a.onclick=e=>{e.preventDefault();pbBmMenu(map.getContainer(),a,()=>localStorage.pbBase||'esri_img',pbBase,()=>{const c=map.getCenter();return[c.lat,c.lng]},true)};return d}});
+new PBBMC().addTo(map);pbBase(localStorage.pbBase||'esri_img');
 const piLayer=LF.layerGroup().addTo(map),alLayer=LF.layerGroup().addTo(map);
 let drawMode=false,rbT=0;
 function setDraw(on){drawMode=on;$('map').classList.toggle('draw',on);$('alDraw').classList.toggle('on',on);$('alDraw').textContent=on?'✓ Finish drawing':'✎ Draw on map'}
@@ -7338,7 +7392,7 @@ const FMHW={motorway:[78,14],trunk:[75,12],primary:[72,10],secondary:[70,9],tert
 const FM=(()=>{let d={};try{d=JSON.parse(localStorage.pbFM||'{}')}catch(_){}
  const o=Object.assign({tab:'design',lat:null,lon:null,tz:null,site:[],b:[],roads:[],ctx:[],croads:[],sat:true,grid:4,props:[],sel:null,nid:1,ctxR:250,hideIn:true,fh:3.2,fl:6,use:'res',rdb:70,hrsD:80,last:{},opts:[]},d);
  o.zone=Object.assign({far:2.5,hmax:45,cov:45,set:5,eff:.82,unit:75,ppl:2.3,pr:1},d.zone||{});o.sun=Object.assign({d:172,t:12},d.sun||{});o.wind=Object.assign({dir:225,v:5},d.wind||{});
- o.gen=Object.assign({typ:'slab',n:8,w:14,d:12,gap:14,f0:4,f1:12,use:'res',seed:1},d.gen||{});o.res=null;return o})();
+ o.gen=Object.assign({typ:'slab',n:8,w:14,d:12,gap:14,f0:4,f1:12,use:'res',seed:1},d.gen||{});o.res=null;if(o.bm==null)o.bm=o.sat===false?'none':'esri_img';return o})();
 function fmSave(){const{res,opts,...o}=FM;try{localStorage.pbFM=JSON.stringify(o)}catch(_){try{o.ctx=[];o.croads=[];localStorage.pbFM=JSON.stringify(o)}catch(__){}}}
 const fmN=(v,d=0)=>(+v||0).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
 // local metric coordinates: x east, z south (north = −z), origin at FM.lat/lon
@@ -7386,7 +7440,7 @@ function fmInit(){if(FV)return FV;
  const gnd=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),new THREE.MeshLambertMaterial({color:0xcfd5c8}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.05;gnd.receiveShadow=true;sc.add(gnd);
  const G={};['sat','ctx','site','road','bld','ana','draw'].forEach(k=>{G[k]=new THREE.Group();sc.add(G[k])});
  const ui=document.createElement('div');ui.className='fmtools';ui.innerHTML=[['nav','🖐','Select / move building (drag)'],['site','⬠','Draw site boundary'],['poly','⬛','Draw building footprint (polygon)'],['rect','▭','Draw rectangular building'],['road','🛣','Draw road (noise source)']].map(([k,i,t])=>`<button data-tool="${k}" title="${t}">${i}</button>`).join('')
-  +'<span></span><button data-v="sat" title="Satellite imagery on/off">🛰</button><button data-v="fit" title="Zoom to site">⌖</button><button data-v="top" title="Plan view">⊤</button>';
+  +'<span></span><button data-v="bm" title="Basemap – choose a global map">🗺</button><button data-v="fit" title="Zoom to site">⌖</button><button data-v="top" title="Plan view">⊤</button>';
  const hint=document.createElement('div');hint.className='fmhint';hint.hidden=true;el.append(ui,hint);
  FV={el,ren,sc,cam,ctl,sun,hemi,gnd,G,ui,hint,tool:'nav',pts:[],mv:null,satK:null,ctxK:null,drag:null};
  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
@@ -7409,12 +7463,12 @@ function fmInit(){if(FV)return FV;
   P.push(p);if(FV.tool==='rect'&&P.length===2){fmFinish();return}fmDraw()});
  cv.addEventListener('dblclick',e=>{if(FV.tool!=='nav'&&FV.pts.length){if(FV.tool!=='road'&&FV.pts.length>1)FV.pts.pop();fmFinish()}});
  ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tool)fmTool(b.dataset.tool);
-  else if(b.dataset.v==='sat'){FM.sat=!FM.sat;fmSave();fmSat()}else if(b.dataset.v==='fit')fmFit();else if(b.dataset.v==='top')fmFit(true);fmTB()});
+  else if(b.dataset.v==='bm'){pbBmMenu(el,b,()=>FM.bm,k=>{FM.bm=k;FM.sat=k!=='none';fmSave();fmSat();fmTB();if(FM.tab==='ctx')fmRender()},()=>FM.lat!=null?[FM.lat,FM.lon]:null,false)}else if(b.dataset.v==='fit')fmFit();else if(b.dataset.v==='top')fmFit(true);fmTB()});
  addEventListener('keydown',e=>{if(!FV||$('fmApp').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(e.key==='Escape'&&FV.tool!=='nav'){FV.pts=[];fmTool('nav');e.stopImmediatePropagation()}else if(e.key==='Enter'&&FV.pts.length)fmFinish();
   else if((e.key==='Delete'||e.key==='Backspace')&&FM.sel){FM.b=FM.b.filter(b=>b.id!==FM.sel);FM.sel=null;fmDirty();fmSave();fmBld();fmRender()}},true);
  return FV}
-function fmTB(){if(!FV)return;FV.ui.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tool===FV.tool||(b.dataset.v==='sat'&&FM.sat)))}
+function fmTB(){if(!FV)return;FV.ui.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tool===FV.tool||(b.dataset.v==='bm'&&FM.bm!=='none')))}
 function fmTool(t){fmInit();FV.tool=t;FV.pts=[];FV.mv=null;fmDraw();fmTB();const H={site:'Click to add site corners – click the first point, double-click or Enter to close. Esc cancels.',poly:'Click building corners – click the first point, double-click or Enter to finish.',rect:'Click two opposite corners of the building.',road:'Click along the road centreline – double-click or Enter to finish.'};
  FV.hint.hidden=!H[t];FV.hint.textContent=H[t]||''}
 function fmFinish(){const P=FV.pts.slice(),t=FV.tool;FV.pts=[];FV.mv=null;
@@ -7448,12 +7502,13 @@ function fmBuild(){const V=fmInit();fmBld();fmClr(V.G.site);fmClr(V.G.road);
 function fmDraw(){if(!FV)return;const g=FV.G.draw;fmClr(g);const P=FV.mv?FV.pts.concat([FV.mv]):FV.pts;if(!P.length)return;
  let Q=P;if(FV.tool==='rect'&&P.length===2){const[a,b]=P;Q=[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]],[a[0],a[1]]]}
  g.add(fmLine(Q,.4,0x1f6feb,false));const pg=new THREE.BufferGeometry().setFromPoints(FV.pts.map(p=>new THREE.Vector3(p[0],.45,p[1])));g.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x1f6feb,size:6,sizeAttenuation:false})))}
-function fmSat(){const V=fmInit();V.G.sat.visible=!!FM.sat;if(!FM.sat||FM.lat==null)return;const z=17,k=FM.lat.toFixed(5)+','+FM.lon.toFixed(5);if(V.satK===k)return;V.satK=k;fmClr(V.G.sat);
- const n=2**z,la=FM.lat*Math.PI/180,tx=Math.floor((FM.lon+180)/360*n),ty=Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n);
+function fmSat(){const V=fmInit(),B=pbMap(FM.bm);V.G.sat.visible=!!B.u;V.gnd.material.color.setHex(B.k==='carto_dark'||B.k==='esri_dgray'?0x2b2f36:0xcfd5c8);V.el.dataset.attr=B.a;if(!B.u||FM.lat==null)return;const z=Math.min(17,B.mz),k=B.k+'|'+FM.lat.toFixed(5)+','+FM.lon.toFixed(5);if(V.satK===k)return;V.satK=k;fmClr(V.G.sat);
+ const n=2**z,[tx,ty]=pbT(FM.lat,FM.lon,z),R=Math.max(1,Math.ceil(3/2**(17-z)));
  const lon=x=>x/n*360-180,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,ld=new THREE.TextureLoader();ld.setCrossOrigin('anonymous');
- for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=tx+i,y=ty+j,[x0,z0]=fmXY(lat(y),lon(x)),[x1,z1]=fmXY(lat(y+1),lon(x+1));
-  const mat=new THREE.MeshLambertMaterial({color:0xffffff});const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mat);m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,0,(z0+z1)/2);m.receiveShadow=true;m.visible=false;V.G.sat.add(m);
-  ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,t=>{if('colorSpace'in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.visible=true},undefined,()=>{})}}
+ const tex=(url,mat,m)=>ld.load(url,t=>{if(V.satK!==k)return;if('colorSpace'in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.visible=true},undefined,()=>{});
+ for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const x=tx+i,y=ty+j,[x0,z0]=fmXY(lat(y),lon(x)),[x1,z1]=fmXY(lat(y+1),lon(x+1)),g=new THREE.PlaneGeometry(x1-x0,z1-z0);
+  const mat=new THREE.MeshLambertMaterial({color:0xffffff});const m=new THREE.Mesh(g,mat);m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,0,(z0+z1)/2);m.receiveShadow=true;m.visible=false;V.G.sat.add(m);tex(pbTile(B.u,z,x,y),mat,m);
+  if(B.ov){const mo=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false}),o=new THREE.Mesh(g,mo);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,.06,(z0+z1)/2);o.visible=false;o.renderOrder=1;V.G.sat.add(o);tex(pbTile(B.ov,z,x,y),mo,o)}}}
 function fmSunSet(){const V=fmInit();if(FM.lat==null)return;const s=fmSun(+FM.sun.d,+FM.sun.t),d=fmDir(s),c=FM.site.length>2?fmCen(FM.site):[0,0];
  V.sun.target.position.set(c[0],0,c[1]);V.sun.position.set(c[0]+d[0]*1500,Math.max(d[1],0)*1500,c[1]+d[2]*1500);const up=s.alt>0;V.sun.intensity=up?1.8*Math.min(1,.3+Math.sin(s.alt)):0;
  V.hemi.intensity=up?1.0:.35;V.sc.background.setHex(up?0xb7cde6:0x1b2433);return s}
@@ -7576,7 +7631,7 @@ function fmRender(){const b=$('fmP');if(!b)return;$('fmTabs').innerHTML=FMTABS.m
    <b>#${i+1} · Score ${o.score}</b><span>${{slab:'Slabs',tower:'Towers',court:'Courtyards'}[o.typ]} · ${o.ang}° · ${o.m.n} bldgs</span><span>GFA ${fmN(o.m.gfa)} m² · FAR ${fmN(o.m.far,2)}</span><span>Cover ${fmN(o.m.cov,0)} % · H ${fmN(o.m.hm,0)} m · ☀ ${fmN(o.sun,0)} %</span><span>Units ≈ ${fmN(o.m.units)}</span>
    <div class="tbkr"><button class="dwy" data-a="apply" data-k="${i}">Apply</button><button data-a="osave" data-k="${i}">Save as proposal</button></div></div>`}).join('')}</div>`;break}
  case'ctx':h=`<h3>🌍 Surrounding context</h3><p class="fmmut">Loads existing buildings (height from OSM height / levels tags, else 9 m) and roads from OpenStreetMap around the site. Roads become noise sources by road class.</p>
-  <div class="fmrow">${inp('ctxR','Radius (m)',FM.ctxR,'min="50" max="800"')}<label class="cack"><input type="checkbox" data-f="hideIn" ${FM.hideIn?'checked':''}> Remove existing buildings inside the site</label><label class="cack"><input type="checkbox" data-f="sat" ${FM.sat?'checked':''}> Satellite imagery</label></div>
+  <div class="fmrow">${inp('ctxR','Radius (m)',FM.ctxR,'min="50" max="800"')}<label class="cack"><input type="checkbox" data-f="hideIn" ${FM.hideIn?'checked':''}> Remove existing buildings inside the site</label><label>Basemap<select data-f="bm">${PBMAPS.map(b=>`<option value="${b.k}" ${FM.bm===b.k?'selected':''}>${b.g} – ${b.n}</option>`).join('')}</select></label></div>
   <div class="tbkr"><button class="dwy" data-a="ctx">⬇ Load context</button><button data-a="clrc">Clear context</button></div><p class="fmmut">${FM.ctx.length} context buildings · ${FM.croads.length} context roads</p>`;break;
  case'sun':{const s=FM.lat!=null?fmSun(+FM.sun.d,+FM.sun.t):null;h=`<h3>☀ Sun & shadows</h3><p class="fmmut">Real-time shadows from the solar position at the site (NOAA algorithm).</p>
   <label>Date: <b>${fmDoy(+FM.sun.d)}</b><input type="range" min="1" max="365" data-f="sun.d" value="${FM.sun.d}"></label><label>Time: <b>${String(Math.floor(FM.sun.t)).padStart(2,'0')}:${String(Math.round(FM.sun.t%1*60)).padStart(2,'0')}</b><input type="range" min="0" max="24" step="0.25" data-f="sun.t" value="${FM.sun.t}"></label>
@@ -7601,7 +7656,7 @@ function fmProp(n,bs,site){FM.props.push({n:n||'Proposal '+(FM.props.length+1),a
 (()=>{$('fmClose').onclick=fmClose;
  $('fmTabs').addEventListener('click',e=>{const t=e.target.closest('button[data-t]');if(t){FM.tab=t.dataset.t;fmSave();fmRender();setTimeout(ribRender,60)}});
  const P=$('fmP');P.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){const v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?null:+t.value):(/^(hrsD)$/.test(t.dataset.f)?+t.value:t.value);fmSet(t.dataset.f,v);
-   if(/^(lat|lon)$/.test(t.dataset.f)){FM.ctx=[];FM.croads=[];if(FV)FV.satK=null}if(/^(grid|hrsD|wind|rdb|lat|lon|tz|hideIn)/.test(t.dataset.f))fmDirty();fmSave();fmBuild();fmRender()}
+   if(t.dataset.f==='bm'){FM.sat=FM.bm!=='none';fmSat();fmTB()}if(/^(lat|lon)$/.test(t.dataset.f)){FM.ctx=[];FM.croads=[];if(FV)FV.satK=null}if(/^(grid|hrsD|wind|rdb|lat|lon|tz|hideIn)/.test(t.dataset.f))fmDirty();fmSave();fmBuild();fmRender()}
   else if(t.dataset.b){const b=FM.b.find(x=>x.id===FM.sel);if(b){b[t.dataset.b]=t.type==='number'?Math.max(t.dataset.b==='fl'?1:.1,+t.value||1):t.value;fmDirty();fmSave();fmBld();fmRender()}}});
  P.addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.f){fmSet(t.dataset.f,+t.value);fmSunSet();const l=t.closest('label').querySelector('b');if(l)l.textContent=t.dataset.f==='sun.d'?fmDoy(+t.value):String(Math.floor(+t.value)).padStart(2,'0')+':'+String(Math.round(+t.value%1*60)).padStart(2,'0')}});
  P.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fmQ')P.querySelector('[data-a=geo]').click()});
