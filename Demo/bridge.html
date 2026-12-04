@@ -7213,7 +7213,7 @@ $('app').classList.toggle('nopn',localStorage.pbNoPn==='1');ribRender();
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
 const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation',cmApp:'📑 Partha Contract Management',coApp:'🌱 Partha Carbon'};
 function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
-const PWL={coApp:1,psApp:1};
+const PWL={swApp:1,fdApp:1,rdApp:1,psApp:1,caApp:1,cmApp:1,coApp:1};
 function pwLx(){const W=innerWidth,r=$('rib'),a=document.querySelector('#app aside'),rr=r&&r.offsetWidth?r.getBoundingClientRect().right:0,ar=a&&a.offsetWidth?a.getBoundingClientRect().right:0;return ar>rr&&W-ar>=560?Math.round(ar):W-rr>=360?Math.round(rr):0}
 setTimeout(()=>{try{const ro=new ResizeObserver(()=>Object.keys(PWL).forEach(k=>{const e=$(k);if(e)pwApply(k)}));[$('rib'),document.querySelector('#app aside')].forEach(e=>e&&ro.observe(e));const mo=new MutationObserver(m=>m.forEach(r=>{if(!r.target.hidden)pwApply(r.target.id)}));Object.keys(PWL).forEach(k=>{const e=$(k);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})})}catch(_){}},0);
 function pwSave(){try{localStorage.pbWin=JSON.stringify(PWS)}catch(_){}}
