@@ -6069,6 +6069,10 @@ const CMTAB={prime:'prime',com:'com',pco:'co',pcco:'co',cco:'co',inv:'inv',rfq:'
 const CMROLES=['Project manager','Project engineer','Commercial manager','Project executive','Owner / client','Subcontractor'];
 const CMTABS=[['dash','📊 Dashboard'],['prime','📜 Prime contracts'],['com','🤝 Commitments'],['ins','🛡 Insurance (COI)'],['ev','⚡ Change events'],['rfq','📨 RFQs & quotes'],['co','🔁 Change orders'],['bud','💼 Budget'],['fc','📈 Forecasting'],['inv','🧾 Invoicing'],['dc','💸 Direct costs'],['ap','✅ Approvals & workflow']];
 const CMCT=['Labour','Material','Equipment','Subcontract','Other'];
+const CMCT0=[['L','Labour'],['M','Material'],['E','Equipment'],['S','Subcontract'],['C','Commitment'],['OC','Owner cost'],['SVC','Professional services'],['O','Other']];
+function cmCtSync(){CMCT.splice(0,CMCT.length,...CM.cts.map(x=>x.n))}
+function cmCtFind(s){s=String(s||'').trim().toLowerCase();const x=CM.cts.find(y=>y.n.toLowerCase()===s)||CM.cts.find(y=>y.c.toLowerCase()===s);return x?x.n:''}
+function cmCtUsed(n){let k=CM.bud.filter(b=>b.ct===n).length;for(const r of [...CM.prime,...CM.com])k+=(r.sov||[]).filter(l=>l.ct===n).length;return k+CM.dc.filter(z=>z.ct===n).length}
 const CMFT=[['auto','Automatic'],['man','Manual'],['lump','Lump sum'],['res','Monitored resources']];
 const CMCV=['Linear','Front-loaded','Back-loaded','Bell','Manual'];
 const CMDIV={'01':'General requirements','02':'Site work','03':'Structures – concrete','05':'Metals, bearings & joints','33':'Utilities – drainage','34':'Transportation – pavement','99':'Other'};
@@ -6076,12 +6080,12 @@ const CMBC=[['cc','Cost code'],['ct','Cost type'],['d','Description'],['calc','Q
 const CMBC0=['cc','ct','d','amt','mod','apco','rev','pbc','pb','com','dct','jtd','pen','proj','ft','ftc','ecac','ou','note'];
 const cmBL=(cc='',d='',amt=0,ct='Subcontract')=>({cc,ct,d,man:true,qty:1,uom:'ls',uc:amt,amt,ft:'auto',ftc:0,ecl:0,res:[],note:'',fs:'',fe:'',cv:'Linear',m:{}});
 let CM=(()=>{try{return JSON.parse(localStorage.pbCM)||{}}catch(_){return{}}})();
-function cmInit(){const d={tab:'dash',cur:'$',me:'Project manager',sel:{},prime:[],com:[],ev:[],rfq:[],uom:'uom',vp:'',evv:{cols:CMEVC0.slice(),f:{},q:'',views:[{n:'Out of scope',cols:CMEVC0.slice(),f:{scope:'Out of scope'},q:''},{n:'In scope',cols:CMEVC0.slice(),f:{scope:'In scope'},q:''},{n:'Open & pending',cols:CMEVC0.slice(),f:{st:'Open|Pending'},q:''}],v:'',cc:false,dg:true},pco:[],pcco:[],cco:[],bud:CMCC.map(([cc,d])=>cmBL(cc,d)),bl:false,bm:[],inv:[],dc:[],coi:[],bh:[],fsel:[],
- ins:{auto:true,trig:'Approved',hold:true,warn:30,open:false,req:[{t:'gl',on:true,min:5000000,ai:true,wos:true},{t:'auto',on:true,min:1000000,ai:true,wos:false},{t:'wc',on:true,min:1000000,ai:false,wos:true},{t:'umb',on:true,min:5000000,ai:false,wos:false},{t:'pi',on:false,min:2000000,ai:false,wos:false}]},
+function cmInit(){const d={tab:'dash',cur:'$',me:'Project manager',sel:{},prime:[],com:[],ev:[],rfq:[],uom:'uom',vp:'',evv:{cols:CMEVC0.slice(),f:{},q:'',views:[{n:'Out of scope',cols:CMEVC0.slice(),f:{scope:'Out of scope'},q:''},{n:'In scope',cols:CMEVC0.slice(),f:{scope:'In scope'},q:''},{n:'Open & pending',cols:CMEVC0.slice(),f:{st:'Open|Pending'},q:''}],v:'',cc:false,dg:true},pco:[],pcco:[],cco:[],bud:CMCC.map(([cc,d])=>cmBL(cc,d)),bl:false,bm:[],inv:[],dc:[],coi:[],bh:[],fsel:[],cts:CMCT0.map(([c,n])=>({c,n})), ins:{auto:true,trig:'Approved',hold:true,warn:30,open:false,req:[{t:'gl',on:true,min:5000000,ai:true,wos:true},{t:'auto',on:true,min:1000000,ai:true,wos:false},{t:'wc',on:true,min:1000000,ai:false,wos:true},{t:'umb',on:true,min:5000000,ai:false,wos:false},{t:'pi',on:false,min:2000000,ai:false,wos:false}]},
  bv:{cols:CMBC0.slice(),grp:'div',f:{ct:'',ob:false},q:'',views:[{n:'Procore standard',cols:CMBC0.slice(),grp:'div',f:{ct:'',ob:false},q:''},{n:'Forecasting focus',cols:['cc','ct','d','pb','proj','jtd','ft','ftc','ecac','ou','note'],grp:'none',f:{ct:'',ob:false},q:''},{n:'Over budget only',cols:CMBC0.slice(),grp:'none',f:{ct:'',ob:true},q:''}],v:'',cc:false,hist:false,set:false,dft:'auto',up:false},
  wf:{prime:['Commercial manager','Project executive','Owner / client'],com:['Project manager','Commercial manager'],pco:['Project manager','Owner / client'],pcco:['Project executive','Owner / client'],cco:['Project manager','Commercial manager'],inv:['Project manager','Owner / client']},log:[],n:{}};
  for(const k in d)if(CM[k]===undefined)CM[k]=d[k];
- CM.bud.forEach(b=>{const z=cmBL();for(const k in z)if(b[k]===undefined)b[k]=JSON.parse(JSON.stringify(z[k]))});for(const k in d.bv)if(CM.bv[k]===undefined)CM.bv[k]=d.bv[k]}
+ CM.bud.forEach(b=>{const z=cmBL();for(const k in z)if(b[k]===undefined)b[k]=JSON.parse(JSON.stringify(z[k]))});for(const k in d.bv)if(CM.bv[k]===undefined)CM.bv[k]=d.bv[k];
+ CM.bud.forEach(b=>{if(b.ct&&!CM.cts.some(x=>x.n===b.ct))CM.cts.push({c:b.ct.slice(0,3).toUpperCase(),n:b.ct})});cmCtSync()}
 cmInit();
 const cmSave=()=>{try{localStorage.pbCM=JSON.stringify(CM)}catch(e){status('Could not save contract data: '+e.message,'er')}};
 const cmId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -6173,7 +6177,10 @@ function cmBud(){const V=CM.bv,bi=CM.sel.bres,sb=bi!=null&&bi!==''?CM.bud[+bi]:n
   <button data-a="bcsv">⬇ Export CSV</button><button data-a="bpdf">🖨 Export PDF</button><button data-a="bhist">${V.hist?'▾':'▸'} 🕘 Change history (${CM.bh.length})</button><button data-a="bset">${V.set?'▾':'▸'} ⚙ Settings</button></div>`;
  if(V.up&&!CM.bl)h+=cmBudImpBox();
  if(V.set)h+=`<div class="cmd"><h4>⚙ Budget tool settings</h4><div class="catb"><label class="cack">Default forecast-to-complete method for new line items <select data-bv="dft">${CMFT.map(([v,n])=>`<option value="${v}"${V.dft===v?' selected':''}>${n}</option>`).join('')}</select></label><button data-a="bftall">Apply to all line items</button><label class="cack">Currency <input data-g="cur" value="${cmE(CM.cur)}" style="width:50px"></label></div>
-  <p class="cad">Forecast methods – <b>Automatic</b>: FTC = projected budget − projected costs (never below 0) · <b>Manual</b>: type the FTC · <b>Lump sum</b>: type the estimated cost at completion, FTC = lump sum − projected costs · <b>Monitored resources</b>: FTC = Σ units × monthly rate × months remaining.</p></div>`;
+  <p class="cad">Forecast methods – <b>Automatic</b>: FTC = projected budget − projected costs (never below 0) · <b>Manual</b>: type the FTC · <b>Lump sum</b>: type the estimated cost at completion, FTC = lump sum − projected costs · <b>Monitored resources</b>: FTC = Σ units × monthly rate × months remaining.</p>
+  <h4>🏷 Cost types</h4><p class="cad">Cost types split each cost code into a WBS line (cost code + cost type). Procore's standard set is pre-loaded; add your own, rename or change codes. The code is what the budget import template accepts (e.g. <code>L</code>, <code>SVC</code>). Types in use can't be deleted.</p>
+  <table class="sc cmt" style="max-width:620px"><tr><th>Code</th><th>Name</th><th class="n">Used on</th><th></th></tr>${CM.cts.map((x,i)=>{const u=cmCtUsed(x.n);return`<tr><td><input data-ctn="${i}" data-f="c" value="${cmE(x.c)}" style="width:70px"${CM.bl?' disabled':''}></td><td><input data-ctn="${i}" data-f="n" value="${cmE(x.n)}" style="min-width:200px"${CM.bl?' disabled':''}></td><td class="n">${u} line(s)</td><td><button class="cadel" data-a="ctdel" data-i="${i}"${u||CM.bl?' disabled title="In use – reassign those lines first"':''}>🗑</button></td></tr>`}).join('')}</table>
+  <div class="catb"><button data-a="ctadd"${CM.bl?' disabled':''}>➕ Add cost type</button><button data-a="ctrst"${CM.bl?' disabled':''}>↺ Restore Procore standard types</button></div></div>`;
  h+=cmBudSum()+`<div class="catb cmvw"><b>👁 View</b><select data-bvview><option value="">— custom —</option>${V.views.map((v,i)=>`<option value="${i}"${String(V.v)===String(i)?' selected':''}>${cmE(v.n)}</option>`).join('')}</select><button data-a="bvsave">💾 Save view</button>${V.v!==''&&V.views[+V.v]?'<button data-a="bvdel">🗑 Delete view</button>':''}
   <label class="cack">Group by <select data-bv="grp">${[['none','None'],['div','Cost code tier 1 (division)'],['ct','Cost type']].map(([v,n])=>`<option value="${v}"${V.grp===v?' selected':''}>${n}</option>`).join('')}</select></label>${fsel('ct','Cost type',CMCT)}<label class="cack"><input type="checkbox" data-bvf="ob"${V.f.ob?' checked':''}> Over budget only</label><input data-bvq placeholder="🔎 Search code / description / note" value="${cmE(V.q)}"><button data-a="bcc">⚙ Columns</button></div>
  ${V.cc?`<div class="catb cmcc">${CMBC.map(([k,n,,io])=>`<label class="cack"><input type="checkbox" data-bvc="${k}"${V.cols.includes(k)?' checked':''}> ${io==='in'?'⬇ ':io==='out'?'⬆ ':''}${n}</label>`).join('')}</div>`:''}
@@ -6206,14 +6213,14 @@ async function cmBudParse(file){const fn=file.name,ext=(fn.split('.').pop()||'')
  const miss=CMBH.filter(x=>!H.includes(x.toLowerCase()));if(miss.length)return{fn,fatal:'Not the budget import template – missing column(s): '+miss.join(', ')+'. Use “Download Excel import template”.'};
  const ix=n=>H.indexOf(n.toLowerCase()),seen={},rows=[];
  A.slice(hi+1).forEach((r,j)=>{const g=n=>r[ix(n)]??'';if(r.every(c=>String(c).trim()===''))return;const cc=String(g('Cost Code')).trim(),ct=String(g('Cost Type')).trim(),mc=String(g('Manual Calculation')).trim().toLowerCase();
-  const o={n:hi+j+2,cc,ct:CMCT.find(x=>x.toLowerCase()===ct.toLowerCase())||(ct.length===1&&CMCT.find(x=>x[0].toLowerCase()===ct.toLowerCase()))||ct,d:String(g('Description')).trim()||cmCCd(cc),man:/^(true|yes|1|y)$/.test(mc),qty:cmNum(g('Quantity')),uom:String(g('UOM')).trim()||'ls',uc:cmNum(g('Unit Cost')),amt:cmNum(g('Original Budget Amount'))};
-  if(!cc)o.err='Cost code is required';else if(!CMCT.includes(o.ct))o.err=`Unknown cost type “${ct}” (use ${CMCT.join(', ')})`;else if(!/^(true|false|yes|no|1|0|y|n)$/.test(mc))o.err='Manual Calculation must be TRUE or FALSE';
+  const o={n:hi+j+2,cc,ct:cmCtFind(ct)||ct,d:String(g('Description')).trim()||cmCCd(cc),man:/^(true|yes|1|y)$/.test(mc),qty:cmNum(g('Quantity')),uom:String(g('UOM')).trim()||'ls',uc:cmNum(g('Unit Cost')),amt:cmNum(g('Original Budget Amount'))};
+  if(!cc)o.err='Cost code is required';else if(!CMCT.includes(o.ct))o.err=`Unknown cost type “${ct}” (use ${CM.cts.map(x=>x.n+' / '+x.c).join(', ')} – or add it in Budget ⚙ Settings → Cost types)`;else if(!/^(true|false|yes|no|1|0|y|n)$/.test(mc))o.err='Manual Calculation must be TRUE or FALSE';
   else if(o.man){if(isNaN(o.amt))o.err='Lump sum (TRUE) needs an Original Budget Amount';else{o.qty=1;o.uom='ls';o.uc=o.amt}}
   else if(isNaN(o.qty)||isNaN(o.uc))o.err='FALSE needs Quantity and Unit Cost';else o.amt=Math.round(o.qty*o.uc*100)/100;
   const key=cc+'|'+o.ct;if(!o.err&&seen[key])o.err='Duplicate cost code + cost type (row '+seen[key]+')';seen[key]=seen[key]||o.n;rows.push(o)});
  return rows.length?{fn,rows,mode:'rep'}:{fn,fatal:'The template has no line items under the header row.'}}
 async function cmBudTpl(){const ex=[['01-100','Labour','Site management & engineers','TRUE','','','',600000],['02-300','Equipment','Bulk earthworks','FALSE',18500,'m3',39.5,''],['03-500','Material','Reinforcement supply','FALSE',486,'t',2300,''],['03-400','Subcontract','Deck slab','TRUE','','','',1500000]];
- const ins=[['ParthaBridge – budget import template'],[''],['1. One row per WBS line: Cost Code + Cost Type (must be unique).'],['2. Cost Type: '+CMCT.join(', ')],['3. Manual Calculation TRUE  = lump sum → fill Original Budget Amount.'],['4. Manual Calculation FALSE = unit of measure → fill Quantity, UOM and Unit Cost (amount = qty × unit cost).'],['5. Do not change the header row. Do not upload a budget exported from the Budget tool.']];
+ const ins=[['ParthaBridge – budget import template'],[''],['1. One row per WBS line: Cost Code + Cost Type (must be unique).'],['2. Cost Type – name or code: '+CM.cts.map(x=>x.n+' ('+x.c+')').join(', ')],['3. Manual Calculation TRUE  = lump sum → fill Original Budget Amount.'],['4. Manual Calculation FALSE = unit of measure → fill Quantity, UOM and Unit Cost (amount = qty × unit cost).'],['5. Do not change the header row. Do not upload a budget exported from the Budget tool.']];
  try{const XL=await siXL(),wb=XL.utils.book_new();const ws=XL.utils.aoa_to_sheet([CMBH,...ex]);ws['!cols']=[10,12,34,18,10,8,12,22].map(w=>({wch:w}));XL.utils.book_append_sheet(wb,ws,'Budget');XL.utils.book_append_sheet(wb,XL.utils.aoa_to_sheet(ins),'Instructions');XL.utils.book_append_sheet(wb,XL.utils.aoa_to_sheet([['Cost Code','Description'],...CM.bud.filter((b,i,A)=>A.findIndex(y=>y.cc===b.cc)===i).map(b=>[b.cc,b.d])]),'Cost codes');
   dl('budget-import-template.xlsx',new Blob([XL.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));status('Budget import template downloaded.','ok')}
  catch(e){dl('budget-import-template.csv',new Blob([[CMBH,...ex].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv'}));status('Excel needs internet – downloaded the CSV template instead.','wn')}}
@@ -6603,6 +6610,9 @@ function cmAct(a,x){const d=x.dataset,k=d.k,r=k&&d.id?cmGet(k,d.id):null,V=CM.bv
   w.document.close();setTimeout(()=>{try{w.print()}catch(_){}},400);return}
  case'bhist':V.hist=!V.hist;break;
  case'bset':V.set=!V.set;break;
+ case'ctadd':{let k=CM.cts.length+1;while(CM.cts.some(x=>x.c==='X'+k))k++;CM.cts.push({c:'X'+k,n:'New cost type '+k});cmCtSync();cmLog('Cost type added');break}
+ case'ctdel':{const x=CM.cts[+d.i];if(!x||cmCtUsed(x.n))break;CM.cts.splice(+d.i,1);cmCtSync();cmLog(`Cost type “${x.n}” deleted`);break}
+ case'ctrst':CMCT0.forEach(([c,n])=>{if(!CM.cts.some(x=>x.n===n||x.c===c))CM.cts.push({c,n})});cmCtSync();status('Procore standard cost types restored.','ok');break;
  case'bcc':V.cc=!V.cc;break;
  case'bftall':CM.bud.forEach(b=>{cmBH(b,'Forecast method',b.ft,V.dft);b.ft=V.dft});break;
  case'bvsave':{const n=prompt('Name for this budget view:');if(!n)return;V.views.push({n,cols:[...V.cols],grp:V.grp,f:{...V.f},q:V.q});V.v=String(V.views.length-1);break}
@@ -6653,6 +6663,10 @@ function cmChange(t){const d=t.dataset,ck=t.type==='checkbox';let v=t.type==='nu
  else if(d.bvc){const W=CM.bv;W.cols=t.checked?CMBC.map(c=>c[0]).filter(c=>W.cols.includes(c)||c===d.bvc):W.cols.filter(c=>c!==d.bvc);W.v=''}
  else if(d.res){const[i,id]=d.res.split('|'),y=(CM.bud[+i].res||[]).find(z=>z.id===id);if(!y)return;y[d.f]=d.f==='n'?t.value:+t.value||0}
  else if(d.bimpm!=null){if(CM.bimp)CM.bimp.mode=t.value}
+ else if(d.ctn!=null){const x=CM.cts[+d.ctn],v=t.value.trim();if(!x)return;
+  if(!v||CM.cts.some((y,j)=>j!==+d.ctn&&y[d.f].toLowerCase()===v.toLowerCase())){status(v?`Cost type ${d.f==='c'?'code':'name'} “${v}” already exists.`:'Cost type cannot be blank.','er');cmRender();return}
+  if(d.f==='c')x.c=v.toUpperCase();else{const old=x.n;x.n=v;CM.bud.forEach(b=>{if(b.ct===old){b.ct=v;cmBH(b,'Cost type',old,v)}});for(const r of [...CM.prime,...CM.com])(r.sov||[]).forEach(l=>{if(l.ct===old)l.ct=v});CM.dc.forEach(z=>{if(z.ct===old)z.ct=v});CM.bv.f.ct===old&&(CM.bv.f.ct=v)}
+  cmCtSync()}
  else if(d.fcb){const i=+d.fcb,b=CM.bud[i];if(d.f==='cv'&&t.value==='Manual')cmFcSeed(i);else{const old=b[d.f];b[d.f]=t.value;if(d.f==='cv')b.m={};if(d.f==='note')cmBH(b,'Notes',old,t.value)}}
  else if(d.fcm){const i=+d.fcm,b=CM.bud[i];if(b.cv!=='Manual')cmFcSeed(i);b.m[d.m]=+t.value||0}
  else if(d.fsel){const i=+d.fsel;CM.fsel=t.checked?[...CM.fsel.filter(z=>z!==i),i]:CM.fsel.filter(z=>z!==i)}
