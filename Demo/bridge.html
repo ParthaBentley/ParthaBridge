@@ -572,6 +572,21 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 .czpop h4{margin:0 0 8px;font-size:14px}.czpop label{display:block;margin:7px 0 0;color:#8b949e}
 .czpop label input:not([type=checkbox]),.czpop select{display:block;width:100%;margin-top:3px;box-sizing:border-box;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:5px 6px;font:inherit}
 .czpop .czck{color:#e6edf3;font-weight:600}.czpop p{margin:7px 0 0}.czm{color:#3fb950}.czw{color:#d29922}.czn{color:#8b949e;font-size:11.5px}
+
+.idw{font-size:12.5px}.idhd{display:flex;gap:10px;align-items:flex-start;margin:2px 0 8px}.idhd b{font-size:14px}
+.idno{display:inline-flex;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:13px;background:#1f6feb;color:#fff;font-weight:700;font-size:12px;flex:none}
+.idb{background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:4px 9px;margin:2px 2px 2px 0;cursor:pointer;font:inherit}.idb:hover{background:#30363d}.idb.idp{background:#238636;border-color:#2ea043}.idb.idp:hover{background:#2ea043}.idb.on{border-color:#58a6ff;box-shadow:0 0 0 1px #58a6ff}
+.idwf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}
+.idst{border:1px solid #30363d;border-radius:8px;padding:8px 10px;cursor:pointer;background:#161b22;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}.idst:hover{border-color:#58a6ff}
+.idst small{grid-column:1/3;color:#8b949e}.idst i{grid-column:1/3;font-style:normal;color:#58a6ff;font-size:11px}.idst.ok{border-color:#2ea043}.idst.ok i{color:#3fb950}.idst.ok .idno{background:#238636}
+.idtb input,.idtb select{width:100%;min-width:52px;box-sizing:border-box;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:4px;padding:2px 4px;font:inherit}
+.idtb tr.idu td{color:#f85149;font-weight:700}.idtb tr.idon td{background:#1f6feb22}
+.idsvg svg{width:100%;height:auto;border:1px solid #30363d;border-radius:4px;margin:4px 0}
+.idsrf{position:relative;margin:6px 0}.idsrf img{width:100%;max-height:420px;object-fit:contain;image-rendering:pixelated;border:1px solid #30363d;border-radius:4px;background:#0d1117}
+.idleg{display:flex;gap:0;margin-top:3px}.idleg span{flex:1;text-align:center;font-size:10.5px;color:#000;padding:2px 0}
+.idck{display:inline-flex;gap:4px;align-items:center;margin-right:10px;color:#e6edf3}.idcks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px;margin:6px 0}
+.idctl{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.idprev{width:100%;height:480px;border:1px solid #30363d;border-radius:6px;background:#fff;margin-top:6px}
+.idw .swf input[type=range]{width:100%}
 </style>
 </head>
 <body>
@@ -2081,6 +2096,435 @@ ${tok?'':'<p class="czw">Without a token you get the ellipsoid + basemap imagery
 function czBr(){if(!O||!TER||!TER.pz.length)return null;return{lat:O.lat0,lon:O.lon0,y0:TER.pz[Math.min(GE,TER.pz.length-1)]-Z0}}
 function czGeo(){const g=GV.o;if(!g||!O)return null;const[la,lo]=toLL(g.cx,g.cy);return{lat:la,lon:lo,y0:(elev(la,lo)-g.zc)*g.vx,ve:g.vx}}
 function czSw(){const S=SW3,o=S&&S.o,d=SWD;if(!o||!d||!d.o)return null;const zg=sw3Z(o.xc,o.yc);return{lat:d.o.lat0+o.yc/d.o.my,lon:d.o.lon0+o.xc/d.o.mx,y0:((isFinite(zg)?zg:o.zc)-o.zc)*(SW3S.ve||1),ve:SW3S.ve||1,ter:[S.gT]}}
+
+// ══ InfoDrainage-style workflow (Intro → 1 Surface → 2 Model → 3 Design/Simulate → 4 Import → 5 Discharge → 6 Phases/Pond → 7 SuDS → 8 Export)
+const ID_DEF={te:5,tmax:30,Tdes:2,lib:'uk',mtch:'sof',cov:1.2,covN:0.6,smin:0.005,smax:0.1,vmin:1,vmax:3,bd:false,pd:1,Cv:0.75,CvW:0.84,mhD:1.2,
+ sT:'30',sD:'15,30,60,120,240,360,480,960,1440',sS:true,sW:true,cc:0,oi:1,dt:'def',creep:0,frm:300,
+ gArea:0,gSaar:600,gSoil:3,gReg:'6',gUrb:0,gG1:0.85,gG30:2.3,gG100:3.19,qlim:0,pfQ:0,
+ inf:[],ctl:{},ph:[],pa:0,fp:{a:'',b:''},res:null};
+let IDS={st:0,sim:null,run:false,rep:0,bg:null,srf:null},IDTF={};
+function idV(){let v=SW.v.id;if(!v||typeof v!=='object')v=SW.v.id={};for(const k in ID_DEF)if(v[k]===undefined)v[k]=JSON.parse(JSON.stringify(ID_DEF[k]));return v}
+const idN=k=>+idV()[k]||0;
+function idSave(){swSave()}
+function idNet(){const m=sw3M();try{sw3Calc()}catch(_){}const N=new Map(m.n.map(n=>[n.id,n])),dn=new Map(),up=new Map();
+ for(const n of m.n){dn.set(n.id,[]);up.set(n.id,[])}for(const l of m.l)if(N.has(l.a)&&N.has(l.b)){dn.get(l.a).push(l);up.get(l.b).push(l)}
+ const ind=new Map(m.n.map(n=>[n.id,up.get(n.id).length])),q=m.n.filter(n=>!ind.get(n.id)),ord=[];
+ while(q.length){const n=q.shift();ord.push(n);for(const l of dn.get(n.id)){ind.set(l.b,ind.get(l.b)-1);if(!ind.get(l.b))q.push(N.get(l.b))}}
+ const cyc=ord.length<m.n.length;if(cyc)for(const n of m.n)if(!ord.includes(n))ord.push(n);
+ return{m,N,dn,up,ord,cyc,lo:m.l.filter(l=>N.has(l.a)&&N.has(l.b)).sort((x,y)=>ord.indexOf(N.get(x.a))-ord.indexOf(N.get(y.a)))}}
+function idInfAt(nid){return idV().inf.filter(f=>f.node===nid)}
+function idAimp(f,stor){return(+f.A||0)*(stor?(f.pimpS!==''&&f.pimpS!=null?+f.pimpS:+f.pimp):+f.pimp)/100*(1+idN('creep')/100)}
+// cumulative impervious area (ha) draining to each node
+function idCum(net,stor){const c=new Map();for(const n of net.ord){let a=idInfAt(n.id).reduce((s,f)=>s+idAimp(f,stor),0);for(const l of net.up.get(n.id))a+=c.get(l.a)||0;c.set(n.id,a)}return c}
+function idHasNet(){const m=sw3M();return m.n.length>0&&m.l.length>0}
+function idB(a,t,cls,ex){return`<button class="idb${cls?' '+cls:''}" data-ia="${a}"${ex||''}>${t}</button>`}
+function idIn(k,v,st,w){return`<input data-ik="${k}" type="number" step="${st||'any'}" value="${v}"${w?` style="width:${w}px"`:''}>`}
+function idSel(k,v,o){return`<select data-ik="${k}">${o.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select>`}
+function idCk(k,v,l){return`<label class="idck"><input data-ik="${k}" type="checkbox"${v?' checked':''}> ${l}</label>`}
+function idNeed(){if(idHasNet())return'';return`<div class="swnote swwn">No drainage network yet – use ${idB('go','🚀 Start modelling')} (auto-builds a network from the terrain) or ${idB('ex','🧪 Load example network')}, or import data in <b>4 · Data import</b>.</div>`}
+function idHead(n,t,d){return`<div class="idhd"><span class="idno">${n}</span><div><b>${t}</b><div class="swnote">${d}</div></div></div>`}
+
+// ── example network (independent of an alignment): 6 manholes + outfall on the current site
+function idExample(){const o=swOrg();if(!o&&!SWD){swMsg('Pick a site first (📍 Pick site on map) or open a project with an alignment.','wn');return}
+ sw3Snap();SW.v.m3={n:[],l:[]};const v=idV();v.inf=[];v.ctl={};let cx=0,cy=0;if(SWD){const b=SWD.bb;cx=(b[0]+b[2])/2;cy=(b[1]+b[3])/2}
+ const P=[[-160,90],[-80,70],[0,50],[-100,-20],[-20,0],[70,20],[150,0]],nm=[];for(let k=0;k<P.length;k++)nm.push(sw3AddN(k===6?'out':'mh',cx+P[k][0],cy+P[k][1],k<6?{dm:1.2}:{}));
+ for(const[a,b]of[[0,1],[1,2],[3,4],[4,2],[2,5],[5,6]])sw3AddL('pipe',nm[a],nm[b],{D:0.225});
+ const A=[0.42,0.35,0.30,0.38,0.33,0.40];nm.slice(0,6).forEach((n,k)=>v.inf.push({id:sw3Id(),nm:'C'+(k+1),node:n.id,A:A[k],pimp:60,pimpS:60}));
+ sw3Changed(true);idSave();swMsg('Example network loaded – 6 manholes, outfall and 6 inflow catchments.','ok');swRender()}
+
+// ── 🧭 workflow overview
+const ID_ST=[['srf','1','Surface & background','Load terrain, colour ramp, contours, background data'],['m3','2','Model build','Manholes, pipes, catchments (inflows), tables, flow paths'],
+ ['pdes','3','Pipe design (no surcharge)','Rainfall, design criteria, Modified Rational wizard'],['sim','3.2','Simulation (no flood)','Storm set, analysis criteria, validate, critical storm'],
+ ['imp','4','Data import','CSV / GeoJSON junctions, connections, inflows, surface'],['gf','5','Limit of discharge','Greenfield runoff (IH124 / ICP SuDS) → allowable rate'],
+ ['pond','6','Phases & pond design','Phases, quick storage estimate, orifice, overflow weir'],['suds','7','SuDS design','Swale, cellular storage, pass-forward rate, optimisation'],['exp','8','Data export & report','GIS, CSV, LandXML, CAD, report builder']];
+function idDone(k){const v=idV(),m=sw3M();return k==='srf'?!!SWD:k==='m3'?m.l.length>0&&v.inf.length>0:k==='pdes'?m.l.some(l=>l.idD):k==='sim'?!!v.res:k==='imp'?!!v.imp:k==='gf'?v.qlim>0:k==='pond'?Object.values(v.ctl).some(c=>c.k==='pond'):k==='suds'?Object.values(v.ctl).some(c=>c.k!=='pond'):k==='exp'?!!v.exp:false}
+IDTF.wf=()=>{let h=idHead('🧭','InfoDrainage design workflow','Follows the Autodesk “Introduction to InfoDrainage” course: data import → model build → design → simulation → analysis → results → export. Work through the stages in order; each card shows its status.');
+ h+='<div class="idwf">';for(const[k,n,t,d]of ID_ST){const ok=idDone(k);h+=`<div class="idst${ok?' ok':''}" data-ia="tab" data-t="${k}"><span class="idno">${n}</span><b>${t}</b><small>${d}</small><i>${ok?'✔ done':'→ open'}</i></div>`}
+ h+='</div>'+idNeed();const m=sw3M(),v=idV();h+=swCards([[m.n.length,'junctions'],[m.l.length,'connections'],[v.inf.length,'inflows'],[Object.keys(v.ctl).length,'stormwater controls'],[v.ph.length||1,'phases'],[v.qlim?fx(v.qlim,1)+' L/s':'–','limit of discharge']]);
+ return h};
+
+// ── 1 · Surface & background
+function idRamp(t){const C=[[0,[33,102,172]],[.25,[103,169,207]],[.5,[166,217,106]],[.75,[253,174,97]],[1,[215,48,39]]];t=clamp(t,0,1);for(let k=1;k<C.length;k++)if(t<=C[k][0]){const[a,ca]=C[k-1],[b,cb]=C[k],f=(t-a)/(b-a);return ca.map((x,i)=>Math.round(x+(cb[i]-x)*f))}return C[4][1]}
+function idSrfImg(){const d=SWD,v=idV();if(!d)return null;let lo=+v.sMin,hi=+v.sMax;if(!(hi>lo)){lo=Infinity;hi=-Infinity;for(const z of d.Z)if(isFinite(z)){if(z<lo)lo=z;if(z>hi)hi=z}}
+ const ci=+v.sCi||0,c=document.createElement('canvas');c.width=d.nx;c.height=d.ny;const g=c.getContext('2d'),im=g.createImageData(d.nx,d.ny);
+ for(let j=0;j<d.ny;j++)for(let i=0;i<d.nx;i++){const z=d.Z[j*d.nx+i],p=((d.ny-1-j)*d.nx+i)*4,[r,gg,b]=idRamp((z-lo)/(hi-lo||1));let k=1;
+  if(ci>0&&i<d.nx-1&&j<d.ny-1){const f=Math.floor(z/ci);if(f!==Math.floor(d.Z[j*d.nx+i+1]/ci)||f!==Math.floor(d.Z[(j+1)*d.nx+i]/ci))k=0.25}
+  im.data[p]=r*k;im.data[p+1]=gg*k;im.data[p+2]=b*k;im.data[p+3]=255}
+ g.putImageData(im,0,0);return{url:c.toDataURL(),lo,hi}}
+IDTF.srf=()=>{const v=idV(),d=SWD;let h=idHead('1','Surface & background data','Load the ground surface (from the online terrain or an XYZ/ASC file), trim it, then style it with a colour ramp, min/max, transparency and contours. Background CAD/GIS data can be overlaid for context.');
+ if(!d)return h+`<div class="swnote swwn">No surface loaded yet.</div><p>${idB('go','🚀 Load terrain for the site')} ${idB('xyz','📂 Import XYZ / ASC surface')}</p>`;
+ let lo=Infinity,hi=-Infinity,sm=0,c=0;for(const z of d.Z)if(isFinite(z)){lo=Math.min(lo,z);hi=Math.max(hi,z);sm+=z;c++}
+ h+=swCards([[fx(lo,2)+' m','min level'],[fx(hi,2)+' m','max level'],[fx(sm/c,2)+' m','mean'],[fx(d.c,1)+' m','grid cell'],[`${fx(d.nx*d.c,0)} × ${fx(d.ny*d.c,0)} m`,'extent']]);
+ h+=`<h4>Display settings</h4><div class="swf"><span>Ramp min (m)</span>${idIn('sMin',v.sMin??'')}<span>Ramp max (m)</span>${idIn('sMax',v.sMax??'')}<span>Contour interval (m, 0 = off)</span>${idIn('sCi',v.sCi??1)}<span>Transparency %</span>${idIn('sTr',v.sTr??30,5)}</div>`;
+ const I=idSrfImg();h+=`<div class="idsrf"><img src="${I.url}"><div class="idleg">${[1,.75,.5,.25,0].map(t=>`<span style="background:rgb(${idRamp(t)})">${fx(I.lo+(I.hi-I.lo)*t,1)}</span>`).join('')}</div></div>`;
+ h+=`<p>${idB('srfMap',IDS.srf?'🙈 Hide surface on map':'🗺 Show styled surface on map')} ${idB('xyz','📂 Import XYZ / ASC surface')} ${idB('bg','🗂 Import background (GeoJSON)')} ${IDS.bg?idB('bgX','✖ Remove background'):''} ${idB('zx','🔍 Zoom extents')}</p>`;
+ h+=`<div class="swnote">Tip: trim by changing <b>Analysis box</b> in the left panel. Imported XYZ/ASC points (E N Z in site metres or lon lat Z) replace the online DEM levels by nearest-point interpolation.</div>`;return h};
+function idSrfMap(){if(IDS.srf){map.removeLayer(IDS.srf);IDS.srf=null}else if(SWD){const I=idSrfImg(),b=SWD.bb;IDS.srf=LF.imageOverlay(I.url,[swLL(b[0],b[1]),swLL(b[2],b[3])],{opacity:1-(+idV().sTr||0)/100,interactive:false}).addTo(map)}swRender()}
+function idXyz(txt){const d=SWD;if(!d){swMsg('Load the site terrain first, then import the surface to refine it.','wn');return}
+ const P=[];for(const ln of txt.split(/\r?\n/)){const a=ln.trim().split(/[\s,;]+/).map(Number);if(a.length>=3&&a.slice(0,3).every(isFinite))P.push(a)}
+ if(!P.length){swMsg('No X Y Z rows found.','er');return}const ll=Math.abs(P[0][0])<=180&&Math.abs(P[0][1])<=90;const Q=P.map(p=>ll?[...swXY(p[1],p[0]),p[2]]:p);
+ const G=new Map(),key=(x,y)=>Math.round(x/d.c)+','+Math.round(y/d.c);for(const p of Q)G.set(key(p[0],p[1]),p[2]);let n=0;
+ for(let j=0;j<d.ny;j++)for(let i=0;i<d.nx;i++){const z=G.get(key(d.x0+i*d.c,d.y0+j*d.c));if(z!=null){d.Z[j*d.nx+i]=z;n++}}
+ sw3Changed(true);swMsg(`Surface imported: ${P.length} points, ${n} grid cells updated.`,'ok');swRender()}
+
+// ── 2 · Inflows (catchments) & PIMP
+function idInfDem(){const net=idNet(),v=idV();if(!net.m.n.length){swMsg('Build the network first.','wn');return}const tot=new Map();
+ for(const n of net.ord)tot.set(n.id,SWD?sw3Area(n.x,n.y):0.2);v.inf=v.inf.filter(f=>net.N.has(f.node));
+ for(const n of net.ord){if(n.t==='out'||idInfAt(n.id).length)continue;let a=tot.get(n.id);for(const l of net.up.get(n.id))a-=tot.get(l.a)||0;
+  a=clamp(isFinite(a)?a:0.2,0.02,5);v.inf.push({id:sw3Id(),nm:'C-'+n.nm,node:n.id,A:+a.toFixed(3),pimp:60,pimpS:60})}
+ idSave();swMsg(`${v.inf.length} inflows defined (incremental DEM area per junction, PIMP 60 %).`,'ok');swRender()}
+function idInfPoly(){IDS.poly=[];swMsg('Click the map to add catchment vertices – right-click to finish (Esc cancels).','ok');map.getContainer().style.cursor='crosshair';
+ const ln=LF.polyline([],{color:'#3fb950'}).addTo(map);IDS.polyL=ln;
+ const add=e=>{IDS.poly.push([e.latlng.lat,e.latlng.lng]);ln.setLatLngs(IDS.poly)},end=e=>{if(e&&e.originalEvent)e.originalEvent.preventDefault();off();if(IDS.poly.length>2)idPolyInf(IDS.poly.map(p=>swXY(p[0],p[1])),'C'+(idV().inf.length+1));map.removeLayer(ln)},
+  key=e=>{if(e.key==='Escape'){off();map.removeLayer(ln);swMsg('Cancelled.','wn')}},off=()=>{map.off('click',add);map.off('contextmenu',end);removeEventListener('keydown',key);map.getContainer().style.cursor=''};
+ map.on('click',add);map.on('contextmenu',end);addEventListener('keydown',key)}
+function idPin(p,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>p[1])!==(P[j][1]>p[1])&&p[0]<(P[j][0]-P[i][0])*(p[1]-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c}
+function idPolyInf(P,nm,pimp){const net=idNet();let A=0;for(let i=0,j=P.length-1;i<P.length;j=i++)A+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);A=Math.abs(A)/2/1e4;
+ const cx=P.reduce((s,p)=>s+p[0],0)/P.length,cy=P.reduce((s,p)=>s+p[1],0)/P.length,ins=net.ord.filter(n=>n.t!=='out'&&idPin([n.x,n.y],P));
+ const nd=ins.length?ins[0]:net.m.n.filter(n=>n.t!=='out').sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)-Math.hypot(b.x-cx,b.y-cy))[0];
+ idV().inf.push({id:sw3Id(),nm,node:nd?nd.id:'',A:+A.toFixed(3),pimp:pimp??60,pimpS:pimp??60,poly:P.map(p=>[+p[0].toFixed(1),+p[1].toFixed(1)])});idSave();
+ swMsg(`Inflow ${nm}: ${fx(A,3)} ha → ${nd?nd.nm:'(unconnected)'}${ins.length?' (most upstream junction inside)':' (nearest junction)'}.`,'ok');swRender();try{swMap()}catch(_){}}
+IDTF.inf=()=>{const v=idV(),net=idNet();let h=idHead('2','Inflows (catchments) & PIMP','Each inflow is a catchment polygon connected to a junction. PIMP = % impermeable. Use the preliminary PIMP for pipe design and the storage PIMP for storage design. Use “reconnect” to change the receiving junction.')+idNeed();
+ h+=`<p>${idB('infDem','⛰ Create inflows from DEM (per junction)')} ${idB('infPoly','✏ Draw catchment on map')} ${idB('infAll','= Set PIMP for all')}</p>`;
+ if(!v.inf.length)return h+'<div class="swnote">No inflows yet.</div>';const ops=net.m.n.filter(n=>n.t!=='out').map(n=>[n.id,n.nm]);
+ h+=`<table class="swtb idtb"><tr><th>Name</th><th>Area (ha)</th><th>Prelim. PIMP %</th><th>Storage PIMP %</th><th>Imp. area (ha)</th><th>Connected to</th><th></th></tr>`;
+ v.inf.forEach((f,k)=>h+=`<tr><td><input data-if="${k}.nm" value="${esc(f.nm)}"></td><td><input data-if="${k}.A" type="number" step="any" value="${f.A}"></td><td><input data-if="${k}.pimp" type="number" value="${f.pimp}"></td><td><input data-if="${k}.pimpS" type="number" value="${f.pimpS??f.pimp}"></td><td>${fx(idAimp(f),3)}</td><td><select data-if="${k}.node">${ops.map(([a,b])=>`<option value="${a}"${a===f.node?' selected':''}>${esc(b)}</option>`).join('')}</select></td><td>${idB('infDel','✖','',` data-k="${k}"`)}</td></tr>`);
+ const tA=v.inf.reduce((s,f)=>s+(+f.A||0),0),tI=v.inf.reduce((s,f)=>s+idAimp(f),0);
+ return h+`<tr><th>Total</th><th>${fx(tA,3)}</th><th colspan="2">${fx(tI/tA*100,1)} % weighted</th><th>${fx(tI,3)}</th><th colspan="2"></th></tr></table><div class="swnote">Tip: type <b>=</b> followed by a value in any cell (e.g. <b>=60</b>) to fill the whole column.</div>`};
+
+// ── 2 · Tables & flow paths (long section)
+IDTF.tbl=()=>{const net=idNet(),v=idV(),m=net.m;let h=idHead('2','Build tables & flow paths','Edit every junction and connection in table form (Build › Tables). Type “=value” to fill a whole column. Pick a first and last junction to draw the flow-path long section: ground (green), minimum cover (pink), pipes, and the maximum HGL after simulation.')+idNeed();if(!m.n.length)return h;
+ h+=`<h4>Junctions</h4><table class="swtb idtb"><tr><th>Name</th><th>Type</th><th>Easting (m)</th><th>Northing (m)</th><th>Cover level</th><th>Depth (m)</th><th>Invert</th><th>Diameter (mm)</th></tr>`;
+ m.n.forEach((n,k)=>h+=`<tr><td><input data-in="${k}.nm" value="${esc(n.nm)}"></td><td>${SW3NT[n.t][1]} ${SW3NT[n.t][0]}</td><td><input data-in="${k}.x" type="number" step="any" value="${n.x}"></td><td><input data-in="${k}.y" type="number" step="any" value="${n.y}"></td><td>${fx(n.zg,3)}</td><td><input data-in="${k}.d" type="number" step="any" value="${fx(n.zg-n.zi,3)}"></td><td>${fx(n.zi,3)}</td><td><input data-in="${k}.dm" type="number" value="${Math.round((+n.dm||idN('mhD'))*1000)}"></td></tr>`);
+ h+=`</table><h4>Connections</h4><table class="swtb idtb"><tr><th>Name</th><th>Type</th><th>US → DS</th><th>Length</th><th>Diameter (mm)</th><th>US IL</th><th>DS IL</th><th>Slope 1:X</th><th>Manning n</th></tr>`;
+ m.l.forEach((l,k)=>h+=`<tr><td><input data-il="${k}.nm" value="${esc(l.nm)}"></td><td>${SW3LT[l.t][0]}</td><td>${esc((net.N.get(l.a)||{}).nm||'?')} → ${esc((net.N.get(l.b)||{}).nm||'?')}</td><td>${fx(l.L,1)}</td><td>${l.t==='pipe'?`<input data-il="${k}.D" type="number" value="${Math.round(l.D*1000)}">`:'–'}</td><td><input data-il="${k}.ia" type="number" step="any" value="${fx(l.za,3)}"></td><td><input data-il="${k}.ib" type="number" step="any" value="${fx(l.zb,3)}"></td><td>${l.S>0?fx(1/l.S,0):'adverse'}</td><td><input data-il="${k}.n" type="number" step="any" value="${l.n||sv('nP')||0.013}"></td></tr>`);
+ const o=m.n.map(n=>[n.id,n.nm]);h+=`</table><h4>Flow path</h4><div class="swf"><span>First junction</span>${idSel('fpa',v.fp.a,[['','–']].concat(o))}<span>Last junction</span>${idSel('fpb',v.fp.b,[['','–']].concat(o))}</div>`;
+ h+='<div id="idProf">'+idProf()+'</div>'+idRepUI();return h};
+function idPath(a,b){const net=idNet();if(!a)return null;const prev=new Map([[a,null]]),q=[a];while(q.length){const x=q.shift();if(x===b)break;for(const l of net.dn.get(x)||[])if(!prev.has(l.b)){prev.set(l.b,l);q.push(l.b)}}
+ let end=b;if(!b||!prev.has(b)){end=a;let cur=a;for(let k=0;k<500;k++){const d=(net.dn.get(cur)||[])[0];if(!d)break;cur=d.b;if(!prev.has(cur))prev.set(cur,d)}end=cur}
+ const L=[];for(let x=end;prev.get(x);x=prev.get(x).a)L.unshift(prev.get(x));return{net,L}}
+function idProf(){const v=idV(),P=idPath(v.fp.a,v.fp.b);if(!P||!P.L.length)return'<div class="swnote">Choose the first (upstream) junction – the path follows the network downstream to the last junction (or the outfall).</div>';
+ const{net,L}=P,cov=idN('cov'),pts=[];let ch=0;const N0=net.N.get(L[0].a);pts.push({ch:0,n:N0});for(const l of L){ch+=l.L;pts.push({ch,n:net.N.get(l.b),l})}
+ const S=IDS.sim,si=S?(IDS.rep>=0?IDS.rep:0):0,ys=[];for(const p of pts)ys.push(p.n.zg,p.n.zi);for(const l of L)ys.push(l.za,l.zb);
+ const y0=Math.min(...ys)-0.5,y1=Math.max(...ys)+0.8,F=swFr(760,280,0,ch,y0,y1,{xl:'Chainage (m)',yl:'Level (m)'});let g='';
+ g+=swPl(F,pts.map(p=>[p.ch,p.n.zg]),'#3fb950',2.5);g+=swPl(F,pts.map(p=>[p.ch,p.n.zg-cov]),'#ff7eb6',1.5,'6 4');let c0=0;
+ for(const l of L){const D=l.t==='pipe'?l.D:(l.H||l.h||1);g+=swPl(F,[[c0,l.za],[c0+l.L,l.zb]],'#58a6ff',2)+swPl(F,[[c0,l.za+D],[c0+l.L,l.zb+D]],'#58a6ff',2);c0+=l.L}
+ for(const p of pts){const X=F.X(p.ch);g+=`<line x1="${X}" x2="${X}" y1="${F.Y(p.n.zg)}" y2="${F.Y(p.n.zi)}" stroke="#8b949e" stroke-width="${p.n.t==='out'?1:5}" opacity=".6"/><text x="${X}" y="${F.Y(p.n.zg)-6}" fill="#e6edf3" font-size="10" text-anchor="middle">${esc(p.n.nm)}</text>`}
+ if(S){const R=S.st[S.view??S.crit]||S.st[0];if(R){const t=IDS.rep,hm=pts.map(p=>{const s=R.nh[p.n.id];if(!s)return[p.ch,p.n.zi];const z=t>0?s[Math.min(s.length-1,t)]:Math.max(...s);return[p.ch,p.n.zi+z]});g+=swPl(F,hm,t>0?'#00e5ff':'#f0883e',2.5)}}
+ let h=`<div class="idsvg">${F.s}${g}</svg></div>`;
+ h+=`<div class="swnote"><span style="color:#3fb950">━ ground</span> · <span style="color:#ff7eb6">┅ min cover ${cov} m</span> · <span style="color:#58a6ff">═ pipe</span>${S?' · <span style="color:#f0883e">━ max HGL</span> · <span style="color:#00e5ff">━ replay HGL</span>':''}</div>`;
+ return h}
+function idRepUI(){const S=IDS.sim;if(!S)return'';const R=S.st[S.view??S.crit];if(!R)return'';const k=Object.keys(R.nh)[0];
+ return`<div class="swf"><span>Replay HGL – ${idStNm(R)} (${S.oi} min steps)</span><input id="idRep" type="range" min="0" max="${R.nh[k].length-1}" value="${IDS.rep}"></div><p>${idB('play',IDS.play?'⏸ Pause':'▶ Play replay')} <span id="idRepT" class="swnote">t = ${IDS.rep*S.oi} min</span></p>`}
+
+// ── 3 · Rainfall manager (design storms from the active IDF) & storm set
+const ID_LIB={uk:[0.1,0.15,0.225,0.3,0.375,0.45,0.525,0.6,0.675,0.75,0.825,0.9,0.975,1.05,1.2,1.35,1.5,1.8,2.1,2.4],us:[4,6,8,10,12,15,18,21,24,27,30,36,42,48,54,60,72,84,96].map(x=>+(x*0.0254).toFixed(4))};
+function idLib(){const v=idV();if(v.lib==='cu'){const a=String(v.libC||'').split(/[,;\s]+/).map(x=>+x/1000).filter(x=>x>0).sort((a,b)=>a-b);if(a.length)return a}return ID_LIB[v.lib]||ID_LIB.uk}
+const idMhD=D=>D<=0.375?1.2:D<=0.525?1.35:D<=0.675?1.5:D<=0.9?1.8:+(D+1.2).toFixed(2);
+const idDur=()=>String(idV().sD).split(/[,;\s]+/).map(Number).filter(x=>x>0).sort((a,b)=>a-b);
+const idRP=()=>String(idV().sT).split(/[,;\s]+/).map(Number).filter(x=>x>0);
+function idStorms(){const v=idV(),S=[];for(const T of idRP())for(const D of idDur()){if(v.sS)S.push({T,D,s:'S',cv:idN('Cv')});if(v.sW)S.push({T,D,s:'W',cv:idN('CvW')})}return S}
+// symmetric profile (summer peaky, winter flatter) → mm/h at time t (min) for a storm
+function idProf_(st){const k=st.s==='S'?38:9,n=48,w=[];let s=0;for(let j=0;j<n;j++){const x=(j+0.5)/n-0.5;w.push(Math.exp(-k*x*x));s+=w[j]}const I=swI(st.T,st.D)*(1+idN('cc')/100);return w.map(x=>I*x/s*n)}
+function idRainAt(st,P,t){if(t<0||t>=st.D)return 0;return P[Math.min(P.length-1,Math.floor(t/st.D*P.length))]}
+IDTF.rnm=()=>{const v=idV();let h=idHead('3','Rainfall manager','Design storms are generated from the intensity–duration–frequency curve of the active design standard (Sherman IDF, left panel). Each storm uses a symmetrical profile: summer is peaky and winter is flatter. The storm set below is used for the dynamic analysis.');
+ h+=`<h4>Storm set</h4><div class="swf"><span>Return periods (years)</span><input data-ik="sT" value="${esc(v.sT)}"><span>Durations (min)</span><input data-ik="sD" value="${esc(v.sD)}"><span>Climate change (+%)</span>${idIn('cc',v.cc)}<span>Profiles</span><div>${idCk('sS',v.sS,'Summer')} ${idCk('sW',v.sW,'Winter')}</div><span>Cv summer / winter</span><div>${idIn('Cv',v.Cv,0.01,60)} ${idIn('CvW',v.CvW,0.01,60)}</div></div>`;
+ const D=idDur(),T=[...new Set([1,2,5,10,30,100,...idRP()])].sort((a,b)=>a-b);
+ h+=`<div class="swnote">${idStorms().length} storms in the set. Intensities include climate change.</div><h4>Design intensities (mm/h)</h4><table class="swtb"><tr><th>Duration</th>${T.map(t=>`<th>1 in ${t}</th>`).join('')}</tr>${D.map(d=>`<tr><td>${d} min</td>${T.map(t=>`<td>${fx(swI(t,d)*(1+idN('cc')/100),1)}</td>`).join('')}</tr>`).join('')}</table>`;
+ const st={T:idRP()[0]||30,D:60},Ps=idProf_({...st,s:'S'}),Pw=idProf_({...st,s:'W'}),F=swFr(760,220,0,60,0,Math.max(...Ps)*1.1,{xl:'Time (min)',yl:'Rainfall (mm/h)'});
+ h+=`<h4>Storm profile – 1 in ${st.T} yr, 60 min</h4><div class="idsvg">${F.s}${swPl(F,Ps.map((y,j)=>[(j+0.5)*60/Ps.length,y]),'#3fb950',2)}${swPl(F,Pw.map((y,j)=>[(j+0.5)*60/Pw.length,y]),'#58a6ff',2)}</svg></div><div class="swnote"><span style="color:#3fb950">━ summer</span> · <span style="color:#58a6ff">━ winter</span></div>`;
+ return h};
+
+// ── 3 · Pipe design (no surcharge) – Modified Rational design wizard
+function idDesign(){const net=idNet(),v=idV();if(!idHasNet()){swMsg('No network to design.','wn');return}if(net.cyc){swMsg('The network contains a loop – design needs a dendritic (tree) network.','er');return}
+ if(!v.inf.length)idInfDem();sw3Snap();const C=idCum(net,false),lib=idLib(),T=idN('Tdes')||2,Cv=idN('Cv')||0.75,cov=idN('cov'),smin=idN('smin'),smax=idN('smax')||0.1,vmin=idN('vmin'),vmax=idN('vmax'),pd=clamp(idN('pd')||1,0.3,1),te=idN('te')||5,n0=sv('nP')||0.013,tcN=new Map(),msg=[];
+ const cap=(D,S)=>pd>=0.999?pipeFull(D,n0,S).Q:(c=>manQ(n0,c.A,c.R,S))(circ(D,pd*D));
+ for(const l of net.lo){if(l.t!=='pipe')continue;const a=net.N.get(l.a),b=net.N.get(l.b),inc=net.up.get(a.id).filter(x=>x.t==='pipe'&&x.idD);
+  const tc=Math.max(te,...net.up.get(a.id).map(x=>(tcN.get(x.id)||te))),Aimp=C.get(a.id),i=swI(T,tc),Q=2.78*Cv*i*Aimp/1000;
+  const Dmin=Math.max(lib[0],...inc.map(x=>x.D)),L=Math.max(0.1,Math.hypot(b.x-a.x,b.y-a.y)),Sg=(a.zg-b.zg)/L;let best=null;
+  for(const D of lib.filter(d=>d>=Dmin-1e-9)){let za=a.zg-cov-D;for(const x of inc)za=Math.min(za,v.mtch==='inv'?x.ib:x.ib+x.D-D);
+   let S=clamp(Sg,smin,smax),zb=za-S*L;if(b.zg-zb-D<cov){zb=b.zg-cov-D;S=(za-zb)/L}
+   let f=pipeFull(D,n0,S);while(f.V<vmin&&S<smax){S=Math.min(smax,S*1.15+1e-5);f=pipeFull(D,n0,S)}zb=za-S*L;
+   const c=cap(D,S);best={D,za,zb,S,cap:c,V:f.V};if(c>=Q)break}
+  const V=best.V,tt=L/Math.max(V,0.1)/60;Object.assign(l,{D:best.D,ia:+best.za.toFixed(3),ib:+best.zb.toFixed(3),idD:true,idQ:Q*1000,idCap:best.cap*1000,idV:V,idTc:tc,idI:i,idA:Aimp,idS:best.S});
+  tcN.set(l.id,tc+tt);if(tc+tt>idN('tmax'))msg.push(`${l.nm}: time of travel ${fx(tc+tt-te,1)} min exceeds the maximum`);
+  if(best.cap<Q)msg.push(`${l.nm}: largest pipe in library is under capacity`);if(V>vmax)msg.push(`${l.nm}: full-bore velocity ${fx(V,2)} m/s exceeds max`);}
+ for(const n of net.m.n){const o=net.dn.get(n.id).filter(l=>l.t==='pipe'),i=net.up.get(n.id).filter(l=>l.t==='pipe');const iv=[...o.map(l=>l.ia),...i.map(l=>l.ib)];
+  if(iv.length){n.iv=+Math.min(...iv).toFixed(3);n.d=+(n.zg-n.iv).toFixed(3)}const Dm=Math.max(0,...o.map(l=>l.D),...i.map(l=>l.D));if(n.t==='mh'&&Dm)n.dm=idMhD(Dm)}
+ sw3Changed(true);v.dmsg=msg;idSave();swMsg(`Pipe design complete – ${net.lo.filter(l=>l.t==='pipe').length} pipes sized for 1 in ${T} yr (Modified Rational, Cv ${Cv}).${msg.length?' '+msg.length+' warning(s).':''}`,msg.length?'wn':'ok');swRender()}
+IDTF.pdes=()=>{const v=idV();let h=idHead('3','Pipe design – stage 1 (no surcharge)','Steady-state design for a frequent storm (typically 1 in 2 yr, no climate change), using the Modified Rational method: Q = 2.78 · Cv · i · A<sub>imp</sub>, with tc = time of entry + time of travel. Pipe sizes, gradients and inverts are chosen to meet the criteria below.')+idNeed();
+ h+=`<h4>Network design criteria</h4><div class="swf"><span>Design return period (yr)</span>${idIn('Tdes',v.Tdes)}<span>Cv (volumetric runoff)</span>${idIn('Cv',v.Cv,0.01)}<span>Min time of entry (min)</span>${idIn('te',v.te)}<span>Max time of travel (min)</span>${idIn('tmax',v.tmax)}
+ <span>Pipe library</span>${idSel('lib',v.lib,[['uk','UK (100, 150, 225 … mm)'],['us','US (4″, 6″, 8″ …)'],['cu','Custom']])}${v.lib==='cu'?`<span>Custom sizes (mm)</span><input data-ik="libC" value="${esc(v.libC||'150,225,300,375,450,525,600')}">`:''}
+ <span>Connection matching</span>${idSel('mtch',v.mtch,[['sof','Soffit to soffit'],['inv','Invert to invert']])}<span>Min cover (m)</span>${idIn('cov',v.cov,0.05)}<span>Min cover – no road (m)</span>${idIn('covN',v.covN,0.05)}
+ <span>Min slope (m/m)</span>${idIn('smin',v.smin,0.0005)}<span>Max slope (m/m)</span>${idIn('smax',v.smax,0.005)}<span>Min velocity (m/s)</span>${idIn('vmin',v.vmin,0.1)}<span>Max velocity (m/s)</span>${idIn('vmax',v.vmax,0.1)}
+ <span>Max proportional depth</span>${idIn('pd',v.pd,0.05)}<span>Options</span>${idCk('bd',v.bd,'Allow backdrops')}</div>`;
+ h+=`<p>${idB('des','🧙 Run pipe design wizard','idp')} ${idB('tab','📈 View long section','',' data-t="tbl"')}</p>`;
+ const L=sw3M().l.filter(l=>l.idD);if(!L.length)return h+'<div class="swnote">Run the wizard to size the pipes.</div>';const N=new Map(sw3M().n.map(n=>[n.id,n]));
+ h+=`<h4>Design results</h4><table class="swtb idtb"><tr><th>Pipe</th><th>US → DS</th><th>L (m)</th><th>Ø (mm)</th><th>Slope 1:X</th><th>A<sub>imp</sub> (ha)</th><th>tc (min)</th><th>i (mm/h)</th><th>Flow (L/s)</th><th>Capacity (L/s)</th><th>V (m/s)</th><th>Status</th></tr>`;
+ for(const l of L){const r=l.idQ/l.idCap,st=r>1?'er':l.idV>idN('vmax')||l.idV<idN('vmin')?'wn':'ok';h+=`<tr><td>${esc(l.nm)}</td><td>${esc((N.get(l.a)||{}).nm)} → ${esc((N.get(l.b)||{}).nm)}</td><td>${fx(l.L,1)}</td><td>${Math.round(l.D*1000)}</td><td>${fx(1/l.idS,0)}</td><td>${fx(l.idA,3)}</td><td>${fx(l.idTc,1)}</td><td>${fx(l.idI,1)}</td><td>${fx(l.idQ,1)}</td><td>${fx(l.idCap,1)}</td><td>${fx(l.idV,2)}</td><td>${swSt(st)}</td></tr>`}
+ h+='</table>';if((v.dmsg||[]).length)h+=`<div class="swnote swwn">${v.dmsg.map(esc).join('<br>')}</div>`;return h};
+
+// ── 3.2 · Dynamic simulation (explicit level-pool network routing)
+function idCtlA(c,h){// plan area (m²) of a stormwater control at depth h
+ const z=+c.z||0;if(c.k==='pond'){const Ab=Math.max(1,+c.Ab||((Math.sqrt(+c.At||400)-2*z*(+c.H||1.5))**2)),s=Math.sqrt(Ab);return(s+2*z*h)**2}
+ if(c.k==='swale')return(+c.L||50)*((+c.bw||1)+2*z*h);if(c.k==='cell')return(+c.cl||10)*(+c.cw||5)*(+c.por||0.95);if(c.k==='pave')return(+c.pa||200)*(+c.por||0.3);return 10}
+function idCtlH(c){return c.k==='pond'?(+c.H||1.5):c.k==='swale'?(+c.H||0.6):c.k==='cell'?(+c.ch||1):(+c.pd||0.35)}
+function idCtlV(c,h){let V=0;const n=20;for(let j=0;j<n;j++)V+=idCtlA(c,(j+0.5)/n*h)*h/n;return V}
+function idOrQ(d,Cd,H){return H>0?Cd*Math.PI*d*d/4*Math.sqrt(2*G9*H):0}
+async function idSim(only){const net=idNet(),v=idV();if(!idHasNet()){swMsg('No network to simulate.','wn');return}const val=idValidate();if(val.er.length){swMsg('Validation failed: '+val.er[0],'er');return}
+ if(IDS.run)return;IDS.run=true;const storms=only||idStorms(),dt=v.dt==='sh'?1:v.dt==='red'?2:5,oi=Math.max(1,idN('oi')||1),n0=sv('nP')||0.013,nodes=net.ord,links=net.lo,K=nodes.length;
+ const ix=new Map(nodes.map((n,k)=>[n.id,k])),ctl=nodes.map(n=>v.ctl[n.id]||null),Hc=nodes.map((n,k)=>n.t==='out'?99:ctl[k]?idCtlH(ctl[k]):Math.max(0.1,n.zg-n.zi)),Ap=nodes.map(()=>0);
+ for(const l of links){const D=l.t==='pipe'?l.D:(l.H||l.h||1),s=Math.PI/8*D*l.L*(l.t==='pipe'?1:2);Ap[ix.get(l.a)]+=s;Ap[ix.get(l.b)]+=s}
+ const Aof=(k,h)=>ctl[k]?idCtlA(ctl[k],h):nodes[k].t==='pond'?(+nodes[k].A||400):Math.PI*(+nodes[k].dm||idN('mhD'))**2/4+Ap[k];
+ const inflow=nodes.map(n=>idInfAt(n.id).reduce((s,f)=>s+idAimp(f,true),0)),LQ=links.map(l=>{const D=l.t==='pipe'?l.D:1;return{D,Qf1:l.t==='pipe'?pipeFull(D,l.n||n0,1).Q:(l.cap||1)/Math.sqrt(Math.max(l.S,1e-4)),S:Math.max(l.S||0,1e-4)}});
+ const res={st:[],oi,dt,crit:0,t:Date.now()};
+ for(let si=0;si<storms.length;si++){const st=storms[si],P=idProf_(st),Tend=Math.min(4320,st.D+Math.max(120,st.D)),h=new Float64Array(K),qr=new Float64Array(K),Q=new Float64Array(links.length),W=new Float64Array(links.length);
+  const hmax=new Float64Array(K),fv=new Float64Array(K),qmax=new Float64Array(links.length),vmax=new Float64Array(K),infV=new Float64Array(K),no=Math.floor(Tend/oi)+1,nh={},lq={},rain=new Float32Array(no);
+  for(const n of nodes)nh[n.id]=new Float32Array(no);for(const l of links)lq[l.id]=new Float32Array(no);
+  if(si%2===0){swMsg(`▶ Simulating storm ${si+1}/${storms.length}: 1 in ${st.T} yr ${st.D} min ${st.s==='S'?'summer':'winter'}…`);await sw3Sleep(0)}
+  let oc=0;for(let t=0;t<=Tend*60;t+=dt){const tm=t/60,r=idRainAt(st,P,tm),dV=new Float64Array(K);
+   for(let k=0;k<K;k++){if(inflow[k]){const qi=st.cv*r*inflow[k]/360;qr[k]+=(qi-qr[k])*dt/(Math.max(1,idN('te'))*60);dV[k]+=qr[k]*dt}}
+   for(let j=0;j<links.length;j++){const l=links[j],a=ix.get(l.a),b=ix.get(l.b),A=nodes[a],B=nodes[b],c=LQ[j],Ha=A.zi+h[a],Hb=B.t==='out'?B.zi:B.zi+h[b];let q=0;
+    if(Ha>l.za+1e-4||Hb>l.zb+1e-4){const fa=Ha>=l.za+c.D,fb=Hb>=l.zb+c.D;
+     if(!fa&&!fb){if(Ha>l.za){const y=Math.min(Ha-l.za,0.95*c.D);q=l.t==='pipe'?(g=>manQ(l.n||n0,g.A,g.R,c.S))(circ(c.D,y)):c.Qf1*Math.sqrt(c.S)*y/c.D}}
+     else{const dH=Ha-Math.max(Hb,l.zb+c.D),dR=Hb-Math.max(Ha,l.za+c.D);q=dH>0?c.Qf1*Math.sqrt(dH/l.L):dR>0?-c.Qf1*Math.sqrt(dR/l.L):0}}
+    const C=ctl[a];if(C&&q>0){if(+C.od>0)q=Math.min(q,idOrQ(+C.od,+C.cd||0.6,Ha-((C.oi!==''&&C.oi!=null?+C.oi:A.zi)+C.od/2)));
+     const cr=C.wl!==''&&C.wl!=null?+C.wl:A.zi+idCtlH(C)-(+C.fb||0.2);W[j]=+C.ww>0&&Ha>cr?1.7*C.ww*(Ha-cr)**1.5:0}
+    q=0.5*Q[j]+0.5*q;if(q>0)q=Math.min(q,Aof(a,h[a])*Math.max(0,Ha-l.za)/dt+dV[a]/dt);Q[j]=q;dV[a]-=(q+W[j])*dt;dV[b]+=(q+W[j])*dt;if(q+W[j]>qmax[j])qmax[j]=q+W[j]}
+   for(let k=0;k<K;k++){if(nodes[k].t==='out'){vmax[k]+=Math.max(0,dV[k]);continue}const C=ctl[k];
+    if(C&&(+C.ib||+C.is)&&h[k]>0){const Ab=idCtlA(C,0),qi=((+C.ib||0)*Ab+(+C.is||0)*4*Math.sqrt(Ab)*h[k])/3600/(+C.sf||2);const x=Math.min(qi*dt,Math.max(0,dV[k]+idCtlV(C,h[k])));dV[k]-=x;infV[k]+=x}
+    h[k]=Math.max(0,h[k]+dV[k]/Aof(k,h[k]));if(h[k]>Hc[k]){fv[k]+=(h[k]-Hc[k])*Aof(k,Hc[k]);h[k]=Hc[k]}if(h[k]>hmax[k])hmax[k]=h[k]}
+   if(t>=oc*oi*60&&oc<no){for(let k=0;k<K;k++)nh[nodes[k].id][oc]=h[k];for(let j=0;j<links.length;j++)lq[links[j].id][oc]=Q[j]+W[j];rain[oc]=r;oc++}}
+  res.st.push({...st,nh,lq,rain,hmax:[...hmax],fv:[...fv],qmax:[...qmax],infV:[...infV],outV:[...vmax],Tend})}
+ res.nodes=nodes.map(n=>n.id);res.links=links.map(l=>l.id);res.Hc=Hc;let w=-1;res.st.forEach((s,k)=>{const sc=s.fv.reduce((a,b)=>a+b,0)*1e3+s.hmax.reduce((a,b,i)=>a+b/Hc[i],0);if(sc>w){w=sc;res.crit=k}});
+ IDS.sim=res;IDS.rep=0;res.view=null;v.res=idResSum(res,net);IDS.run=false;idSave();const f=v.res.nodes.filter(r=>r.s==='flood').length;
+ swMsg(`Simulation complete – ${storms.length} storms. ${f?f+' junction(s) flood':'No flooding'}; critical storm ${idStNm(res.st[res.crit])}.`,f?'wn':'ok');swRender()}
+const idStNm=s=>s?`1 in ${s.T} yr ${s.D} min ${s.s==='S'?'summer':'winter'}`:'–';
+function idResSum(R,net){const frm=idN('frm')/1000,nodes=[],links=[];
+ R.nodes.forEach((id,k)=>{const n=net.N.get(id);let b=0;R.st.forEach((s,i)=>{if(s.hmax[k]>R.st[b].hmax[k])b=i});const s=R.st[b],hm=s.hmax[k],Hc=R.Hc[k],c=idV().ctl[id];
+  const so=Math.max(0,...(net.dn.get(id)||[]).map(l=>l.za-n.zi+(l.t==='pipe'?l.D:1))),st=s.fv[k]>0.01?'flood':n.t!=='out'&&Hc-hm<frm?'risk':hm>so+1e-3&&so>0?'sur':'ok';
+  nodes.push({id,nm:n.nm,crit:b,cs:idStNm(s),wl:n.zi+hm,d:hm,Hc,fv:s.fv[k],s:st,vol:c?idCtlV(c,hm):0,cap:c?idCtlV(c,idCtlH(c)):0,inf:s.infV[k],out:n.t==='out'?s.outV[k]:0})});
+ R.links.forEach((id,j)=>{const l=net.lm?net.lm.get(id):sw3Lk(id);let b=0;R.st.forEach((s,i)=>{if(s.qmax[j]>R.st[b].qmax[j])b=i});const s=R.st[b],qf=l.t==='pipe'?pipeFull(l.D,l.n||sv('nP')||0.013,Math.max(l.S,1e-4)).Q:l.cap||0,
+  ka=R.nodes.indexOf(l.a),kb=R.nodes.indexOf(l.b),ya=s.hmax[ka]+net.N.get(l.a).zi-l.za,D=l.t==='pipe'?l.D:1,ns=nodes[ka],nb=nodes[kb];
+  const st=(ns&&ns.s==='flood')||(nb&&nb.s==='flood')?'flood':ya>D+1e-3?'sur':'ok';links.push({id,nm:l.nm,crit:b,cs:idStNm(s),q:s.qmax[j]*1000,qf:qf*1000,u:s.qmax[j]>qf*1.0001,d:Math.min(ya,D)/D,s:st})});
+ return{t:R.t,n:R.st.length,crit:idStNm(R.st[R.crit]),nodes,links}}
+function idValidate(){const net=idNet(),v=idV(),er=[],wn=[];if(!net.m.n.length)er.push('no junctions');if(!net.m.n.some(n=>n.t==='out'))er.push('no outfall – add an outfall junction');if(net.cyc)er.push('the network contains a loop');
+ for(const l of net.m.l){if(!net.N.has(l.a)||!net.N.has(l.b))er.push(`${l.nm}: not connected at both ends`);else if(l.t==='pipe'&&!(l.D>0))er.push(`${l.nm}: missing diameter`);else if(l.S<=0)wn.push(`${l.nm}: adverse/flat gradient`)}
+ for(const n of net.m.n)if(n.t!=='out'&&!net.dn.get(n.id).length)wn.push(`${n.nm}: no outgoing connection (water is stored only)`);
+ for(const f of v.inf)if(!net.N.has(f.node))er.push(`inflow ${f.nm}: not connected`);if(!v.inf.length)wn.push('no inflows defined – the model receives no rainfall');
+ if(!SWD)wn.push('no surface – cover levels are 0');return{er,wn}}
+const ID_SC={ok:['ok','OK'],sur:['wn','Surcharged'],risk:['wn','Flood risk'],flood:['er','Flood']};
+IDTF.sim=()=>{const v=idV();let h=idHead('3.2','Analysis & simulation – no-flood check','Dynamic simulation of the storm set (e.g. 1 in 30 yr, 9 durations × summer/winter). Pipes may surcharge but junctions must not flood. Check the critical storm for every item and watch the graphs for oscillations.')+idNeed();
+ h+=`<h4>Analysis criteria</h4><div class="swf"><span>Return periods (yr)</span><input data-ik="sT" value="${esc(v.sT)}"><span>Durations (min)</span><input data-ik="sD" value="${esc(v.sD)}"><span>Profiles</span><div>${idCk('sS',v.sS,'Summer')} ${idCk('sW',v.sW,'Winter')}</div>
+ <span>Output interval (min)</span>${idIn('oi',v.oi,1)}<span>Time step</span>${idSel('dt',v.dt,[['def','Default (5 s)'],['red','Reduced (2 s)'],['sh','Shortest (1 s)']])}<span>Urban creep (%)</span>${idIn('creep',v.creep)}<span>Climate change (%)</span>${idIn('cc',v.cc)}<span>Junction flood-risk margin (mm)</span>${idIn('frm',v.frm,10)}</div>`;
+ h+=`<p>${idB('val','✔ Validate')} ${idB('run',IDS.run?'⏳ Running…':'▶ Run analysis ('+idStorms().length+' storms)','idp')}</p>`;
+ if(IDS.val){const{er,wn}=IDS.val;h+=`<div class="swnote ${er.length?'swer':wn.length?'swwn':'swok'}">${er.length||wn.length?[...er.map(x=>'✗ '+x),...wn.map(x=>'⚠ '+x)].map(esc).join('<br>'):'✓ Validation passed – no missing data.'}</div>`}
+ const R=v.res;if(!R)return h;const S=IDS.sim;h+=`<h4>Results <small>(${R.n} storms · critical: ${R.crit})</small></h4>`;
+ const so=S?[['crit','★ Critical storm per item'],...S.st.map((s,k)=>[k,idStNm(s)])]:[['crit','★ Critical storm per item']];h+=`<div class="swf"><span>Show</span>${idSel('rv',IDS.rv??'crit',so)}</div>`;
+ const rv=IDS.rv??'crit',sel=S&&rv!=='crit'?S.st[+rv]:null,nm=new Map(sw3M().n.map(n=>[n.id,n]));
+ h+=swCards([[R.nodes.filter(r=>r.s==='flood').length,'flooded junctions'],[R.nodes.filter(r=>r.s==='risk').length,'flood risk'],[R.links.filter(r=>r.s==='sur').length,'surcharged pipes'],[R.links.filter(r=>r.u).length,'under capacity']]);
+ h+=`<table class="swtb idtb"><tr><th>Junction</th><th>Storm</th><th>Max level</th><th>Max depth</th><th>Cover depth</th><th>Flood vol (m³)</th><th>Status</th></tr>`;
+ R.nodes.forEach((r,k)=>{let d=r.d,fv=r.fv,cs=r.cs;if(sel){d=sel.hmax[k];fv=sel.fv[k];cs=idStNm(sel)}const n=nm.get(r.id);h+=`<tr><td>${esc(r.nm)}</td><td>${cs}</td><td>${fx((n?n.zi:0)+d,3)}</td><td>${fx(d,3)}</td><td>${r.Hc>50?'–':fx(r.Hc,3)}</td><td>${fx(fv,2)}</td><td>${sel?'':`<span class="sw${ID_SC[r.s][0]}">${ID_SC[r.s][1]}</span>`}</td></tr>`});
+ h+=`</table><table class="swtb idtb"><tr><th>Connection</th><th>Storm</th><th>Max flow (L/s)</th><th>Full capacity (L/s)</th><th>Flow / cap.</th><th>Status</th></tr>`;
+ R.links.forEach((r,j)=>{let q=r.q,cs=r.cs;if(sel){q=sel.qmax[j]*1000;cs=idStNm(sel)}h+=`<tr${q>r.qf*1.0001?' class="idu"':''}><td>${esc(r.nm)}</td><td>${cs}</td><td>${fx(q,1)}</td><td>${fx(r.qf,1)}</td><td>${fx(q/r.qf*100,0)} %</td><td>${sel?'':`<span class="sw${ID_SC[r.s][0]}">${ID_SC[r.s][1]}</span>`}</td></tr>`});
+ h+='</table><div class="swnote">Bold red rows: maximum flow exceeds the pipe-full capacity (genuinely under capacity). Surcharge alone is acceptable for the no-flood check.</div>';
+ if(S){const it=IDS.gi||('n:'+R.nodes[0].id),opts=[...R.nodes.map(r=>['n:'+r.id,'⭕ '+r.nm]),...R.links.map(r=>['l:'+r.id,'═ '+r.nm])];h+=`<h4>Graph</h4><div class="swf"><span>Item</span>${idSel('gi',it,opts)}</div>`+idGraph(it)}
+ h+=`<p>${idB('tab','📈 Profile replay (long section)','',' data-t="tbl"')}</p>`;return h};
+function idGraph(it){const S=IDS.sim,R=idV().res;if(!S)return'';const rv=IDS.rv??'crit',[k,id]=it.split(':'),isN=k==='n',ix=isN?S.nodes.indexOf(id):S.links.indexOf(id);if(ix<0)return'';
+ const r=isN?R.nodes[ix]:R.links[ix],st=S.st[rv==='crit'?r.crit:+rv],ser=isN?st.nh[id]:st.lq[id],tt=[...ser].map((y,j)=>[j*S.oi,isN?y:y*1000]),ymax=Math.max(...tt.map(p=>p[1]),isN&&r.Hc<50?r.Hc:0,1e-3)*1.15,rm=Math.max(...st.rain,1e-3);
+ const F=swFr(760,240,0,st.Tend,0,ymax,{xl:'Time (min)',yl:isN?'Depth (m)':'Flow (L/s)'});let g=swPl(F,[...st.rain].map((y,j)=>[j*S.oi,y/rm*ymax*0.35]),'#3fb950',1.2)+swPl(F,tt,isN?'#58a6ff':'#f85149',2);
+ if(isN&&r.Hc<50)g+=swPl(F,[[0,r.Hc],[st.Tend,r.Hc]],'#ff7eb6',1.5,'6 4');
+ return`<div class="idsvg">${F.s}${g}</svg></div><div class="swnote">${idStNm(st)} · <span style="color:#3fb950">━ rainfall (scaled, peak ${fx(rm,1)} mm/h)</span> · <span style="color:${isN?'#58a6ff':'#f85149'}">━ ${isN?'depth':'flow'}</span>${isN?' · <span style="color:#ff7eb6">┅ cover level</span>':''}</div>`}
+
+// ── 4 · Data import (CSV / GeoJSON with field mapping)
+const ID_MAP={jn:[['nm','Name'],['x','Easting / X / Lon'],['y','Northing / Y / Lat'],['dm','Diameter'],['cl','Cover level'],['d','Depth'],['iv','Invert level']],
+ cn:[['nm','Name'],['us','US junction'],['ds','DS junction'],['D','Diameter'],['ia','US invert'],['ib','DS invert']],inf:[['nm','Name'],['node','Connected junction'],['A','Area'],['pimp','PIMP %']]};
+function idCsv(t,dl,hr){const d=dl==='tab'?'\t':dl==='semi'?';':',',R=[];for(const ln of t.split(/\r?\n/)){if(!ln.trim())continue;const a=[];let c='',q=false;
+ for(let i=0;i<ln.length;i++){const ch=ln[i];if(q){if(ch==='"'&&ln[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===d){a.push(c.trim());c=''}else c+=ch}a.push(c.trim());R.push(a)}
+ const H=hr>0?R[hr-1]:R[0].map((_,k)=>'Column '+(k+1));return{H,rows:R.slice(Math.max(0,hr))}}
+IDTF.imp=()=>{const I=IDS.imp;let h=idHead('4','Data import','Right-click import in InfoDrainage = load a file here. CSV/TXT: set the header rows and delimiter, choose the item type, then map each required field to a source column (with units). GeoJSON / GIS: points → junctions, lines → connections (snapped by geometry), polygons → inflows (linked to the most upstream junction inside).');
+ h+=`<p>${idB('impF','📂 Choose CSV / TXT / GeoJSON / JSON file')} ${idB('xyz','⛰ Import surface (XYZ / ASC)')}</p>`;
+ if(!I)return h+`<div class="swnote">Tip: you can import the same file again to add more fields – existing junctions are matched by name and updated.</div><div class="swnote">Coordinates may be site-local metres (relative to the picked site) or WGS84 longitude / latitude; projected grid coordinates (e.g. OSGB/UTM) can be fitted to the site centre.</div>`;
+ if(I.kind==='geo')return h+`<div class="swnote swok">${esc(I.msg)}</div>`;
+ const{H}=idCsv(I.txt,I.dl,I.hr),M=ID_MAP[I.t],o=[['','– not mapped –']].concat(H.map((x,k)=>[k,x||'Column '+(k+1)]));
+ h+=`<h4>${esc(I.name)}</h4><div class="swf"><span>Header rows</span><input data-im="hr" type="number" min="0" value="${I.hr}"><span>Delimiter</span><select data-im="dl">${[['comma','Comma'],['semi','Semicolon'],['tab','Tab']].map(([a,b])=>`<option value="${a}"${a===I.dl?' selected':''}>${b}</option>`).join('')}</select>
+ <span>Import as</span><select data-im="t">${[['jn','Junctions (manholes)'],['cn','Connections (pipes)'],['inf','Inflows']].map(([a,b])=>`<option value="${a}"${a===I.t?' selected':''}>${b}</option>`).join('')}</select>
+ ${I.t==='jn'?`<span>Node type</span><select data-im="nt">${Object.entries(SW3NT).map(([k,x])=>`<option value="${k}"${k===I.nt?' selected':''}>${x[0]}</option>`).join('')}</select><span>Coordinates</span><select data-im="cs">${[['loc','Site-local metres'],['ll','WGS84 lon / lat'],['fit','Projected grid – fit to site centre']].map(([a,b])=>`<option value="${a}"${a===I.cs?' selected':''}>${b}</option>`).join('')}</select>`:''}
+ <span>Length units (diameter)</span><select data-im="u">${[['mm','mm'],['m','m']].map(([a,b])=>`<option value="${a}"${a===I.u?' selected':''}>${b}</option>`).join('')}</select></div>`;
+ h+=`<h4>Field mapping</h4><div class="swf">${M.map(([k,l])=>`<span>${l}</span><select data-im="f.${k}">${o.map(([a,b])=>`<option value="${a}"${String(a)===String(I.f[k]??'')?' selected':''}>${esc(b)}</option>`).join('')}</select>`).join('')}</div>`;
+ const{rows}=idCsv(I.txt,I.dl,I.hr);h+=`<div class="swnote">Preview (${rows.length} rows)</div>`+swTbl(H.map(esc),rows.slice(0,5).map(r=>r.map(esc)));return h+`<p>${idB('impGo','⬇ Import '+rows.length+' rows','idp')}</p>`};
+function idImpFile(f){const r=new FileReader();r.onload=()=>{const t=String(r.result),nm=f.name;
+  if(/\.(geo)?json$/i.test(nm)){try{const j=JSON.parse(t);if(j.n&&j.l){sw3Snap();SW.v.m3={n:j.n,l:j.l};if(j.inf)idV().inf=j.inf;if(j.ctl)idV().ctl=j.ctl;sw3Changed(true);IDS.imp={kind:'geo',msg:`Network imported: ${j.n.length} junctions, ${j.l.length} connections.`}}else IDS.imp={kind:'geo',msg:idGeo(j)};idV().imp=1;idSave()}catch(e){swMsg('Invalid JSON: '+e.message,'er')}swRender();return}
+  const dl=t.split('\n')[0].includes('\t')?'tab':(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?'semi':'comma'),H=idCsv(t,dl,1).H.map(x=>x.toLowerCase()),g=re=>{const k=H.findIndex(x=>re.test(x));return k<0?'':k};
+  const t0=H.some(x=>/^us|upstream|from/.test(x))?'cn':H.some(x=>/area/.test(x))?'inf':'jn';
+  IDS.imp={kind:'csv',name:nm,txt:t,hr:1,dl,t:t0,nt:'mh',cs:'loc',u:'mm',f:{nm:g(/name|id/),x:g(/^x$|east|lon/),y:g(/^y$|north|lat/),dm:g(/diam|dia/),cl:g(/cover|ground|cl/),d:g(/depth/),iv:g(/invert|il/),us:g(/^us|upstream|from/),ds:g(/^ds|downstream|to/),D:g(/diam|dia|size/),ia:g(/us.*(il|inv)/),ib:g(/ds.*(il|inv)/),node:g(/node|junction|connect|manhole/),A:g(/area/),pimp:g(/pimp|imp/)}};swRender()};r.readAsText(f)}
+function idImpGo(){const I=IDS.imp,{rows}=idCsv(I.txt,I.dl,I.hr),m=sw3M(),v=idV(),c=k=>I.f[k]===''||I.f[k]==null?null:+I.f[k],g=(r,k)=>c(k)==null?'':r[c(k)],u=I.u==='mm'?0.001:1;let n=0,up=0;sw3Snap();
+ const byN=new Map(m.n.map(x=>[x.nm,x]));
+ if(I.t==='jn'){let P=rows.map(r=>[+g(r,'x'),+g(r,'y')]);if(I.cs==='ll')P=P.map(p=>swXY(p[1],p[0]));else if(I.cs==='fit'){const ok=P.filter(p=>isFinite(p[0])),mx=ok.reduce((s,p)=>s+p[0],0)/ok.length,my=ok.reduce((s,p)=>s+p[1],0)/ok.length;let cx=0,cy=0;if(SWD){cx=(SWD.bb[0]+SWD.bb[2])/2;cy=(SWD.bb[1]+SWD.bb[3])/2}P=P.map(p=>[p[0]-mx+cx,p[1]-my+cy])}
+  rows.forEach((r,k)=>{const nm=g(r,'nm')||('MH'+(m.n.length+1));let x=byN.get(nm);const ex=!!x;if(!x){if(!isFinite(P[k][0])||!isFinite(P[k][1]))return;x=sw3AddN(I.nt,P[k][0],P[k][1],{nm});byN.set(nm,x);n++}else{up++;if(isFinite(P[k][0])&&c('x')!=null){x.x=P[k][0];x.y=P[k][1]}}
+   const dm=+g(r,'dm');if(dm>0)x.dm=dm*u;const d=+g(r,'d');if(d>0)x.d=d;const iv=g(r,'iv');if(iv!==''&&isFinite(+iv))x.iv=+iv;const cl=+g(r,'cl');if(cl&&iv===''&&!(d>0)&&SWD)x.d=Math.max(0.3,cl-sw3Z(x.x,x.y)+1.5)})}
+ else if(I.t==='cn')rows.forEach(r=>{const a=byN.get(g(r,'us')),b=byN.get(g(r,'ds'));if(!a||!b)return;const o={};const D=+g(r,'D');if(D>0)o.D=D*u;const ia=g(r,'ia'),ib=g(r,'ib');if(ia!==''&&isFinite(+ia))o.ia=+ia;if(ib!==''&&isFinite(+ib))o.ib=+ib;
+   const ex=m.l.find(l=>l.a===a.id&&l.b===b.id);if(ex){Object.assign(ex,o);up++}else{sw3AddL('pipe',a,b,{...o,...(g(r,'nm')?{nm:g(r,'nm')}:{})});n++}})
+ else rows.forEach(r=>{const nd=byN.get(g(r,'node'));v.inf.push({id:sw3Id(),nm:g(r,'nm')||'C'+(v.inf.length+1),node:nd?nd.id:'',A:+g(r,'A')||0,pimp:+g(r,'pimp')||60,pimpS:+g(r,'pimp')||60});n++});
+ v.imp=1;sw3Changed(true);idSave();IDS.imp={kind:'geo',msg:`Imported ${n} new and updated ${up} existing ${I.t==='jn'?'junctions':I.t==='cn'?'connections':'inflows'}.`};swRender()}
+function idGeo(j){const F=(j.features||[j]).filter(f=>f&&f.geometry),m=sw3M(),xy=c=>swXY(c[1],c[0]);let a=0,b=0,c=0;sw3Snap();
+ for(const f of F)if(f.geometry.type==='Point'){const p=xy(f.geometry.coordinates),pr=f.properties||{};sw3AddN(/out/i.test(pr.type||'')?'out':'mh',p[0],p[1],pr.name?{nm:String(pr.name)}:{});a++}
+ const near=(p)=>{let best=null,d=6;for(const n of m.n){const e=Math.hypot(n.x-p[0],n.y-p[1]);if(e<d){d=e;best=n}}return best||sw3AddN('mh',p[0],p[1])};
+ for(const f of F)if(/LineString/.test(f.geometry.type)){const L=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates;for(const ln of L){const A=near(xy(ln[0])),B=near(xy(ln[ln.length-1]));const pr=f.properties||{},D=+(pr.diameter||pr.D||0);sw3AddL('pipe',A,B,D>0?{D:D>10?D/1000:D}:{});b++}}
+ sw3Changed(false);for(const f of F)if(/Polygon/.test(f.geometry.type)){const R=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0],pr=f.properties||{};idPolyInf(R.map(xy),String(pr.name||'C'+(idV().inf.length+1)),pr.pimp!=null?+pr.pimp:undefined);c++}
+ sw3Changed(true);return`GeoJSON imported: ${a} junctions, ${b} connections (connected by geometry), ${c} inflows.`}
+
+// ── 5 · Limit of discharge – greenfield runoff (IH124 / ICP SuDS)
+const ID_SOIL=[0.15,0.3,0.4,0.45,0.5];
+function idGf(){const v=idV(),A=Math.max(+v.gArea||0,0.001),S=ID_SOIL[clamp((+v.gSoil|0)-1,0,4)],ak=Math.max(A,50)/100,q50=1.08*ak**0.89*(+v.gSaar)**1.17*S**2.17,urb=(+v.gUrb||0)/100;
+ const QBAR=(A<50?q50*A/50:q50)*(1+urb*1.5);return{QBAR,Q1:QBAR*v.gG1,Q30:QBAR*v.gG30,Q100:QBAR*v.gG100,S}}
+const ID_GR={'1':[0.85,2.48,3.56],'2':[0.88,2.39,3.28],'3':[0.87,2.13,2.70],'4':[0.85,2.37,3.25],'5':[0.85,2.24,2.95],'6':[0.85,2.30,3.19],'7':[0.85,2.30,3.19],'8':[0.88,2.17,2.82],'9':[0.88,1.98,2.48],'10':[0.87,2.07,2.62]};
+IDTF.gf=()=>{const v=idV();let h=idHead('5','Limit of discharge – greenfield runoff','“No detriment”: the post-development discharge must not exceed the pre-development (greenfield) rate. The contributing area comes from the inflow summary. QBAR is normally adopted as the allowable discharge for all events up to the 1 in 100 yr storm.');
+ const tA=v.inf.reduce((s,f)=>s+(+f.A||0),0),tI=v.inf.reduce((s,f)=>s+idAimp(f),0);h+=swCards([[fx(tA,3)+' ha','total inflow area'],[fx(tI,3)+' ha','impermeable area'],[tA?fx(tI/tA*100,1)+' %':'–','weighted PIMP']]);
+ h+=`<p>${idB('gfA','⬅ Use inflow summary area')}</p><h4>Greenfield runoff – IH124 / ICP SuDS</h4><div class="swf"><span>Site area (ha)</span>${idIn('gArea',v.gArea)}<span>SAAR (mm/yr)</span>${idIn('gSaar',v.gSaar)}<span>Soil type (SPR class)</span>${idSel('gSoil',v.gSoil,[1,2,3,4,5].map(k=>[k,`Soil ${k} (SOIL = ${ID_SOIL[k-1]})`]))}
+ <span>Hydrological region</span>${idSel('gReg',v.gReg,Object.keys(ID_GR).map(k=>[k,'Region '+k]))}<span>Urban (%)</span>${idIn('gUrb',v.gUrb)}<span>Growth factor Q1 / Q30 / Q100</span><div>${idIn('gG1',v.gG1,0.01,55)} ${idIn('gG30',v.gG30,0.01,55)} ${idIn('gG100',v.gG100,0.01,55)}</div></div>`;
+ const G=idGf();h+=swCards([[fx(G.QBAR,2)+' L/s','QBAR'],[fx(G.Q1,2)+' L/s','Q1 yr'],[fx(G.Q30,2)+' L/s','Q30 yr'],[fx(G.Q100,2)+' L/s','Q100 yr'],[fx(G.QBAR/Math.max(+v.gArea,1e-3),2)+' L/s/ha','QBAR per ha']]);
+ h+=`<div class="swnote">IH124: QBAR<sub>rural</sub> = 0.00108 · AREA<sup>0.89</sup> · SAAR<sup>1.17</sup> · SOIL<sup>2.17</sup> (m³/s, AREA in km²). For sites under 50 ha the ICP SuDS method calculates for 50 ha and scales linearly by area.</div>`;
+ h+=`<div class="swf"><span>Limit of discharge (L/s)</span>${idIn('qlim',v.qlim||'',0.1)}</div><p>${idB('gfSet','✔ Set QBAR as limit of discharge','idp')}</p>`;return h};
+
+// ── 6 · Phases
+function idPhSync(){const v=idV();if(!v.ph.length)v.ph=[{nm:'Phase 1',go:true}];const p=v.ph[v.pa]||v.ph[0];p.m3=JSON.parse(JSON.stringify(sw3M()));p.inf=JSON.parse(JSON.stringify(v.inf));p.ctl=JSON.parse(JSON.stringify(v.ctl))}
+function idPhGo(k){const v=idV();idPhSync();v.pa=k;const p=v.ph[k];SW.v.m3=JSON.parse(JSON.stringify(p.m3||{n:[],l:[]}));v.inf=JSON.parse(JSON.stringify(p.inf||[]));v.ctl=JSON.parse(JSON.stringify(p.ctl||{}));v.res=null;IDS.sim=null;sw3Changed(true);idSave();swRender()}
+function idPhUI(){const v=idV();if(!v.ph.length)v.ph=[{nm:'Phase 1',go:true}];
+ return`<h4>Phase management</h4><table class="swtb idtb"><tr><th>Active</th><th>Phase</th><th>Analyse</th><th></th></tr>${v.ph.map((p,k)=>`<tr${k===v.pa?' class="idon"':''}><td>${k===v.pa?'●':idB('phGo','○','',` data-k="${k}"`)}</td><td><input data-ip="${k}" value="${esc(p.nm)}"></td><td><input type="checkbox" data-ipg="${k}"${p.go!==false?' checked':''}></td><td>${v.ph.length>1?idB('phDel','✖','',` data-k="${k}"`):''}</td></tr>`).join('')}</table><p>${idB('phDup','⧉ Duplicate active phase')}</p>`}
+
+// ── 6 · Pond design & 7 · SuDS (stormwater controls on junctions)
+const ID_CK={pond:['🟪','Pond'],swale:['🌿','Swale'],cell:['🧱','Cellular storage'],pave:['▦','Permeable paving']};
+function idCtlNew(k,n){const zi=n.zi||0,b={k,z:k==='pond'?4:k==='swale'?3:0,fb:0.2,cd:0.6,n:0.03,ib:k==='cell'||k==='pave'?0.02:0,is:k==='swale'?0.02:0,sf:2,od:0.1,ww:k==='pond'?3:0};
+ return k==='pond'?{...b,H:1.5,At:Math.max(+n.A||400,100)}:k==='swale'?{...b,H:0.6,L:60,bw:1,sl:0.01}:k==='cell'?{...b,cl:15,cw:6,ch:0.8,por:0.95}:{...b,pa:300,pd:0.35,por:0.3}}
+function idInsert(lid,k){const l=sw3Lk(lid),net=idNet();if(!l)return;sw3Snap();const a=net.N.get(l.a),b=net.N.get(l.b),P=sw3AddN(k==='pond'?'pond':'jn',(a.x+b.x)/2,(a.y+b.y)/2,{nm:sw3Nm(k==='pond'?'PD':k==='swale'?'SW':k==='cell'?'CS':'PP')});
+ const m=sw3M();m.l=m.l.filter(x=>x.id!==lid);sw3AddL(l.t,a,P,{D:l.D,nm:l.nm+'a',nd:1});sw3AddL(l.t,P,b,{D:l.D,nm:l.nm+'b'});sw3Changed(false);P.iv=+((a.zi+b.zi)/2).toFixed(3);sw3Changed(false);
+ idV().ctl[P.id]=idCtlNew(k,P);idV().sel=P.id;sw3Changed(true);idSave();swMsg(`${ID_CK[k][1]} ${P.nm} inserted on ${l.nm} – connections set to no-delay, outlet orifice and overflow weir added.`,'ok');swRender()}
+// quick storage estimate (min–max range) for a control
+function idQse(Aimp,Cv,Q,inf){const T=Math.max(...idRP(),30),r=[];let mn=0,mx=0;for(const D of idDur()){const Vin=Cv*swI(T,D)*(1+idN('cc')/100)*D/60*Aimp*10,qo=(Q/1000+inf)*D*60;mn=Math.max(mn,Vin-qo);mx=Math.max(mx,Vin-0.5*qo);r.push([D,Vin,Vin-qo,Vin-0.5*qo])}return{mn,mx,mid:(mn+mx)/2,T,r}}
+function idPassF(Aimp,Cv,V,inf){let a=0,b=5000;for(let k=0;k<60;k++){const m=(a+b)/2;idQse(Aimp,Cv,m,inf).mid>V?a=m:b=m}return(a+b)/2}
+const idOrD=(Q,Cd,H)=>Math.sqrt(4*Q/1000/(Math.PI*Cd*Math.sqrt(2*G9*Math.max(H,0.01))));
+function idCtlForm(id,c,n,Aimp){const f=(k,l,st)=>`<span>${l}</span><input data-ic="${id}.${k}" type="number" step="${st||'any'}" value="${c[k]??''}">`,cap=idCtlV(c,idCtlH(c)-(+c.fb||0)),inf=(+c.ib||0)*idCtlA(c,0)/3600/(+c.sf||2);
+ let h=`<div class="swf">`;if(c.k==='pond')h+=f('H','Depth – base to exceedance (m)')+f('At','Top area (m²)')+f('z','Side slope 1:X')+f('n','Manning’s n');
+ if(c.k==='swale')h+=f('L','Length (m)')+f('bw','Base width (m)')+f('H','Depth (m)')+f('z','Side slope 1:X')+f('sl','Longitudinal slope (m/m)')+f('n','Manning’s n');
+ if(c.k==='cell')h+=f('cl','Length (m)')+f('cw','Width (m)')+f('ch','Height (m)')+f('por','Porosity');if(c.k==='pave')h+=f('pa','Area (m²)')+f('pd','Sub-base depth (m)')+f('por','Porosity');
+ h+=f('fb','Freeboard (m)')+f('ib','Base infiltration (m/h)')+f('is','Side infiltration (m/h)')+f('sf','Infiltration safety factor')+`</div>`;
+ h+=swCards([[fx(n.zi,3),'base level (m)'],[fx(n.zi+idCtlH(c),3),'exceedance level'],[fx(cap,1)+' m³','storage to top water'],[fx(idCtlA(c,idCtlH(c)),0)+' m²','top plan area'],[fx(Aimp,3)+' ha','imp. area upstream (storage PIMP)']]);
+ const Q=+c.qa||idN('qlim')||10,E=idQse(Aimp,c.k==='pond'?idN('Cv'):idN('Cv'),Q,inf);
+ h+=`<h4>Quick storage estimate</h4><div class="swf"><span>Allowable discharge (L/s)</span><input data-ic="${id}.qa" type="number" step="any" value="${c.qa??(idN('qlim')||'')}" placeholder="${fx(Q,1)}"></div>`;
+ h+=swCards([[`${fx(E.mn,0)} – ${fx(E.mx,0)} m³`,`storage range (1 in ${E.T} yr)`],[fx(E.mid,0)+' m³','midpoint (adopt)'],[fx(cap,0)+' m³','provided'],[cap>=E.mid?'✔':'✗','provided ≥ midpoint']]);
+ h+=`<p>${c.k==='pond'?idB('qseA','📐 Size pond top area to midpoint','',` data-k="${id}"`):''} ${idB('pf','🎯 Pass-forward rate for provided volume','',` data-k="${id}"`)}</p>`;if(c.pf)h+=`<div class="swnote">Pass-forward rate to fill the provided ${fx(cap,0)} m³: <b>${fx(c.pf,2)} L/s</b> (set as allowable discharge).</div>`;
+ const H0=idCtlH(c)-(+c.fb||0.2)-(+c.od||0.1)/2,D=idOrD(Q,+c.cd||0.6,H0);
+ h+=`<h4>Outlet – orifice calculator</h4><div class="swf">${f('cd','Discharge coefficient Cd')}<span>Design head H (m)</span><b>${fx(H0,3)}</b><span>Required Ø = √(4Q / (π·Cd·√(2gH)))</span><b>${fx(D*1000,0)} mm</b>${f('od','Adopted orifice Ø (m)',0.001)}</div><p>${idB('orA','✔ Adopt calculated orifice','',` data-k="${id}"`)}</p>`;
+ h+=`<h4>Overflow weir</h4><div class="swf">${f('ww','Weir width (m, 0 = none)')}<span>Crest level (m)</span><input data-ic="${id}.wl" type="number" step="any" value="${c.wl??''}" placeholder="${fx(n.zi+idCtlH(c)-(+c.fb||0.2),3)} (top water)"></div>`;
+ const R=idV().res;if(R){const r=R.nodes.find(x=>x.id===id);if(r&&r.cap>0){const u=r.vol/r.cap*100;h+=`<h4>Simulation result</h4>`+swCards([[r.cs,'critical storm'],[fx(r.wl,3),'max water level'],[fx(r.vol,1)+' m³','max resident volume'],[fx(100-u,1)+' %','storage available'],[fx(r.inf,1)+' m³','infiltrated'],[`<span class="sw${ID_SC[r.s][0]}">${ID_SC[r.s][1]}</span>`,'status']])+
+  `<div class="swnote">${u>100?'✗ Over capacity – increase storage or the pass-forward rate.':100-u>10?'Optimise: reduce the volume toward the max resident volume (≈2–3 % spare) and re-run.':'✔ Well optimised (≈2–3 % spare).'}</div>`}}
+ return h}
+function idCtlTab(kinds,n,t,d){const v=idV(),net=idNet(),C=idCum(net,true);let h=idHead(n,t,d)+idNeed()+(n==='6'?idPhUI():'');
+ const pipes=net.m.l.map(l=>[l.id,l.nm]),nodes=net.m.n.filter(x=>x.t!=='out').map(x=>[x.id,x.nm]);
+ h+=`<h4>Add a stormwater control</h4><div class="swf"><span>Type</span><select id="idCk">${kinds.map(k=>`<option value="${k}">${ID_CK[k].join(' ')}</option>`).join('')}</select><span>Insert on connection</span><select id="idCl">${pipes.map(([a,b])=>`<option value="${a}">${esc(b)}</option>`).join('')}</select></div>
+ <p>${idB('ins','➕ Insert control on connection')} <select id="idCn">${nodes.map(([a,b])=>`<option value="${a}">${esc(b)}</option>`).join('')}</select> ${idB('cvt','⇄ Convert junction to control')}</p>`;
+ const ids=Object.keys(v.ctl).filter(id=>kinds.includes(v.ctl[id].k)&&net.N.has(id));if(!ids.length)return h+'<div class="swnote">No controls of this type yet.</div>';
+ const sel=ids.includes(v.sel)?v.sel:ids[0];h+=`<div class="idctl">${ids.map(id=>`<button data-ia="csel" data-k="${id}" class="idb${id===sel?' on':''}">${ID_CK[v.ctl[id].k][0]} ${esc(net.N.get(id).nm)}</button>`).join('')} ${idB('cdel','🗑 Remove control','',` data-k="${sel}"`)}</div>`;
+ h+=idCtlForm(sel,v.ctl[sel],net.N.get(sel),C.get(sel)||0);
+ h+=`<p>${idB('run',IDS.run?'⏳ Running…':'▶ Simulate (shortest time step recommended)','idp')} ${idB('tab','📈 Flow path / profile','',' data-t="tbl"')}</p>`;return h}
+IDTF.pond=()=>idCtlTab(['pond'],'6','Phases & pond design','Duplicate the phase, insert a pond on the outfall pipe (no-delay inlet, orifice outlet, overflow weir at top water level), size it with the quick storage estimate (use the midpoint), set the orifice with the calculator, then simulate and iterate until the storage is just sufficient.');
+IDTF.suds=()=>idCtlTab(['swale','cell','pave','pond'],'7','SuDS design','Add swales, cellular storage and permeable paving upstream to share the attenuation. Fix each structure’s volume, find its pass-forward rate from the quick storage estimate and size the orifice; then reduce the rates until each control has about 2–3 % spare, and shrink the pond.')+
+ `<div class="swnote">Tip: the inlet orifice must be at least as large as the incoming pipe. Use a flow path to check the connectivity.</div>`;
+
+// ── 8 · Export & report builder
+function idGJ(){const net=idNet(),v=idV(),F=[];const ll=(x,y)=>{const[a,b]=swLL(x,y);return[+b.toFixed(7),+a.toFixed(7)]};
+ for(const n of net.m.n)F.push({type:'Feature',geometry:{type:'Point',coordinates:ll(n.x,n.y)},properties:{name:n.nm,type:SW3NT[n.t][0],cover:+fx(n.zg,3),invert:+fx(n.zi,3),diameter_mm:Math.round((+n.dm||idN('mhD'))*1000),control:v.ctl[n.id]?ID_CK[v.ctl[n.id].k][1]:null}});
+ for(const l of net.m.l){const a=net.N.get(l.a),b=net.N.get(l.b);if(a&&b)F.push({type:'Feature',geometry:{type:'LineString',coordinates:[ll(a.x,a.y),ll(b.x,b.y)]},properties:{name:l.nm,type:SW3LT[l.t][0],us:a.nm,ds:b.nm,diameter_mm:l.t==='pipe'?Math.round(l.D*1000):null,us_il:+fx(l.za,3),ds_il:+fx(l.zb,3),length:+fx(l.L,2)}})}
+ for(const f of v.inf)if(f.poly)F.push({type:'Feature',geometry:{type:'Polygon',coordinates:[[...f.poly,f.poly[0]].map(p=>ll(p[0],p[1]))]},properties:{name:f.nm,area_ha:f.A,pimp:f.pimp,node:(net.N.get(f.node)||{}).nm}});
+ return{type:'FeatureCollection',features:F}}
+function idTabs(){const net=idNet(),v=idV(),R=v.res,q=x=>`"${String(x??'').replace(/"/g,'""')}"`,t=[];
+ t.push(['JUNCTIONS',['Name','Type','Easting','Northing','Cover level','Invert level','Depth','Diameter (mm)'],net.m.n.map(n=>[n.nm,SW3NT[n.t][0],fx(n.x,2),fx(n.y,2),fx(n.zg,3),fx(n.zi,3),fx(n.zg-n.zi,3),Math.round((+n.dm||idN('mhD'))*1000)])]);
+ t.push(['CONNECTIONS',['Name','Type','US','DS','Length','Diameter (mm)','US IL','DS IL','Slope 1:X'],net.m.l.map(l=>[l.nm,SW3LT[l.t][0],(net.N.get(l.a)||{}).nm,(net.N.get(l.b)||{}).nm,fx(l.L,2),l.t==='pipe'?Math.round(l.D*1000):'',fx(l.za,3),fx(l.zb,3),l.S>0?fx(1/l.S,0):'adverse'])]);
+ t.push(['INFLOWS',['Name','Junction','Area (ha)','PIMP %','Storage PIMP %','Imp. area (ha)'],v.inf.map(f=>[f.nm,(net.N.get(f.node)||{}).nm,f.A,f.pimp,f.pimpS,fx(idAimp(f),3)])]);
+ if(R){t.push(['JUNCTION RESULTS',['Name','Critical storm','Max level','Max depth','Flood vol (m3)','Status'],R.nodes.map(r=>[r.nm,r.cs,fx(r.wl,3),fx(r.d,3),fx(r.fv,2),ID_SC[r.s][1]])]);
+  t.push(['CONNECTION RESULTS',['Name','Critical storm','Max flow (L/s)','Capacity (L/s)','Status'],R.links.map(r=>[r.nm,r.cs,fx(r.q,1),fx(r.qf,1),ID_SC[r.s][1]])])}
+ return{t,csv:t.flatMap(([n,h,r])=>[n,h.map(q).join(','),...r.map(x=>x.map(q).join(',')),'']).join('\r\n')}}
+function idLandXml(){const net=idNet(),e=x=>String(x).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'}[c]));
+ return`<?xml version="1.0" encoding="UTF-8"?>\n<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="${new Date().toISOString().slice(0,10)}">\n<Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" diameterUnit="millimeter"/></Units>\n<PipeNetworks><PipeNetwork name="ParthaBridge drainage" pipeNetType="storm">\n<Structs>\n${net.m.n.map(n=>`<Struct name="${e(n.nm)}" elevRim="${fx(n.zg,3)}" elevSump="${fx(n.zi,3)}"><Center>${fx(n.y,3)} ${fx(n.x,3)}</Center><CircStruct diameter="${Math.round((+n.dm||idN('mhD'))*1000)}"/></Struct>`).join('\n')}\n</Structs>\n<Pipes>\n${net.m.l.filter(l=>net.N.has(l.a)&&net.N.has(l.b)).map(l=>`<Pipe name="${e(l.nm)}" refStart="${e(net.N.get(l.a).nm)}" refEnd="${e(net.N.get(l.b).nm)}" length="${fx(l.L,3)}" slope="${fx(l.S,5)}"><CircPipe diameter="${Math.round((l.t==='pipe'?l.D:1)*1000)}"/></Pipe>`).join('\n')}\n</Pipes>\n</PipeNetwork></PipeNetworks>\n</LandXML>`}
+function idDxf(){const net=idNet(),o=['0','SECTION','2','ENTITIES'],T=(ly,x,y,t)=>o.push('0','TEXT','8',ly,'10',fx(x,3),'20',fx(y,3),'40','1.5','1',String(t).replace(/[^\x20-\x7e]/g,''));
+ for(const n of net.m.n){o.push('0','CIRCLE','8','ID_JUNCTIONS','10',fx(n.x,3),'20',fx(n.y,3),'30',fx(n.zg,3),'40',fx((+n.dm||1.2)/2,3));T('ID_LABELS',n.x+1.5,n.y+1.5,n.nm)}
+ for(const l of net.m.l){const a=net.N.get(l.a),b=net.N.get(l.b);if(!a||!b)continue;o.push('0','LINE','8','ID_PIPES','10',fx(a.x,3),'20',fx(a.y,3),'30',fx(l.za,3),'11',fx(b.x,3),'21',fx(b.y,3),'31',fx(l.zb,3));T('ID_LABELS',(a.x+b.x)/2,(a.y+b.y)/2,`${l.nm} ${l.t==='pipe'?Math.round(l.D*1000)+'mm':''}`)}
+ for(const f of idV().inf)if(f.poly){o.push('0','POLYLINE','8','ID_INFLOWS','66','1','70','1');for(const p of f.poly)o.push('0','VERTEX','8','ID_INFLOWS','10',fx(p[0],3),'20',fx(p[1],3));o.push('0','SEQEND')}
+ o.push('0','ENDSEC','0','EOF');return o.join('\r\n')}
+IDTF.exp=()=>{const v=idV(),r=v.rpt||(v.rpt={ph:'act',crit:true,jn:true,cn:true,ctl:true,inf:true,out:true,cr:true,des:true,gf:true,prof:true});let h=idHead('8','Data export & reporting','Export the model to GIS, text, LandXML (Civil 3D round trip) or CAD, and build a printable report. Recommended: the final phase only, critical storms only, and summary tables.')+idNeed();
+ h+=`<h4>Export</h4><p>${idB('xGJ','🌍 GIS (GeoJSON)')} ${idB('xCSV','📄 Text (CSV tables)')} ${idB('xXML','🧩 LandXML (Civil 3D)')} ${idB('xDXF','📐 CAD (DXF)')} ${idB('xJS','💾 InfoDrainage-style model (JSON)')}</p>`;
+ const ck=(k,l)=>`<label class="idck"><input type="checkbox" data-ir="${k}"${r[k]?' checked':''}> ${l}</label>`;
+ h+=`<h4>Report builder</h4><div class="swf"><span>Phase</span><select data-ir="ph"><option value="act"${r.ph==='act'?' selected':''}>Active (final) phase only</option><option value="all"${r.ph==='all'?' selected':''}>All analysed phases</option></select><span>Storms</span>${ck('crit','Critical storms only')}</div>
+ <div class="idcks">${ck('cr','Analysis criteria')}${ck('inf','Inflow summary')}${ck('jn','Junctions')}${ck('cn','Connections')}${ck('ctl','Stormwater controls')}${ck('out','Outflow summary')}${ck('des','Pipe design results')}${ck('gf','Limit of discharge')}${ck('prof','Flow-path profile')}</div>
+ <p>${idB('rPrev','🔄 Update preview')} ${idB('rPrint','🖨 Print / PDF','idp')} ${idB('rHtml','⬇ Report (HTML)')}</p>`;if(IDS.prev)h+=`<iframe class="idprev" srcdoc="${esc(IDS.prev)}"></iframe>`;return h};
+function idRepBody(){const v=idV(),r=v.rpt,net=idNet(),R=v.res,T=idTabs().t,tb=([n,hh,rows])=>`<h3>${n[0]+n.slice(1).toLowerCase()}</h3>`+swTbl(hh,rows);let b='';
+ if(r.cr)b+=`<h2>Analysis criteria</h2>`+swTbl(['Item','Value'],[['Design storm (pipe design)',`1 in ${v.Tdes} yr`],['Storm set',`1 in ${v.sT} yr; ${v.sD} min; ${[v.sS&&'summer',v.sW&&'winter'].filter(Boolean).join(' + ')}`],['Cv summer / winter',`${v.Cv} / ${v.CvW}`],['Climate change / urban creep',`${v.cc} % / ${v.creep} %`],['Time of entry / max travel',`${v.te} / ${v.tmax} min`],['Min cover',v.cov+' m'],['Flood-risk margin',v.frm+' mm'],['Limit of discharge',v.qlim?fx(v.qlim,2)+' L/s':'–']]);
+ if(r.inf)b+='<h2>Inflow summary</h2>'+tb(T[2]);if(r.jn)b+='<h2>Junctions</h2>'+tb(T[0])+(R&&T[3]?tb(T[3]):'');if(r.cn)b+='<h2>Connections</h2>'+tb(T[1])+(R&&T[4]?tb(T[4]):'');
+ if(r.ctl&&Object.keys(v.ctl).length)b+='<h2>Stormwater controls</h2>'+swTbl(['Control','Type','Storage (m³)','Orifice Ø (mm)','Weir width (m)','Max volume (m³)','Available %'],Object.entries(v.ctl).filter(([id])=>net.N.has(id)).map(([id,c])=>{const x=R&&R.nodes.find(z=>z.id===id),cap=idCtlV(c,idCtlH(c));return[net.N.get(id).nm,ID_CK[c.k][1],fx(cap,1),Math.round((+c.od||0)*1000),c.ww||'–',x?fx(x.vol,1):'–',x?fx(100-x.vol/cap*100,1):'–']}));
+ if(r.out&&R)b+='<h2>Outflow summary</h2>'+swTbl(['Outfall','Critical storm','Discharged volume (m³)'],R.nodes.filter(x=>net.N.get(x.id)&&net.N.get(x.id).t==='out').map(x=>[x.nm,x.cs,fx(x.out,1)]));
+ if(r.des){const L=net.m.l.filter(l=>l.idD);if(L.length)b+='<h2>Pipe design (Modified Rational)</h2>'+swTbl(['Pipe','Ø (mm)','Slope 1:X','A imp (ha)','tc (min)','Flow (L/s)','Capacity (L/s)','V (m/s)'],L.map(l=>[l.nm,Math.round(l.D*1000),fx(1/l.idS,0),fx(l.idA,3),fx(l.idTc,1),fx(l.idQ,1),fx(l.idCap,1),fx(l.idV,2)]))}
+ if(r.gf&&+v.gArea){const G=idGf();b+='<h2>Limit of discharge – greenfield runoff (IH124)</h2>'+swTbl(['Area (ha)','SAAR','SOIL','QBAR (L/s)','Q1','Q30','Q100'],[[v.gArea,v.gSaar,G.S,fx(G.QBAR,2),fx(G.Q1,2),fx(G.Q30,2),fx(G.Q100,2)]])}
+ if(r.prof&&v.fp.a)b+='<h2>Flow-path long section</h2>'+idProf();return b}
+function idReport(){const v=idV(),r=v.rpt;swPal=SWP_L;let b='';try{if(r.ph==='all'&&v.ph.length>1){idPhSync();const pa=v.pa;v.ph.forEach((p,k)=>{if(p.go===false)return;idPhGo(k);b+=`<h1 style="font-size:17px">${esc(p.nm)}</h1>`+idRepBody()});idPhGo(pa)}else b=idRepBody()}finally{swPal=SWP_D}
+ return`<!doctype html><html><head><meta charset="utf-8"><title>Drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h3{font-size:12.5px;margin:8px 0 3px}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto}.swnote{color:#57606a;font-size:11px}</style></head><body><h1>Stormwater drainage design report</h1><div class="swnote">ParthaBridge · InfoDrainage workflow · ${new Date().toLocaleString()} · phase: ${esc((v.ph[v.pa]||{nm:'Phase 1'}).nm)}${v.res?' · critical storm: '+esc(v.res.crit):''}</div>${b}</body></html>`}
+
+// ── event binding (delegated on #swC)
+function idFile(acc,cb){const i=document.createElement('input');i.type='file';i.accept=acc;i.onchange=()=>{if(i.files[0])cb(i.files[0])};i.click()}
+const idTxt=(f,cb)=>{const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(f)};
+function idPlay(){if(IDS.play){clearInterval(IDS.play);IDS.play=0;swRender();return}const S=IDS.sim;if(!S)return;const R=S.st[S.view??S.crit],n=R.nh[Object.keys(R.nh)[0]].length;
+ IDS.play=setInterval(()=>{IDS.rep=(IDS.rep+Math.max(1,Math.round(n/150)))%n;const p=$('idProf'),r=$('idRep'),t=$('idRepT');if(!p){clearInterval(IDS.play);IDS.play=0;return}p.innerHTML=idProf();if(r)r.value=IDS.rep;if(t)t.textContent=`t = ${IDS.rep*S.oi} min`},120);swRender()}
+function idAct(a,el){const v=idV(),k=el.dataset.k;
+ switch(a){case'go':swGo();break;case'ex':idExample();break;case'tab':swTab=el.dataset.t;swRender();break;
+  case'xyz':idFile('.xyz,.txt,.csv,.asc',f=>idTxt(f,idXyz));break;
+  case'bg':idFile('.geojson,.json',f=>idTxt(f,t=>{try{if(IDS.bg)map.removeLayer(IDS.bg);IDS.bg=LF.geoJSON(JSON.parse(t),{style:{color:'#d2a8ff',weight:1.5,fillOpacity:0.05},pointToLayer:(_,ll)=>LF.circleMarker(ll,{radius:3,color:'#d2a8ff'})}).addTo(map);map.fitBounds(IDS.bg.getBounds());swMsg('Background data loaded.','ok');swRender()}catch(e){swMsg('Invalid GeoJSON: '+e.message,'er')}}));break;
+  case'bgX':if(IDS.bg)map.removeLayer(IDS.bg);IDS.bg=null;swRender();break;
+  case'zx':{const m=sw3M(),P=m.n.map(n=>swLL(n.x,n.y));if(SWD){const b=SWD.bb;P.push(swLL(b[0],b[1]),swLL(b[2],b[3]))}if(P.length)map.fitBounds(P,{padding:[20,20]});break}
+  case'srfMap':idSrfMap();break;case'infDem':idInfDem();break;case'infPoly':idInfPoly();break;
+  case'infAll':{const p=prompt('PIMP % for all inflows (preliminary and storage):','60');if(p!=null&&isFinite(+p)){v.inf.forEach(f=>{f.pimp=+p;f.pimpS=+p});idSave();swRender()}break}
+  case'infDel':v.inf.splice(+k,1);idSave();swRender();try{swMap()}catch(_){}break;
+  case'des':idDesign();break;case'val':IDS.val=idValidate();swRender();break;case'run':idSim().catch(e=>{IDS.run=false;swMsg('Simulation error: '+e.message,'er')});setTimeout(swRender,0);break;case'play':idPlay();break;
+  case'impF':idFile('.csv,.txt,.json,.geojson',idImpFile);break;case'impGo':idImpGo();break;
+  case'gfA':v.gArea=+v.inf.reduce((s,f)=>s+(+f.A||0),0).toFixed(3);idSave();swRender();break;
+  case'gfSet':v.qlim=+idGf().QBAR.toFixed(2);idSave();swMsg(`Limit of discharge set to ${v.qlim} L/s (QBAR).`,'ok');swRender();break;
+  case'phGo':idPhGo(+k);break;case'phDup':{idPhSync();const p=JSON.parse(JSON.stringify(v.ph[v.pa]));p.nm=p.nm+' (copy)';v.ph.push(p);idPhGo(v.ph.length-1);break}
+  case'phDel':if(confirm('Delete phase '+v.ph[+k].nm+'?')){v.ph.splice(+k,1);if(v.pa>=v.ph.length||v.pa===+k){v.pa=0;const p=v.ph[0];SW.v.m3=JSON.parse(JSON.stringify(p.m3||{n:[],l:[]}));v.inf=JSON.parse(JSON.stringify(p.inf||[]));v.ctl=JSON.parse(JSON.stringify(p.ctl||{}));sw3Changed(true)}else if(v.pa>+k)v.pa--;idSave();swRender()}break;
+  case'ins':{const l=$('idCl'),c=$('idCk');if(l&&l.value)idInsert(l.value,c.value);break}
+  case'cvt':{const n=$('idCn'),c=$('idCk');if(n&&n.value){const nd=sw3N(n.value);v.ctl[nd.id]=idCtlNew(c.value,nd);v.sel=nd.id;idSave();swRender()}break}
+  case'csel':v.sel=k;swRender();break;case'cdel':delete v.ctl[k];idSave();swRender();break;
+  case'qseA':{const c=v.ctl[k],net=idNet(),E=idQse(idCum(net,true).get(k)||0,idN('Cv'),+c.qa||idN('qlim')||10,(+c.ib||0)*idCtlA(c,0)/3600/(+c.sf||2));const H=idCtlH(c)-(+c.fb||0.2);let lo=10,hi=1e6;
+   for(let j=0;j<60;j++){const m=(lo+hi)/2;idCtlV({...c,At:m},H)<E.mid?lo=m:hi=m}c.At=Math.round(hi);idSave();swMsg(`Pond top area set to ${c.At} m² for ${fx(E.mid,0)} m³ (midpoint estimate).`,'ok');swRender();break}
+  case'pf':{const c=v.ctl[k],net=idNet(),cap=idCtlV(c,idCtlH(c)-(+c.fb||0));c.pf=+idPassF(idCum(net,true).get(k)||0,idN('Cv'),cap,(+c.ib||0)*idCtlA(c,0)/3600/(+c.sf||2)).toFixed(2);c.qa=c.pf;idSave();swRender();break}
+  case'orA':{const c=v.ctl[k],Q=+c.qa||idN('qlim')||10;c.od=+idOrD(Q,+c.cd||0.6,idCtlH(c)-(+c.fb||0.2)-(+c.od||0.1)/2).toFixed(3);idSave();swMsg(`Orifice set to ${Math.round(c.od*1000)} mm for ${fx(Q,1)} L/s.`,'ok');swRender();break}
+  case'xGJ':dl('drainage-network.geojson',JSON.stringify(idGJ(),null,1),'application/geo+json');v.exp=1;idSave();break;
+  case'xCSV':dl('drainage-tables.csv',idTabs().csv,'text/csv');v.exp=1;idSave();break;
+  case'xXML':dl('drainage-network.xml',idLandXml(),'application/xml');v.exp=1;idSave();break;
+  case'xDXF':dl('drainage-network.dxf',idDxf(),'application/dxf');v.exp=1;idSave();break;
+  case'xJS':dl('drainage-model.json',JSON.stringify({n:sw3M().n,l:sw3M().l,inf:v.inf,ctl:v.ctl,crit:Object.fromEntries(Object.keys(ID_DEF).filter(x=>!['inf','ctl','ph','res'].includes(x)).map(x=>[x,v[x]]))},null,1),'application/json');v.exp=1;idSave();break;
+  case'rPrev':IDS.prev=idReport();swRender();break;case'rHtml':dl('drainage-report.html',idReport(),'text/html');v.exp=1;idSave();break;
+  case'rPrint':{const html=idReport(),f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){dl('drainage-report.html',html,'text/html')}setTimeout(()=>f.remove(),60000)};document.body.appendChild(f);f.srcdoc=html;v.exp=1;idSave();break}}}
+function idFill(arr,f,val,num){if(String(val).startsWith('=')){const x=String(val).slice(1);arr.forEach(o=>o[f]=num?+x:x);return true}return false}
+function idChange(e){const t=e.target,d=t.dataset,v=idV();let re=true;
+ if(d.ik){const k=d.ik;v[k]=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;if(['Tdes','Cv','lib','mtch','pd'].includes(k))re=true;
+  if(k==='rv'){IDS.rv=t.value;if(IDS.sim)IDS.sim.view=t.value==='crit'?null:+t.value;IDS.rep=0}else if(k==='gi')IDS.gi=t.value;else if(k==='fpa'||k==='fpb'){v.fp[k==='fpa'?'a':'b']=t.value}else if(k==='gReg'&&ID_GR[t.value])[v.gG1,v.gG30,v.gG100]=ID_GR[t.value];
+  if(k==='sTr'&&IDS.srf)IDS.srf.setOpacity(1-(+t.value||0)/100);if(['sMin','sMax','sCi'].includes(k)&&IDS.srf){map.removeLayer(IDS.srf);IDS.srf=null;idSrfMap()}idSave()}
+ else if(d.if){const[i,f]=d.if.split('.'),num=f!=='nm'&&f!=='node';if(!idFill(v.inf,f,t.value,num))v.inf[+i][f]=num?+t.value:t.value;idSave()}
+ else if(d.in){const[i,f]=d.in.split('.'),m=sw3M(),val=t.value,num=f!=='nm',sc=f==='dm'?0.001:1;sw3Snap();
+  if(String(val).startsWith('=')){m.n.forEach(n=>{n[f]=num?+val.slice(1)*sc:val.slice(1);if(f==='d')delete n.iv})}else{const n=m.n[+i];n[f]=num?+val*sc:val;if(f==='d')delete n.iv}sw3Changed(true)}
+ else if(d.il){const[i,f]=d.il.split('.'),m=sw3M(),val=t.value,sc=f==='D'?0.001:1;sw3Snap();const set=l=>{l[f]=f==='nm'?val.replace(/^=/,''):+String(val).replace(/^=/,'')*sc;if(f==='D')l.idD=false};
+  if(String(val).startsWith('='))m.l.forEach(set);else set(m.l[+i]);sw3Changed(true)}
+ else if(d.im){const I=IDS.imp;if(d.im.startsWith('f.'))I.f[d.im.slice(2)]=t.value;else I[d.im]=d.im==='hr'?Math.max(0,+t.value|0):t.value}
+ else if(d.ip!=null){v.ph[+d.ip].nm=t.value;idSave();re=false}else if(d.ipg!=null){v.ph[+d.ipg].go=t.checked;idSave()}
+ else if(d.ic){const[id,f]=d.ic.split('.'),c=v.ctl[id];if(c){c[f]=t.value===''?'':+t.value;if(f==='qa')c.pf=0;idSave()}}
+ else if(d.ir){const r=v.rpt;r[d.ir]=t.type==='checkbox'?t.checked:t.value;idSave();re=false}else return;
+ if(re)swRender()}
+function idBind(){const c=$('swC');if(!c||c.__id)return;c.__id=1;
+ c.addEventListener('click',e=>{const b=e.target.closest('[data-ia]');if(!b||!IDTF[swTab]&&b.dataset.ia!=='tab')return;e.preventDefault();try{idAct(b.dataset.ia,b)}catch(err){console.error(err);swMsg('Error: '+err.message,'er')}});
+ c.addEventListener('change',e=>{if(!IDTF[swTab]||e.target.id==='idRep')return;try{idChange(e)}catch(err){console.error(err);swMsg('Error: '+err.message,'er')}});
+ c.addEventListener('input',e=>{if(e.target.id!=='idRep')return;IDS.rep=+e.target.value;const p=$('idProf'),t=$('idRepT');if(p)p.innerHTML=idProf();if(t)t.textContent=`t = ${IDS.rep*IDS.sim.oi} min`})}
+function idRender(){const c=$('swC');idBind();try{c.innerHTML=`<div class="idw">${IDTF[swTab]()}</div>`}catch(e){console.error(e);c.innerHTML='<p class="swer">Error: '+esc(e.message)+'</p>'}}
+setTimeout(()=>{try{Object.assign(window.__bridge||(window.__bridge={}),{idV,idSim,idDesign,idExample,idNet,IDS,idReport,idTab:t=>{swTab=t;swRender()}})}catch(_){}},0);
+
 
 const SEC={};
 const V3=$('v3d'),ren=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -3861,7 +4305,7 @@ $('siReparse').onclick=()=>{const f=SI.files.find(f=>f.name===$('siRaw').dataset
 $('siGo').onclick=siApply;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('siApp').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('siApp').hidden=true});
 // ───────────────────────── stormwater drainage ─────────────────────────
-var SW={on:false,v:{}},SWR=null,SWD=null,swLayer=LF.layerGroup().addTo(map),swBusy=false,swTab='catch',swTm=0;
+var SW={on:false,v:{}},SWR=null,SWD=null,swLayer=LF.layerGroup().addTo(map),swBusy=false,swTab='wf',swTm=0;
 const G9=9.81;
 const SW_STD={
  MSMA:{n:'MSMA 2nd Ed. – Malaysia (DID 2012)',lam:61.976,kap:0.145,the:0.122,eta:0.818,cc:1,Td:10,Tp:10,Tcv:50,Tb:100,spr:2,nG:0.016,nP:0.013,vmin:0.6,vmax:4,dmin:300,cov:0.6,mh:100,fb:1,tcm:'bw',scm:'csu',qf:1,rl:80,
@@ -3896,7 +4340,7 @@ const SWF=[
  ['Bridge waterway & scour',[['nR','River Manning n'],['Qo','Q override (m³/s, 0 = auto)'],['So','Bed slope override (%, 0 = DEM)'],['fb','Freeboard (m, −1 = IRC:5 table)'],['scm','Scour method','s',[['csu','HEC-18 / CSU'],['lacey','Lacey / IRC:78']]],['d50','Bed d50 (mm)'],['K1','Pier nose','s',[['1','Round / circular'],['1.1','Square'],['0.9','Sharp']]],['qf','Scour discharge factor']]],
  ['Detention / OSD',[['Cpre','C pre-development'],['Cpost','C post-development'],['tpre','Pre-dev Tc (min)'],['Hd','Tank depth (m)'],['Cd','Orifice Cd']]]
 ];
-const SWTABS=[['m3','🧊 3D modeller'],['catch','Catchments'],['rain','Rainfall'],['deck','Deck drainage'],['pipe','Pipe network'],['chan','Channels & culverts'],['river','Waterway & scour'],['osd','Detention'],['sum','Summary']];
+const SWTABS=[['wf','🧭 Workflow'],['srf','1 · Surface & background'],['m3','2 · Model build (3D)'],['inf','2 · Inflows & PIMP'],['tbl','2 · Tables & flow path'],['catch','2 · DEM catchments'],['rnm','3 · Rainfall manager'],['rain','3 · IDF rainfall'],['pdes','3 · Pipe design'],['sim','3.2 · Simulation (no flood)'],['imp','4 · Data import'],['gf','5 · Limit of discharge'],['pond','6 · Phases & pond'],['suds','7 · SuDS design'],['exp','8 · Export & report'],['pipe','Bridge · approach pipes'],['deck','Bridge · deck drainage'],['chan','Bridge · channels & culverts'],['river','Bridge · waterway & scour'],['osd','Bridge · detention'],['sum','Bridge · summary']];
 const sv=k=>{const x=+SW.v[k];return isFinite(x)?x:0};
 const swSs=v=>isFinite(v)?fx(v,1):'–';
 function swPreset(k){const p=SW_STD[k]||SW_STD.MSMA;SW.v.std=SW_STD[k]?k:'MSMA';for(const q of SW_PK)SW.v[q]=p[q]}
@@ -4218,7 +4662,7 @@ const SWTF={
 function swRender(){if(!$('swApp')||$('swApp').hidden)return;
  $('swTabs').innerHTML=SWTABS.map(([k,n])=>`<button data-t="${k}" class="${k===swTab?'on':''}">${n}</button>`).join('');
  $('swC').classList.toggle('sw3on',swTab==='m3');if(swTab==='m3'){try{sw3Mount()}catch(e){console.error(e);$('swC').innerHTML='<p class="swer">3D modeller error: '+esc(e.message)+'</p>'}return}
- const R=SWR;let h;
+ if(typeof IDTF!=='undefined'&&IDTF[swTab]){idRender();return}const R=SWR;let h;
  if(!(RS&&AL)&&!SW.v.site&&!(SW.v.pts||[]).length)h='<p class="swnote">Define the alignment and bridge first (Steps 0–4) – or use <b>📍 Pick site on map</b> / <b>➕ Pick design points</b> (left panel) to run a stand-alone catchment and culvert design anywhere on the map.</p><p><button class="swgo">🚀 Start modelling</button> <span class="swnote">picks a site, analyses the terrain and builds the 3D drainage model</span></p>';
  else if(!R)h='<p class="swnote">Calculating…</p>';else try{h=SWTF[swTab](R,true)}catch(e){console.error(e);h='<p class="swer">Render error: '+esc(e.message)+'</p>'}
  if(!h&&R&&!(RS&&AL))h='<p class="swnote">Stand-alone site design – deck drainage and bridge detention need a bridge (Steps 0–4). See <b>Catchments</b> and <b>Channels &amp; culverts</b> for the design points.</p>';
@@ -4297,7 +4741,7 @@ function swDxf(){const R=SWR;if(!R){status('Nothing to export yet.','wn');return
  if(SWD&&!R.stale){const{nx,ny,c,x0,y0,acc,dir}=SWD,thr=sv('thr')*1e4/(c*c);for(let k=0;k<nx*ny;k++)if(acc[k]>=thr&&dir[k]>=0)PL('SW_STREAM',[[x0+(k%nx)*c,y0+((k/nx)|0)*c],[x0+(dir[k]%nx)*c,y0+((dir[k]/nx)|0)*c]]);
   for(const x of R.X){CI('SW_CATCHMENT',x.x,x.y,3);TX('SW_CATCHMENT',x.x+4,x.y,4,`${x.id} A=${fx(x.Aha,2)}ha Q=${fx(x.Q,3)}m3/s`)}}
  o.push('0','ENDSEC','0','EOF');dl('drainage.dxf',o.join('\r\n'),'application/dxf');status('Drainage DXF exported (local metres: plan, streams, network and long sections).','ok')}
-function swReport(){const R=SWR;if(!R)return null;let b='';swPal=SWP_L;try{for(const[k,n]of SWTABS)if(k!=='m3')b+=`<h2>${n}</h2>`+SWTF[k](R,false);const nm=sw3Rep();if(nm)b+='<h2>Drainage network model (3D modeller)</h2>'+nm}finally{swPal=SWP_D}const st=SW_STD[SW.v.std];
+function swReport(){const R=SWR;if(!R)return null;let b='';swPal=SWP_L;try{for(const[k,n]of SWTABS)if(SWTF[k])b+=`<h2>${n}</h2>`+SWTF[k](R,false);const nm=sw3Rep();if(nm)b+='<h2>Drainage network model (3D modeller)</h2>'+nm}finally{swPal=SWP_D}const st=SW_STD[SW.v.std];
  return`<!doctype html><html><head><meta charset="utf-8"><title>Stormwater drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h4{font-size:12.5px;margin:10px 0 4px}h4 small{color:#57606a;font-weight:400}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto;border:1px solid #d0d7de;margin:4px 0}img{max-width:100%;max-height:520px}.swok{color:#1a7f37}.swwn{color:#9a6700}.swer{color:#cf222e}.swnote{color:#57606a;font-size:11px;margin:4px 0}.swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{border:1px solid #d0d7de;border-radius:4px;padding:4px 8px;min-width:120px}.swg b{display:block;font-size:13px}.swg span{font-size:10px;color:#57606a}h2{break-after:avoid}svg,img,tr{break-inside:avoid}</style></head><body>
 <h1>Stormwater drainage – design calculations</h1><div class="swnote">ParthaBridge · ${new Date().toLocaleString()} · ${esc(st.n)} · ${AL&&RS?`bridge ${fx(AL.L,1)} m × ${fx(RS.D.W,2)} m · approaches ${sv('appL')} m each end`:'stand-alone site design'}${SW.v.site?` · site ${SW.v.site.lat.toFixed(5)}, ${SW.v.site.lon.toFixed(5)}`:''}${(SW.v.pts||[]).length?` · ${SW.v.pts.length} design point(s)`:''}</div>${b}</body></html>`}
 function swPrint(){const html=swReport();if(!html){status('Nothing to report yet.','wn');return}const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
