@@ -2188,7 +2188,7 @@ IDTF.inf=()=>{const v=idV(),net=idNet();let h=idHead('2','Inflows (catchments) &
  h+=`<p>${idB('infDem','⛰ Create inflows from DEM (per junction)')} ${idB('infPoly','✏ Draw catchment on map')} ${idB('infAll','= Set PIMP for all')}</p>`;
  if(!v.inf.length)return h+'<div class="swnote">No inflows yet.</div>';const ops=net.m.n.filter(n=>n.t!=='out').map(n=>[n.id,n.nm]);
  h+=`<table class="swtb idtb"><tr><th>Name</th><th>Area (ha)</th><th>Prelim. PIMP %</th><th>Storage PIMP %</th><th>Imp. area (ha)</th><th>Connected to</th><th></th></tr>`;
- v.inf.forEach((f,k)=>h+=`<tr><td><input data-if="${k}.nm" value="${esc(f.nm)}"></td><td><input data-if="${k}.A" type="number" step="any" value="${f.A}"></td><td><input data-if="${k}.pimp" type="number" value="${f.pimp}"></td><td><input data-if="${k}.pimpS" type="number" value="${f.pimpS??f.pimp}"></td><td>${fx(idAimp(f),3)}</td><td><select data-if="${k}.node">${ops.map(([a,b])=>`<option value="${a}"${a===f.node?' selected':''}>${esc(b)}</option>`).join('')}</select></td><td>${idB('infDel','✖','',` data-k="${k}"`)}</td></tr>`);
+ v.inf.forEach((f,k)=>h+=`<tr><td><input data-if="${k}.nm" value="${esc(f.nm)}"></td><td><input data-if="${k}.A" inputmode="decimal" title="Type =value to fill the whole column" value="${f.A}"></td><td><input data-if="${k}.pimp" inputmode="decimal" title="Type =value to fill the whole column" value="${f.pimp}"></td><td><input data-if="${k}.pimpS" inputmode="decimal" title="Type =value to fill the whole column" value="${f.pimpS??f.pimp}"></td><td>${fx(idAimp(f),3)}</td><td><select data-if="${k}.node">${ops.map(([a,b])=>`<option value="${a}"${a===f.node?' selected':''}>${esc(b)}</option>`).join('')}</select></td><td>${idB('infDel','✖','',` data-k="${k}"`)}</td></tr>`);
  const tA=v.inf.reduce((s,f)=>s+(+f.A||0),0),tI=v.inf.reduce((s,f)=>s+idAimp(f),0);
  return h+`<tr><th>Total</th><th>${fx(tA,3)}</th><th colspan="2">${fx(tI/tA*100,1)} % weighted</th><th>${fx(tI,3)}</th><th colspan="2"></th></tr></table><div class="swnote">Tip: type <b>=</b> followed by a value in any cell (e.g. <b>=60</b>) to fill the whole column.</div>`};
 
@@ -2367,12 +2367,19 @@ function idImpGo(){const I=IDS.imp,{rows}=idCsv(I.txt,I.dl,I.hr),m=sw3M(),v=idV(
    const ex=m.l.find(l=>l.a===a.id&&l.b===b.id);if(ex){Object.assign(ex,o);up++}else{sw3AddL('pipe',a,b,{...o,...(g(r,'nm')?{nm:g(r,'nm')}:{})});n++}})
  else rows.forEach(r=>{const nd=byN.get(g(r,'node'));v.inf.push({id:sw3Id(),nm:g(r,'nm')||'C'+(v.inf.length+1),node:nd?nd.id:'',A:+g(r,'A')||0,pimp:+g(r,'pimp')||60,pimpS:+g(r,'pimp')||60});n++});
  v.imp=1;sw3Changed(true);idSave();IDS.imp={kind:'geo',msg:`Imported ${n} new and updated ${up} existing ${I.t==='jn'?'junctions':I.t==='cn'?'connections':'inflows'}.`};swRender()}
-function idGeo(j){const F=(j.features||[j]).filter(f=>f&&f.geometry),m=sw3M(),xy=c=>swXY(c[1],c[0]);let a=0,b=0,c=0;sw3Snap();
- for(const f of F)if(f.geometry.type==='Point'){const p=xy(f.geometry.coordinates),pr=f.properties||{};sw3AddN(/out/i.test(pr.type||'')?'out':'mh',p[0],p[1],pr.name?{nm:String(pr.name)}:{});a++}
+function idGeo(j){const F=(j.features||[j]).filter(f=>f&&f.geometry),m=sw3M(),v=idV(),xy=c=>swXY(c[1],c[0]),num=x=>x!=null&&x!==''&&isFinite(+x)?+x:null;let a=0,b=0,c=0,up=0;sw3Snap();
+ const byN=new Map(m.n.map(n=>[n.nm,n]));
+ for(const f of F)if(f.geometry.type==='Point'){const p=xy(f.geometry.coordinates),pr=f.properties||{},nm=pr.name!=null?String(pr.name):'';let n=nm&&byN.get(nm);
+  if(n){n.x=+p[0].toFixed(2);n.y=+p[1].toFixed(2);up++}else{n=sw3AddN(/out/i.test(pr.type||'')?'out':'mh',p[0],p[1],nm?{nm}:{});if(nm)byN.set(nm,n);a++}
+  const dm=num(pr.diameter_mm),iv=num(pr.invert),cl=num(pr.cover);if(dm>0)n.dm=dm/1000;if(iv!=null)n.iv=iv;if(cl!=null&&iv!=null&&cl>iv)n.d=+(cl-iv).toFixed(3)}
  const near=(p)=>{let best=null,d=6;for(const n of m.n){const e=Math.hypot(n.x-p[0],n.y-p[1]);if(e<d){d=e;best=n}}return best||sw3AddN('mh',p[0],p[1])};
- for(const f of F)if(/LineString/.test(f.geometry.type)){const L=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates;for(const ln of L){const A=near(xy(ln[0])),B=near(xy(ln[ln.length-1]));const pr=f.properties||{},D=+(pr.diameter||pr.D||0);sw3AddL('pipe',A,B,D>0?{D:D>10?D/1000:D}:{});b++}}
- sw3Changed(false);for(const f of F)if(/Polygon/.test(f.geometry.type)){const R=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0],pr=f.properties||{};idPolyInf(R.map(xy),String(pr.name||'C'+(idV().inf.length+1)),pr.pimp!=null?+pr.pimp:undefined);c++}
- sw3Changed(true);return`GeoJSON imported: ${a} junctions, ${b} connections (connected by geometry), ${c} inflows.`}
+ for(const f of F)if(/LineString/.test(f.geometry.type)){const L=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates,pr=f.properties||{};
+  for(const ln of L){const A=(pr.us!=null&&byN.get(String(pr.us)))||near(xy(ln[0])),B=(pr.ds!=null&&byN.get(String(pr.ds)))||near(xy(ln[ln.length-1]));
+   const D=num(pr.diameter_mm)!=null?num(pr.diameter_mm)/1000:num(pr.diameter??pr.D),o={};if(D>0)o.D=D>10?D/1000:D;const ia=num(pr.us_il),ib=num(pr.ds_il);if(ia!=null)o.ia=ia;if(ib!=null)o.ib=ib;
+   const ex=m.l.find(l=>l.a===A.id&&l.b===B.id);if(ex){Object.assign(ex,o);up++}else{sw3AddL('pipe',A,B,{...o,...(pr.name?{nm:String(pr.name)}:{})});b++}}}
+ sw3Changed(false);for(const f of F)if(/Polygon/.test(f.geometry.type)){const R=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0],pr=f.properties||{},nm=String(pr.name||'C'+(v.inf.length+1));
+  const k=v.inf.findIndex(x=>x.nm===nm);if(k>=0)v.inf.splice(k,1);idPolyInf(R.map(xy),nm,pr.pimp!=null?+pr.pimp:undefined);const nd=pr.node!=null&&byN.get(String(pr.node));if(nd)v.inf[v.inf.length-1].node=nd.id;k>=0?up++:c++}
+ sw3Changed(true);return`GeoJSON imported: ${a} junctions, ${b} connections, ${c} inflows added; ${up} existing items updated (matched by name).`}
 
 // ── 5 · Limit of discharge – greenfield runoff (IH124 / ICP SuDS)
 const ID_SOIL=[0.15,0.3,0.4,0.45,0.5];
@@ -2508,7 +2515,7 @@ function idChange(e){const t=e.target,d=t.dataset,v=idV();let re=true;
  if(d.ik){const k=d.ik;v[k]=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;if(['Tdes','Cv','lib','mtch','pd'].includes(k))re=true;
   if(k==='rv'){IDS.rv=t.value;if(IDS.sim)IDS.sim.view=t.value==='crit'?null:+t.value;IDS.rep=0}else if(k==='gi')IDS.gi=t.value;else if(k==='fpa'||k==='fpb'){v.fp[k==='fpa'?'a':'b']=t.value}else if(k==='gReg'&&ID_GR[t.value])[v.gG1,v.gG30,v.gG100]=ID_GR[t.value];
   if(k==='sTr'&&IDS.srf)IDS.srf.setOpacity(1-(+t.value||0)/100);if(['sMin','sMax','sCi'].includes(k)&&IDS.srf){map.removeLayer(IDS.srf);IDS.srf=null;idSrfMap()}idSave()}
- else if(d.if){const[i,f]=d.if.split('.'),num=f!=='nm'&&f!=='node';if(!idFill(v.inf,f,t.value,num))v.inf[+i][f]=num?+t.value:t.value;idSave()}
+ else if(d.if){const[i,f]=d.if.split('.'),num=f!=='nm'&&f!=='node',raw=String(t.value).trim();if(num&&!isFinite(+raw.replace(/^=/,''))){swMsg('Enter a number (or =value to fill the column).','er');swRender();return}if(!idFill(v.inf,f,raw,num))v.inf[+i][f]=num?+raw:t.value;idSave()}
  else if(d.in){const[i,f]=d.in.split('.'),m=sw3M(),val=t.value,num=f!=='nm',sc=f==='dm'?0.001:1;sw3Snap();
   if(String(val).startsWith('=')){m.n.forEach(n=>{n[f]=num?+val.slice(1)*sc:val.slice(1);if(f==='d')delete n.iv})}else{const n=m.n[+i];n[f]=num?+val*sc:val;if(f==='d')delete n.iv}sw3Changed(true)}
  else if(d.il){const[i,f]=d.il.split('.'),m=sw3M(),val=t.value,sc=f==='D'?0.001:1;sw3Snap();const set=l=>{l[f]=f==='nm'?val.replace(/^=/,''):+String(val).replace(/^=/,'')*sc;if(f==='D')l.idD=false};
