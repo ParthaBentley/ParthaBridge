@@ -494,12 +494,17 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #psHM .pshmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1100px}
 #psHM .pshmt{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
 #psHM .pshmt:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 18px #0008}
-#coBody .cohmh{margin:14px 4px 12px;font-size:18px;color:#e6edf3}#coBody .cohmh small{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px}
-#coBody .pshmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1200px}
-#coBody .pshmt{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
-#coBody .pshmt:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 18px #0008}
-#coBody .pshmt i{font-style:normal;font-size:50px;line-height:1}#coBody .pshmt b{font-size:19px}#coBody .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}#coBody .pshmt em{font-style:normal;font-size:12px;font-weight:600;color:var(--c);background:#0d1117;border-radius:10px;padding:2px 10px}
+:is(#coBody,#mhB) .cohmh{margin:14px 4px 12px;font-size:18px;color:#e6edf3}:is(#coBody,#mhB) .cohmh small{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px}
+:is(#coBody,#mhB) .pshmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1200px}
+:is(#coBody,#mhB) .pshmt{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
+:is(#coBody,#mhB) .pshmt:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 18px #0008}
+:is(#coBody,#mhB) .pshmt i{font-style:normal;font-size:50px;line-height:1}:is(#coBody,#mhB) .pshmt b{font-size:19px}:is(#coBody,#mhB) .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}:is(#coBody,#mhB) .pshmt em{font-style:normal;font-size:12px;font-weight:600;color:var(--c);background:#0d1117;border-radius:10px;padding:2px 10px}
 #psHM .pshmt i{font-style:normal;font-size:54px;line-height:1}#psHM .pshmt b{font-size:19px}#psHM .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}
+
+#mhApp{position:fixed;top:0;right:0;bottom:0;left:74px;z-index:8000;background:#0d1117;display:flex;flex-direction:column}#mhApp[hidden]{display:none}
+#mhApp .pssc{flex:1;overflow:auto;padding:10px 14px;font-size:13px}#mhT small{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px;text-transform:uppercase;letter-spacing:.5px}
+#mhB .pshmt .mhn{position:absolute;top:10px;left:12px;font-size:12px;color:#8b949e;font-weight:700}#mhB .pshmt{position:relative}
+#app:has(#steps[data-g=dc]):not(.ribx) aside{flex:1;width:auto;max-width:none}#app:has(#steps[data-g=dc]):not(.ribx) #vMain{display:none}
 </style>
 </head>
 <body>
@@ -972,6 +977,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
   <div class="dwtb"><b class="ttl" style="color:#56d364">📑 Partha Contract Management</b><div id="cmTabs"></div><span style="flex:1"></span><label class="cack" title="Approval workflows route each document to a role – switch role to approve as that person">👤 Acting as <select id="cmMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="cmApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="cmClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="cmBody"></div>
 </div>
+<div id="mhApp" hidden><div class="dwtb"><b class="ttl" id="mhT"></b><span style="flex:1"></span><button id="mhX" title="Close the tools page">✕ Close</button></div><div class="pssc" id="mhB"></div></div>
 <div id="coApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#56d364">🌱 Partha Carbon</b><div id="coTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="coApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="coClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="coBody"></div>
@@ -5991,7 +5997,8 @@ const RIB=[
  ['dc','📁','Documents','Project documents – folders and files'],
  ['ps','⚙️','Settings','Partha Settings']];
 let RIBG=localStorage.pbRib||'bd';
-function ribSubs(g){switch(g){
+function ribSubs(g){const S=ribSubs0(g);return MHM[g]?[['home',g==='bd'?'🏠 All design steps':'🏠 All tools',()=>mhOpen(g),!$('mhApp').hidden&&MHG===g],...S]:S}
+function ribSubs0(g){switch(g){
  case'sw':return SWTABS.map(([k,n])=>[k,n,()=>{swOpen();swTab=k;swRender()},!$('swApp').hidden&&swTab===k]);
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
@@ -7188,6 +7195,25 @@ function psHomeR(){const h=$('psHM');if(!h)return;h.innerHTML=`<h3 class="pshmh"
 function psHome(){$('psApp').hidden=false;try{pwFront('psApp')}catch(_){}psTab('home')}
 $('psHM').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;const k=t.dataset.go;if(k==='users'||k==='roles'||k==='groups')usOpen(k);else psTab(k)});
 
+
+const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],ps:['psApp'],dc:[]};let MHG=null;
+const MHC=['#2f81f7','#a371f7','#db6d28','#3fb950','#d29922','#ff00ff','#39c5cf','#f85149','#2ea043','#bc8cff','#e3b341','#58a6ff'];
+const MHD={
+ bd:{0:['🛣','Draw the road alignment on the map and terrain'],1:['🏗','Soil data, boreholes, piles and footings'],2:['🗼','Pier type, size and layout'],3:['🌉','Spans, girders and superstructure section'],4:['🟫','Deck slab, surfacing and cross-fall'],5:['🚧','Traffic barriers and parapets'],6:['⚖','Design loads and load combinations'],7:['🔩','Reinforcement design and drawings'],8:['📏','Bar bending schedule from the reinforcement'],9:['📐','General arrangement and detail drawings'],10:['📋','Design summary and quantities'],11:['📤','Export model, IFC and reports']},
+ sw:{m3:['🧊','Model pipes, pits and channels in 3D on the terrain'],catch:['🗺','Catchment areas and runoff coefficients'],rain:['🌧','Design rainfall intensity and storm events'],deck:['🌉','Deck drainage – scuppers and gutter flow'],pipe:['🚰','Pipe sizing, capacity and hydraulic grade line'],chan:['〰','Open channels and culvert hydraulics'],river:['🌊','Waterway area, afflux and pier scour'],osd:['🛢','On-site detention storage sizing'],sum:['📋','Drainage results summary and report']},
+ fd:{sch:['📅','Import a Primavera P6 or MS Project XML schedule'],map:['🔗','Link activities to 3D elements – manual, auto or AI'],sim:['▶','Play the construction sequence in 3D'],vid:['🎥','Record the 4D simulation as an MP4 video']},
+ ca:{tests:['🧪','Set up clash tests, tolerances and rules'],res:['📊','Clash results, grouping and 3D highlight'],'3d':['🧊','Federated 3D viewer of all models'],mx:['🧮','Clash matrix across disciplines'],sets:['🎯','Search sets that define clash scopes'],util:['🔧','Load models and utilities'],iss:['🎫','Approve clashes and sync to the issue tracker']},
+ cm:{dash:['📊','Contract value, changes and cash flow at a glance'],prime:['📜','Owner contracts, schedule of values and billing'],com:['🤝','Subcontracts and purchase orders'],ins:['🛡','Certificates of insurance, expiry and requests'],ev:['⚡','Capture potential changes and their cost impact'],rfq:['📨','Request and compare subcontractor quotes'],co:['🔁','Prime and commitment change orders'],bud:['💼','Budget, cost codes and cost types'],fc:['📈','Forecast to complete and projected cost'],inv:['🧾','Owner and subcontractor invoices'],dc:['💸','Direct costs – expenses, labour and invoices'],ap:['✅','Approval routing and workflow']}};
+function mhHideOthers(g){Object.entries(MHW).forEach(([k,ids])=>{if(k===g)return;ids.forEach(id=>{const e=$(id);if(e&&!e.hidden&&!(PWP&&PWP.id===id))e.hidden=true})});if(MHG!==g)$('mhApp').hidden=true}
+function mhOpen(g){const r=RIB.find(x=>x[0]===g);if(!r||!MHM[g])return;MHG=g;const a=$('mhApp'),rb=$('rib');a.hidden=false;a.style.left=(rb&&rb.offsetWidth?Math.round(rb.getBoundingClientRect().right):0)+'px';
+ $('mhT').innerHTML=`${r[1]} ${dwE(r[3].split(' – ')[0].split(' (')[0])} <small>${g==='bd'?'Choose a design step':'Choose a tool to open it'}</small>`;
+ const D=MHD[g]||{},T=g==='bd'?STEPS.map((n,i)=>[String(i),n]):ribSubs0(g).map(x=>[x[0],x[1]]);
+ $('mhB').innerHTML=`<div class="pshmg">${T.map(([k,n],i)=>{const d=D[k]||['',''],nm=n.replace(/^[^\w(]+\s/,''),st=g==='bd'?(($('st'+k)||{}).textContent||'').trim():'';
+  return`<button class="pshmt" data-mi="${dwE(k)}" style="--c:${MHC[i%MHC.length]}">${g==='bd'?`<span class="mhn">Step ${k}</span>`:''}<i>${d[0]||(n.match(/^[^\w(]+/)||['📄'])[0].trim()}</i><b>${dwE(nm)}</b>${st?`<em>${dwE(st)}</em>`:''}<span>${dwE(d[1]||'')}</span></button>`}).join('')}</div>`}
+$('mhB').addEventListener('click',e=>{const t=e.target.closest('[data-mi]');if(!t)return;const g=MHG,k=t.dataset.mi;$('mhApp').hidden=true;
+ if(g==='bd'){const b=document.querySelector(`#bdList button[data-i="${k}"]`);if(b)b.click()}else{const x=ribSubs0(g).find(y=>y[0]===k);if(x){x[2]();const id=MHM[g];try{pwFront(id)}catch(_){}}}setTimeout(ribRender,60)});
+$('mhX').addEventListener('click',()=>{$('mhApp').hidden=true;setTimeout(ribRender,60)});
+
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
  if(RIBG==='wf'&&!wfOn)RIBG='bd';
@@ -7197,7 +7223,7 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
  $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
-function ribGo(g){const A=$('app');if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
+function ribGo(g){const A=$('app');if(g!=='_col'&&g!==RIBG){mhHideOthers(g);if(MHM[g]&&!(PWP&&PWP.id===MHM[g]))setTimeout(()=>mhOpen(g),0)}else if(g===RIBG&&MHM[g]&&MHM[g]!=='-'&&$(MHM[g]).hidden&&$('mhApp').hidden)setTimeout(()=>mhOpen(g),0);if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b)ribGo(b.dataset.rg)});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-rs]');if(b){const S=ribSubs(RIBG)[+b.dataset.rs];if(S){S[2]();setTimeout(ribRender,60)}return}
