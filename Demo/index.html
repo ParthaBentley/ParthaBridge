@@ -69,6 +69,7 @@ label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--tx)} label.c
 input,select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px 7px;font:inherit;width:100%}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cards.c3{grid-template-columns:1fr 1fr 1fr}
+h4.prh{margin:14px 0 4px;font-size:13px;color:#e6edf3;border-top:1px solid #30363d;padding-top:10px}
 .card{border:1px solid var(--bd);border-radius:8px;padding:6px 8px;cursor:pointer;background:var(--bg)}
 .card:hover{border-color:var(--mu)}
 .card.sel{border-color:var(--ac);background:#132136}
@@ -631,17 +632,33 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
     <div class="card" data-v="hammer"><svg viewBox="0 0 60 40"><path d="M6 2h48v5l-18 6h-12l-18-6z" fill="#a9a49a"/><rect x="24" y="13" width="12" height="27" fill="#a9a49a"/></svg><b>Hammerhead</b><span>Single column</span></div>
     <div class="card" data-v="multi"><svg viewBox="0 0 60 40"><rect x="4" y="2" width="52" height="8" fill="#a9a49a"/><g fill="#a9a49a"><rect x="9" y="10" width="7" height="30"/><rect x="26.5" y="10" width="7" height="30"/><rect x="44" y="10" width="7" height="30"/></g></svg><b>Multi-column bent</b><span>Frame with cap beam</span></div>
     <div class="card" data-v="wall"><svg viewBox="0 0 60 40"><rect x="4" y="2" width="52" height="7" fill="#a9a49a"/><rect x="9" y="9" width="42" height="31" fill="#a9a49a"/></svg><b>Wall pier</b><span>Solid wall</span></div>
+    <div class="card" data-v="nose"><svg viewBox="0 0 60 40"><rect x="4" y="2" width="52" height="7" fill="#a9a49a"/><rect x="12" y="9" width="36" height="31" fill="#a9a49a"/><ellipse cx="12" cy="24.5" rx="5" ry="15.5" fill="#8f8a80"/><ellipse cx="48" cy="24.5" rx="5" ry="15.5" fill="#8f8a80"/></svg><b>Round-nosed wall</b><span>River pier, low scour</span></div>
+    <div class="card" data-v="hollow"><svg viewBox="0 0 60 40"><path d="M6 2h48v5l-14 6h-20l-14-6z" fill="#a9a49a"/><rect x="20" y="13" width="20" height="27" fill="#a9a49a"/><rect x="25" y="15" width="10" height="23" fill="#0d1117"/></svg><b>Hollow box pier</b><span>Tall piers, less weight</span></div>
   </div>
   <div class="g" style="margin-top:10px">
-    <label data-show="pcType:hammer">Column shape<select id="pcShape"><option value="circ">Circular</option><option value="rect">Rectangular</option></select></label>
+    <label data-show="pcType:hammer,multi">Column shape<select id="pcShape"><option value="circ">Circular</option><option value="rect">Rectangular</option><option value="obl">Round-ended (oblong)</option></select></label>
     <label data-show="pcType:hammer,multi">Column diameter / long. size (m)<input id="pcD1" type="number" value="2.0" step="0.1"></label>
-    <label data-show="pcType:hammer;pcShape:rect">Transverse size (m)<input id="pcD2" type="number" value="3.0" step="0.1"></label>
+    <label data-show="pcType:hammer,multi;pcShape:rect,obl">Transverse size (m)<input id="pcD2" type="number" value="3.0" step="0.1"></label>
     <label data-show="pcType:multi">Number of columns<input id="pcNc" type="number" value="3" min="2"></label>
-    <label data-show="pcType:wall">Wall thickness (m)<input id="pcWt" type="number" value="1.2" step="0.1"></label>
+    <label data-show="pcType:wall,nose">Wall thickness (m)<input id="pcWt" type="number" value="1.2" step="0.1"></label>
+    <label data-show="pcType:hollow">Box size along bridge (m)<input id="pcHL" type="number" value="2.5" step="0.1"></label>
+    <label data-show="pcType:hollow">Box size across bridge (m)<input id="pcHT" type="number" value="5.0" step="0.1"></label>
+    <label data-show="pcType:hollow">Box wall thickness (m)<input id="pcHw" type="number" value="0.5" step="0.05"></label>
     <label>Cap depth (m)<input id="pcCd" type="number" value="1.8" step="0.1"></label>
     <label>Cap width along bridge (m)<input id="pcCw" type="number" value="2.4" step="0.1"></label>
     <label>Concrete f'c (MPa)<input id="pcFc" type="number" value="40"></label>
     <label>Longitudinal steel ρ (%)<input id="pcRho" type="number" value="1.5" step="0.1"></label>
+  </div>
+  <h4 class="prh">⚙ More pier options</h4>
+  <div class="g">
+    <label>Reinforcement grade f<sub>y</sub><select id="pcFy"><option value="420">420 MPa (Gr 60)</option><option value="500">500 MPa (B500)</option><option value="550">550 MPa (Gr 80)</option></select></label>
+    <label>Bearing pedestal height (m)<input id="pcHb" type="number" value="0.3" step="0.05" min="0"></label>
+    <label data-show="pcType:hammer,hollow">Cap cantilever end depth (× cap depth)<input id="pcTr" type="number" value="0.4" step="0.05" min="0.2" max="1"></label>
+    <label>Column effective length factor K<select id="pcK"><option value="2.1">2.1 – cantilever (free top)</option><option value="1.2">1.2 – frame, sway</option><option value="1.0">1.0 – pinned both ends</option><option value="0.8">0.8 – fixed, braced</option></select></label>
+    <label>Seismic coefficient C<sub>sm</sub> (g, 0 = off)<input id="pcCsm" type="number" value="0" step="0.05" min="0"></label>
+    <label>Operational importance (AASHTO 3.10.5)<select id="pcImp"><option value="other">Other bridge</option><option value="essential">Essential bridge</option><option value="critical">Critical bridge</option></select></label>
+    <label>Vehicle / vessel collision (AASHTO 3.6.5)<select id="pcCol"><option value="none">Not exposed</option><option value="design">Design columns for 2670 kN</option><option value="wall">Crash wall 1.37 m high</option></select></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="pcAuto"> Auto-size columns for each pier height</label>
   </div>
   <table class="sc" id="sch2"></table>
   <table class="ck" id="ck2"></table>
@@ -1370,7 +1387,7 @@ function onPreset(id){
   if(t==='pcI'){ng=Math.ceil((W-2)/2.8)+1;oh=1.0}else if(t==='stI'){ng=Math.ceil((W-2)/3.5)+1;oh=1.0}
   else if(t==='cBox'){ng=1;oh=+(0.22*W).toFixed(2)}else{ng=Math.max(2,Math.round(W/7));oh=1.5}
   $('ssNg').value=ng;$('dkOh').value=oh;if(AL)autoSize()}
- if(id==='pcType'){const t=str('pcType');if(t==='multi')$('pcD1').value=1.2;if(t==='hammer')$('pcD1').value=2.0}
+ if(id==='pcType'){const t=str('pcType');if(t==='multi'){$('pcD1').value=1.2;$('pcD2').value=1.5}if(t==='hammer'){$('pcD1').value=2.0;$('pcD2').value=3.0}}
 }
 
 // ───────────────────────── deck, barrier & alignment checks ─────────────────────────
@@ -1490,6 +1507,8 @@ function foundation(kind,N,H,arm,fp,cols,W){
 }
 
 // ───────────────────────── supports: piers & abutments ─────────────────────────
+function prV(id,d){const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)?v:d}
+function prCs(p){const c=p.cols[0],f=v=>fx(v,2);return c.circ?`Ø${f(c.cl)}`:c.tw?`${f(c.cl)}×${f(c.ct)} box, t ${f(c.tw)}`:c.rnd?`${f(c.cl)}×${f(c.ct)} round-ended`:`${f(c.cl)}×${f(c.ct)}`}
 function bearingY(G){
  if(G.t==='pcI'||G.t==='stI')return G.ys.slice();
  const bot=G.polys[0].pts.filter(p=>p[1]<1e-6).map(p=>Math.abs(p[0])),hb=Math.max(0.3,Math.max(...bot)-0.35);
@@ -1499,7 +1518,7 @@ function supports(D,SS,SP){
  const G=SS.G,out=[],ns=SP.sp.length,wDC=(SS.DC1+SS.DC2)*G.ng,wDW=SS.DW*G.ng,cont=SP.cont;
  const brY=bearingY(G),nb=brY.length,brSpan=Math.max(...brY)-Math.min(...brY);
  const pt=str('pcType'),shape=str('pcShape'),D1=num('pcD1'),D2=num('pcD2'),nc=Math.max(2,Math.round(num('pcNc'))),Wt=num('pcWt');
- const cd=num('pcCd'),cw=num('pcCw'),fc=num('pcFc'),rho=num('pcRho')/100,hb=0.3,cov=num('fdCov'),fy=420;
+ const cd=num('pcCd'),cw=num('pcCw'),fc=num('pcFc'),rho=num('pcRho')/100,hb=prV('pcHb',0.3),cov=num('fdCov'),fy=prV('pcFy',420);
  for(let i=0;i<=ns;i++){
   const s=SP.st[i],abut=i===0||i===ns,L1=i?SP.sp[i-1]:0,L2=i<ns?SP.sp[i]:0,kc=cont?(abut?0.8:1.1):1;
   const ld=D.ld,RDC=wDC*(L1+L2)/2*kc,RDW=wDW*(L1+L2)/2*kc,RLL=((1+ld.IM)*maxR(L1,L2)*ld.trk+ld.lane*(L1+L2)/2)*D.NL*D.MPF;
@@ -1508,32 +1527,58 @@ function supports(D,SS,SP){
   const sup={i,s,name,abut,L1,L2,RDC,RDW,RLL,zd:zdk,zs,zcap,zg,brY,BR,WS,ck:[]};
   const add=(st,n,d,u)=>sup.ck.push({s:st,n:`${name}: ${n}`,d,u});
   if(!abut){
-   let cols;
-   if(pt==='hammer'){const ct=shape==='circ'?D1:D2;cols=[{y:0,cl:D1,ct,circ:shape==='circ'}]}
-   const capL=Math.max(brSpan+1.2,pt==='hammer'?cols[0].ct+1:3);
-   if(pt==='multi'){const e=capL/2-0.4-D1/2;cols=[...Array(nc)].map((_,k)=>({y:-e+2*e*k/(nc-1),cl:D1,ct:D1,circ:true}))}
-   if(pt==='wall')cols=[{y:0,cl:Wt,ct:Math.max(3,capL-1),circ:false}];
-   const zcb=zcap-cd,zft=zg-cov,hc=zcb-zft,capBot=pt==='hammer'?Math.min(capL,Math.max(cols[0].ct+0.6,capL*0.45)):capL;
-   const Acol=c=>c.circ?Math.PI*c.cl*c.cl/4:c.cl*c.ct,Vcap=(capL+capBot)/2*cw*cd,Vcol=sum(cols.map(Acol))*Math.max(0,hc),Pself=(Vcap+Vcol)*25;
-   const c0=cols[0],ncol=cols.length,Ag=Acol(c0),As=rho*Ag,arm=Math.max(0,hc)+cd;
-   const Pu=(ld.gDC*(RDC+Pself)+ld.gDW*RDW+ld.gLL*RLL)/ncol,Ml=ld.gLL*BR*arm/ncol,Mt=ld.gWS*WS*(arm+G.hT/2)/(pt==='multi'?2*ncol:ncol);
-   const hM=pt==='wall'?c0.cl:Math.min(c0.cl,c0.ct),Mu=pt==='wall'?Ml:Math.hypot(Ml,Mt);
-   const phiPn=0.75*0.8*(0.85*fc*(Ag-As)+fy*As)*1e3,phiMn=0.9*As*fy*1e3*0.4*hM*(c0.circ?0.85:1);
-   add(2,'Column P–M (linear interaction)',`Pu ${fm(Pu)} kN, Mu ${fm(Mu)} kN·m`,Pu/phiPn+Mu/phiMn);
-   const rg=c0.circ?0.25*c0.cl:0.289*hM,kl=2.1*Math.max(hc,0)/rg;
-   add(2,'Slenderness kℓu/r',`${fx(kl,0)} ≤ 100`,kl/100);
-   add(2,'Column height above foundation',`${fx(hc)} m ≥ 1.0 m`,hc>0?Math.min(9,1/hc):9);
+   const hmr=pt==='hammer'||pt==='hollow',wl=pt==='wall'||pt==='nose',HL=prV('pcHL',2.5),HT=prV('pcHT',5),Hw=prV('pcHw',0.5),tr=Math.min(1,Math.max(0.2,prV('pcTr',0.4)));
+   const Kf=prV('pcK',2.1),Csm=prV('pcCsm',0),imp=str('pcImp'),cmode=str('pcCol'),auto=$('pcAuto').checked;
+   const Acol=c=>c.circ?Math.PI*c.cl*c.cl/4:c.rnd?c.cl*(c.ct-c.cl)+Math.PI*c.cl*c.cl/4:c.tw?c.cl*c.ct-Math.max(0,c.cl-2*c.tw)*Math.max(0,c.ct-2*c.tw):c.cl*c.ct;
+   let cols,capL,capBot,zcb,zft,hc,Pself,Vcap,Vcol,Pu,Mu,Mc,phiPn,phiMn,arm,cwall=null,sc=1,Rf_=1;
+   for(let it=0;it<60;it++){
+    sup.ck.length=0;
+    const d1=+(D1*sc).toFixed(2),d2=+(D2*sc).toFixed(2),wt=+(Wt*sc).toFixed(2),hl=+(HL*sc).toFixed(2),ct0=shape==='circ'?d1:Math.max(d1,d2);
+    if(pt==='hammer')cols=[{y:0,cl:d1,ct:ct0,circ:shape==='circ',rnd:shape==='obl'}];
+    if(pt==='hollow')cols=[{y:0,cl:hl,ct:Math.max(hl,HT),circ:false,tw:Math.min(Hw,hl/2-0.05)}];
+    capL=Math.max(brSpan+1.2,hmr?cols[0].ct+1:3);
+    if(pt==='multi'){const e=Math.max(0.5,capL/2-0.4-ct0/2);cols=[...Array(nc)].map((_,k)=>({y:-e+2*e*k/(nc-1),cl:d1,ct:ct0,circ:shape==='circ',rnd:shape==='obl'}))}
+    if(wl)cols=[{y:0,cl:wt,ct:Math.max(3,capL-1),circ:false,rnd:pt==='nose'}];
+    zcb=zcap-cd;zft=zg-cov;hc=zcb-zft;capBot=hmr?Math.min(capL,Math.max(cols[0].ct+0.6,capL*0.45)):capL;
+    const yl=Math.min(...cols.map(c=>c.y-c.ct/2)),yr=Math.max(...cols.map(c=>c.y+c.ct/2));
+    cwall=cmode==='wall'?{t:Math.max(...cols.map(c=>c.cl))+0.6,w:yr-yl+0.6,zt:zg+1.37}:null;
+    const Vcw=cwall?cwall.t*cwall.w*Math.max(0,cwall.zt-zft):0;
+    Vcap=(capL+capBot)/2*cw*cd;Vcol=sum(cols.map(Acol))*Math.max(0,hc)+Vcw;Pself=(Vcap+Vcol)*25;
+    const c0=cols[0],ncol=cols.length,Ag=Acol(c0),As=rho*Ag;arm=Math.max(0,hc)+cd;
+    Pu=(ld.gDC*(RDC+Pself)+ld.gDW*RDW+ld.gLL*RLL)/ncol;const Ml=ld.gLL*BR*arm/ncol,Mt=ld.gWS*WS*(arm+G.hT/2)/(pt==='multi'?2*ncol:ncol);
+    const hM=wl?c0.cl:Math.min(c0.cl,c0.ct);Mu=wl?Ml:Math.hypot(Ml,Mt);
+    phiPn=0.75*0.8*(0.85*fc*(Ag-As)+fy*As)*1e3;phiMn=0.9*As*fy*1e3*0.4*hM*(c0.circ?0.85:c0.tw?1.1:1);
+    add(2,'Column P–M (linear interaction)',`Pu ${fm(Pu)} kN, Mu ${fm(Mu)} kN·m`,Pu/phiPn+Mu/phiMn);
+    let rg=c0.circ?0.25*c0.cl:0.289*hM;
+    if(c0.tw){const a_=c0.cl,b_=c0.ct,t_=c0.tw,I=(b_*a_**3-Math.max(0,b_-2*t_)*Math.max(0,a_-2*t_)**3)/12;rg=Math.sqrt(I/Ag)}
+    const kl=Kf*Math.max(hc,0)/rg;
+    add(2,`Slenderness Kℓu/r (K = ${Kf})`,`${fx(kl,0)} ≤ 100`,kl/100);
+    add(2,'Column height above foundation',`${fx(hc)} m ≥ 1.0 m`,hc>0?Math.min(9,1/hc):9);
+    if(c0.tw)add(2,'Hollow box wall slenderness (AASHTO 5.6.4.7)',`x/t = ${fx((Math.max(c0.cl,c0.ct)-2*c0.tw)/c0.tw,1)} ≤ 15`,(Math.max(c0.cl,c0.ct)-2*c0.tw)/c0.tw/15);
+    if(Csm>0){
+     const Rt={wall:[1.5,1.5,2],multi:[1.5,3.5,5],col:[1.5,2,3]}[wl?'wall':pt==='multi'?'multi':'col'][{critical:0,essential:1,other:2}[imp]||2];Rf_=Rt;
+     const Veq=Csm*(RDC+RDW+Pself)/Rt,Meq=Veq*arm/(pt==='multi'?2*ncol:ncol)*Math.hypot(1,0.3),Pe=(1.25*(RDC+Pself)+1.5*RDW+0.5*RLL)/ncol;
+     add(2,`Seismic P–M, Extreme Event I (R = ${Rt})`,`V ${fm(Veq)} kN, Pu ${fm(Pe)} kN, Mu ${fm(Meq)} kN·m`,Pe/phiPn+Meq/(phiMn/0.9));
+     add(2,'Seismic column steel 1–4 % (AASHTO 5.11.4.1.1)',`ρ ${fx(rho*100,2)} %`,rho<0.01?0.01/rho:rho/0.04);
+    }
+    if(cmode==='design'){const Pd=(RDC+RDW+Pself)/ncol,Mct=2670*1.5;
+     add(2,'Vehicle collision 2670 kN at 1.5 m, Extreme Event II',`Pu ${fm(Pd)} kN, Mu ${fm(Mct)} kN·m per column`,Pd/phiPn+Mct/(phiMn/0.9))}
+    if(cwall)add(2,'Crash wall (AASHTO 3.6.5.1)',`${fx(cwall.t,2)} m thick, top ${fx(cwall.zt-zg,2)} m above ground ≥ 1.37 m`,0.3);
+    Mc=0;for(const side of[-1,1]){let m=0;for(const y of brY){const dd=side<0?yl-y:y-yr;if(dd>0)m+=Rf*dd}
+     const ov=side<0?yl+capL/2:capL/2-yr;m+=1.25*25*cw*cd*ov*ov/2*(hmr?0.7:1);Mc=Math.max(Mc,m)}
+    if(pt==='multi'){const l=cols[1].y-cols[0].y;Mc=Math.max(Mc,(nb*Rf/capL+1.25*25*cw*cd)*l*l/10)}
+    const dc=cd-0.1,rq=Mc/(0.9*fy*1e3*0.9*dc)/(cw*dc);
+    add(2,'Cap flexure, required ρ',`${fx(rq*100)} ≤ 1.50 %`,rq/0.015);
+    const Nseat=0.2+0.0017*(L1+L2)/2+0.0067*Math.max(hc,0),cwReq=cont?Math.max(0.9,Nseat+0.3):2*Nseat+0.15;
+    add(2,'Cap width for bearing seats (AASHTO 4.7.4.4)',`${fx(cw)} ≥ ${fx(cwReq)} m`,cwReq/cw);
+    const colOk=sup.ck.filter(c=>/Column P–M|Slenderness|Seismic P–M|collision/.test(c.n)).every(c=>c.u<=0.95);
+    if(!auto||colOk||sc>=4)break;sc=+(sc+0.05).toFixed(2);
+   }
+   if(auto&&sc>1)add(2,'Auto-sized column',`${prCs({cols,type:pt})} (×${fx(sc,2)} of entered size)`,0.5);
    const yl=Math.min(...cols.map(c=>c.y-c.ct/2)),yr=Math.max(...cols.map(c=>c.y+c.ct/2));
-   let Mc=0;for(const side of[-1,1]){let m=0;for(const y of brY){const dd=side<0?yl-y:y-yr;if(dd>0)m+=Rf*dd}
-    const ov=side<0?yl+capL/2:capL/2-yr;m+=1.25*25*cw*cd*ov*ov/2*(pt==='hammer'?0.7:1);Mc=Math.max(Mc,m)}
-   if(pt==='multi'){const l=2*(capL/2-0.4-D1/2)/(nc-1);Mc=Math.max(Mc,(nb*Rf/capL+1.25*25*cw*cd)*l*l/10)}
-   const dc=cd-0.1,rq=Mc/(0.9*fy*1e3*0.9*dc)/(cw*dc);
-   add(2,'Cap flexure, required ρ',`${fx(rq*100)} ≤ 1.50 %`,rq/0.015);
-   const Nseat=0.2+0.0017*(L1+L2)/2+0.0067*Math.max(hc,0),cwReq=cont?Math.max(0.9,Nseat+0.3):2*Nseat+0.15;
-   add(2,'Cap width for bearing seats (AASHTO 4.7.4.4)',`${fx(cw)} ≥ ${fx(cwReq)} m`,cwReq/cw);
-   const fpx={lx:Math.max(...cols.map(c=>c.cl)),ly:yr-yl};
+   const fpx={lx:Math.max(...cols.map(c=>c.cl),cwall?cwall.t:0),ly:Math.max(yr-yl,cwall?cwall.w:0)};
    GEOC={s,zg};sup.F=foundation('pier',RDC+RDW+RLL+Pself,BR,arm,fpx,cols,D.W);
-   sup.pier={type:pt,capL,capBot,cw,cd,cols,hc,zcb,zft,Pself,Vcap,Vcol,Pu,Mu,Mc,fc,rho,phiPn,phiMn,util:Math.max(...sup.ck.map(c=>c.u))};
+   sup.pier={type:pt,capL,capBot,cw,cd,cols,hc,zcb,zft,Pself,Vcap,Vcol,Pu,Mu,Mc,fc,rho,phiPn,phiMn,tr,cwall,sc,R:Rf_,util:Math.max(...sup.ck.map(c=>c.u))};
   }else{
    const sg=i?1:-1,zft=Math.min(zg-cov,zcap-1.5),hs=zcap-zft,Lb=(L1+L2),Nseat=0.2+0.0017*Lb,bw=0.4,ts_=Math.max(1.2,Math.ceil((Nseat+bw+0.25)*10)/10);
    const wl=Math.max(2,1.5*Math.max(hs,1)),Hb=hs+G.hT+hb,Vstem=D.W*ts_*hs,Vbw=D.W*bw*(G.hT+hb),Vwing=2*0.5*wl*Hb*0.6,Pself=(Vstem+Vbw+Vwing)*25;
@@ -1625,8 +1670,8 @@ function renderUI(){
  $('sch1').innerHTML='<tr><th>Support</th><th>N serv. (kN)</th><th>Foundation</th><th>Util.</th></tr>'+sups.map(s=>
   `<tr><td>${s.name} · Ch ${fx(s.s,1)}</td><td>${fm(s.RDC+s.RDW+s.RLL+(s.abut?s.abut.Pself:s.pier.Pself))}</td><td style="text-align:left;white-space:normal">${s.F.desc}</td><td class="${uCls(s.F.util)}">${fx(s.F.util*100,0)}%</td></tr>`).join('');
  const pr=sups.filter(s=>!s.abut);
- $('sch2').innerHTML=pr.length?'<tr><th>Pier</th><th>Column h (m)</th><th>Pu/col (kN)</th><th>Cap (m)</th><th>Util.</th></tr>'+pr.map(s=>
-  `<tr><td>${s.name} · Ch ${fx(s.s,1)}</td><td>${fx(s.pier.hc)}</td><td>${fm(s.pier.Pu)}</td><td>${fx(s.pier.capL,1)} × ${fx(s.pier.cw,1)} × ${fx(s.pier.cd,1)}</td><td class="${uCls(s.pier.util)}">${fx(s.pier.util*100,0)}%</td></tr>`).join('')
+ $('sch2').innerHTML=pr.length?'<tr><th>Pier</th><th>Column h (m)</th><th>Column / wall (m)</th><th>Pu/col (kN)</th><th>Cap (m)</th><th>Util.</th></tr>'+pr.map(s=>
+  `<tr><td>${s.name} · Ch ${fx(s.s,1)}</td><td>${fx(s.pier.hc)}</td><td>${s.pier.cols.length>1?s.pier.cols.length+' × ':''}${prCs(s.pier)}</td><td>${fm(s.pier.Pu)}</td><td>${fx(s.pier.capL,1)} × ${fx(s.pier.cw,1)} × ${fx(s.pier.cd,1)}</td><td class="${uCls(s.pier.util)}">${fx(s.pier.util*100,0)}%</td></tr>`).join('')
   :'<tr><td style="color:var(--mu)">Single span – no piers. Increase the length or reduce the target span to add piers.</td></tr>';
  const pre=!G.steel?` · ${SS.nStr} ${G.t==='cBox'?'tendons':'strands'}`:'';
  $('ssInfo').innerHTML=`Depth ${fx(G.h)} m (+ deck = ${fx(G.hT)} m) · spacing ${fx(G.S)} m · ${G.steel?fx(G.A*7.85*G.df*1000,0)+' kg/m steel':fx(G.wg,1)+' kN/m self-weight'}${pre}<br>
@@ -1764,8 +1809,9 @@ function drawSec(){
    sub.push({k:2,pts:[[-w,zr(a.zft)],[w,zr(a.zft)],[w,zr(sp.zcap)],[-w,zr(sp.zcap)]],fill:C_CON});
    sub.push({k:2,pts:[[-w-0.5,zr(a.zft)],[-w,zr(a.zft)],[-w,0.2],[-w-0.5,0.2]],fill:'#6e7681'},{k:2,pts:[[w,zr(a.zft)],[w+0.5,zr(a.zft)],[w+0.5,0.2],[w,0.2]],fill:'#6e7681'});
   }else{const p=sp.pier;
-   sub.push({k:2,pts:[[-p.capL/2,zr(sp.zcap)],[p.capL/2,zr(sp.zcap)],[p.capL/2,zr(sp.zcap)-(p.type==='hammer'?p.cd*0.4:p.cd)],[p.capBot/2,zr(p.zcb)],[-p.capBot/2,zr(p.zcb)],[-p.capL/2,zr(sp.zcap)-(p.type==='hammer'?p.cd*0.4:p.cd)]],fill:C_CON});
-   for(const c of p.cols)sub.push({k:2,pts:rect(c.y-c.ct/2,zr(p.zft),c.y+c.ct/2,zr(p.zcb)),fill:C_CON});
+   sub.push({k:2,pts:[[-p.capL/2,zr(sp.zcap)],[p.capL/2,zr(sp.zcap)],[p.capL/2,zr(sp.zcap)-((p.type==='hammer'||p.type==='hollow')?p.cd*(p.tr||0.4):p.cd)],[p.capBot/2,zr(p.zcb)],[-p.capBot/2,zr(p.zcb)],[-p.capL/2,zr(sp.zcap)-((p.type==='hammer'||p.type==='hollow')?p.cd*(p.tr||0.4):p.cd)]],fill:C_CON});
+   for(const c of p.cols){sub.push({k:2,pts:rect(c.y-c.ct/2,zr(p.zft),c.y+c.ct/2,zr(p.zcb)),fill:C_CON});if(c.tw)sub.push({k:2,pts:rect(c.y-c.ct/2+c.tw,zr(p.zft)+c.tw,c.y+c.ct/2-c.tw,zr(p.zcb)-c.tw),fill:'#0b0f14'})}
+   if(p.cwall)sub.push({k:2,pts:rect(-p.cwall.w/2,zr(p.zft),p.cwall.w/2,zr(p.cwall.zt)),fill:'#8b9096'});
   }
   const F=sp.F,zt=sp.abut?sp.abut.zft:sp.pier.zft;
   if(F.t>0)sub.push({k:1,pts:rect(-F.By/2,zr(zt-F.t),F.By/2,zr(zt)),fill:'#8a7a66'});
@@ -1872,6 +1918,14 @@ function boxAt(s,yc,lx,ly,z0,z1,c,o){
  const m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(lx,0.01),Math.max(z1-z0,0.01),Math.max(ly,0.01)),mat(c,o));
  const[x,y]=off(s,yc);m.position.copy(W3(x,y,(z0+z1)/2));m.rotation.y=at(s).h;m.userData.geo={t:'box',lx,ly,h:z1-z0};return m;
 }
+function prShapeAt(s,c,z0,z1,col){   // round-ended or hollow column, extruded upwards
+ const a=c.cl/2,b=c.ct/2,sh=new THREE.Shape();
+ if(c.rnd){const r=a,e=Math.max(0,b-r);sh.moveTo(a,-e);sh.lineTo(a,e);sh.absarc(0,e,r,0,Math.PI,false);sh.lineTo(-a,-e);sh.absarc(0,-e,r,Math.PI,2*Math.PI,false)}
+ else{sh.moveTo(-a,-b);sh.lineTo(a,-b);sh.lineTo(a,b);sh.lineTo(-a,b);sh.lineTo(-a,-b);
+  if(c.tw){const h=new THREE.Path(),ai=a-c.tw,bi=b-c.tw;h.moveTo(-ai,-bi);h.lineTo(-ai,bi);h.lineTo(ai,bi);h.lineTo(ai,-bi);h.lineTo(-ai,-bi);sh.holes.push(h)}}
+ const H=Math.max(z1-z0,0.01),g=new THREE.ExtrudeGeometry(sh,{depth:H,bevelEnabled:false,curveSegments:12});g.translate(0,0,-H/2);g.rotateX(-Math.PI/2);
+ const m=new THREE.Mesh(g,mat(col)),[x,y]=off(s,c.y);m.position.copy(W3(x,y,(z0+z1)/2));m.rotation.y=at(s).h;m.userData.geo={t:'box',lx:c.cl,ly:c.ct,h:H};return m;
+}
 function cylAt(s,yc,d,z0,z1,c){
  const m=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,Math.max(z1-z0,0.01),20),mat(c));
  const[x,y]=off(s,yc);m.position.copy(W3(x,y,(z0+z1)/2));m.userData.geo={t:'cyl',d,h:z1-z0};return m;
@@ -1910,9 +1964,10 @@ function build3D(fit){queueMicrotask(()=>{try{geoDockSync()}catch(_){}});
    grp[2].add(tag(boxAt(s+sg*(a.ts/2-a.bw/2),0,a.bw,D.W,sp.zcap,sp.zd,0x9aa0a6),'ABUTMENT','backwall'));
    for(const e of[-1,1])grp[2].add(tag(boxAt(s+sg*(a.ts/2+a.wl/2),e*(D.W/2-0.25),a.wl,0.5,a.zft+a.Hb*0.3,sp.zd,0x8b9096),'WING','wing wall '+(e<0?'left':'right')));
   }else{const p=sp.pier;zt=p.zft;
-   if(p.type==='hammer'){const t=p.cd*0.4;grp[2].add(tag(boxAt(s,0,p.cw,p.capL,sp.zcap-t,sp.zcap,0x9aa0a6),'PIERCAP','pier cap'));grp[2].add(tag(boxAt(s,0,p.cw,p.capBot,p.zcb,sp.zcap-t,0x9aa0a6),'PIERCAP','pier cap haunch'))}
+   if(p.type==='hammer'||p.type==='hollow'){const t=p.cd*(p.tr||0.4);grp[2].add(tag(boxAt(s,0,p.cw,p.capL,sp.zcap-t,sp.zcap,0x9aa0a6),'PIERCAP','pier cap'));grp[2].add(tag(boxAt(s,0,p.cw,p.capBot,p.zcb,sp.zcap-t,0x9aa0a6),'PIERCAP','pier cap haunch'))}
    else grp[2].add(tag(boxAt(s,0,p.cw,p.capL,p.zcb,sp.zcap,0x9aa0a6),'PIERCAP','pier cap'));
-   p.cols.forEach((c,k)=>grp[2].add(tag(c.circ&&c.cl===c.ct?cylAt(s,c.y,c.cl,p.zft,p.zcb,0x9aa0a6):boxAt(s,c.y,c.cl,c.ct,p.zft,p.zcb,0x9aa0a6),'COLUMN',(p.type==='wall'?'wall':'column')+(p.cols.length>1?' '+(k+1):''))));
+   p.cols.forEach((c,k)=>grp[2].add(tag(c.circ&&c.cl===c.ct?cylAt(s,c.y,c.cl,p.zft,p.zcb,0x9aa0a6):(c.rnd||c.tw)?prShapeAt(s,c,p.zft,p.zcb,0x9aa0a6):boxAt(s,c.y,c.cl,c.ct,p.zft,p.zcb,0x9aa0a6),'COLUMN',(p.type==='wall'||p.type==='nose'?'wall':'column')+(p.cols.length>1?' '+(k+1):''))));
+   if(p.cwall)grp[2].add(tag(boxAt(s,0,p.cwall.t,p.cwall.w,p.zft,p.cwall.zt,0x8b9096),'COLUMN','crash wall'));
   }
   if(F.t>0)grp[1].add(tag(boxAt(s,0,F.Bx,F.By,zt-F.t,zt,0x8a7a66),'FOOTING',F.piles.length?'pile cap':'footing'));
   F.piles.forEach((q,k)=>grp[1].add(tag(cylAt(s+q.x,q.y,q.d,sp.zfb-q.L,sp.zfb,0xc79a3a),'PILE','pile '+(k+1))));
@@ -2924,7 +2979,7 @@ function stdText(){
  for(const[k,sp]of supK){const s=sp.s,uq=a=>[...new Set(a.map(v=>+v.toFixed(3)))].sort((a,b)=>a-b);
   const dy=uq(G.ys.concat(sp.brY)),dn=dy.map(y=>node(s,y,zc(s,y)));for(let i=0;i<dn.length-1;i++)mem(dn[i],dn[i+1],'R');
   let capN=null;
-  if(!sp.abut){const p=sp.pier,zcc=sp.zcap-(p.type==='hammer'?p.cd*0.7:p.cd)/2,cy=uq(sp.brY.concat(p.cols.map(c=>c.y)));
+  if(!sp.abut){const p=sp.pier,zcc=sp.zcap-((p.type==='hammer'||p.type==='hollow')?p.cd*0.7:p.cd)/2,cy=uq(sp.brY.concat(p.cols.map(c=>c.y)));
    capN=new Map(cy.map(y=>[y,node(s,y,zcc)]));for(let i=0;i<cy.length-1;i++)mem(capN.get(cy[i]),capN.get(cy[i+1]),'C',{cd:p.cd,cw:p.cw});
    for(const c of p.cols){const b=node(s,c.y,p.zft);mem(b,capN.get(+c.y.toFixed(3)),'K',{c,h:at(s).h});fixed.push(b)}}
   for(const y of sp.brY){const t=node(s,y,zb(s,y));mem(node(s,y,zc(s,y)),t,'R');
