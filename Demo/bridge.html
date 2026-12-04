@@ -489,6 +489,12 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #coApp .co3alert{background:#3d1214;border:1px solid #f85149;color:#ffa198;padding:6px 10px;border-radius:6px;margin:6px 0;font-weight:600}#coApp tr.co3r-bad td{background:#f8514914}
 #coApp .co3empty{padding:40px 20px;color:#8b949e;text-align:center}
 @media(max-width:900px){#coApp .co3w{flex-direction:column}}
+
+#psHM .pshmh{margin:6px 4px 14px;font-size:18px;color:#e6edf3}#psHM .pshmh small{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px}
+#psHM .pshmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1100px}
+#psHM .pshmt{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
+#psHM .pshmt:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 18px #0008}
+#psHM .pshmt i{font-style:normal;font-size:54px;line-height:1}#psHM .pshmt b{font-size:19px}#psHM .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}
 </style>
 </head>
 <body>
@@ -949,8 +955,8 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 </div>
 
 <div id="psApp" hidden>
-  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button><button data-p="tb">📐 Title block</button><button data-p="iso">🔢 Doc numbering</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
-  <div class="pssc" id="psBody"><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
+  <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button data-p="home">🏠 All settings</button><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button><button data-p="tb">📐 Title block</button><button data-p="iso">🔢 Doc numbering</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
+  <div class="pssc" id="psBody"><div id="psHM" hidden></div><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
   <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div><div id="psTB" hidden></div><div id="psIS" hidden></div></div>
 </div>
 <div id="caApp" hidden>
@@ -5276,7 +5282,7 @@ function usSave(){const el=$('psUS'),f=usF,t=f.t,v=id=>{const e=$(id);return e?e
   const o=e||{id:usId('r_')};Object.assign(o,{name,desc:v('ufDesc'),perms:P});if(!e)US.roles.push(o)}
  else{const o=e||{id:usId('g_')};Object.assign(o,{name,desc:v('ufDesc'),members:cks('mem')});if(!e)US.groups.push(o)}
  status(`${e?'Updated':'Created'} ${t.slice(0,-1)} “${name}”.`,'ok');usF=null;usStore();usRender()}
-function psTab(p){$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTB').hidden=p!=='tb';$('psIS').hidden=p!=='iso';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else if(p==='tb')tbkRender();else if(p==='iso')isRender();else wfRender()}
+function psTab(p){const hm=$('psHM');if(hm)hm.hidden=p!=='home';if(p==='home')psHomeR();$('psWF').hidden=p!=='wf';$('psUS').hidden=p!=='us';$('psTB').hidden=p!=='tb';$('psIS').hidden=p!=='iso';$('psTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='us')usRender();else if(p==='tb')tbkRender();else if(p==='iso')isRender();else if(p!=='home')wfRender()}
 $('psTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)psTab(b.dataset.p)});
 $('psUS').addEventListener('click',e=>{const tb=e.target.closest('button[data-ut]');if(tb){usT=tb.dataset.ut;usF=null;usSel.clear();usQ='';usRender();return}
  const b=e.target.closest('button[data-u]');if(!b)return;const a=b.dataset.u,id=b.dataset.v;
@@ -5986,7 +5992,7 @@ function ribSubs(g){switch(g){
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
  case'cm':return CMTABS.map(([k,n])=>[k,n,()=>cmOpen(k),!$('cmApp').hidden&&CM.tab===k]);
  case'co':return COTABS.map(([k,n])=>[k,n,()=>coOpen(k),!$('coApp').hidden&&CO.tab===k]);
- case'ps':return[['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')],['tb','📐 Title block',()=>{psOpen();psTab('tb')}],['iso','🔢 Doc numbering',()=>{psOpen();psTab('iso')}]].map(([k,n,f])=>[k,n,f,false]);}return[]}
+ case'ps':return[['home','🏠 All settings',()=>psHome()],['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')],['tb','📐 Title block',()=>{psOpen();psTab('tb')}],['iso','🔢 Doc numbering',()=>{psOpen();psTab('iso')}]].map(([k,n,f])=>[k,n,f,false]);}return[]}
 // ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
 const DC={sel:'root',open:{root:true},q:''};
 let DCD=(()=>{try{return JSON.parse(localStorage.pbDocs)}catch(e){return null}})();
@@ -7160,6 +7166,15 @@ function co3Render(b,kpi,C){const E=dwE,D=co3Data(C),V=CO.v3,L=CO.lim;
  if(!root||!co3Build()){host.innerHTML='<div class="co3empty">No 3D bridge model yet – define the alignment and terrain, then complete the bridge design steps to see the carbon view.</div>';return}
  host.appendChild(CO3.el);CO3.tip.hidden=true;co3Paint(D)}
 
+
+const PSHM=[['wf','🧭','Workflow','Order of steps for you and your team – from app tabs, Miro, a drawing or a photo','#2f81f7'],
+ ['users','👤','Users','Add people, sign-in details and their roles','#a371f7'],['roles','🛡','Roles','Permissions for each role – who can view, edit or approve','#db6d28'],
+ ['groups','👥','Groups','Teams and disciplines that share access','#3fb950'],['tb','📐','Title block','Company, logo, project fields, revisions and drawing frame','#d29922'],
+ ['iso','🔢','Doc numbering','Step-by-step ISO 19650 document numbering','#ff00ff']];
+function psHomeR(){const h=$('psHM');if(!h)return;h.innerHTML=`<h3 class="pshmh">⚙️ All settings <small>Choose a setting to open it</small></h3><div class="pshmg">${PSHM.map(([k,i,n,d,c])=>`<button class="pshmt" data-go="${k}" style="--c:${c}"><i>${i}</i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`}
+function psHome(){$('psApp').hidden=false;try{pwFront('psApp')}catch(_){}psTab('home')}
+$('psHM').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;const k=t.dataset.go;if(k==='users'||k==='roles'||k==='groups')usOpen(k);else psTab(k)});
+
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
  if(RIBG==='wf'&&!wfOn)RIBG='bd';
@@ -7169,14 +7184,14 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
  $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
-function ribGo(g){const A=$('app');if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
+function ribGo(g){const A=$('app');if(g==='ps')setTimeout(psHome,0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b)ribGo(b.dataset.rg)});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-rs]');if(b){const S=ribSubs(RIBG)[+b.dataset.rs];if(S){S[2]();setTimeout(ribRender,60)}return}
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
  if(e.target.closest('#bdList button')){RIBDD=false;localStorage.pbRibDD='0';setTimeout(ribRender,0);return}
  if(e.target.closest('#ribH [data-rp]')){const o=$('app').classList.toggle('nopn');localStorage.pbNoPn=o?'1':'0';ribRender();return}
- if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen(),ps:()=>psOpen()})[RIBG]();setTimeout(ribRender,60)}});
+ if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen(),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
 ['swApp','fdApp','caApp','cmApp','coApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
 document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#cmTabs,#coTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
