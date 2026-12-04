@@ -494,6 +494,11 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #psHM .pshmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1100px}
 #psHM .pshmt{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
 #psHM .pshmt:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 18px #0008}
+#coBody .cohmh{margin:14px 4px 12px;font-size:18px;color:#e6edf3}#coBody .cohmh small{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px}
+#coBody .pshmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1200px}
+#coBody .pshmt{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
+#coBody .pshmt:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 6px 18px #0008}
+#coBody .pshmt i{font-style:normal;font-size:50px;line-height:1}#coBody .pshmt b{font-size:19px}#coBody .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}#coBody .pshmt em{font-style:normal;font-size:12px;font-weight:600;color:var(--c);background:#0d1117;border-radius:10px;padding:2px 10px}
 #psHM .pshmt i{font-style:normal;font-size:54px;line-height:1}#psHM .pshmt b{font-size:19px}#psHM .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}
 </style>
 </head>
@@ -6975,7 +6980,7 @@ $('psIS').addEventListener('click',e=>{const n=e.target.closest('[data-is]');if(
  else return;isSave();isRender()});
 
 // ===== Partha Carbon – embodied / capital carbon (EN 15978 modules A1–A5, PAS 2080) =====
-const COTABS=[['calc','🧮 Calculator'],['fac','📚 Factor library'],['sum','📊 Summary & reduction'],['v3','🧊 3D carbon view']];
+const COTABS=[['home','🏠 All carbon tools'],['calc','🧮 Calculator'],['fac','📚 Factor library'],['sum','📊 Summary & reduction'],['v3','🧊 3D carbon view']];
 // Typical factors (ICE v3-style generic values, kgCO2e per unit) – replace with EPD values where available
 const COF0={
  c25:{n:'Concrete C25/30 (CEM I)',u:'m³',ef:250,d:2.4,g:'Concrete'},c32:{n:'Concrete C32/40 (CEM I)',u:'m³',ef:300,d:2.4,g:'Concrete'},c40:{n:'Concrete C40/50 (CEM I)',u:'m³',ef:340,d:2.4,g:'Concrete'},c50:{n:'Concrete C50/60 (CEM I)',u:'m³',ef:390,d:2.45,g:'Concrete'},
@@ -7009,6 +7014,13 @@ function coLine(l,w){const F=coF(),f=F[l.m]||{ef:0,d:0,u:''};let ef=+f.ef||0,q=+
 function coCalc(w){const R=CO.lines.map(l=>Object.assign({l},coLine(l,w))),s=k=>R.reduce((a,r)=>a+r[k],0),a13=s('a13'),a4=s('a4'),a5w=s('a5w'),a5e=CO.inclA5?a13*(+CO.a5e||0)/100:0,tot=a13+a4+a5w+a5e;return{R,a13,a4,a5w,a5e,tot}}
 function coOpen(tab){$('coApp').hidden=false;if(tab)CO.tab=tab;if(!CO.lines.length&&RS)coImport();try{pwFront('coApp')}catch(_){}coRender()}
 function coClose(){$('coApp').hidden=true}
+function coHome(kpi,C){const F=coF(),used=new Set(CO.lines.map(l=>l.m)).size,lim=Object.keys(CO.lim||{}).length,top=C.R.slice().sort((a,b)=>b.tot-a.tot)[0],
+ T=[['calc','🧮','Calculator',`${CO.lines.length} line(s) · ${coN(C.tot)} tCO₂e`,'Quantities, materials, transport and waste for each element','#2ea043'],
+  ['fac','📚','Factor library',`${Object.keys(F).length} factors · ${used} in use`,'Embodied carbon factors (ICE-style) and your own EPD values','#2f81f7'],
+  ['sum','📊','Summary & reduction',top?'Biggest: '+dwE(top.l.el):'No lines yet','Breakdown by stage and element, what-if reductions and report','#d29922'],
+  ['v3','🧊','3D carbon view',lim?lim+' limit(s) set':'No limits set','Colour-coded bridge model – red/amber where carbon exceeds limits','#ff00ff'],
+  ['imp','↻','Import from bridge','Refresh quantities','Pull the latest quantities from the bridge design into the calculator','#a371f7']];
+ return kpi+`<h3 class="cohmh">🌱 All carbon tools <small>Choose a tool to open it</small></h3><div class="pshmg">${T.map(([k,i,n,st,d,c])=>`<button class="pshmt" data-a="${k==='imp'?'imp':'go'}" data-go="${k}" style="--c:${c}"><i>${i}</i><b>${n}</b><em>${st}</em><span>${d}</span></button>`).join('')}</div>`}
 function coBars(rows,unit='tCO₂e'){const mx=Math.max(1e-9,...rows.map(r=>r[1]));return`<div class="cmbars">${rows.map(([n,v,c])=>`<div><span title="${dwE(n)}">${dwE(n)}</span><i style="width:${Math.max(.5,v/mx*100)}%;background:${c||'#2ea043'}"></i><b>${coN(v)} ${unit}</b></div>`).join('')}</div>`}
 function coRender(){const b=$('coBody');if(!b)return;const E=dwE,F=coF(),C=coCalc(),A=+CO.area||0;
  $('coTabs').innerHTML=COTABS.map(([k,n])=>`<button data-t="${k}" class="${CO.tab===k?'on':''}">${n}</button>`).join('');
@@ -7017,6 +7029,7 @@ function coRender(){const b=$('coBody');if(!b)return;const E=dwE,F=coF(),C=coCal
   <div class="cmk"><small>A5 Construction (waste + site)</small><b>${coN(C.a5w+C.a5e)}</b><span>${C.tot?coN((C.a5w+C.a5e)/C.tot*100,0):0}%</span></div>
   <div class="cmk"><small>Intensity</small><b>${A?coN(C.tot*1000/A,0):'–'} kgCO₂e/m²</b><span>deck area ${A?coN(A,0)+' m²':'n/a'}</span></div>
   ${+CO.bud?`<div class="cmk ${C.tot>+CO.bud?'bad':'ok'}"><small>Carbon budget</small><b>${coN(CO.bud)} t</b><span>${C.tot>+CO.bud?'⚠ over by '+coN(C.tot-CO.bud):'✓ '+coN(CO.bud-C.tot)+' t headroom'}</span></div>`:''}</div>`;
+ if(CO.tab==='home'){b.innerHTML=coHome(kpi,C);return}
  if(CO.tab==='v3'){co3Render(b,kpi,C);return}
  let h='';
  if(CO.tab==='calc'){const opt=m=>Object.entries(F).map(([k,f])=>`<option value="${k}"${k===m?' selected':''}>${E(f.n)} (${E(f.u)})</option>`).join('');
@@ -7054,7 +7067,7 @@ function coRender(){const b=$('coBody');if(!b)return;const E=dwE,F=coF(),C=coCal
   <div class="tbkr" style="margin-top:8px"><button data-a="csv">⬇ Export carbon assessment (CSV)</button><button data-a="print">🖨 Print report</button></div>`}
  b.innerHTML=h}
 function coAct(a,x){const id=x.dataset.id,F=coF();
- if(a==='imp')coImport();
+ if(a==='go')CO.tab=x.dataset.go;else if(a==='imp'){coImport();CO.tab='calc'}
  else if(a==='add')CO.lines.push({id:coId(),src:'man',el:'New item',m:'c32',q:0,km:30,tr:'road',ws:5});
  else if(a==='del')CO.lines=CO.lines.filter(l=>l.id!==id);
  else if(a==='fadd'){const k='u'+coId();CO.fac[k]={n:'New material (EPD)',u:'t',ef:0,d:1,g:'Other',src:''}}
@@ -7184,14 +7197,14 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
  $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
-function ribGo(g){const A=$('app');if(g==='ps')setTimeout(psHome,0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
+function ribGo(g){const A=$('app');if(g==='ps')setTimeout(psHome,0);if(g==='co')setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b)ribGo(b.dataset.rg)});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-rs]');if(b){const S=ribSubs(RIBG)[+b.dataset.rs];if(S){S[2]();setTimeout(ribRender,60)}return}
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
  if(e.target.closest('#bdList button')){RIBDD=false;localStorage.pbRibDD='0';setTimeout(ribRender,0);return}
  if(e.target.closest('#ribH [data-rp]')){const o=$('app').classList.toggle('nopn');localStorage.pbNoPn=o?'1':'0';ribRender();return}
- if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen(),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
+ if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen('home'),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
 ['swApp','fdApp','caApp','cmApp','coApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
 document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#cmTabs,#coTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
