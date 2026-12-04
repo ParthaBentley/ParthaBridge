@@ -520,6 +520,30 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #cmdBar .cbi.home{margin-bottom:4px;border-color:#30363d}
 #cmdBar .cbe{padding:10px 14px;color:#8b949e;font-size:12px}
 #steps.rib>#ribSub,#steps.rib>#bdList,#steps.rib>#wfNav,#ribH .ribdd>b{display:none!important}#ribH .ribdd{pointer-events:none}
+#fmApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#fmApp[hidden]{display:none}#fmApp .pssc{flex:1;overflow:auto;padding:8px 12px;font-size:13px}
+#fmTabs{display:flex;gap:6px;margin-left:10px;flex-wrap:wrap}#fmTabs button{padding:9px 16px;font-size:15px;font-weight:600;min-height:40px;border-radius:8px;background:#a3149a;border:1px solid #d946c8;color:#fff}#fmTabs button:hover{background:#c21cb6}#fmTabs button i,#fmTabs button{line-height:1.2}#fmTabs .usn{font-size:12px}#fmTabs button.on{background:#ff00ff;border:2px solid #fff;color:#fff;box-shadow:0 0 0 2px #ff00ff66}#fmTabs .on .usn{color:#c000c0}
+#fmApp .usn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#30363d;color:#c9d1d9;font-size:11px;text-align:center}#fmTabs .on .usn{background:#fff;color:#c000c0}
+#fmApp input,#fmApp select{margin:0}#fmApp button.cago{background:#238636;border-color:#2ea043;color:#fff}#fmApp button.cadel{background:#5a1e1e;border-color:#f85149;color:#fff}#fmApp button:disabled{opacity:.45}#fmApp a[data-a]{color:#58a6ff;cursor:pointer}
+#fmApp h4{margin:12px 0 5px;color:#e6edf3;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#fmApp h4 button,#fmApp h4 select{padding:2px 8px;font-size:12px;width:auto!important}
+#fmApp table.sc{margin-top:0;width:100%}#fmApp table.sc td,#fmApp table.sc th{text-align:left;vertical-align:middle;padding:3px 6px}#fmApp table.sc th{background:#161b22}#fmApp table.sc .n{text-align:right;white-space:nowrap}#fmApp table.sc td button{padding:1px 6px;font-size:12px}
+#fmApp table.sc td input,#fmApp table.sc td select{width:100%!important;min-width:70px;padding:2px 4px;font-size:12.5px;display:inline-block!important}#fmApp table.sc td input[type=checkbox]{width:auto!important;min-width:0}#fmApp input.n{text-align:right}
+#fmApp .pssc{padding:0!important;overflow:hidden!important}#fmApp .fmw{display:flex;height:100%;min-height:calc(100vh - 120px)}
+#fmApp .fmhost{flex:1 1 auto;min-width:300px;position:relative;background:#0d1117}#fmApp .fmv{position:absolute;inset:0}#fmApp .fmv canvas{width:100%!important;height:100%!important;display:block}
+#fmApp .fmp{flex:0 0 430px;max-width:46%;overflow:auto;padding:10px 14px;border-left:1px solid #30363d;background:#0d1117;color:#c9d1d9;font-size:13px}
+#fmApp .fmp h3{font-size:14px;margin:14px 0 6px;color:#e6edf3}#fmApp .fmp h3:first-child{margin-top:4px}#fmApp .fmmut{color:#8b949e;font-size:12px;margin:4px 0}
+#fmApp .fmrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;align-items:flex-end}#fmApp .fmrow label,#fmApp .fmp>label{display:flex;flex-direction:column;font-size:11.5px;color:#8b949e;gap:2px}
+#fmApp .fmrow input:not([type=checkbox]),#fmApp .fmrow select{width:108px;padding:3px 6px}#fmApp .fmp>label{margin:8px 0}#fmApp .fmp input[type=range]{width:100%}#fmApp label.cack{flex-direction:row!important;align-items:center}
+#fmApp .tbkr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}#fmApp .co3sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#fmApp .co3leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:6px 0}
+#fmApp .fmkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0}#fmApp .fmkpi>div{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:6px 8px}
+#fmApp .fmkpi b{display:block;font-size:16px;color:#e6edf3}#fmApp .fmkpi span{font-size:11px;color:#8b949e}#fmApp .fmkpi .ok{border-color:#2ea043}#fmApp .fmkpi .ok b{color:#56d364}#fmApp .fmkpi .bad{border-color:#f85149}#fmApp .fmkpi .bad b{color:#ff7b72}
+#fmApp table.fmt{width:100%;border-collapse:collapse;font-size:12px}#fmApp .fmt th,#fmApp .fmt td{padding:3px 6px;border-bottom:1px solid #21262d;text-align:left}#fmApp .fmt th{background:#161b22}#fmApp .fmt tr[data-sel]{cursor:pointer}#fmApp .fmt tr.on td{background:#1f6feb33}
+#fmApp .fmtools{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;z-index:2}#fmApp .fmtools button{width:36px;height:34px;font-size:17px;padding:0;background:#161b22e6;border:1px solid #30363d;border-radius:6px;color:#e6edf3}
+#fmApp .fmtools button.on{background:#1f6feb;border-color:#58a6ff}#fmApp .fmtools span{height:6px}
+#fmApp .fmhint{position:absolute;left:56px;top:10px;background:#161b22ee;border:1px solid #30363d;border-radius:6px;padding:6px 10px;color:#e6edf3;font-size:12.5px;z-index:2;max-width:60%}
+#fmApp .fmopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}#fmApp .fmopt{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:2px;font-size:11.5px}
+#fmApp .fmopt svg{width:100%;height:130px;background:#0d1117;border-radius:4px}#fmApp .fmopt b{color:#e6edf3;font-size:12.5px}#fmApp .fmopt span{color:#8b949e}
+@media(max-width:900px){#fmApp .fmw{flex-direction:column}#fmApp .fmhost{min-height:55vh}#fmApp .fmp{max-width:none;flex:1 1 auto;border-left:0}}
 </style>
 </head>
 <body>
@@ -1012,6 +1036,10 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 <div id="coApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#56d364">🌱 Partha Carbon</b><div id="coTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="coApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="coClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="coBody"></div>
+</div>
+<div id="fmApp" hidden>
+  <div class="dwtb"><b class="ttl" style="color:#ffa657">🏙 Partha Forma</b><div id="fmTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="fmApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="fmClose" class="dwy">✕ Close</button></div>
+  <div class="pssc" id="fmBody"><div class="fmw"><div class="fmhost" id="fmHost"></div><div class="fmp" id="fmP"></div></div></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -6063,6 +6091,7 @@ const RIB=[
  ['ca','💥','Clash','Partha Clash Automation'],
  ['cm','📑','Contracts','Partha Contract Management (Procore-style)'],
  ['co','🌱','Carbon','Partha Carbon – embodied / capital carbon (A1–A5, PAS 2080)'],
+ ['fm','🏙','Forma','Partha Forma – site massing, rapid optioneering & environmental analysis (Autodesk Forma-style)'],
  ['dc','📁','Documents','Project documents – folders and files'],
  ['ps','⚙️','Settings','Partha Settings']];
 let RIBG=localStorage.pbRib||'bd';
@@ -6072,6 +6101,7 @@ function ribSubs0(g){switch(g){
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
  case'cm':return CMTABS.map(([k,n])=>[k,n,()=>cmOpen(k),!$('cmApp').hidden&&CM.tab===k]);
+ case'fm':return FMTABS.map(([k,n])=>[k,n,()=>fmOpen(k),!$('fmApp').hidden&&FM.tab===k]);
  case'co':return COTABS.map(([k,n])=>[k,n,()=>coOpen(k),!$('coApp').hidden&&CO.tab===k]);
  case'ps':return[['home','🏠 All settings',()=>psHome()],['wf','🧭 Workflow',()=>psOpen()],['users','👤 Users',()=>usOpen('users')],['roles','🛡 Roles',()=>usOpen('roles')],['groups','👥 Groups',()=>usOpen('groups')],['tb','📐 Title block',()=>{psOpen();psTab('tb')}],['iso','🔢 Doc numbering',()=>{psOpen();psTab('iso')}]].map(([k,n,f])=>[k,n,f,false]);}return[]}
 // ───── Documents: folder tree + files (file bodies in IndexedDB, structure in localStorage)
@@ -7265,9 +7295,10 @@ function psHome(){$('psApp').hidden=false;try{pwFront('psApp')}catch(_){}psTab('
 $('psHM').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;const k=t.dataset.go;if(k==='users'||k==='roles'||k==='groups')usOpen(k);else psTab(k)});
 
 
-const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],ps:['psApp'],dc:[]};let MHG=null;
+const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp',fm:'fmApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],fm:['fmApp'],ps:['psApp'],dc:[]};let MHG=null;
 const MHC=['#2f81f7','#a371f7','#db6d28','#3fb950','#d29922','#ff00ff','#39c5cf','#f85149','#2ea043','#bc8cff','#e3b341','#58a6ff'];
 const MHD={
+ fm:{design:['🏗','Site boundary, building massing, zoning and location'],gen:['✨','Generate and rank many massing options in seconds'],ctx:['🌍','Load surrounding buildings and roads from OpenStreetMap'],sun:['☀','Real-time sun position and shadows for any date and time'],hrs:['🌤','Direct sun hours on the ground (BRE 2 h test)'],sky:['🔆','Sky view factor / daylight potential'],wind:['🌬','Indicative pedestrian wind comfort (Lawson)'],noise:['🔊','Road traffic noise map'],area:['📐','GFA, FAR, coverage, dwellings and compliance'],prop:['🗂','Save, open and compare design proposals']},
  bd:{0:['🛣','Draw the road alignment on the map and terrain'],1:['🏗','Soil data, boreholes, piles and footings'],2:['🗼','Pier type, size and layout'],3:['🌉','Spans, girders and superstructure section'],4:['🟫','Deck slab, surfacing and cross-fall'],5:['🚧','Traffic barriers and parapets'],6:['⚖','Design loads and load combinations'],7:['🔩','Reinforcement design and drawings'],8:['📏','Bar bending schedule from the reinforcement'],9:['📐','General arrangement and detail drawings'],10:['📋','Design summary and quantities'],11:['📤','Export model, IFC and reports']},
  sw:{m3:['🧊','Model pipes, pits and channels in 3D on the terrain'],catch:['🗺','Catchment areas and runoff coefficients'],rain:['🌧','Design rainfall intensity and storm events'],deck:['🌉','Deck drainage – scuppers and gutter flow'],pipe:['🚰','Pipe sizing, capacity and hydraulic grade line'],chan:['〰','Open channels and culvert hydraulics'],river:['🌊','Waterway area, afflux and pier scour'],osd:['🛢','On-site detention storage sizing'],sum:['📋','Drainage results summary and report']},
  fd:{sch:['📅','Import a Primavera P6 or MS Project XML schedule'],map:['🔗','Link activities to 3D elements – manual, auto or AI'],sim:['▶','Play the construction sequence in 3D'],vid:['🎥','Record the 4D simulation as an MP4 video']},
@@ -7300,13 +7331,304 @@ $('cmdBar').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');i
  if(x[0]!=='home'||!MHM[g])$('mhApp').hidden=true;x[4]();if(x[0]!=='home'&&MHM[g]&&MHM[g]!=='-'){try{pwFront(MHM[g])}catch(_){}}setTimeout(ribRender,60)});
 new MutationObserver(()=>ribRender()).observe($('mhApp'),{attributes:true,attributeFilter:['hidden']});
 
+// ===== Partha Forma – site massing, rapid optioneering & environmental analysis (Autodesk Forma-style) =====
+const FMTABS=[['design','🏗 Site & massing'],['gen','✨ Generate options'],['ctx','🌍 Context'],['sun','☀ Sun & shadows'],['hrs','🌤 Sun hours'],['sky','🔆 Daylight potential'],['wind','🌬 Wind comfort'],['noise','🔊 Noise'],['area','📐 Area metrics'],['prop','🗂 Proposals']];
+const FMU={res:['Residential','#f2cc60'],off:['Office','#58a6ff'],ret:['Retail','#ff7b72'],hot:['Hotel','#d2a8ff'],ind:['Industrial','#a5d6ff'],com:['Community','#56d364'],park:['Parking','#8b949e']};
+const FMHW={motorway:[78,14],trunk:[75,12],primary:[72,10],secondary:[70,9],tertiary:[67,8],unclassified:[62,6],residential:[60,6],service:[55,4],living_street:[52,5]};
+const FM=(()=>{let d={};try{d=JSON.parse(localStorage.pbFM||'{}')}catch(_){}
+ const o=Object.assign({tab:'design',lat:null,lon:null,tz:null,site:[],b:[],roads:[],ctx:[],croads:[],sat:true,grid:4,props:[],sel:null,nid:1,ctxR:250,hideIn:true,fh:3.2,fl:6,use:'res',rdb:70,hrsD:80,last:{},opts:[]},d);
+ o.zone=Object.assign({far:2.5,hmax:45,cov:45,set:5,eff:.82,unit:75,ppl:2.3,pr:1},d.zone||{});o.sun=Object.assign({d:172,t:12},d.sun||{});o.wind=Object.assign({dir:225,v:5},d.wind||{});
+ o.gen=Object.assign({typ:'slab',n:8,w:14,d:12,gap:14,f0:4,f1:12,use:'res',seed:1},d.gen||{});o.res=null;return o})();
+function fmSave(){const{res,opts,...o}=FM;try{localStorage.pbFM=JSON.stringify(o)}catch(_){try{o.ctx=[];o.croads=[];localStorage.pbFM=JSON.stringify(o)}catch(__){}}}
+const fmN=(v,d=0)=>(+v||0).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+// local metric coordinates: x east, z south (north = −z), origin at FM.lat/lon
+function fmXY(lat,lon){const k=Math.cos(FM.lat*Math.PI/180);return[(lon-FM.lon)*111320*k,-(lat-FM.lat)*110540]}
+function fmLL(x,z){const k=Math.cos(FM.lat*Math.PI/180);return[FM.lat-z/110540,FM.lon+x/(111320*k)]}
+function fmArea(p){let a=0;for(let i=0;i<p.length;i++){const[x1,z1]=p[i],[x2,z2]=p[(i+1)%p.length];a+=x1*z2-x2*z1}return Math.abs(a)/2}
+function fmCen(p){let x=0,z=0;p.forEach(q=>{x+=q[0];z+=q[1]});return[x/p.length,z/p.length]}
+function fmIn(x,z,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,zi]=p[i],[xj,zj]=p[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c}
+function fmSegD(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz;let t=L?((x-a[0])*dx+(z-a[1])*dz)/L:0;t=Math.max(0,Math.min(1,t));const px=a[0]+t*dx,pz=a[1]+t*dz;return[Math.hypot(x-px,z-pz),px,pz]}
+function fmEdgeD(x,z,p,open){let m=1e9;const n=open?p.length-1:p.length;for(let i=0;i<n;i++){const d=fmSegD(x,z,p[i],p[(i+1)%p.length])[0];if(d<m)m=d}return m}
+function fmBB(p){let a=1e9,b=1e9,c=-1e9,d=-1e9;p.forEach(([x,z])=>{if(x<a)a=x;if(z<b)b=z;if(x>c)c=x;if(z>d)d=z});return[a,b,c,d]}
+const fmH=b=>(+b.fl||1)*(+b.fh||3.2);
+function fmRng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmDoy(d){const t=new Date(2025,0,1);t.setDate(d);return t.toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+// NOAA solar position → {alt, az} in radians (az clockwise from north)
+function fmSun(doy,hr){const lat=FM.lat,lon=FM.lon,tz=FM.tz!=null&&FM.tz!==''?+FM.tz:Math.round(lon/15),g=2*Math.PI/365*(doy-1+(hr-12)/24);
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const dc=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const ha=((hr*60+eq+4*lon-60*tz)/4-180)*Math.PI/180,la=lat*Math.PI/180,cz=Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(ha))),ze=Math.acos(cz);
+ const ca=Math.max(-1,Math.min(1,(Math.sin(la)*cz-Math.sin(dc))/(Math.cos(la)*Math.sin(ze)||1e-9))),A=Math.acos(ca)*180/Math.PI;
+ const az=(ha>0?(A+180)%360:(540-A)%360)*Math.PI/180;return{alt:Math.PI/2-ze,az}}
+const fmDir=s=>[Math.sin(s.az)*Math.cos(s.alt),Math.sin(s.alt),-Math.cos(s.az)*Math.cos(s.alt)];
+// obstacles (2.5D prisms) for analysis
+function fmObs(bb,pad){const O=[],ok=q=>!bb||(q[2]>=bb[0]-pad&&q[0]<=bb[2]+pad&&q[3]>=bb[1]-pad&&q[1]<=bb[3]+pad);
+ FM.b.forEach(b=>{if(b.pts.length<3)return;const q=fmBB(b.pts);if(ok(q))O.push({p:b.pts,h:fmH(b),bb:q,id:b.id})});
+ FM.ctx.forEach(c=>{if(fmCtxHid(c))return;const q=fmBB(c.p);if(ok(q))O.push({p:c.p,h:c.h,bb:q})});return O}
+const fmCtxHid=c=>FM.hideIn&&FM.site.length>2&&fmIn(...fmCen(c.p),FM.site);
+// does a ray from (x,y0,z) heading (dx,dz) horizontally and rising tan per metre hit a prism within lim metres?
+function fmBlocked(x,z,dx,dz,tan,O,y0,lim){for(let k=0;k<O.length;k++){const o=O[k];if(y0>=o.h)continue;const b=o.bb;let t0=0,t1=lim;
+  if(Math.abs(dx)<1e-9){if(x<b[0]||x>b[2])continue}else{let a=(b[0]-x)/dx,c=(b[2]-x)/dx;if(a>c){const t=a;a=c;c=t}if(a>t0)t0=a;if(c<t1)t1=c;if(t0>t1)continue}
+  if(Math.abs(dz)<1e-9){if(z<b[1]||z>b[3])continue}else{let a=(b[1]-z)/dz,c=(b[3]-z)/dz;if(a>c){const t=a;a=c;c=t}if(a>t0)t0=a;if(c<t1)t1=c;if(t0>t1)continue}
+  if(y0+tan*t0>=o.h)continue;const p=o.p;let tm=1e9;
+  for(let i=0;i<p.length;i++){const A=p[i],B=p[(i+1)%p.length],ex=B[0]-A[0],ez=B[1]-A[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-12)continue;
+   const wx=A[0]-x,wz=A[1]-z,t=(wx*ez-wz*ex)/den,u=(wx*dz-wz*dx)/den;if(t>=0&&u>=0&&u<=1&&t<tm)tm=t}
+  if(tm<=lim&&y0+tan*tm<o.h)return true}return false}
+
+// ----- Partha Forma 3D viewer -----
+let FV=null;
+function fmInit(){if(FV)return FV;
+ const el=document.createElement('div');el.className='fmv';const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(ren.domElement);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0xb7cde6);const cam=new THREE.PerspectiveCamera(45,1,1,20000);cam.position.set(-220,240,300);
+ const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;
+ const hemi=new THREE.HemisphereLight(0xffffff,0x667060,1.0);sc.add(hemi);const sun=new THREE.DirectionalLight(0xfff4e0,1.8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ const S=sun.shadow.camera;S.left=-450;S.right=450;S.top=450;S.bottom=-450;S.near=1;S.far=4000;sun.shadow.bias=-.0004;sc.add(sun,sun.target);
+ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),new THREE.MeshLambertMaterial({color:0xcfd5c8}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.05;gnd.receiveShadow=true;sc.add(gnd);
+ const G={};['sat','ctx','site','road','bld','ana','draw'].forEach(k=>{G[k]=new THREE.Group();sc.add(G[k])});
+ const ui=document.createElement('div');ui.className='fmtools';ui.innerHTML=[['nav','🖐','Select / move building (drag)'],['site','⬠','Draw site boundary'],['poly','⬛','Draw building footprint (polygon)'],['rect','▭','Draw rectangular building'],['road','🛣','Draw road (noise source)']].map(([k,i,t])=>`<button data-tool="${k}" title="${t}">${i}</button>`).join('')
+  +'<span></span><button data-v="sat" title="Satellite imagery on/off">🛰</button><button data-v="fit" title="Zoom to site">⌖</button><button data-v="top" title="Plan view">⊤</button>';
+ const hint=document.createElement('div');hint.className='fmhint';hint.hidden=true;el.append(ui,hint);
+ FV={el,ren,sc,cam,ctl,sun,hemi,gnd,G,ui,hint,tool:'nav',pts:[],mv:null,satK:null,ctxK:null,drag:null};
+ new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
+ ren.setAnimationLoop(()=>{if(!el.isConnected||$('fmApp').hidden)return;ctl.update();ren.render(sc,cam)});
+ const rc=new THREE.Raycaster(),m2=new THREE.Vector2(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
+ const ray=e=>{const r=ren.domElement.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(m2,cam)};
+ const gp=e=>{ray(e);if(!rc.ray.intersectPlane(pl,hit))return null;return[Math.round(hit.x*2)/2,Math.round(hit.z*2)/2]};
+ const scr=p=>{const v=new THREE.Vector3(p[0],0,p[1]).project(cam),r=ren.domElement.getBoundingClientRect();return[(v.x+1)/2*r.width,(1-v.y)/2*r.height]};
+ let dn=null;const cv=ren.domElement;
+ cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];if(FV.tool!=='nav'||e.button!==0)return;ray(e);const h=rc.intersectObjects(G.bld.children,false).find(x=>x.object.userData.id);
+  if(h&&h.object.userData.id===FM.sel){const p=gp(e);if(p){FV.drag={p,moved:false};ctl.enabled=false;cv.setPointerCapture(e.pointerId)}}});
+ cv.addEventListener('pointermove',e=>{if(FV.drag){const p=gp(e);if(!p)return;const b=FM.b.find(x=>x.id===FM.sel);if(!b)return;const dx=p[0]-FV.drag.p[0],dz=p[1]-FV.drag.p[1];if(!dx&&!dz)return;
+   b.pts=b.pts.map(q=>[q[0]+dx,q[1]+dz]);FV.drag.p=p;FV.drag.moved=true;fmBld();return}
+  if(FV.tool!=='nav'&&FV.pts.length){FV.mv=gp(e);fmDraw()}});
+ cv.addEventListener('pointerup',e=>{if(FV.drag){const m=FV.drag.moved;FV.drag=null;ctl.enabled=true;if(m){fmDirty();fmSave();fmRender()}return}
+  if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5||e.button!==0)return;
+  if(FV.tool==='nav'){ray(e);const h=rc.intersectObjects(G.bld.children,false).find(x=>x.object.userData.id);FM.sel=h?h.object.userData.id:null;fmBld();fmRender();return}
+  const p=gp(e);if(!p)return;const P=FV.pts;
+  if((FV.tool==='site'||FV.tool==='poly')&&P.length>2){const a=scr(P[0]);const r=cv.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-a[0],e.clientY-r.top-a[1])<12){fmFinish();return}}
+  P.push(p);if(FV.tool==='rect'&&P.length===2){fmFinish();return}fmDraw()});
+ cv.addEventListener('dblclick',e=>{if(FV.tool!=='nav'&&FV.pts.length){if(FV.tool!=='road'&&FV.pts.length>1)FV.pts.pop();fmFinish()}});
+ ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tool)fmTool(b.dataset.tool);
+  else if(b.dataset.v==='sat'){FM.sat=!FM.sat;fmSave();fmSat()}else if(b.dataset.v==='fit')fmFit();else if(b.dataset.v==='top')fmFit(true);fmTB()});
+ addEventListener('keydown',e=>{if(!FV||$('fmApp').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==='Escape'&&FV.tool!=='nav'){FV.pts=[];fmTool('nav');e.stopImmediatePropagation()}else if(e.key==='Enter'&&FV.pts.length)fmFinish();
+  else if((e.key==='Delete'||e.key==='Backspace')&&FM.sel){FM.b=FM.b.filter(b=>b.id!==FM.sel);FM.sel=null;fmDirty();fmSave();fmBld();fmRender()}},true);
+ return FV}
+function fmTB(){if(!FV)return;FV.ui.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tool===FV.tool||(b.dataset.v==='sat'&&FM.sat)))}
+function fmTool(t){fmInit();FV.tool=t;FV.pts=[];FV.mv=null;fmDraw();fmTB();const H={site:'Click to add site corners – click the first point, double-click or Enter to close. Esc cancels.',poly:'Click building corners – click the first point, double-click or Enter to finish.',rect:'Click two opposite corners of the building.',road:'Click along the road centreline – double-click or Enter to finish.'};
+ FV.hint.hidden=!H[t];FV.hint.textContent=H[t]||''}
+function fmFinish(){const P=FV.pts.slice(),t=FV.tool;FV.pts=[];FV.mv=null;
+ if(t==='site'&&P.length>2)FM.site=P;else if(t==='poly'&&P.length>2)fmAdd(P);
+ else if(t==='rect'&&P.length===2){const[a,b]=P;if(Math.abs(a[0]-b[0])>1&&Math.abs(a[1]-b[1])>1)fmAdd([[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]]])}
+ else if(t==='road'&&P.length>1)FM.roads.push({pts:P,db:+FM.rdb||70});
+ fmDirty();fmSave();fmTool('nav');fmBuild();fmRender()}
+function fmAdd(pts,o){const b=Object.assign({id:FM.nid++,n:'Building '+(FM.b.length+1),pts,fl:+FM.fl||6,fh:+FM.fh||3.2,use:FM.use||'res'},o||{});FM.b.push(b);FM.sel=b.id;return b}
+function fmDirty(){FM.res=null;if(FV)fmClr(FV.G.ana)}
+function fmClr(g){while(g.children.length){const o=g.children.pop();o.geometry&&o.geometry.dispose();if(o.material){const m=o.material;m.map&&m.map.dispose();m.dispose()}}}
+function fmLine(pts,y,col,close){const v=pts.map(p=>new THREE.Vector3(p[0],y,p[1]));if(close)v.push(v[0].clone());return new THREE.Line(new THREE.BufferGeometry().setFromPoints(v),new THREE.LineBasicMaterial({color:col}))}
+function fmRib(pts,w,y,col){const P=[],I=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let dx=b[0]-a[0],dz=b[1]-a[1];const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
+  P.push(pts[i][0]-dz*w/2,y,pts[i][1]+dx*w/2,pts[i][0]+dz*w/2,y,pts[i][1]-dx*w/2);if(i){const k=i*2;I.push(k-2,k-1,k,k-1,k+1,k)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,side:THREE.DoubleSide}));m.receiveShadow=true;return m}
+function fmPrism(pts,h,mat){const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],-p[1])));const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);
+ const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m}
+function fmBld(){const V=fmInit(),g=V.G.bld;fmClr(g);
+ FM.b.forEach(b=>{if(b.pts.length<3)return;const sel=b.id===FM.sel,h=fmH(b);const m=fmPrism(b.pts,h,new THREE.MeshStandardMaterial({color:(FMU[b.use]||FMU.res)[1],roughness:.85,emissive:sel?0x335577:0}));m.userData.id=b.id;g.add(m);
+  const L=[];for(let i=1;i<=(+b.fl||1);i++){const y=Math.min(i*(+b.fh||3.2),h)+.02;for(let j=0;j<b.pts.length;j++){const a=b.pts[j],c=b.pts[(j+1)%b.pts.length];L.push(a[0],y,a[1],c[0],y,c[1])}}
+  b.pts.forEach(p=>L.push(p[0],0,p[1],p[0],h,p[1]));const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(L,3));
+  g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:sel?0x1f6feb:0x6e5a2a,transparent:true,opacity:.55})))})}
+function fmBuild(){const V=fmInit();fmBld();fmClr(V.G.site);fmClr(V.G.road);
+ if(FM.site.length>2){const sh=new THREE.Shape(FM.site.map(p=>new THREE.Vector2(p[0],-p[1])));const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xff6b3d,transparent:true,opacity:.14,depthWrite:false}));m.position.y=.12;  V.G.site.add(m,fmLine(FM.site,.25,0xff4d1a,true))}
+ FM.roads.forEach(r=>V.G.road.add(fmRib(r.pts,8,.06,0x4a4f57)));
+ const ck=FM.ctx.length+':'+FM.croads.length+':'+FM.hideIn+':'+FM.site.length;if(V.ctxK!==ck){V.ctxK=ck;fmClr(V.G.ctx);
+  const mat=new THREE.MeshStandardMaterial({color:0xf0f0ee,roughness:.95});FM.ctx.forEach(c=>{if(!fmCtxHid(c)&&c.p.length>2)V.G.ctx.add(fmPrism(c.p,c.h,mat))});
+  FM.croads.forEach(r=>V.G.ctx.add(fmRib(r.pts,r.w||6,.04,0x8a8f96)))}
+ fmSat();fmSunSet();fmDraw()}
+function fmDraw(){if(!FV)return;const g=FV.G.draw;fmClr(g);const P=FV.mv?FV.pts.concat([FV.mv]):FV.pts;if(!P.length)return;
+ let Q=P;if(FV.tool==='rect'&&P.length===2){const[a,b]=P;Q=[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]],[a[0],a[1]]]}
+ g.add(fmLine(Q,.4,0x1f6feb,false));const pg=new THREE.BufferGeometry().setFromPoints(FV.pts.map(p=>new THREE.Vector3(p[0],.45,p[1])));g.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x1f6feb,size:6,sizeAttenuation:false})))}
+function fmSat(){const V=fmInit();V.G.sat.visible=!!FM.sat;if(!FM.sat||FM.lat==null)return;const z=17,k=FM.lat.toFixed(5)+','+FM.lon.toFixed(5);if(V.satK===k)return;V.satK=k;fmClr(V.G.sat);
+ const n=2**z,la=FM.lat*Math.PI/180,tx=Math.floor((FM.lon+180)/360*n),ty=Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n);
+ const lon=x=>x/n*360-180,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,ld=new THREE.TextureLoader();ld.setCrossOrigin('anonymous');
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=tx+i,y=ty+j,[x0,z0]=fmXY(lat(y),lon(x)),[x1,z1]=fmXY(lat(y+1),lon(x+1));
+  const mat=new THREE.MeshLambertMaterial({color:0xffffff});const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mat);m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,0,(z0+z1)/2);m.receiveShadow=true;m.visible=false;V.G.sat.add(m);
+  ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,t=>{if('colorSpace'in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.visible=true},undefined,()=>{})}}
+function fmSunSet(){const V=fmInit();if(FM.lat==null)return;const s=fmSun(+FM.sun.d,+FM.sun.t),d=fmDir(s),c=FM.site.length>2?fmCen(FM.site):[0,0];
+ V.sun.target.position.set(c[0],0,c[1]);V.sun.position.set(c[0]+d[0]*1500,Math.max(d[1],0)*1500,c[1]+d[2]*1500);const up=s.alt>0;V.sun.intensity=up?1.8*Math.min(1,.3+Math.sin(s.alt)):0;
+ V.hemi.intensity=up?1.0:.35;V.sc.background.setHex(up?0xb7cde6:0x1b2433);return s}
+function fmFit(top){const V=fmInit();let P=FM.site.length>2?FM.site:FM.b.flatMap(b=>b.pts);if(!P.length)P=[[-100,-100],[100,100]];const b=fmBB(P),cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,r=Math.max(60,b[2]-b[0],b[3]-b[1]);
+ V.ctl.target.set(cx,0,cz);if(top)V.cam.position.set(cx,r*1.9,cz+.01);else V.cam.position.set(cx-r*.9,r*1.05,cz+r*1.25);V.ctl.update()}
+
+// ----- Partha Forma analyses (indicative, early-stage) -----
+const FMPAL={hrs:[[0,'#1d2b6b'],[2,'#3b5bdb'],[4,'#22b8cf'],[6,'#51cf66'],[8,'#fcc419'],[10,'#ff922b'],[12,'#f03e3e']],
+ sky:[[0,'#2b1b4b'],[20,'#5f3dc4'],[40,'#1c7ed6'],[60,'#20c997'],[80,'#fab005'],[100,'#fff3bf']]};
+const FMWC=[[2,'#2f9e44','A Sitting'],[4,'#94d82d','B Standing'],[6,'#fcc419','C Strolling'],[8,'#ff922b','D Business walking'],[10,'#f03e3e','E Uncomfortable'],[99,'#862e9c','S Unsafe']];
+const FMNC=[[45,'#2f9e44'],[50,'#8ce99a'],[55,'#ffe066'],[60,'#ffa94d'],[65,'#ff6b6b'],[70,'#c92a2a'],[75,'#862e9c'],[999,'#3b0a45']];
+function fmHex(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function fmRamp(P,v){if(v<=P[0][0])return fmHex(P[0][1]);for(let i=1;i<P.length;i++)if(v<=P[i][0]){const a=fmHex(P[i-1][1]),b=fmHex(P[i][1]),t=(v-P[i-1][0])/(P[i][0]-P[i-1][0]);return a.map((x,k)=>Math.round(x+(b[k]-x)*t))}return fmHex(P[P.length-1][1])}
+const fmCls=(C,v)=>C.find(c=>v<c[0])||C[C.length-1];
+function fmGrid(){let P=FM.site.length>2?FM.site:FM.b.flatMap(b=>b.pts);let b=P.length?fmBB(P):[-100,-100,100,100];const pad=FM.site.length>2?25:50;b=[b[0]-pad,b[1]-pad,b[2]+pad,b[3]+pad];
+ const A=(b[2]-b[0])*(b[3]-b[1]),c=Math.max(+FM.grid||4,Math.sqrt(A/12000)),nx=Math.ceil((b[2]-b[0])/c),nz=Math.ceil((b[3]-b[1])/c);return{b,c,nx,nz}}
+let FMJOB=0;
+async function fmRun(kind){fmInit();if(FM.lat==null){status('Set a site location first','err');return}const job=++FMJOB,Gd=fmGrid(),{b,c,nx,nz}=Gd,O=fmObs(b,320),mh=O.reduce((m,o)=>Math.max(m,o.h),0);
+ const v=new Float32Array(nx*nz).fill(NaN),ins=new Uint8Array(nx*nz),bp=FM.b.filter(x=>x.pts.length>2);const pr=$('fmProg');let t0=performance.now();
+ let dirs=[];if(kind==='hrs'){for(let h=0;h<24;h+=.5){const s=fmSun(+FM.hrsD,h+.25);if(s.alt>Math.PI/180){const d=fmDir(s),L=Math.hypot(d[0],d[2]);dirs.push([d[0]/L,d[2]/L,Math.tan(s.alt)])}}}
+ if(kind==='sky'){const al=[7.5,22.5,37.5,52.5,67.5,82.5];al.forEach(a=>{const r=a*Math.PI/180,n=a>80?4:12;for(let i=0;i<n;i++){const z=i/n*2*Math.PI;dirs.push([Math.sin(z),-Math.cos(z),Math.tan(r),Math.sin(2*r)/n*12])}})}
+ const W=kind==='wind'?fmWindPre(O):null,src=kind==='noise'?FM.roads.map(r=>({p:r.pts,db:+r.db||70})).concat(FM.croads.map(r=>({p:r.pts,db:r.db}))):null;
+ if(kind==='noise'&&!src.length){status('Draw a road or load context roads first','err');return}
+ for(let j=0;j<nz;j++){if(job!==FMJOB)return;const z=b[1]+(j+.5)*c;
+  for(let i=0;i<nx;i++){const x=b[0]+(i+.5)*c,k=j*nx+i;if(bp.some(q=>fmIn(x,z,q.pts))||O.some(o=>!o.id&&fmIn(x,z,o.p)))continue;ins[k]=FM.site.length>2?(fmIn(x,z,FM.site)?1:0):1;
+   if(kind==='hrs'){let n=0;for(const d of dirs)if(!fmBlocked(x,z,d[0],d[1],d[2],O,1,Math.min(400,(mh-1)/d[2])))n++;v[k]=n*.5}
+   else if(kind==='sky'){let s=0,t=0;for(const d of dirs){t+=d[3];if(!fmBlocked(x,z,d[0],d[1],d[2],O,1,Math.min(400,(mh-1)/d[2])))s+=d[3]}v[k]=s/t*100}
+   else if(kind==='wind')v[k]=fmWindAt(x,z,W);
+   else if(kind==='noise'){let e=0;for(const s of src){let m=1e9,px=0,pz=0;for(let q=0;q<s.p.length-1;q++){const r=fmSegD(x,z,s.p[q],s.p[q+1]);if(r[0]<m){m=r[0];px=r[1];pz=r[2]}}
+     let L=s.db-10*Math.log10(Math.max(m,5)/10);if(m>8){const dx=(px-x)/m,dz=(pz-z)/m;if(fmBlocked(x,z,dx,dz,0,O,1.5,m-3))L-=10}if(m<400)e+=10**(L/10)}v[k]=e?10*Math.log10(e):30}}
+  if(performance.now()-t0>30){if(pr)pr.textContent=`Computing… ${Math.round(j/nz*100)}%`;await new Promise(r=>setTimeout(r));t0=performance.now()}}
+ if(job!==FMJOB)return;FM.res={kind,G:Gd,v,ins};fmOverlay();FM.last[kind]=fmStats();fmSave();fmRender()}
+function fmStats(){const R=FM.res;if(!R)return null;const{v,ins,kind}=R;let n=0,s=0,a=0,b2=0;for(let k=0;k<v.length;k++){if(!ins[k]||isNaN(v[k]))continue;n++;s+=v[k];
+  if(kind==='hrs'&&v[k]>=2)a++;if(kind==='sky'&&v[k]>=50)a++;if(kind==='wind'&&v[k]>=6)a++;if(kind==='wind'&&v[k]<4)b2++;if(kind==='noise'&&v[k]>55)a++;if(kind==='noise'&&v[k]>65)b2++}
+ return{n,mean:n?s/n:0,pa:n?a/n*100:0,pb:n?b2/n*100:0,at:new Date().toLocaleString()}}
+function fmColor(kind,x){if(kind==='hrs')return fmRamp(FMPAL.hrs,x);if(kind==='sky')return fmRamp(FMPAL.sky,x);if(kind==='wind')return fmHex(fmCls(FMWC,x)[1]);return fmHex(fmCls(FMNC,x)[1])}
+function fmOverlay(){const V=fmInit(),R=FM.res;fmClr(V.G.ana);if(!R)return;const{G:{b,c,nx,nz},v,kind}=R,cv=document.createElement('canvas');cv.width=nx;cv.height=nz;const x=cv.getContext('2d'),im=x.createImageData(nx,nz);
+ for(let k=0;k<v.length;k++){if(isNaN(v[k]))continue;const[r,g,bl]=fmColor(kind,v[k]);im.data.set([r,g,bl,R.ins[k]?235:120],k*4)}x.putImageData(im,0,0);
+ const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.NearestFilter;if('colorSpace'in t&&THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(nx*c,nz*c),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(b[0]+nx*c/2,.3,b[1]+nz*c/2);V.G.ana.add(m)}
+// indicative pedestrian wind: wake sheltering, corner acceleration and upwind stagnation per building (NOT CFD)
+function fmWindPre(O){const d=FM.wind.dir*Math.PI/180,f=[-Math.sin(d),Math.cos(d)],n=[-f[1],f[0]];
+ return{v:(+FM.wind.v||5)*.8,B:O.filter(o=>o.h>4).map(o=>{const c=fmCen(o.p);let a0=1e9,a1=-1e9,c0=1e9,c1=-1e9;o.p.forEach(p=>{const dx=p[0]-c[0],dz=p[1]-c[1],a=dx*f[0]+dz*f[1],q=dx*n[0]+dz*n[1];a0=Math.min(a0,a);a1=Math.max(a1,a);c0=Math.min(c0,q);c1=Math.max(c1,q)});return{c,h:o.h,a0,a1,c0,c1}}),f,n}}
+function fmWindAt(x,z,W){let sh=1,ac=1;for(const B of W.B){const dx=x-B.c[0],dz=z-B.c[1],a=dx*W.f[0]+dz*W.f[1],q=dx*W.n[0]+dz*W.n[1],h=B.h,hw=(B.c1-B.c0)/2,qc=q-(B.c0+B.c1)/2;
+  if(a>B.a1&&a<B.a1+6*h&&Math.abs(qc)<hw+h*.3){const t=(a-B.a1)/(6*h),e=1-Math.min(1,Math.max(0,(Math.abs(qc)-hw)/(h*.3+1)));sh=Math.min(sh,1-.65*(1-t)*e)}
+  else if(a<B.a0&&a>B.a0-h&&Math.abs(qc)<hw)sh=Math.min(sh,.75);
+  const lat=Math.abs(qc)-hw;if(lat>0&&lat<h*.6&&a>B.a0-h*.5&&a<B.a1+h){const g=Math.min(1.6,1+.5*Math.min(1.2,h/30)*(1-lat/(h*.6)));ac=Math.max(ac,g)}}
+ return W.v*sh*ac}
+// ----- context from OpenStreetMap (Overpass, with mirrors) -----
+async function fmCtx(){if(FM.lat==null){status('Set a site location first','err');return}const R=Math.max(50,Math.min(800,+FM.ctxR||250)),q=`[out:json][timeout:25];(way["building"](around:${R},${FM.lat},${FM.lon});way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street)$"](around:${R},${FM.lat},${FM.lon}););out geom;`;
+ const E=['https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+ const p=$('fmProg');let J=null,err='';for(let rd=0;rd<3&&!J;rd++){if(rd)await new Promise(r=>setTimeout(r,2500*rd));for(const u of E){if(p)p.textContent=`Loading OpenStreetMap context from ${new URL(u).host}${rd?' (retry '+rd+')':''} …`;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(u,{method:'POST',signal:ac.signal,body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(!r.ok){err=r.status+' '+u;continue}J=await r.json();break}catch(e){err=e.message}finally{clearTimeout(tm)}}}
+ if(!J){if(p)p.textContent='Could not load context (all Overpass servers busy) – try again shortly. '+err;status('Context load failed – Overpass busy','err');return}
+ const C=[],RD=[];for(const w of J.elements||[]){if(!w.geometry)continue;const pts=w.geometry.map(g=>fmXY(g.lat,g.lon)),t=w.tags||{};
+  if(t.building&&pts.length>3){pts.pop();let h=parseFloat(t.height);if(!(h>0))h=parseFloat(t['building:levels'])*3.2;if(!(h>0))h=9;C.push({p:pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]),h:+h.toFixed(1)})}
+  else if(t.highway){const H=FMHW[t.highway]||[55,6];RD.push({pts:pts.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]),db:H[0],w:H[1],n:t.name||t.highway})}}
+ FM.ctx=C.slice(0,2500);FM.croads=RD.slice(0,800);fmDirty();fmSave();fmBuild();if(p)p.textContent=`Loaded ${C.length} buildings and ${RD.length} road segments from OpenStreetMap.`;fmRender()}
+// ----- rapid optioneering: rule-based generative massing inside the site -----
+function fmOk(r,S,sb){return r.every(p=>fmIn(p[0],p[1],S)&&fmEdgeD(p[0],p[1],S)>=sb-1e-6)}
+function fmGen1(seed){const g=FM.gen,Z=FM.zone,S=FM.site,rnd=fmRng(seed),A=fmArea(S),c=fmCen(S),sb=+Z.set||0,fh=+FM.fh||3.2,fmax=Math.max(1,Math.floor((+Z.hmax||999)/fh));
+ const th=rnd()*Math.PI,ca=Math.cos(th),sa=Math.sin(th),rot=p=>[c[0]+p[0]*ca-p[1]*sa,c[1]+p[0]*sa+p[1]*ca],inv=p=>{const x=p[0]-c[0],z=p[1]-c[1];return[x*ca+z*sa,-x*sa+z*ca]};
+ const L=S.map(inv),bb=fmBB(L),typ=g.typ==='mix'?(rnd()<.5?'slab':'tower'):g.typ,sc=.8+rnd()*.5;
+ let w=+g.w||14,d=+g.d||12,gap=(+g.gap||14)*(.8+rnd()*.6);if(typ==='slab')w=Math.max(w,(+g.d||12)*2.5)*sc;if(typ==='tower'){w=d=Math.max(+g.w||14,18)*(.85+rnd()*.3)}
+ const B=[],ox=rnd()*(w+gap),oz=rnd()*(d+gap);
+ if(typ==='court'){const cw=(+g.d||12),C=Math.max(18,gap*1.5),T=2*cw+C;for(let u=bb[0]-ox;u<bb[2];u+=T+gap)for(let v=bb[1]-oz;v<bb[3];v+=T+gap){
+   const R=[[[u,v],[u+T,v],[u+T,v+cw],[u,v+cw]],[[u,v+T-cw],[u+T,v+T-cw],[u+T,v+T],[u,v+T]],[[u,v+cw],[u+cw,v+cw],[u+cw,v+T-cw],[u,v+T-cw]],[[u+T-cw,v+cw],[u+T,v+cw],[u+T,v+T-cw],[u+T-cw,v+T-cw]]].map(r=>r.map(rot));
+   if(R.every(r=>fmOk(r,S,sb)))R.forEach(r=>B.push(r))}}
+ else for(let u=bb[0]-ox;u<bb[2];u+=w+gap)for(let v=bb[1]-oz;v<bb[3];v+=d+gap){const r=[[u,v],[u+w,v],[u+w,v+d],[u,v+d]].map(rot);if(fmOk(r,S,sb))B.push(r)}
+ const f0=Math.min(+g.f0||1,fmax),f1=Math.min(Math.max(+g.f1||f0,f0),fmax);let bs=B.map(p=>({pts:p.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]),fl:typ==='tower'?Math.max(f0,Math.round(f1-rnd()*(f1-f0)*.4)):Math.round(f0+rnd()*(f1-f0)),fh,use:g.use}));
+ const cov=(+Z.cov||100)/100*A;while(bs.length&&bs.reduce((s,b)=>s+fmArea(b.pts),0)>cov)bs.splice(Math.floor(rnd()*bs.length),1);
+ const tg=(+Z.far||99)*A;let gfa=()=>bs.reduce((s,b)=>s+fmArea(b.pts)*b.fl,0),k=0;while(bs.length&&gfa()>tg&&k++<500){const t=bs.reduce((m,b)=>b.fl>m.fl?b:m);if(t.fl>1)t.fl--;else bs.splice(bs.indexOf(t),1)}
+ return{seed,typ,ang:Math.round(th*180/Math.PI),b:bs}}
+function fmQuickSun(bs){const S=FM.site,bb=fmBB(S),c=Math.max(6,Math.sqrt((bb[2]-bb[0])*(bb[3]-bb[1])/900)),O=bs.map(b=>({p:b.pts,h:fmH(b),bb:fmBB(b.pts),id:1})).concat(fmObs(bb,250).filter(o=>!o.id)),mh=O.reduce((m,o)=>Math.max(m,o.h),0),D=[];
+ for(let h=6;h<19;h+=1){const s=fmSun(80,h+.5);if(s.alt>Math.PI/180){const d=fmDir(s),L=Math.hypot(d[0],d[2]);D.push([d[0]/L,d[2]/L,Math.tan(s.alt)])}}let n=0,ok=0;
+ for(let x=bb[0]+c/2;x<bb[2];x+=c)for(let z=bb[1]+c/2;z<bb[3];z+=c){if(!fmIn(x,z,S)||bs.some(b=>fmIn(x,z,b.pts)))continue;n++;let k=0;for(const d of D)if(!fmBlocked(x,z,d[0],d[1],d[2],O,1,Math.min(400,(mh-1)/d[2])))k++;if(k>=2)ok++}
+ return n?ok/n*100:0}
+function fmMetrics(bs,site){const Z=FM.zone,A=site&&site.length>2?fmArea(site):0,by={};let fp=0,gfa=0,hm=0,bad=0;
+ bs.forEach(b=>{const a=fmArea(b.pts),g=a*(+b.fl||1);fp+=a;gfa+=g;hm=Math.max(hm,fmH(b));by[b.use]=(by[b.use]||0)+g;if(A&&+Z.set>0&&!fmOk(b.pts,site,+Z.set))bad++});
+ const res=(by.res||0)*(+Z.eff||.82),units=Z.unit>0?Math.floor(res/(+Z.unit)):0,ppl=units*(+Z.ppl||0)+(by.off||0)*(+Z.eff||.82)/10+(by.hot||0)/35;
+ return{A,fp,gfa,by,hm,far:A?gfa/A:0,cov:A?fp/A*100:0,units,ppl,park:Math.round(units*(+Z.pr||0)+(by.off||0)/100+(by.ret||0)/50),open:A?Math.max(0,A-fp):0,bad,n:bs.length}}
+async function fmGenerate(){if(FM.site.length<3){status('Draw a site boundary first (Site & massing → ⬠)','err');return}const p=$('fmProg'),N=Math.max(1,Math.min(24,+FM.gen.n||8)),O=[],s0=(+FM.gen.seed||1)*1000;
+ for(let i=0;i<N;i++){if(p)p.textContent=`Generating option ${i+1} of ${N}…`;await new Promise(r=>setTimeout(r));let o=null;for(let t=0;t<6&&!(o&&o.b.length);t++)o=fmGen1(s0+i*17+t*101);if(!o||!o.b.length)continue;
+  o.b.forEach((b,k)=>{b.n='B'+(k+1)});o.m=fmMetrics(o.b,FM.site);o.sun=fmQuickSun(o.b);const tg=(+FM.zone.far||0)*o.m.A;o.score=Math.round(50*Math.min(1,tg?o.m.gfa/tg:1)+35*o.sun/100+15*(o.m.bad?0:1));O.push(o)}
+ O.sort((a,b)=>b.score-a.score);FM.opts=O;FM.gmsg=O.length?`${O.length} options generated – ranked by score (GFA vs target 50 %, sun on open space 35 %, setback compliance 15 %).`:'No option fits – reduce setback, footprint or spacing.';fmRender()}
+
+// ----- Partha Forma UI -----
+function fmLoc(){if(FM.lat!=null)return;let c=null;try{c=map.getCenter()}catch(_){}FM.lat=c?+c.lat.toFixed(6):51.5074;FM.lon=c?+c.lng.toFixed(6):-.1278;fmSave()}
+function fmOpen(tab){fmLoc();$('fmApp').hidden=false;if(tab&&tab!=='home')FM.tab=tab;const V=fmInit(),h=$('fmHost');if(h&&V.el.parentNode!==h){h.appendChild(V.el);fmBuild();setTimeout(()=>fmFit(),30)}
+ try{pwFront('fmApp')}catch(_){}fmRender()}
+function fmClose(){$('fmApp').hidden=true}
+function fmSample(){if(FM.lat==null)fmLoc();FM.site=[[-70,-50],[70,-50],[80,45],[-60,55]];FM.b=[];FM.nid=1;FM.roads=[{pts:[[-140,-62],[160,-62]],db:72}];
+ [[[-55,-35],[-15,-35],[-15,-20],[-55,-20],8,'res'],[[5,-35],[55,-35],[55,-20],[5,-20],10,'res'],[[-50,5],[-30,5],[-30,30],[-50,30],16,'off'],[[10,5],[55,5],[55,20],[10,20],3,'ret']]
+  .forEach(([a,b,c,d,f,u])=>fmAdd([a,b,c,d],{fl:f,use:u}));FM.sel=null;fmDirty();fmSave();fmBuild();fmFit();fmRender()}
+function fmLeg(kind){if(kind==='hrs')return FMPAL.hrs.map(([v,c])=>`<span><i class="co3sw" style="background:${c}"></i>${v} h</span>`).join('');
+ if(kind==='sky')return FMPAL.sky.map(([v,c])=>`<span><i class="co3sw" style="background:${c}"></i>${v} %</span>`).join('');
+ if(kind==='wind')return FMWC.map(([v,c,n])=>`<span><i class="co3sw" style="background:${c}"></i>${n} (${v<99?'<'+v:'≥10'} m/s)</span>`).join('');
+ return FMNC.map(([v,c],i)=>`<span><i class="co3sw" style="background:${c}"></i>${i?FMNC[i-1][0]+'–':'<'}${v<999?v:'+'} dB</span>`).join('')}
+function fmAnaP(kind,title,intro,ctrl,st){const R=FM.res&&FM.res.kind===kind,S=R?fmStats():FM.last[kind];
+ return`<h3>${title}</h3><p class="fmmut">${intro}</p>${ctrl}<div class="tbkr"><button class="dwy" data-a="run" data-k="${kind}">▶ Run analysis</button>${R?'<button data-a="clr">Hide result</button>':''}</div>
+ <div class="co3leg">${fmLeg(kind)}</div>${S?`<div class="fmkpi">${st(S)}</div><p class="fmmut">${R?'Showing on the 3D model':'Last run'} · ${dwE(S.at||'')} · ${S.n} grid points on the site</p>`:''}`}
+function fmRender(){const b=$('fmP');if(!b)return;$('fmTabs').innerHTML=FMTABS.map(([k,n])=>`<button data-t="${k}" class="${FM.tab===k?'on':''}">${n}</button>`).join('');
+ const E=dwE,Z=FM.zone,m=fmMetrics(FM.b,FM.site),sel=FM.b.find(x=>x.id===FM.sel),uo=v=>Object.entries(FMU).map(([k,[n]])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+ const inp=(k,l,v,st='',t='number')=>`<label>${l}<input type="${t}" data-f="${k}" value="${E(String(v??''))}" ${st}></label>`,kp=(l,v,c='')=>`<div class="${c}"><b>${v}</b><span>${l}</span></div>`;let h='';
+ switch(FM.tab){
+ case'design':h=`<h3>📍 Site location</h3><div class="fmrow">${inp('lat','Latitude',FM.lat,'step="0.000001"')}${inp('lon','Longitude',FM.lon,'step="0.000001"')}${inp('tz','UTC offset (h)',FM.tz??'','step="0.5" placeholder="auto"')}</div>
+  <div class="fmrow"><input id="fmQ" placeholder="Search address / place…" style="flex:1"><button data-a="geo">🔎</button><button data-a="mapc" title="Use the centre of the 2D map">🗺 Map centre</button></div>
+  <h3>✏️ Draw</h3><p class="fmmut">Use the tools on the 3D view: ⬠ site boundary, ⬛ polygon or ▭ rectangle buildings, 🛣 roads. 🖐 click a building to select it, drag it to move. Del deletes.</p>
+  <div class="fmrow">${inp('fl','New building floors',FM.fl,'min="1"')}${inp('fh','Floor height (m)',FM.fh,'step="0.1"')}<label>Use<select data-f="use">${uo(FM.use)}</select></label></div>
+  ${sel?`<h3>🏢 Selected: ${E(sel.n)}</h3><div class="fmrow"><label>Name<input data-b="n" value="${E(sel.n)}"></label><label>Floors<input type="number" min="1" data-b="fl" value="${sel.fl}"></label><label>Floor ht<input type="number" step="0.1" data-b="fh" value="${sel.fh}"></label><label>Use<select data-b="use">${uo(sel.use)}</select></label></div>
+  <div class="tbkr"><button data-a="rot" data-k="-15">⟲ 15°</button><button data-a="rot" data-k="15">⟳ 15°</button><button data-a="dup">⧉ Duplicate</button><button data-a="del">🗑 Delete</button><span class="fmmut">Footprint ${fmN(fmArea(sel.pts))} m² · Height ${fmN(fmH(sel),1)} m · GFA ${fmN(fmArea(sel.pts)*sel.fl)} m²</span></div>`:''}
+  <h3>🏙 Buildings (${FM.b.length})</h3><table class="fmt"><tr><th>Name</th><th>Use</th><th>Floors</th><th>Height</th><th>GFA m²</th></tr>${FM.b.map(x=>`<tr data-sel="${x.id}" class="${x.id===FM.sel?'on':''}"><td>${E(x.n)}</td><td><i class="co3sw" style="background:${(FMU[x.use]||FMU.res)[1]}"></i>${(FMU[x.use]||FMU.res)[0]}</td><td>${x.fl}</td><td>${fmN(fmH(x),1)}</td><td>${fmN(fmArea(x.pts)*x.fl)}</td></tr>`).join('')||'<tr><td colspan="5" class="fmmut">No buildings yet – draw one or generate options.</td></tr>'}</table>
+  <h3>📏 Zoning</h3><div class="fmrow">${inp('zone.far','Max FAR',Z.far,'step="0.1"')}${inp('zone.hmax','Max height (m)',Z.hmax)}${inp('zone.cov','Max coverage %',Z.cov)}${inp('zone.set','Setback (m)',Z.set)}</div>
+  <div class="tbkr"><button data-a="sample">🧪 Load sample scheme</button><button data-a="clrb">Clear buildings</button><button data-a="clrs">Clear site</button><button data-a="clrr">Clear roads</button></div>`;break;
+ case'gen':{const g=FM.gen;h=`<h3>✨ Rapid optioneering</h3><p class="fmmut">Generates many massing options inside the site boundary, respecting setback, max height, coverage and FAR, then ranks them by GFA, sun on open space and compliance. Pick one to apply it to the model.</p>
+  <div class="fmrow"><label>Typology<select data-f="gen.typ">${[['slab','Slab blocks'],['tower','Point towers'],['court','Courtyard blocks'],['mix','Mixed slab + tower']].map(([k,n])=>`<option value="${k}"${g.typ===k?' selected':''}>${n}</option>`).join('')}</select></label><label>Use<select data-f="gen.use">${uo(g.use)}</select></label>${inp('gen.n','No. of options',g.n,'min="1" max="24"')}</div>
+  <div class="fmrow">${inp('gen.d','Block depth (m)',g.d)}${inp('gen.w','Tower width (m)',g.w)}${inp('gen.gap','Spacing (m)',g.gap)}${inp('gen.f0','Min floors',g.f0)}${inp('gen.f1','Max floors',g.f1)}${inp('gen.seed','Variation seed',g.seed)}</div>
+  <div class="tbkr"><button class="dwy" data-a="gen">✨ Generate options</button><button data-a="seed">🎲 New variations</button></div><p class="fmmut">${E(FM.gmsg||'')}</p>
+  <div class="fmopts">${(FM.opts||[]).map((o,i)=>{const bb=fmBB(FM.site),w=bb[2]-bb[0],hh=bb[3]-bb[1],sv=p=>p.map(q=>(q[0]-bb[0]).toFixed(1)+','+(q[1]-bb[1]).toFixed(1)).join(' ');
+   return`<div class="fmopt"><svg viewBox="-5 -5 ${w+10} ${hh+10}"><polygon points="${sv(FM.site)}" fill="#ff6b3d22" stroke="#ff6b3d"/>${o.b.map(b=>`<polygon points="${sv(b.pts)}" fill="${FMU[b.use][1]}" fill-opacity="${.35+.65*Math.min(1,b.fl/20)}" stroke="#222" stroke-width=".5"/>`).join('')}</svg>
+   <b>#${i+1} · Score ${o.score}</b><span>${{slab:'Slabs',tower:'Towers',court:'Courtyards'}[o.typ]} · ${o.ang}° · ${o.m.n} bldgs</span><span>GFA ${fmN(o.m.gfa)} m² · FAR ${fmN(o.m.far,2)}</span><span>Cover ${fmN(o.m.cov,0)} % · H ${fmN(o.m.hm,0)} m · ☀ ${fmN(o.sun,0)} %</span><span>Units ≈ ${fmN(o.m.units)}</span>
+   <div class="tbkr"><button class="dwy" data-a="apply" data-k="${i}">Apply</button><button data-a="osave" data-k="${i}">Save as proposal</button></div></div>`}).join('')}</div>`;break}
+ case'ctx':h=`<h3>🌍 Surrounding context</h3><p class="fmmut">Loads existing buildings (height from OSM height / levels tags, else 9 m) and roads from OpenStreetMap around the site. Roads become noise sources by road class.</p>
+  <div class="fmrow">${inp('ctxR','Radius (m)',FM.ctxR,'min="50" max="800"')}<label class="cack"><input type="checkbox" data-f="hideIn" ${FM.hideIn?'checked':''}> Remove existing buildings inside the site</label><label class="cack"><input type="checkbox" data-f="sat" ${FM.sat?'checked':''}> Satellite imagery</label></div>
+  <div class="tbkr"><button class="dwy" data-a="ctx">⬇ Load context</button><button data-a="clrc">Clear context</button></div><p class="fmmut">${FM.ctx.length} context buildings · ${FM.croads.length} context roads</p>`;break;
+ case'sun':{const s=FM.lat!=null?fmSun(+FM.sun.d,+FM.sun.t):null;h=`<h3>☀ Sun & shadows</h3><p class="fmmut">Real-time shadows from the solar position at the site (NOAA algorithm).</p>
+  <label>Date: <b>${fmDoy(+FM.sun.d)}</b><input type="range" min="1" max="365" data-f="sun.d" value="${FM.sun.d}"></label><label>Time: <b>${String(Math.floor(FM.sun.t)).padStart(2,'0')}:${String(Math.round(FM.sun.t%1*60)).padStart(2,'0')}</b><input type="range" min="0" max="24" step="0.25" data-f="sun.t" value="${FM.sun.t}"></label>
+  <div class="tbkr">${[[80,'21 Mar'],[172,'21 Jun'],[266,'23 Sep'],[355,'21 Dec']].map(([d,n])=>`<button data-a="sd" data-k="${d}">${n}</button>`).join('')}<button class="dwy" data-a="play">${FV&&FV.play?'⏸ Stop':'▶ Animate day'}</button></div>
+  ${s?`<div class="fmkpi">${kp('Sun altitude',fmN(s.alt*180/Math.PI,1)+'°')}${kp('Azimuth',fmN(s.az*180/Math.PI,1)+'°')}${kp('',s.alt>0?'Day':'Night')}</div>`:''}`;break}
+ case'hrs':h=fmAnaP('hrs','🌤 Sun hours','Direct sun hours on the ground (1 m) across the day. BRE guidance: at least 50 % of amenity space should receive ≥ 2 h sun on 21 March.',`<div class="fmrow"><label>Date<select data-f="hrsD">${[[80,'21 Mar (BRE)'],[172,'21 Jun'],[355,'21 Dec']].map(([d,n])=>`<option value="${d}"${+FM.hrsD===d?' selected':''}>${n}</option>`).join('')}</select></label>${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,
+  S=>kp('Mean sun hours',fmN(S.mean,1)+' h')+kp('Site ≥ 2 h sun',fmN(S.pa,0)+' %',S.pa>=50?'ok':'bad'));break;
+ case'sky':h=fmAnaP('sky','🔆 Daylight potential','Sky view factor at ground level – the share of the (cosine-weighted) sky dome visible from each point.',`<div class="fmrow">${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,S=>kp('Mean sky view',fmN(S.mean,0)+' %')+kp('Area ≥ 50 % sky',fmN(S.pa,0)+' %'));break;
+ case'wind':h=fmAnaP('wind','🌬 Wind comfort','<b>Indicative only – not CFD.</b> Rule-based wake sheltering, corner acceleration and stagnation, classified by Lawson comfort criteria.',`<div class="fmrow">${inp('wind.dir','Wind from (° from N)',FM.wind.dir)}${inp('wind.v','Ref. speed @10 m (m/s)',FM.wind.v,'step="0.5"')}${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,
+  S=>kp('Sitting / standing (<4 m/s)',fmN(S.pb,0)+' %')+kp('≥ business walking',fmN(S.pa,0)+' %',S.pa>10?'bad':'ok'));break;
+ case'noise':h=fmAnaP('noise','🔊 Road noise','Simplified line-source propagation (−3 dB per doubling of distance) with −10 dB screening behind buildings. Draw roads (🛣) or load context.',`<div class="fmrow">${inp('rdb','New road level @10 m (dB)',FM.rdb)}${inp('grid','Grid (m)',FM.grid,'min="1"')}</div>`,
+  S=>kp('Mean level',fmN(S.mean,0)+' dB')+kp('Site > 55 dB',fmN(S.pa,0)+' %',S.pa>50?'bad':'ok')+kp('Site > 65 dB',fmN(S.pb,0)+' %',S.pb>10?'bad':'ok'));break;
+ case'area':{const ok=(c)=>c?'ok':'bad';h=`<h3>📐 Area metrics</h3><div class="fmkpi">${kp('Site area',fmN(m.A)+' m²')}${kp('Footprint',fmN(m.fp)+' m²')}${kp('GFA',fmN(m.gfa)+' m²')}${kp('FAR / max '+Z.far,fmN(m.far,2),ok(m.far<=+Z.far))}${kp('Coverage / max '+Z.cov+' %',fmN(m.cov,0)+' %',ok(m.cov<=+Z.cov))}${kp('Max height / '+Z.hmax+' m',fmN(m.hm,1)+' m',ok(m.hm<=+Z.hmax))}${kp('Setback breaches',m.bad,ok(!m.bad))}${kp('Dwellings ≈',fmN(m.units))}${kp('People ≈',fmN(m.ppl))}${kp('Parking ≈',fmN(m.park))}${kp('Open space',fmN(m.open)+' m²')}</div>
+  <table class="fmt"><tr><th>Use</th><th>GFA m²</th><th>%</th></tr>${Object.entries(m.by).map(([k,v])=>`<tr><td><i class="co3sw" style="background:${FMU[k][1]}"></i>${FMU[k][0]}</td><td>${fmN(v)}</td><td>${fmN(v/m.gfa*100,0)}</td></tr>`).join('')}</table>
+  <h3>Assumptions</h3><div class="fmrow">${inp('zone.eff','Net:gross',Z.eff,'step="0.01"')}${inp('zone.unit','Avg dwelling (m² NIA)',Z.unit)}${inp('zone.ppl','People / dwelling',Z.ppl,'step="0.1"')}${inp('zone.pr','Parking / dwelling',Z.pr,'step="0.1"')}</div>`;break}
+ case'prop':h=`<h3>🗂 Proposals</h3><div class="fmrow"><input id="fmPn" placeholder="Proposal name" style="flex:1"><button class="dwy" data-a="psave">💾 Save current</button></div>
+  <table class="fmt"><tr><th>Proposal</th><th>Bldgs</th><th>GFA m²</th><th>FAR</th><th>Cover %</th><th>Max H</th><th>Dwellings</th><th>Sun ≥2h</th><th>Wind ≥D</th><th>&gt;55 dB</th><th></th></tr>
+  ${FM.props.map((p,i)=>`<tr><td><b>${E(p.n)}</b><br><span class="fmmut">${E(p.at)}</span></td><td>${p.m.n}</td><td>${fmN(p.m.gfa)}</td><td>${fmN(p.m.far,2)}</td><td>${fmN(p.m.cov,0)}</td><td>${fmN(p.m.hm,0)}</td><td>${fmN(p.m.units)}</td><td>${p.l.hrs?fmN(p.l.hrs.pa,0)+' %':'–'}</td><td>${p.l.wind?fmN(p.l.wind.pa,0)+' %':'–'}</td><td>${p.l.noise?fmN(p.l.noise.pa,0)+' %':'–'}</td><td><button data-a="pload" data-k="${i}">Open</button><button data-a="pdel" data-k="${i}">🗑</button></td></tr>`).join('')||'<tr><td colspan="11" class="fmmut">No proposals saved yet.</td></tr>'}</table>`;break}
+ b.innerHTML=h+'<p id="fmProg" class="fmmut"></p>'}
+function fmSet(path,v){const k=path.split('.');let o=FM;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
+function fmProp(n,bs,site){FM.props.push({n:n||'Proposal '+(FM.props.length+1),at:new Date().toLocaleString(),b:JSON.parse(JSON.stringify(bs)),site:JSON.parse(JSON.stringify(site)),roads:JSON.parse(JSON.stringify(FM.roads)),m:fmMetrics(bs,site),l:JSON.parse(JSON.stringify(FM.last))});fmSave();fmRender()}
+(()=>{$('fmClose').onclick=fmClose;
+ $('fmTabs').addEventListener('click',e=>{const t=e.target.closest('button[data-t]');if(t){FM.tab=t.dataset.t;fmSave();fmRender();setTimeout(ribRender,60)}});
+ const P=$('fmP');P.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){const v=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?null:+t.value):(/^(hrsD)$/.test(t.dataset.f)?+t.value:t.value);fmSet(t.dataset.f,v);
+   if(/^(lat|lon)$/.test(t.dataset.f)){FM.ctx=[];FM.croads=[];if(FV)FV.satK=null}if(/^(grid|hrsD|wind|rdb|lat|lon|tz|hideIn)/.test(t.dataset.f))fmDirty();fmSave();fmBuild();fmRender()}
+  else if(t.dataset.b){const b=FM.b.find(x=>x.id===FM.sel);if(b){b[t.dataset.b]=t.type==='number'?Math.max(t.dataset.b==='fl'?1:.1,+t.value||1):t.value;fmDirty();fmSave();fmBld();fmRender()}}});
+ P.addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.f){fmSet(t.dataset.f,+t.value);fmSunSet();const l=t.closest('label').querySelector('b');if(l)l.textContent=t.dataset.f==='sun.d'?fmDoy(+t.value):String(Math.floor(+t.value)).padStart(2,'0')+':'+String(Math.round(+t.value%1*60)).padStart(2,'0')}});
+ P.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fmQ')P.querySelector('[data-a=geo]').click()});
+ P.addEventListener('click',async e=>{const r=e.target.closest('tr[data-sel]');if(r){FM.sel=+r.dataset.sel;fmBld();fmRender();return}const t=e.target.closest('button[data-a]');if(!t)return;const a=t.dataset.a,k=t.dataset.k,sel=FM.b.find(x=>x.id===FM.sel);
+  const reb=()=>{fmDirty();fmSave();fmBuild();fmRender()},loc=(la,lo)=>{FM.lat=+(+la).toFixed(6);FM.lon=+(+lo).toFixed(6);FM.ctx=[];FM.croads=[];if(FV)FV.satK=null;reb();fmFit()};
+  if(a==='run')fmRun(k);else if(a==='clr'){FM.res=null;fmClr(FV.G.ana);fmRender()}else if(a==='sample')fmSample();else if(a==='ctx')fmCtx();else if(a==='gen')fmGenerate();
+  else if(a==='seed'){FM.gen.seed=(+FM.gen.seed||1)+1;fmSave();fmGenerate()}else if(a==='clrb'){FM.b=[];FM.sel=null;reb()}else if(a==='clrs'){FM.site=[];reb()}else if(a==='clrr'){FM.roads=[];reb()}else if(a==='clrc'){FM.ctx=[];FM.croads=[];reb()}
+  else if(a==='mapc'){try{const c=map.getCenter();loc(c.lat,c.lng)}catch(_){status('2D map not available','err')}}
+  else if(a==='geo'){const q=$('fmQ').value.trim();if(!q)return;try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();if(j[0])loc(j[0].lat,j[0].lon);else status('Place not found','err')}catch(_){status('Search failed','err')}}
+  else if(a==='rot'&&sel){const c=fmCen(sel.pts),r=+k*Math.PI/180,C=Math.cos(r),S=Math.sin(r);sel.pts=sel.pts.map(([x,z])=>[+(c[0]+(x-c[0])*C-(z-c[1])*S).toFixed(2),+(c[1]+(x-c[0])*S+(z-c[1])*C).toFixed(2)]);reb()}
+  else if(a==='dup'&&sel){fmAdd(sel.pts.map(([x,z])=>[x+10,z+10]),{fl:sel.fl,fh:sel.fh,use:sel.use,n:sel.n+' copy'});reb()}else if(a==='del'&&sel){FM.b=FM.b.filter(x=>x!==sel);FM.sel=null;reb()}
+  else if(a==='sd'){FM.sun.d=+k;fmSave();fmSunSet();fmRender()}
+  else if(a==='play'){if(FV.play){clearInterval(FV.play);FV.play=null}else FV.play=setInterval(()=>{if($('fmApp').hidden||FM.tab!=='sun'){clearInterval(FV.play);FV.play=null;return}FM.sun.t=(+FM.sun.t+.25)%24;fmSunSet();const r=P.querySelector('[data-f="sun.t"]');if(r){r.value=FM.sun.t;r.dispatchEvent(new Event('input',{bubbles:true}))}},120);fmRender()}
+  else if(a==='apply'){const o=FM.opts[+k];FM.b=[];o.b.forEach(b=>fmAdd(JSON.parse(JSON.stringify(b.pts)),{fl:b.fl,fh:b.fh,use:b.use,n:b.n}));FM.sel=null;reb();status('Option #'+(+k+1)+' applied','ok')}
+  else if(a==='osave'){const o=FM.opts[+k];fmProp('Option #'+(+k+1)+' ('+o.typ+', '+o.ang+'°)',o.b,FM.site)}
+  else if(a==='psave')fmProp($('fmPn').value.trim(),FM.b,FM.site);
+  else if(a==='pload'){const p=FM.props[+k];FM.b=[];FM.nid=1;p.b.forEach(b=>fmAdd(b.pts,{fl:b.fl,fh:b.fh,use:b.use,n:b.n}));FM.site=p.site;FM.roads=p.roads||[];FM.sel=null;reb()}
+  else if(a==='pdel'){if(confirm('Delete proposal?')){FM.props.splice(+k,1);fmSave();fmRender()}}});
+})();
+
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
  if(RIBG==='wf'&&!wfOn)RIBG='bd';
  R.innerHTML=RIB.filter(r=>r[0]!=='wf'||wfOn).map(([k,i,n,t])=>`<button data-rg="${k}" class="${k===RIBG&&!$('app').classList.contains('ribx')?'on':''}" title="${t}" role="tab"><i>${i}</i>${n}</button>`).join('')+
   `<span class="rsp"></span><button class="rcol" data-rg="_col" title="${$('app').classList.contains('ribx')?'Show the side panel':'Hide the side panel (more room for the viewers)'}"><i>${$('app').classList.contains('ribx')?'»':'«'}</i>${$('app').classList.contains('ribx')?'Show':'Hide'}</button>`;
  nav.classList.add('rib');nav.classList.toggle('closed',RIBG==='bd'&&!RIBDD);nav.dataset.g=RIBG;const r=RIB.find(x=>x[0]===RIBG);
- $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
+ $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','fm','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  cbRender();const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
 function ribGo(g){const A=$('app');if(g!=='_col'&&g!==RIBG){mhHideOthers(g);if(MHM[g]&&!(PWP&&PWP.id===MHM[g]))setTimeout(()=>mhOpen(g),0)}else if(g===RIBG&&MHM[g]&&MHM[g]!=='-'&&$(MHM[g]).hidden&&$('mhApp').hidden)setTimeout(()=>mhOpen(g),0);if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
@@ -7316,16 +7638,16 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
  if(e.target.closest('#bdList button')){RIBDD=false;localStorage.pbRibDD='0';setTimeout(ribRender,0);return}
  if(e.target.closest('#ribH [data-rp]')){const o=$('app').classList.toggle('nopn');localStorage.pbNoPn=o?'1':'0';ribRender();return}
- if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen('home'),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
+ if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen('home'),fm:()=>mhOpen('fm'),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
-['swApp','fdApp','caApp','cmApp','coApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
-document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#cmTabs,#coTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
+['swApp','fdApp','caApp','cmApp','coApp','fmApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
+document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#cmTabs,#coTabs,#fmTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
 $('app').classList.toggle('nopn',localStorage.pbNoPn==='1');ribRender();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
-const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation',cmApp:'📑 Partha Contract Management',coApp:'🌱 Partha Carbon'};
+const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation',cmApp:'📑 Partha Contract Management',coApp:'🌱 Partha Carbon',fmApp:'🏙 Partha Forma'};
 function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
-const PWL={swApp:1,fdApp:1,rdApp:1,psApp:1,caApp:1,cmApp:1,coApp:1};
+const PWL={swApp:1,fdApp:1,rdApp:1,psApp:1,caApp:1,cmApp:1,coApp:1,fmApp:1};
 function pwLx(){const W=innerWidth,r=$('cmdBar')&&$('cmdBar').offsetWidth?$('cmdBar'):$('rib'),a=document.querySelector('#app aside'),rr=r&&r.offsetWidth?r.getBoundingClientRect().right:0,ar=a&&a.offsetWidth?a.getBoundingClientRect().right:0;return W-rr>=360?Math.round(rr):0}
 setTimeout(()=>{try{const ro=new ResizeObserver(()=>Object.keys(PWL).forEach(k=>{const e=$(k);if(e)pwApply(k)}));[$('rib'),$('cmdBar'),document.querySelector('#app aside')].forEach(e=>e&&ro.observe(e));const mo=new MutationObserver(m=>m.forEach(r=>{if(!r.target.hidden)pwApply(r.target.id)}));Object.keys(PWL).forEach(k=>{const e=$(k);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})})}catch(_){}},0);
 function pwSave(){try{localStorage.pbWin=JSON.stringify(PWS)}catch(_){}}
@@ -7381,7 +7703,7 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  el.querySelector('.pwbar button[data-pop]').onclick=()=>pwPop(id);
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
-if(!PWS.caApp)PWS.caApp={m:'r',dw:.5};['swApp','fdApp','rdApp','psApp','caApp','cmApp','coApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp','caApp','cmApp','coApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
+if(!PWS.caApp)PWS.caApp={m:'r',dw:.5};['swApp','fdApp','rdApp','psApp','caApp','cmApp','coApp','fmApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp','caApp','cmApp','coApp','fmApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
 window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,usOpen,get US(){return US},caOpen,caRun,caSync,caCollect,caGo,caGenUtil,ca3Build,get CA3S(){return CA3S},ca3View,get CA3(){return CA3},caInv,caPair,get CA(){return CA},picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
