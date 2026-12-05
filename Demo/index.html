@@ -727,6 +727,32 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #sw3[data-dkf~=r]{grid-template-columns:42px minmax(0,1fr)}
 #sw3[data-dkf~=t]{grid-template-columns:minmax(0,1fr) auto}
 #sw3[data-dkf~=t][data-dkf~=r]{grid-template-columns:minmax(0,1fr)}
+
+#ssiApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#ssiApp[hidden]{display:none}
+#ssiApp #ssiTabs{display:flex;gap:4px;margin:0 8px;flex-wrap:wrap}#ssiApp #ssiTabs button{padding:5px 12px;font-size:13px;background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:6px}
+#ssiApp #ssiTabs button.on{background:#ec4899;border-color:#f472b6;color:#fff}
+#ssiBody{flex:1;overflow:auto;padding:10px 14px;font-size:13px;color:#c9d1d9}
+.ssiflow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px;padding:8px;background:#161b22;border:1px solid #30363d;border-radius:8px}
+.ssiflow i{color:#8b949e;font-style:normal}.ssich{background:#0d1117;border:1px solid #30363d;color:#c9d1d9;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.ssich.ok{border-color:#2ea043}.ssich.on{background:#ec4899;border-color:#f472b6;color:#fff}
+.ssig{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px;margin-bottom:8px}
+.ssig label{display:block;font-size:12px;color:#8b949e}.ssig label>input,.ssig label>select{display:block;width:100%;box-sizing:border-box;margin-top:3px}
+#ssiApp input,#ssiApp select{background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:5px;padding:4px 6px;font-size:12px}
+.ssit input,.ssit select{width:78px}
+.ssi2{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px;align-items:start}@media(max-width:1000px){.ssi2{grid-template-columns:1fr}}
+.ssisv{width:100%;background:#161b22;border:1px solid #30363d;border-radius:8px}.ssisv .t{font-size:10px;fill:#c9d1d9}
+.ssit{border-collapse:collapse;width:100%;margin:4px 0 8px;font-size:12px}.ssit th,.ssit td{border-bottom:1px solid #21262d;padding:3px 6px;text-align:right}.ssit th{color:#8b949e;font-weight:600;background:#161b22;position:sticky;top:0}
+.ssit td:first-child,.ssit th:first-child{text-align:left}.ssit tr.sel td{background:#ec48991f}.ssit td.ok{color:#3fb950}.ssit td.er{color:#f85149}
+.ssisc{max-height:300px;overflow:auto}#ssiApp h4{margin:8px 0 4px;color:#f472b6;font-size:13px}
+.ssibars{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:6px 0 10px}
+.ssibar{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px}.ssibar b{display:block;margin-bottom:6px;font-size:12px}
+.ssibar .r{display:grid;grid-template-columns:22px 1fr 100px;align-items:center;gap:6px;margin:3px 0}.ssibar .r i{display:block;height:12px;border-radius:3px}
+.ssibar em{font-style:normal;font-size:12px;text-align:right}.ssibar small.up{color:#d29922}.ssibar small.dn{color:#3fb950}
+.ssikey{background:#161b22;border:1px solid #30363d;border-left:3px solid #ec4899;border-radius:6px;padding:8px 12px;margin:6px 0 10px}.ssikey ul{margin:4px 0 0 18px;padding:0}
+.ssiap{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#1f6feb1a;border:1px solid #1f6feb66;border-radius:8px;padding:10px 12px;margin-top:10px}
+.ssiap .pri{background:#238636;border-color:#2ea043;color:#fff}
+.ssixb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#ssiPv{width:100%;height:300px;background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;font:12px Consolas,monospace;white-space:pre}
+.ssiempty{padding:30px;text-align:center;color:#8b949e;font-size:14px}
 </style>
 </head>
 <body>
@@ -1231,6 +1257,10 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 <div id="lwApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#c9a27a">🪨 Partha Geology</b><div id="lwTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="lwApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="lwClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="lwBody"><div class="fmw"><div class="fmhost" id="lwHost"><div class="fmv" id="lwView"></div><div id="lwMap" hidden></div><div id="lwVP" class="lwvp"></div><div class="fmtools" id="lwTools"><button data-v="fit" title="Zoom to all (F)">⌖</button><button data-v="plan" title="Plan view (P)">⬇</button><button data-v="n" title="Look north – section view">N</button><button data-v="e" title="Look east – section view">E</button><span></span><button data-v="slice" title="Slicer – cut the scene with a moving plane (S)">🔪</button><button data-v="split" title="Split view – 3D + plan">◫</button><button data-v="map" title="Map overlay – boreholes on a global basemap">🗺</button><button data-v="bm" title="Basemap">🌐</button><button data-v="disp" title="Display &amp; layers panel in the 3D viewer">🎨</button><button data-v="shot" title="Screenshot (.png)">📷</button><button data-v="wide" title="Wider data panel">⇔</button></div><div class="fmhint" id="lwHint" hidden></div></div><div class="fmp" id="lwP"></div></div></div>
+</div>
+<div id="ssiApp" hidden>
+  <div class="dwtb"><b class="ttl" style="color:#f472b6">🌍 Soil–Structure Interaction</b><div id="ssiTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="ssiApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button></span><button id="ssiClose" class="dwy">✕ Close</button></div>
+  <div id="ssiBody"></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -10082,6 +10112,250 @@ const qs=new URLSearchParams(location.search);
 $('alEx').addEventListener('click',()=>{if(!GEO.bh.length)GEO_AUTO=true});
 geoTables();
 if(qs.has('example')||(!qs.has('blank')&&window.top===window))$('alEx').click();
+
+
+// ── Soil–Structure Interaction (SSI) – connected workflow: Geology/Foundation → soil → springs → modal + RS → compare → Pier design → export
+(function(){
+const E_=id=>document.getElementById(id),gA=9.81,esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEF={tab:'soil',src:'auto',zw:2,k1:1,site:'auto',lay:[{t:3,ty:'sc',N:4,g:17},{t:8,ty:'sand',N:18,g:19},{t:10,ty:'stc',N:30,g:20},{t:0,ty:'rock',N:100,g:23}],
+ model:'auto',ks:0,pga:0.2,ss:0.5,s1:0.2,zs:10,eta:'on',sel:-1,applied:null};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('pSSI')||'{}'))}catch(_){S=Object.assign({},DEF)}
+if(!Array.isArray(S.lay)||!S.lay.length)S.lay=DEF.lay.map(l=>({...l}));
+const save=()=>{try{localStorage.setItem('pSSI',JSON.stringify(S))}catch(_){}};
+const TY={sc:['Soft clay','#8b7d5a'],stc:['Stiff clay','#a0784a'],sand:['Sand','#d9b55a'],rock:['Rock','#6e7681']};
+const MOD={fixed:['Fixed base','#8b949e','🔒'],point:['Point springs (6-DOF half-space)','#58a6ff','📍'],surf:['Surface springs (subgrade, compression-only)','#d29922','🟫'],pile:['Pile springs (p-y Winkler)','#3fb950','🔩']};
+const MK=Object.keys(MOD);
+const f0=v=>isFinite(v)?fm(v):'–',f2=(v,d=2)=>isFinite(v)?fx(v,d):'–',fe=v=>!isFinite(v)?'–':v===Infinity?'rigid':Math.abs(v)<1e5?fm(v):v.toExponential(2).replace('e+','e');
+const xp=v=>!isFinite(v)?'0':v.toExponential(4).replace('e+','E');
+
+// ── soil profile ──
+function geoOk(){try{return typeof geoPrep==='function'&&!!geoPrep()&&GM&&GM.V&&GM.V.length>0}catch(_){return false}}
+function cls(u){const t=((u.n||'')+' '+(u.c||'')).toLowerCase(),N=+u.N||0;
+ if(/rock|granite|sandstone|limestone|basalt|bedrock|shale|mudstone|siltstone|bukit timah|jurong/.test(t)&&!/residual/.test(t))return'rock';
+ if(/sand|gravel|fill/.test(t))return'sand';if(/clay|silt|peat|marine|alluvium|kallang|residual/.test(t))return N>=8?'stc':'sc';return N>=30?'sand':N>=8?'stc':'sc'}
+function prof(sp){
+ const useG=S.src==='geo'||(S.src==='auto'&&geoOk());
+ if(useG&&geoOk()){let z=null;try{z=geoCol(sp.s,0)}catch(_){}
+  if(z){const U=GEO.lith,n=U.length,zg=z[0],L=[];
+   for(let u=0;u<n;u++){const t0=z[u],b0=u===n-1?-1e9:z[u+1];if(u<n-1&&t0-b0<0.03)continue;L.push({d0:Math.max(0,zg-t0),d1:u===n-1?1e9:zg-b0,ty:cls(U[u]),N:Math.max(1,+U[u].N||10),g:+U[u].g||19,nm:U[u].n||U[u].c,col:U[u].col||TY[cls(U[u])][1]})}
+   if(L.length){L[L.length-1].d1=1e9;return{src:'geo',L}}}}
+ let d=0;const L=[];for(let i=0;i<S.lay.length;i++){const l=S.lay[i],last=i===S.lay.length-1||!(+l.t>0),d0=d;d=last?1e9:d+ +l.t;L.push({d0,d1:d,ty:TY[l.ty]?l.ty:'sand',N:Math.max(1,+l.N||1),g:+l.g||19,nm:(TY[l.ty]||TY.sand)[0],col:(TY[l.ty]||TY.sand)[1]});if(last)break}
+ return{src:'man',L}}
+const soilAt=(P,d)=>P.L.find(l=>d>=l.d0&&d<l.d1)||P.L[P.L.length-1];
+function props(l,d){const N=Math.max(1,l.N),sub=d>S.zw,z=Math.max(d,0.25);
+ if(l.ty==='rock')return{Es:Math.max(2e5,1e4*N),Epy:2e5*S.k1,nu:.25,Vs:Math.max(760,97*N**.314),phi:0,cu:0};
+ if(l.ty==='sand'){const phi=Math.min(42,27+0.3*N),k=N<10?(sub?5400:6800):N<30?(sub?16300:24400):(sub?34000:61000);return{Es:500*(N+15),Epy:k*z*S.k1,nu:.3,Vs:97*N**.314,phi,cu:0}}
+ const cu=clamp(6*N,10,300),ks=cu<100?135000:cu<200?270000:540000;
+ return{Es:Math.max(1500,300*cu),Epy:(l.ty==='sc'?67*cu:Math.max(67*cu,Math.min(ks*z,1000*cu)))*S.k1,nu:.45,Vs:97*N**.314,phi:0,cu}}
+function siteOf(P){let s=0,d=0,soft=0;for(const l of P.L){const a=Math.max(0,Math.min(30,l.d1)-l.d0);if(a<=0)continue;s+=a/(l.ty==='rock'?100:Math.min(100,l.N));d+=a;if(l.ty==='sc'&&l.N<8)soft+=a}
+ const N30=d/Math.max(s,1e-9);let c=N30>50?'C':N30>=15?'D':'E';if(soft>3)c='E';if(P.L[0].ty==='rock'&&P.L[0].d1>=3)c='B';return{N30,c,soft}}
+
+// ── AASHTO 3.10 spectrum ──
+const FPA={A:[.8,.8,.8,.8,.8],B:[1,1,1,1,1],C:[1.2,1.2,1.1,1,1],D:[1.6,1.4,1.2,1.1,1],E:[2.5,1.7,1.2,.9,.9]},FV={A:[.8,.8,.8,.8,.8],B:[1,1,1,1,1],C:[1.7,1.6,1.5,1.4,1.3],D:[2.4,2,1.8,1.6,1.5],E:[3.5,3.2,2.8,2.4,2.4]};
+function itp(xs,ys,x){if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[ys.length-1]}
+function spec(site){const fp=itp([.1,.2,.3,.4,.5],FPA[site],S.pga),fa=itp([.25,.5,.75,1,1.25],FPA[site],S.ss),fv=itp([.1,.2,.3,.4,.5],FV[site],S.s1);
+ const As=fp*S.pga,SDS=fa*S.ss,SD1=fv*S.s1,Ts=SD1/Math.max(SDS,1e-6),T0=.2*Ts;
+ return{site,fp,fa,fv,As,SDS,SD1,Ts,T0,Sa:T=>T<T0?As+(SDS-As)*T/T0:T<=Ts?SDS:SD1/Math.max(T,1e-6)}}
+
+// ── pile head stiffness by beam-on-Winkler FE ──
+function solve2(K,b1,b2){const n=K.length,A=K.map((r,i)=>{const a=Array.from(r);a.push(b1[i],b2[i]);return a});
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];const v=A[c][c]||1e-12;
+  for(let r=c+1;r<n;r++){const f=A[r][c]/v;if(!f)continue;for(let k=c;k<n+2;k++)A[r][k]-=f*A[c][k]}}
+ const x1=new Array(n),x2=new Array(n);for(let r=n-1;r>=0;r--){let s1=A[r][n],s2=A[r][n+1];for(let k=r+1;k<n;k++){s1-=A[r][k]*x1[k];s2-=A[r][k]*x2[k]}x1[r]=s1/A[r][r];x2[r]=s2/A[r][r]}return[x1,x2]}
+function pileFE(d,L,Ep,dt,P){const n=clamp(Math.ceil(L/0.75),8,48),h=L/n,EI=Ep*Math.PI*d**4/64,N=2*(n+1),K=Array.from({length:N},()=>new Float64Array(N)),c=EI/h**3;
+ const ke=[[12,6*h,-12,6*h],[6*h,4*h*h,-6*h,2*h*h],[-12,-6*h,12,-6*h],[6*h,2*h*h,-6*h,4*h*h]];
+ for(let e=0;e<n;e++)for(let a=0;a<4;a++)for(let b=0;b<4;b++)K[2*e+a][2*e+b]+=ke[a][b]*c;
+ const spr=[];for(let i=0;i<=n;i++){const z=dt+i*h,tr=i===0||i===n?h/2:h;let k=0,l=null,e=0;if(z>0){l=soilAt(P,z);e=props(l,z).Epy;k=e*tr}spr.push({z,k,Es:e,ty:l?l.ty:'',nm:l?l.nm:'(above ground)'});K[2*i][2*i]+=k+1e-3}
+ const e0=new Array(N).fill(0),e1=new Array(N).fill(0);e0[0]=1;e1[1]=1;const[X1,X2]=solve2(K,e0,e1);
+ const f00=X1[0],f10=X1[1],f01=X2[0],f11=X2[1],det=f00*f11-f01*f10,S11=f11/det,S12=-f01/det,S22=f00/det,r=-f10/f11;
+ const shp=spr.map((s,i)=>X1[2*i]+r*X2[2*i]);return{S11,S12,S22,spr,shp,h,n,EI}}
+
+// ── 6-DOF foundation springs per support & model (x = along bridge, y = transverse, z = vertical) ──
+function fdnDims(sp){const F=sp.F;let Bx=F.Bx||0,By=F.By||0;if(!(Bx>0&&By>0)){const ps=F.piles||[],d=F.d||1.5;if(ps.length){Bx=Math.max(...ps.map(p=>p.x))-Math.min(...ps.map(p=>p.x))+d;By=Math.max(...ps.map(p=>p.y))-Math.min(...ps.map(p=>p.y))+d}else{Bx=By=d}}return{Bx,By}}
+function springs(sp,P,m,fc){
+ if(m==='fixed')return{x:Infinity,y:Infinity,z:Infinity,rx:Infinity,ry:Infinity,rz:Infinity};
+ const F=sp.F,{Bx,By}=fdnDims(sp),db=Math.max(0.1,sp.zg-sp.zfb),pr=props(soilAt(P,db),db),G=pr.Es/(2*(1+pr.nu)),nu=pr.nu;
+ if(m==='point'){const Lh=Math.max(Bx,By)/2,Bh=Math.min(Bx,By)/2,chi=Bh/Lh;
+  const Kz=2*G*Lh/(1-nu)*(0.73+1.54*chi**0.75),KB=2*G*Lh/(2-nu)*(2+2.5*chi**0.85),KL=KB-0.2/(0.75-nu)*G*Lh*(1-Bh/Lh);
+  const IL=(2*Bh)*(2*Lh)**3/12,IB=(2*Lh)*(2*Bh)**3/12,KrB=G/(1-nu)*IB**0.75*(Lh/Bh)**0.25*(2.4+0.5*Bh/Lh),KrL=3*G/(1-nu)*IL**0.75*(Lh/Bh)**0.15,Kt=3.5*G*(IL+IB)**0.75*(Bh/Lh)**0.4*((IL+IB)/Bh**4)**0.2;
+  return Bx>=By?{x:KL,y:KB,z:Kz,rx:KrB,ry:KrL,rz:Kt,G,nu,Es:pr.Es,Bx,By}:{x:KB,y:KL,z:Kz,rx:KrL,ry:KrB,rz:Kt,G,nu,Es:pr.Es,Bx,By}}
+ if(m==='surf'){const ks=S.ks>0?S.ks:pr.Es/(Math.min(Bx,By)*(1-nu*nu)),A=Bx*By,Ix=Bx*By**3/12,Iy=By*Bx**3/12;
+  return{x:0.5*ks*A,y:0.5*ks*A,z:ks*A,rx:ks*Ix,ry:ks*Iy,rz:0.5*ks*(Ix+Iy),ks,Es:pr.Es,Bx,By}}
+ // pile springs
+ const ps=F.piles||[];if(!ps.length)return springs(sp,P,'point',fc);
+ const d=ps[0].d||F.d||1,L=ps[0].L||F.Lp||20,Ep=4700*Math.sqrt(fc)*1e3,dt=Math.max(0,sp.zg-sp.zfb),fe_=pileFE(d,L,Ep,dt,P),Kax=Ep*Math.PI*d*d/4/L;
+ const sd=ps.length>1?Math.min(...ps.flatMap((p,i)=>ps.filter((q,j)=>j!==i).map(q=>Math.hypot(p.x-q.x,p.y-q.y))))/d:99,eta=ps.length>1?clamp(0.4+0.1*sd,0.5,1):1;
+ const n=ps.length,Kx=n*eta*fe_.S11;
+ return{x:Kx,y:Kx,z:n*Kax,rx:sum(ps.map(p=>Kax*p.y*p.y))+n*fe_.S22,ry:sum(ps.map(p=>Kax*p.x*p.x))+n*fe_.S22,rz:sum(ps.map(p=>eta*fe_.S11*(p.x*p.x+p.y*p.y)))+n*0.1*fe_.S22,
+  pile:{d,L,Ep,Kax,eta,sd,n,...fe_},cx:n*fe_.S12,Es:pr.Es,Bx,By}}
+
+// ── single-mode response per pier & model ──
+const Acol=c=>c.circ?Math.PI*c.cl*c.cl/4:c.rnd?c.cl*(c.ct-c.cl)+Math.PI*c.cl*c.cl/4:c.tw?c.cl*c.ct-Math.max(0,c.cl-2*c.tw)*Math.max(0,c.ct-2*c.tw):c.cl*c.ct;
+function Icol(c,dir){if(c.circ)return Math.PI*c.cl**4/64;const a=dir==='L'?c.cl:c.ct,b=dir==='L'?c.ct:c.cl;if(c.tw)return(b*a**3-Math.max(0,b-2*c.tw)*Math.max(0,a-2*c.tw)**3)/12;return b*a**3/12}
+function Rfac(p){const wl=p.type==='wall'||p.type==='nose',k=wl?'wall':p.type==='multi'?'multi':'col';return{wall:[1.5,1.5,2],multi:[1.5,3.5,5],col:[1.5,2,3]}[k][{critical:0,essential:1,other:2}[str('pcImp')]||2]}
+function dyn(sp,K,SP,T0s){const p=sp.pier,c0=p.cols[0],nc=p.cols.length,fc=p.fc||30,Ec=4700*Math.sqrt(fc)*1e3,H=Math.max(0.5,p.hc+p.cd),Hf=H+(sp.F.t||0)/2;
+ const kc={L:nc*3*Ec*0.5*Icol(c0,'L')/H**3,T:nc*(nc>1?12:3)*Ec*0.5*Icol(c0,'T')/H**3},W=sp.RDC+sp.RDW+(p.Vcap||0)*25+0.5*(p.Vcol||0)*25,m=W/gA,R=Rfac(p),Mn=p.phiMn/0.9;
+ const kf=(k,Kh,Kr)=>1/(1/k+(isFinite(Kh)?1/Kh:0)+(isFinite(Kr)?Hf*Hf/Kr:0)),o={W,m,H,Hf,R,kc};
+ for(const[dr,Kh,Kr]of[['L',K.x,K.ry],['T',K.y,K.rx]]){const k=kf(kc[dr],Kh,Kr),T=2*Math.PI*Math.sqrt(m/k),T0=T0s?T0s[dr].T:T,r3=Math.min(1,(T0/T)**3);
+  const z=0.05*r3+S.zs/100*(1-r3),eta=S.eta==='on'?Math.max(0.55,Math.sqrt(0.10/(0.05+z))):1,Sa=SP.Sa(T)*eta,V=Sa*W,D=V/k,Dc=V/kc[dr],Mel=V*H/(dr==='T'&&nc>1?2*nc:nc);
+  o[dr]={k,T,z,eta,Sa,V,D,Dc,Df:D-Dc,th:isFinite(Kr)?V*Hf/Kr:0,Mel}}
+ o.Mel=Math.max(o.L.Mel+0.3*o.T.Mel,0.3*o.L.Mel+o.T.Mel);o.Md=o.Mel/R;o.DC=o.Md/Mn;o.rho=Math.max(0.01,(p.rho||0.01)*o.Md/Mn);o.Ag=Acol(c0);o.As=o.rho*o.Ag*1e4;
+ o.T1=Math.max(o.L.T,o.T.T);o.Dmax=Math.max(o.L.D,o.T.D);o.Dfmax=Math.max(o.L.Df,o.T.Df);o.Sa=Math.max(o.L.Sa,o.T.Sa);return o}
+
+let R=null;
+function basis(){if(S.model!=='auto')return S.model;const t=str('fdType');return t==='spread'?'surf':'pile'}
+function run(){if(typeof RS==='undefined'||!RS||!RS.sups||!RS.sups.length){R=null;return null}
+ const sups=RS.sups,out=[];let site=null;
+ for(const sp of sups){const P=prof(sp),st=siteOf(P),fc=sp.pier?sp.pier.fc||30:30,K={};for(const m of MK)K[m]=springs(sp,P,m,fc);out.push({sp,P,st,K});if(!site||'ABCDE'.indexOf(st.c)>'ABCDE'.indexOf(site))site=st.c}
+ const sc=S.site==='auto'?site:S.site,SP=spec(sc);
+ for(const o of out)if(o.sp.pier){o.D={};o.D.fixed=dyn(o.sp,o.K.fixed,SP,null);for(const m of MK)if(m!=='fixed')o.D[m]=dyn(o.sp,o.K[m],SP,o.D.fixed)}
+ const pr=out.filter(o=>o.sp.pier),b=basis();R={out,pr,SP,site:sc,auto:site,b,src:out[0].P.src};
+ if(pr.length){const avg=(m,f)=>sum(pr.map(o=>f(o.D[m])))/pr.length;R.cmp={};for(const m of MK)R.cmp[m]={T:avg(m,d=>d.L.T),D:avg(m,d=>d.Dmax),M:avg(m,d=>d.Md),DC:avg(m,d=>d.DC),rho:avg(m,d=>d.rho),Sa:Math.max(...pr.map(o=>o.D[m].Sa))};R.Csm=Math.ceil(R.cmp[b].Sa*100)/100}
+ return R}
+
+// ── SVG helpers ──
+function svgProfile(o){if(!o)return'';const P=o.P,sp=o.sp,F=sp.F,ps=F.piles||[],tip=Math.max(0,sp.zg-sp.zfb)+(ps.length?(ps[0].L||0):0),Dm=Math.max(20,Math.ceil((tip+5)/5)*5),W=400,Hh=360,y=d=>14+d/Dm*(Hh-30);
+ let s=`<svg viewBox="0 0 ${W} ${Hh}" class="ssisv">`;for(const l of P.L){const a=y(Math.min(l.d0,Dm)),b=y(Math.min(l.d1,Dm));if(b-a<0.5)continue;const p=props(l,(l.d0+Math.min(l.d1,Dm))/2);
+  s+=`<rect x="40" y="${a}" width="110" height="${b-a}" fill="${l.col}" stroke="#0d1117"/><rect x="156" y="${a+2}" width="${Math.min(70,l.N*0.7)}" height="${Math.max(2,b-a-4)}" fill="#ec4899aa"/>`+
+   `<text x="232" y="${(a+b)/2}" class="t">${esc(l.nm)}<tspan x="232" dy="12" fill="#8b949e">N ${fx(l.N,0)}${p.cu?` · cu ${fx(p.cu,0)} kPa`:p.phi?` · φ ${fx(p.phi,0)}°`:''}</tspan></text>`}
+ for(let d=0;d<=Dm;d+=5)s+=`<line x1="34" x2="40" y1="${y(d)}" y2="${y(d)}" stroke="#8b949e"/><text x="30" y="${y(d)+4}" class="t" text-anchor="end">${d}</text>`;
+ if(S.zw<Dm)s+=`<line x1="40" x2="150" y1="${y(S.zw)}" y2="${y(S.zw)}" stroke="#58a6ff" stroke-dasharray="4 3"/><text x="44" y="${y(S.zw)-3}" class="t" fill="#58a6ff">▽ GWL</text>`;
+ if(ps.length){const dt=Math.max(0,sp.zg-sp.zfb);s+=`<rect x="88" y="${y(dt)}" width="14" height="${y(dt+ps[0].L)-y(dt)}" fill="none" stroke="#e6edf3" stroke-width="1.5"/>`}
+ return s+`<text x="40" y="10" class="t">Depth (m) · ${esc(sp.name)} · pink bar = SPT N</text></svg>`}
+function zig(x1,y1,x2,y2,c){const n=6,dx=(x2-x1)/n,dy=(y2-y1)/n,L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L*4,ny=(x2-x1)/L*4;let p=`M${x1},${y1}`;for(let i=1;i<n;i++)p+=` L${x1+dx*i+(i%2?nx:-nx)},${y1+dy*i+(i%2?ny:-ny)}`;return`<path d="${p} L${x2},${y2}" fill="none" stroke="${c}" stroke-width="1.4"/>`}
+function svgElev(o,m){if(!o||!o.sp.pier)return'<p class="note">Select a pier to see its elevation.</p>';const sp=o.sp,p=sp.pier,F=sp.F,K=o.K[m],c=MOD[m][1],ps=F.piles||[],dt=Math.max(0,sp.zg-sp.zfb);
+ const Ltot=p.hc+p.cd+(F.t||0)+(m==='pile'&&ps.length?ps[0].L:2),Wd=420,Hd=380,sc=(Hd-40)/Ltot,X=Wd/2,yTop=20,yG=yTop+(p.hc+p.cd+(F.t||0)-dt)*sc,yCap=yTop+(p.hc+p.cd)*sc,yFb=yCap+(F.t||0.5)*sc;
+ const {Bx}=fdnDims(sp),cw=Math.max(14,Math.min(140,Bx*sc*0.6)),colw=Math.max(8,p.cols[0].cl*sc*0.6);
+ let s=`<svg viewBox="0 0 ${Wd} ${Hd}" class="ssisv"><rect x="0" y="${yG}" width="${Wd}" height="${Hd-yG}" fill="#3b2f1e55"/><line x1="0" x2="${Wd}" y1="${yG}" y2="${yG}" stroke="#a0784a"/>`+
+  `<rect x="${X-70}" y="${yTop-8}" width="140" height="8" fill="#a9a49a"/><rect x="${X-colw/2}" y="${yTop}" width="${colw}" height="${p.hc*sc}" fill="#a9a49a"/><rect x="${X-cw/2}" y="${yCap}" width="${cw}" height="${Math.max(4,(F.t||0.5)*sc)}" fill="#8a7a66"/>`;
+ if(m==='fixed')for(let i=0;i<9;i++)s+=`<line x1="${X-cw/2+i*cw/8}" y1="${yFb}" x2="${X-cw/2+i*cw/8-6}" y2="${yFb+8}" stroke="${c}"/>`;
+ if(m==='surf')for(let i=0;i<7;i++){const x=X-cw/2+i*cw/6;s+=zig(x,yFb,x,yFb+26,c)}
+ if(m==='surf'||m==='point'){s+=zig(X+cw/2,yCap+4,X+cw/2+36,yCap+4,c)}
+ if(m==='point'){s+=zig(X,yFb,X,yFb+30,c)+`<circle cx="${X}" cy="${yFb+34}" r="5" fill="${c}"/><path d="M${X-16},${yFb+12} a16 16 0 1 1 0.1 0" fill="none" stroke="${c}" stroke-dasharray="3 2"/>`}
+ if(m==='pile'&&ps.length&&K.pile){const k=K.pile,L=ps[0].L,xs=[...new Set(ps.map(q=>+q.x.toFixed(2)))],mx=Math.max(...k.spr.map(q=>q.k))||1,sh=Math.max(...k.shp.map(Math.abs))||1;
+  for(const px of xs.length>3?[xs[0],xs[xs.length-1]]:xs){const x=X+px*sc*0.6;s+=`<line x1="${x}" y1="${yFb}" x2="${x}" y2="${yFb+L*sc}" stroke="#c79a3a" stroke-width="4"/>`;
+   k.spr.forEach((q,i)=>{if(q.k<=0||i%2)return;const yy=yFb+i*k.h*sc,l=6+22*q.k/mx;s+=zig(x-l-2,yy,x-2,yy,c)});
+   s+=`<polyline points="${k.shp.map((v,i)=>`${x+22*v/sh},${yFb+i*k.h*sc}`).join(' ')}" fill="none" stroke="#ec4899" stroke-width="1.6"/>`}}
+ const d=o.D&&o.D[m];if(d){const dx=Math.min(60,d.L.D*400);s+=`<path d="M${X},${yFb} Q${X+dx*0.3},${(yTop+yFb)/2} ${X+dx},${yTop}" fill="none" stroke="#ec4899" stroke-width="1.6" stroke-dasharray="5 3"/>`}
+ return s+`<text x="8" y="14" class="t">${esc(sp.name)} · ${MOD[m][2]} ${esc(MOD[m][0])}</text><text x="8" y="${Hd-6}" class="t" fill="#ec4899">pink = longitudinal mode shape (exaggerated)</text></svg>`}
+function svgSpec(o){const SP=R.SP,W=520,H=260,Tm=4,Sm=Math.max(SP.SDS,SP.As)*1.15||1,x=t=>44+t/Tm*(W-60),y=a=>H-28-a/Sm*(H-48);
+ let pts=[];for(let t=0;t<=Tm;t+=0.02)pts.push(`${x(t)},${y(SP.Sa(t))}`);
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="ssisv"><polyline points="${pts.join(' ')}" fill="none" stroke="#e6edf3" stroke-width="2"/>`;
+ for(let t=0;t<=Tm;t+=0.5)s+=`<text x="${x(t)}" y="${H-12}" class="t" text-anchor="middle">${t}</text><line x1="${x(t)}" x2="${x(t)}" y1="${y(0)}" y2="${y(0)+4}" stroke="#8b949e"/>`;
+ for(let a=0;a<=Sm;a+=Sm>1?0.25:0.1)s+=`<text x="38" y="${y(a)+4}" class="t" text-anchor="end">${fx(a,2)}</text>`;
+ if(o&&o.D)MK.forEach((m,i)=>{const d=o.D[m];if(!d)return;const t=Math.min(Tm,d.L.T);s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${y(0)}" y2="${y(d.L.Sa)}" stroke="${MOD[m][1]}" stroke-dasharray="3 2"/><circle cx="${x(t)}" cy="${y(d.L.Sa)}" r="5" fill="${MOD[m][1]}"/><text x="${x(t)+6}" y="${y(d.L.Sa)-6-i*11}" class="t" fill="${MOD[m][1]}">${MOD[m][2]} T=${fx(d.L.T,2)} s</text>`});
+ return s+`<text x="${W/2}" y="${H-1}" class="t" text-anchor="middle">Period T (s)</text><text x="4" y="12" class="t">S<tspan baseline-shift="sub">a</tspan> (g) · AASHTO site ${R.site} · As ${fx(SP.As,3)} · SDS ${fx(SP.SDS,3)} · SD1 ${fx(SP.SD1,3)}</text></svg>`}
+function svgBars(){if(!R.cmp)return'';const met=[['T','Period T (s)',2],['D','Deck displacement (m)',3],['M','Column design moment (kN·m)',0],['DC','Column D/C',2]];
+ return'<div class="ssibars">'+met.map(([k,n,dp])=>{const mx=Math.max(...MK.map(m=>R.cmp[m][k]))||1,fx0=R.cmp.fixed[k];
+  return`<div class="ssibar"><b>${n}</b>${MK.map(m=>{const v=R.cmp[m][k],pc=fx0?((v/fx0-1)*100):0;return`<div class="r"><span>${MOD[m][2]}</span><i style="width:${(v/mx*100).toFixed(1)}%;background:${MOD[m][1]}"></i><em>${fx(v,dp)}${m!=='fixed'&&fx0?` <small class="${pc>0?'up':'dn'}">${pc>0?'+':''}${fx(pc,0)}%</small>`:''}</em></div>`}).join('')}</div>`}).join('')+'</div>'}
+
+// ── render ──
+const TABS=[['soil','🧪','1 · Soil profile'],['spr','🔩','2 · Foundation springs'],['rsp','📈','3 · Modal & spectrum'],['cmp','⚖','4 · Compare & apply'],['exp','📤','5 · Export']];
+function selO(){if(!R)return null;const L=R.out;let i=S.sel;if(!(i>=0&&i<L.length)||!L[i].sp.pier){i=L.findIndex(o=>o.sp.pier);if(i<0)i=0}return L[i]}
+function supSel(){return`<label>Support<select data-k="sel">${R.out.map((o,i)=>`<option value="${i}" ${o===selO()?'selected':''}>${esc(o.sp.name)} · Ch ${fx(o.sp.s,1)}${o.sp.abut?' (abutment)':''}</option>`).join('')}</select></label>`}
+function flow(){const ok={soil:!!R,spr:!!R,rsp:!!(R&&R.pr.length),cmp:!!(R&&R.cmp),apply:!!S.applied,exp:!!R};
+ const ch=(k,ic,n,a,st)=>`<button class="ssich ${S.tab===k?'on':''} ${st?'ok':''}" data-${a}="${k}">${ic} ${n}${st?' ✓':''}</button>`;
+ return`<div class="ssiflow">${ch('1','🏗','Foundation + Geology (Step 1)','go',!!R)}<i>→</i>${TABS.slice(0,4).map(t=>ch(t[0],t[1],t[2].slice(4),'t',ok[t[0]])).join('<i>→</i>')}<i>→</i>${ch('2','🗼','Pier design (Step 2)','go',ok.apply)}<i>→</i>${ch('exp','📤','Export','t',false)}</div>`}
+function body(){if(!R)return`<div class="ssiempty">🌉 No bridge yet. Draw an alignment (Step 0) or open the example bridge, then come back – SSI reads the supports, foundations and piers from the design.<br><br><button data-go="0" class="dwy">Go to Step 0 · Alignment</button> <button data-a="ex" class="dwy">Load example bridge</button></div>`;
+ const o=selO(),t=S.tab;
+ if(t==='soil'){const st=o.st;return`<div class="ssig">${supSel()}
+  <label>Soil source<select data-k="src"><option value="auto" ${S.src==='auto'?'selected':''}>Auto – Geology model if available</option><option value="geo" ${S.src==='geo'?'selected':''}>Geology model (Step 1 boreholes)</option><option value="man" ${S.src==='man'?'selected':''}>Manual layers</option></select></label>
+  <label>Groundwater depth (m)<input type="number" step="0.5" data-k="zw" value="${S.zw}"></label>
+  <label title="Scales every lateral p-y modulus (article: k1)">Lateral modulus factor k1<input type="number" step="0.1" data-k="k1" value="${S.k1}"></label>
+  <label>AASHTO site class<select data-k="site">${['auto','A','B','C','D','E'].map(c=>`<option ${S.site===c?'selected':''} value="${c}">${c==='auto'?'Auto from SPT N̄ ('+R.auto+')':'Class '+c}</option>`).join('')}</select></label></div>
+  <p class="note">Source: <b>${R.src==='geo'?'Geology model – IDW interpolated at each support chainage (Step 1 boreholes)':'Manual layers below (no geology model, or manual chosen)'}</b>. ${R.src==='geo'?'<button data-a="geo" class="dwy">Edit geology in Step 1</button>':''}</p>
+  <div class="ssi2"><div>${svgProfile(o)}</div><div>
+  ${R.src==='man'?`<h4>Manual layers (last layer continues to depth)</h4><table class="ssit"><tr><th>#</th><th>Thickness (m)</th><th>Soil</th><th>SPT N</th><th>γ (kN/m³)</th><th></th></tr>${S.lay.map((l,i)=>`<tr><td>${i+1}</td><td><input type="number" step="0.5" data-l="${i}:t" value="${l.t}"></td><td><select data-l="${i}:ty">${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${l.ty===k?'selected':''}>${v[0]}</option>`).join('')}</select></td><td><input type="number" data-l="${i}:N" value="${l.N}"></td><td><input type="number" data-l="${i}:g" value="${l.g}"></td><td><button data-a="dl" data-i="${i}" title="Delete">✕</button></td></tr>`).join('')}</table><button data-a="al" class="dwy">＋ Add layer</button>`:''}
+  <h4>Soil at every support</h4><table class="ssit"><tr><th>Support</th><th>Layers</th><th>N̄<sub>30</sub></th><th>Site</th><th>At foundation base</th></tr>${R.out.map(q=>{const db=Math.max(0.1,q.sp.zg-q.sp.zfb),l=soilAt(q.P,db),p=props(l,db);return`<tr><td>${esc(q.sp.name)}</td><td>${q.P.L.length}</td><td>${fx(q.st.N30,0)}</td><td>${q.st.c}</td><td style="text-align:left">${esc(l.nm)} · E<sub>s</sub> ${f0(p.Es)} kPa · V<sub>s</sub> ${f0(p.Vs)} m/s</td></tr>`}).join('')}</table>
+  <p class="note">Correlations: sand φ = 27 + 0.3N, E<sub>s</sub> = 500(N+15) kPa, API p-y modulus k·z; clay c<sub>u</sub> = 6N kPa, E<sub>s</sub> = 300c<sub>u</sub>, p-y E = 67c<sub>u</sub> (soft) / Reese k·z (stiff); V<sub>s</sub> = 97N<sup>0.314</sup>. Site class from N̄ over the top 30 m (AASHTO 3.10.3.1).</p></div></div>`}
+ if(t==='spr'){const m=S.show||basis(),K=o.K[m];return`<div class="ssig">${supSel()}
+  <label>Show model<select data-k="show">${MK.map(k=>`<option value="${k}" ${m===k?'selected':''}>${MOD[k][2]} ${MOD[k][0]}</option>`).join('')}</select></label>
+  <label>Design basis (fed to Pier)<select data-k="model"><option value="auto" ${S.model==='auto'?'selected':''}>Auto – match Step 1 (${MOD[basis()][0].split(' (')[0]})</option>${MK.map(k=>`<option value="${k}" ${S.model===k?'selected':''}>${MOD[k][0]}</option>`).join('')}</select></label>
+  <label title="0 = derived from E_s / (B(1-ν²))">Subgrade modulus k<sub>s</sub> (kN/m³, 0 = auto)<input type="number" data-k="ks" value="${S.ks}"></label></div>
+  <div class="ssi2"><div>${svgElev(o,m)}</div><div>
+  <h4>${MOD[m][2]} ${esc(MOD[m][0])} – 6-DOF springs at every support</h4>
+  <table class="ssit"><tr><th>Support</th><th>K<sub>x</sub> kN/m</th><th>K<sub>y</sub> kN/m</th><th>K<sub>z</sub> kN/m</th><th>K<sub>rx</sub> kN·m/rad</th><th>K<sub>ry</sub></th><th>K<sub>rz</sub></th></tr>${R.out.map(q=>{const k=q.K[m];return`<tr class="${q===o?'sel':''}"><td>${esc(q.sp.name)}</td>${['x','y','z','rx','ry','rz'].map(d=>`<td>${fe(k[d])}</td>`).join('')}</tr>`}).join('')}</table>
+  ${m==='pile'&&K.pile?`<p class="note">${esc(o.sp.name)}: ${K.pile.n} × Ø${fx(K.pile.d,2)} m × ${fx(K.pile.L,1)} m piles, E<sub>p</sub> ${fe(K.pile.Ep)} kPa. Pile head (fixed-head) S<sub>11</sub> ${fe(K.pile.S11)} kN/m, S<sub>12</sub> ${fe(K.pile.S12)} kN, S<sub>22</sub> ${fe(K.pile.S22)} kN·m/rad. Axial k = EA/L = ${fe(K.pile.Kax)} kN/m. Group efficiency η ${fx(K.pile.eta,2)} (s/d ${K.pile.sd<50?fx(K.pile.sd,1):'–'}). Lateral springs are nonlinear p-y in reality – linearised here (initial modulus); vertical springs linear.</p>
+   <h4>p-y spring table – ${esc(o.sp.name)} (per pile)</h4><div class="ssisc"><table class="ssit"><tr><th>Depth (m)</th><th>Soil</th><th>E<sub>py</sub> kN/m²</th><th>Spring kN/m</th></tr>${K.pile.spr.map(q=>`<tr><td>${fx(q.z,2)}</td><td style="text-align:left">${esc(q.nm)}</td><td>${f0(q.Es)}</td><td>${f0(q.k)}</td></tr>`).join('')}</table></div>`:''}
+  ${m==='point'&&K.G?`<p class="note">Gazetas (1991) surface-footing stiffness on an elastic half-space: G ${f0(K.G)} kPa, ν ${K.nu}, footprint ${fx(K.Bx,2)} × ${fx(K.By,2)} m. Six uncoupled springs at the foundation centroid.</p>`:''}
+  ${m==='surf'&&K.ks?`<p class="note">Winkler subgrade k<sub>s</sub> ${f0(K.ks)} kN/m³ × area ${fx(K.Bx,2)} × ${fx(K.By,2)} m (horizontal 0.5 k<sub>s</sub>). Use <b>compression-only</b> elastic links when exporting – tension separates.</p>`:''}
+  ${m==='fixed'?'<p class="note">All six DOF restrained – the conventional assumption that ignores soil flexibility.</p>':''}</div></div>`}
+ if(t==='rsp'){const d=o.D;return`<div class="ssig">${supSel()}
+  <label>PGA (g)<input type="number" step="0.05" data-k="pga" value="${S.pga}"></label><label>S<sub>s</sub> 0.2 s (g)<input type="number" step="0.05" data-k="ss" value="${S.ss}"></label><label>S<sub>1</sub> 1.0 s (g)<input type="number" step="0.05" data-k="s1" value="${S.s1}"></label>
+  <label title="Radiation + hysteretic damping of the soil; mixed with 5 % structural by (T0/T)³">Foundation damping ζ<sub>f</sub> (%)<input type="number" step="1" data-k="zs" value="${S.zs}"></label>
+  <label>Damping correction<select data-k="eta"><option value="on" ${S.eta==='on'?'selected':''}>On – η = √(10/(5+ζ)) ≥ 0.55</option><option value="off" ${S.eta!=='on'?'selected':''}>Off – 5 % spectrum</option></select></label></div>
+  <p class="note">Site class <b>${R.site}</b> → F<sub>pga</sub> ${fx(R.SP.fp,2)}, F<sub>a</sub> ${fx(R.SP.fa,2)}, F<sub>v</sub> ${fx(R.SP.fv,2)}. Single-mode (uniform load) method per pier: deck + cap + ½ column mass on column stiffness (0.5 EI<sub>g</sub> cracked) in series with foundation translation and rocking springs.</p>
+  <div class="ssi2"><div>${svgSpec(o)}</div><div>${d?`<h4>${esc(o.sp.name)} – periods and response</h4><table class="ssit"><tr><th>Model</th><th>T<sub>L</sub> (s)</th><th>T<sub>T</sub> (s)</th><th>ζ<sub>eff</sub></th><th>S<sub>a</sub> (g)</th><th>V<sub>L</sub> (kN)</th><th>Δ deck (mm)</th><th>Δ found. (mm)</th></tr>${MK.map(m=>{const q=d[m];return`<tr><td style="text-align:left;color:${MOD[m][1]}">${MOD[m][2]} ${MOD[m][0].split(' (')[0]}</td><td>${fx(q.L.T,2)}</td><td>${fx(q.T.T,2)}</td><td>${fx(q.L.z*100,1)}%</td><td>${fx(q.Sa,3)}</td><td>${f0(q.L.V)}</td><td>${fx(q.Dmax*1000,0)}</td><td>${fx(q.Dfmax*1000,1)}</td></tr>`}).join('')}</table>`:'<p class="note">Abutment selected – pick a pier for the modal response.</p>'}
+  <h4>All piers – longitudinal period T<sub>L</sub> (s)</h4><table class="ssit"><tr><th>Pier</th>${MK.map(m=>`<th style="color:${MOD[m][1]}">${MOD[m][2]}</th>`).join('')}<th>Lengthening</th></tr>${R.pr.map(q=>`<tr class="${q===o?'sel':''}"><td>${esc(q.sp.name)}</td>${MK.map(m=>`<td>${fx(q.D[m].L.T,2)}</td>`).join('')}<td>+${fx((q.D[basis()].L.T/q.D.fixed.L.T-1)*100,0)}%</td></tr>`).join('')}</table></div></div>`}
+ if(t==='cmp'){if(!R.cmp)return'<p class="note">No piers – SSI comparison needs at least one pier.</p>';const C=R.cmp,b=basis(),pc=(m,k)=>(C[m][k]/C.fixed[k]-1)*100,cur=prV('pcCsm',0);
+  return`<p class="note">Average over ${R.pr.length} pier(s). Same structure, same spectrum and R – only the boundary condition changes, as in the midas Civil SSI study.</p>${svgBars()}
+  <div class="ssikey"><b>Key findings (${MOD[b][2]} design basis vs fixed base)</b><ul>
+   <li>Fundamental period ${pc(b,'T')>=0?'lengthens':'shortens'} by <b>${fx(Math.abs(pc(b,'T')),0)}%</b> (${fx(C.fixed.T,2)} → ${fx(C[b].T,2)} s).</li>
+   <li>Column design moment ${pc(b,'M')<=0?'drops':'rises'} by <b>${fx(Math.abs(pc(b,'M')),0)}%</b>; D/C ${fx(C.fixed.DC,2)} → ${fx(C[b].DC,2)}; required ρ ${fx(C.fixed.rho*100,2)}% → ${fx(C[b].rho*100,2)}%${C[b].rho<=0.0101?' (minimum 1 % governs)':''}.</li>
+   <li>Deck displacement ${pc(b,'D')>=0?'increases':'decreases'} by <b>${fx(Math.abs(pc(b,'D')),0)}%</b> (${fx(C.fixed.D*1000,0)} → ${fx(C[b].D*1000,0)} mm) – check bearings, joints and seat width.</li>
+   <li>${pc(b,'M')<-5?'Ignoring SSI here is <b>conservative for forces but unconservative for displacements</b>.':'SSI does not reduce forces here – the spectrum plateau or stiff soil governs; keep the fixed-base forces.'}</li></ul></div>
+  <h4>Per-pier comparison – design moment M<sub>d</sub> (kN·m / column) and D/C</h4><table class="ssit"><tr><th>Pier</th>${MK.map(m=>`<th style="color:${MOD[m][1]}">${MOD[m][2]} M<sub>d</sub></th>`).join('')}<th>D/C fixed</th><th>D/C ${MOD[b][2]}</th><th>ρ req ${MOD[b][2]}</th></tr>${R.pr.map(q=>`<tr><td>${esc(q.sp.name)}</td>${MK.map(m=>`<td>${f0(q.D[m].Md)}</td>`).join('')}<td class="${q.D.fixed.DC>1?'er':'ok'}">${fx(q.D.fixed.DC,2)}</td><td class="${q.D[b].DC>1?'er':'ok'}">${fx(q.D[b].DC,2)}</td><td>${fx(q.D[b].rho*100,2)}%</td></tr>`).join('')}</table>
+  <div class="ssiap"><div><b>Feed back to Pier design (Step 2)</b><br>Design basis <b>${MOD[b][2]} ${esc(MOD[b][0])}</b> → governing S<sub>a</sub>(T) = <b>${fx(R.Csm,2)} g</b>. Pier step currently uses C<sub>sm</sub> = <b>${fx(cur,2)} g</b>${S.applied?` (SSI applied ${new Date(S.applied.t).toLocaleString()} – ${esc(S.applied.m)})`:''}.<br><small>Applying writes C<sub>sm</sub> into Step 2 so the Extreme Event I seismic P–M check, column auto-sizing, foundation and drawings all rerun with the SSI period.</small></div>
+   <div><button data-a="apply" class="dwy pri">✅ Apply SSI to Pier design</button> <button data-go="2" class="dwy">Open Step 2 · Pier</button>${S.applied?` <button data-a="undo" class="dwy">↶ Restore C<sub>sm</sub> ${fx(S.applied.prev,2)}</button>`:''}</div></div>`}
+ if(t==='exp'){const b=basis();return`<div class="ssig"><label>Spring model to export<select data-k="xm">${MK.filter(k=>k!=='fixed').map(k=>`<option value="${k}" ${(S.xm||b)===k?'selected':''}>${MOD[k][0]}</option>`).join('')}</select></label></div>
+  <div class="ssixb"><button data-x="csv" class="dwy">📊 Springs CSV</button><button data-x="std" class="dwy">🏗 STAAD.Pro SUPPORTS</button><button data-x="mct" class="dwy">🧮 midas Civil MCT</button><button data-x="py" class="dwy">🔩 p-y springs CSV</button><button data-x="cmp" class="dwy">⚖ Comparison CSV</button><button data-x="json" class="dwy">{ } Full JSON</button></div>
+  <p class="note">STAAD uses Y-up: K<sub>FX</sub> = along bridge, K<sub>FY</sub> = vertical, K<sub>FZ</sub> = transverse. Node numbers are the support order – renumber to the base nodes of your model. Surface springs should be compression-only (STAAD: SPRING COMPRESSION / midas: compression-only elastic link).</p>
+  <textarea id="ssiPv" readonly spellcheck="false">${esc(xport(S.xm||b,'std'))}</textarea>`}
+ return''}
+function render(){const a=E_('ssiApp');if(!a)return;run();nav();if(a.hidden)return;
+ E_('ssiTabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]} ${t[2]}</button>`).join('');
+ const sc=E_('ssiBody'),y=sc.scrollTop;sc.innerHTML=flow()+body();sc.scrollTop=y}
+function nav(){const s=E_('ssiNavS');if(s){s.textContent=R&&R.cmp?`${MOD[R.b][2]} T ${fx(R.cmp[R.b].T,2)} s`:'';s.className='st ok'}}
+
+// ── export ──
+function xport(m,f){if(!R)return'';const rows=R.out.map((q,i)=>({i:i+1,q,k:q.K[m]})),dt=new Date().toISOString().slice(0,10);
+ if(f==='csv')return'Node,Support,Chainage_m,Model,Kx_kN/m,Ky_kN/m,Kz_kN/m,Krx_kNm/rad,Kry_kNm/rad,Krz_kNm/rad\n'+rows.map(r=>[r.i,r.q.sp.name,fx(r.q.sp.s,2),m,...['x','y','z','rx','ry','rz'].map(d=>xp(r.k[d]))].join(',')).join('\n');
+ if(f==='std')return`* Partha SSI – ${MOD[m][0]} – ${dt}\n* Bridge x = STAAD X, vertical = STAAD Y, transverse = STAAD Z (kN, m)\nSUPPORTS\n`+rows.map(r=>`* ${r.q.sp.name} Ch ${fx(r.q.sp.s,1)}\n${r.i} FIXED BUT KFX ${xp(r.k.x)} KFY ${xp(r.k.z)} KFZ ${xp(r.k.y)} KMX ${xp(r.k.rx)} KMY ${xp(r.k.rz)} KMZ ${xp(r.k.ry)}`).join('\n')+(m==='surf'?'\n* Surface springs: model as compression-only (SPRING COMPRESSION) for the base translational spring':'');
+ if(f==='mct')return`; Partha SSI – ${MOD[m][0]} – ${dt}\n; midas Civil point spring supports (Z-up global: SDx along bridge, SDy transverse, SDz vertical)\n; check against your midas version before import\n*UNIT\n   KN, M, KJ, C\n*SPRING    ; Point Spring Supports\n; NODE_LIST, Type, SDx, SDy, SDz, SRx, SRy, SRz, GROUP\n`+rows.map(r=>`   ${r.i}, LINEAR, ${xp(r.k.x)}, ${xp(r.k.y)}, ${xp(r.k.z)}, ${xp(r.k.rx)}, ${xp(r.k.ry)}, ${xp(r.k.rz)}, ; ${r.q.sp.name}`).join('\n');
+ if(f==='py'){const L=['Support,Pile_d_m,Pile_L_m,Depth_below_ground_m,Soil,Epy_kN/m2,Lateral_spring_kN/m,Axial_k_EA/L_kN/m'];for(const q of R.out){const k=q.K.pile;if(!k||!k.pile)continue;k.pile.spr.forEach(s=>L.push([q.sp.name,fx(k.pile.d,2),fx(k.pile.L,1),fx(s.z,2),'"'+s.nm+'"',fx(s.Es,0),fx(s.k,0),fx(k.pile.Kax,0)].join(',')))}return L.join('\n')}
+ if(f==='cmp')return'Pier,Model,T_long_s,T_trans_s,zeta_eff,Sa_g,V_long_kN,Disp_deck_mm,Disp_found_mm,M_design_kNm,DC,rho_req_pct\n'+R.pr.flatMap(q=>MK.map(mm=>{const d=q.D[mm];return[q.sp.name,mm,fx(d.L.T,3),fx(d.T.T,3),fx(d.L.z,3),fx(d.Sa,3),fx(d.L.V,0),fx(d.Dmax*1000,1),fx(d.Dfmax*1000,1),fx(d.Md,0),fx(d.DC,3),fx(d.rho*100,2)].join(',')})).join('\n');
+ const J={date:dt,site:R.site,spectrum:{As:R.SP.As,SDS:R.SP.SDS,SD1:R.SP.SD1},basis:R.b,Csm:R.Csm,inputs:{...S,applied:undefined},supports:R.out.map(q=>({name:q.sp.name,ch:q.sp.s,N30:q.st.N30,site:q.st.c,springs:Object.fromEntries(MK.filter(k=>k!=='fixed').map(k=>[k,{x:q.K[k].x,y:q.K[k].y,z:q.K[k].z,rx:q.K[k].rx,ry:q.K[k].ry,rz:q.K[k].rz}])),
+  response:q.D?Object.fromEntries(MK.map(k=>[k,{TL:q.D[k].L.T,TT:q.D[k].T.T,Sa:q.D[k].Sa,disp:q.D[k].Dmax,Md:q.D[k].Md,DC:q.D[k].DC,rho:q.D[k].rho}])):null}))};return JSON.stringify(J,null,1)}
+function dl(name,txt,type){const b=new Blob([txt],{type:type||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+// ── events ──
+function ssiOpen(t){const a=E_('ssiApp');try{const d=E_('dbApp');if(d&&!d.hidden){d.hidden=true;clearInterval(dbTm)}}catch(_){}try{mhHideOthers('bd')}catch(_){}try{E_('mhApp').hidden=true}catch(_){}a.hidden=false;if(t)S.tab=t;save();try{pwApply('ssiApp')}catch(_){}try{pwFront('ssiApp')}catch(_){}render();try{ribRender()}catch(_){}}
+function ssiClose(){E_('ssiApp').hidden=true;try{ribRender()}catch(_){}}
+function toStep(i){ssiClose();const b=document.querySelector(`#bdList button[data-i="${i}"]`);if(b)b.click()}
+window.ssiOpen=ssiOpen;window.ssiClose=ssiClose;window.SSI={run:()=>run(),get R(){return R},S,render,xport};
+function init(){const a=E_('ssiApp');if(!a)return;try{pwInit('ssiApp')}catch(_){}
+ E_('ssiClose').onclick=ssiClose;
+ E_('ssiTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.tab=b.dataset.t;save();render()}});
+ const B=E_('ssiBody');
+ B.addEventListener('change',e=>{const t=e.target;if(t.dataset.k){const k=t.dataset.k,v=t.type==='number'||k==='sel'?parseFloat(t.value):t.value;S[k]=t.type==='number'?(isFinite(v)?v:DEF[k]):v;if(k==='sel'&&isFinite(v))S.sel=v;if(k==='xm'){save();E_('ssiPv').value=xport(S.xm,'std');return}save();render()}
+  else if(t.dataset.l){const[i,f]=t.dataset.l.split(':');S.lay[+i][f]=f==='ty'?t.value:parseFloat(t.value)||0;save();render()}});
+ B.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.t){S.tab=t.dataset.t;save();render();return}
+  if(t.dataset.go!=null){toStep(+t.dataset.go);return}
+  const x=t.dataset.x;if(x){const m=S.xm||basis(),txt=xport(m,x);E_('ssiPv').value=txt;dl({csv:'ssi_springs.csv',std:'ssi_supports.std',mct:'ssi_springs.mct',py:'ssi_py_springs.csv',cmp:'ssi_comparison.csv',json:'ssi_report.json'}[x],txt);return}
+  const a_=t.dataset.a;
+  if(a_==='al'){S.lay.push({t:5,ty:'sand',N:20,g:19});save();render()}
+  if(a_==='dl'){if(S.lay.length>1)S.lay.splice(+t.dataset.i,1);save();render()}
+  if(a_==='geo'){ssiClose();const b=document.getElementById('geoNav');if(b)b.click()}
+  if(a_==='ex')location.href=location.pathname+'?example=1';
+  if(a_==='apply'&&R&&R.cmp){const el=E_('pcCsm');if(!el)return;S.applied={prev:prV('pcCsm',0),Csm:R.Csm,m:MOD[R.b][0],t:Date.now()};el.value=R.Csm;save();el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));try{recompute()}catch(_){}render()}
+  if(a_==='undo'&&S.applied){const el=E_('pcCsm');el.value=S.applied.prev;S.applied=null;save();el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));try{recompute()}catch(_){}render()}});
+ // bridge step list: sub-entry under Pier
+ const p2=document.querySelector('#bdList button[data-i="2"]');if(p2&&!E_('ssiNav')){const s=document.createElement('button');s.className='sub';s.id='ssiNav';s.title='Soil–structure interaction: springs, period lengthening, response and feed-back to the pier design';s.innerHTML='↳ 🌍 SSI analysis<span class="st" id="ssiNavS"></span>';s.onclick=()=>{go(2);ssiOpen()};p2.after(s)}
+ try{MHW.bd.push('ssiApp')}catch(_){}
+ // command bar entry
+ try{const o0=cbItems0;cbItems0=function(g){const r=o0.apply(this,arguments);if(g==='bd'&&Array.isArray(r)){const i=r.findIndex(x=>x[0]==='2');r.splice(i<0?r.length:i+1,0,['ssi','🌍','SSI analysis','Soil–structure interaction – springs, period, response',()=>ssiOpen(),!E_('ssiApp').hidden,'2+',R&&R.cmp?'T '+fx(R.cmp[R.b].T,2)+' s':''])}return r}}catch(_){}
+ // module home tile
+ try{const m0=mhOpen;mhOpen=function(g){const r=m0.apply(this,arguments);if(g==='bd'){const gr=document.querySelector('#mhB .pshmg');if(gr&&!gr.querySelector('[data-mi="ssi"]')){const b=document.createElement('button');b.className='pshmt';b.dataset.mi='ssi';b.style.setProperty('--c','#ec4899');b.innerHTML='<span class="mhn">Step 2+</span><i>🌍</i><b>SSI analysis</b>'+(R&&R.cmp?`<em>T ${fx(R.cmp[R.b].T,2)} s</em>`:'')+'<span>Soil springs, period lengthening and response vs fixed base</span>';const a2=gr.querySelector('[data-mi="2"]');if(a2)a2.after(b);else gr.append(b)}}return r}}catch(_){}
+ E_('mhB').addEventListener('click',e=>{const t=e.target.closest('[data-mi="ssi"]');if(!t)return;e.stopImmediatePropagation();E_('mhApp').hidden=true;go(2);ssiOpen()},true);
+ // dashboard overview rows
+ try{const d0=dbDet;dbDet=function(g){const r=d0.apply(this,arguments);if(g==='bd'&&r&&Array.isArray(r.r)&&run()&&R.cmp){const b=R.b,C=R.cmp;r.r.unshift(dbRow(`🌍 SSI (${MOD[b][0].split(' (')[0]})`,`T ${fx(C.fixed.T,2)}→${fx(C[b].T,2)} s · M ${fx((C[b].M/C.fixed.M-1)*100,0)}% · Δ ${fx((C[b].D/C.fixed.D-1)*100,0)}%`,C[b].DC>1?'bad':'ok',Math.min(1,C[b].DC)))}return r}}catch(_){}
+ // live update when the bridge recomputes
+ try{const u0=renderUI;renderUI=function(){const r=u0.apply(this,arguments);try{if(!E_('ssiApp').hidden)render();else{run();nav()}}catch(_){}return r}}catch(_){}
+ setTimeout(()=>{try{run();nav()}catch(_){}},1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 
 </script>
 <script>
