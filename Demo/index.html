@@ -564,10 +564,10 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 
 .czv{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .czv .cesium-viewer,.czv .cesium-widget,.czv .cesium-widget canvas{width:100%!important;height:100%!important}
-.czcr{position:absolute;left:84px;bottom:2px;max-width:60%;font-size:9px;opacity:.7;pointer-events:auto}
+.czcr{position:absolute;left:122px;bottom:2px;max-width:60%;font-size:9px;opacity:.7;pointer-events:auto}
 .czcr .cesium-credit-logoContainer img{height:14px}.czcr *{color:#e6edf3!important}
 .czbt{position:absolute;left:8px;bottom:8px;z-index:6;width:32px;height:32px;border-radius:50%;border:1px solid #30363d;background:#161b22e6;color:#e6edf3;font-size:17px;line-height:1;cursor:pointer;padding:0;box-shadow:0 2px 8px #0008}
-.czbt.czlb{left:46px}#sw3 .sw3hint{left:84px}.czbt.czlb.on{border-color:#ff3b30;box-shadow:0 0 0 2px #ff3b3055}.czloc .czlr{display:flex;align-items:center;gap:6px;margin-top:4px}.czloc code{flex:1;color:#e6edf3;font:12px ui-monospace,monospace}.czloc .czlr button,.czloc .czlr a{background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:2px 7px;cursor:pointer;text-decoration:none}.czlb2{display:flex;gap:6px;margin-top:8px}.czlb2 button{flex:1;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:6px;cursor:pointer;font:inherit}.czlb2 button:hover,.czloc .czlr button:hover{background:#1f6feb}
+.czbt.czlb{left:46px}#sw3 .sw3hint{left:122px}.czbt.czvb{left:84px}.czbt.czvb.on{border-color:#d29922;box-shadow:0 0 0 2px #d2992255}.czwalk{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;background:#161b22ee;border:1px solid #d29922;color:#e6edf3;border-radius:16px;padding:4px 12px;font:12px system-ui,sans-serif;pointer-events:none;white-space:nowrap}.czview label span{float:right;color:#e6edf3}.czview input[type=range]{width:100%;margin-top:3px}.czview label.czck{display:flex!important;align-items:center;gap:6px;margin-top:6px}.czview label.czck input{width:auto!important;margin:0}.czview .czlb2 input{flex:2;min-width:0;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:5px 6px;font:inherit}.czview .czlb2 button{flex:0 0 auto}.czbt.czlb.on{border-color:#ff3b30;box-shadow:0 0 0 2px #ff3b3055}.czloc .czlr{display:flex;align-items:center;gap:6px;margin-top:4px}.czloc code{flex:1;color:#e6edf3;font:12px ui-monospace,monospace}.czloc .czlr button,.czloc .czlr a{background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:2px 7px;cursor:pointer;text-decoration:none}.czlb2{display:flex;gap:6px;margin-top:8px}.czlb2 button{flex:1;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:6px;cursor:pointer;font:inherit}.czlb2 button:hover,.czloc .czlr button:hover{background:#1f6feb}
 .czbt:hover{background:#1f6feb}.czbt.on{border-color:#3fb950;box-shadow:0 0 0 2px #3fb95055}
 .czpop{position:fixed;z-index:100001;width:330px;max-height:80vh;overflow:auto;background:#161b22f7;border:1px solid #30363d;border-radius:10px;box-shadow:0 10px 30px #000a;padding:10px 12px;color:#e6edf3;font:12.5px system-ui,sans-serif}
 .czpop h4{margin:0 0 8px;font-size:14px}.czpop label{display:block;margin:7px 0 0;color:#8b949e}
@@ -2029,7 +2029,7 @@ function czLoad(){if(window.Cesium)return Promise.resolve(window.Cesium);if(CZP)
  CZP=new Promise((res,rej)=>{window.CESIUM_BASE_URL=CZB;const l=document.createElement('link');l.rel='stylesheet';l.href=CZB+'Widgets/widgets.css';document.head.appendChild(l);
   const s=document.createElement('script');s.src=CZB+'Cesium.js';s.onload=()=>res(window.Cesium);s.onerror=()=>{CZP=null;rej(new Error('Cannot load CesiumJS – check the internet connection'))};document.head.appendChild(s)});return CZP}
 function czAttach(ren,name,cfg,kick,ctl){const z={ren,name,cfg,kick,ctl,v:null,div:null,bt:null,lb:null,cam:null,pin:null,last:0,hk:'',hg:0,ek:'',f:0,tl:[],msg:''};CZV.push(z);const r0=ren.render.bind(ren);
- ren.render=(sc,cam)=>{let C=null;try{C=cfg()}catch(_){}czPlace(z,!!C);if(cam&&cam.isPerspectiveCamera)z.cam=cam;try{czPin(z,sc,cam,C)}catch(_){}
+ ren.render=(sc,cam)=>{let C=null;try{C=cfg()}catch(_){}czPlace(z,!!C);if(cam&&cam.isPerspectiveCamera){z.cam=cam;if(sc&&sc.isScene)z.sc=sc}try{czPin(z,sc,cam,C)}catch(_){}if(z.vs&&z.vs.sty!=='shaded'&&(z.fc=(z.fc||0)+1)%30===1)try{czStyle(z)}catch(_){}
   if(!C||!CZS.on||!cam||!cam.isPerspectiveCamera){if(z.div)z.div.style.display='none';return r0(sc,cam)}
   z.last=performance.now();z.f++;if(!z.v){czMake(z);return r0(sc,cam)}
   z.div.style.display='';let ok=true;try{czSync(z,C,cam);z.v.resize();z.v.render()}catch(e){ok=false;z.msg='Cesium: '+e.message}
@@ -2048,6 +2048,9 @@ function czPlace(z,show){const c=z.ren.domElement,p=c.parentElement;if(!p)return
  if(getComputedStyle(c).position==='static')c.style.position='relative';
  if(z.div&&z.div.nextSibling!==c)p.insertBefore(z.div,c);
  if(!z.lb){const b=document.createElement('button');b.className='czbt czlb';b.type='button';b.title='Location – site coordinates, recentre, find my location (GPS)';b.textContent='📍';b.onclick=e=>{e.stopPropagation();czLocPanel(b,z)};z.lb=b}
+ if(!z.vb){const b=document.createElement('button');b.className='czbt czvb';b.type='button';b.title='View – standard views, orthographic, zoom, walk, display style, section box, named views';b.textContent='👁';b.onclick=e=>{e.stopPropagation();czViewPanel(b,z)};z.vb=b;
+  let d0=null;c.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY]});c.addEventListener('pointerup',e=>{if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>4||!z.cam||!z.sc)return;try{czPick(z,e)}catch(_){}})}
+ if(z.vb.parentElement!==p)p.appendChild(z.vb);z.vb.style.display=show?'':'none';z.vb.classList.toggle('on',!!z.vs&&(z.vs.proj!=='p'||z.vs.nav!=='orbit'||z.vs.sty!=='shaded'||z.vs.sec!=='off'));
  if(z.bt.parentElement!==p)p.appendChild(z.bt);if(z.lb.parentElement!==p)p.appendChild(z.lb);z.bt.style.display=z.lb.style.display=show?'':'none';z.bt.classList.toggle('on',CZS.on&&!!z.v);z.lb.classList.toggle('on',!!CZME)}
 function czMake(z){if(z.busy)return;z.busy=true;z.msg='Loading CesiumJS…';
  czLoad().then(Cs=>{const tok=czTok();if(tok)Cs.Ion.defaultAccessToken=tok;
@@ -2131,6 +2134,99 @@ ${me?`<div class="czlb2"><button data-l="go">✈ Fly to my location</button><but
   else if(k==='me'){if(!navigator.geolocation){say('Location is not available in this browser.','czw');return}say('Locating…');
    navigator.geolocation.getCurrentPosition(p=>{CZME={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy||0,t:Date.now()};kickAll();if(!P.isConnected)return;draw();pos();czFly(z,czLocal(z,C,CZME.lat,CZME.lon))},
     er=>say(er.code===1?'Location permission denied – allow location access for this site and try again.':'Could not get your location ('+(er.message||'timeout')+').','czw'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}});
+ setTimeout(()=>{const cl=e=>{if(!P.contains(e.target)&&e.target!==btn){P.remove();removeEventListener('pointerdown',cl,true)}};addEventListener('pointerdown',cl,true)})}
+// ───── 👁 View menu: standard views, projection, zoom, walk, display style, section, named views (every 3D view) ─────
+const CZV3=THREE.Vector3,CZK={};
+function czVS(z){return z.vs||(z.vs={proj:'p',nav:'orbit',sty:'shaded',sec:'off',sx:60,sy:60,sz:60,pp:50,flip:false,sel:null})}
+function czKick(z){const c=z.ctl&&z.ctl();try{c&&c.dispatchEvent({type:'change'})}catch(_){}z.kick&&z.kick()}
+function czObjs(z){const sc=z.sc,out=[];if(!sc)return out;let C=null;try{C=z.cfg()}catch(_){}const ex=new Set([].concat(C&&C.ter||[],C&&C.hide||[]).filter(Boolean));
+ const w=o=>{if(!o.visible||ex.has(o)||(o.userData&&(o.userData.terrain||o.userData.pin||o.userData.czx))||o.isLight||o.isCamera)return;if((o.isMesh||o.isLine||o.isPoints)&&o.geometry)out.push(o);o.children.forEach(w)};sc.children.forEach(w);return out}
+function czBox(z,objs){const B=new THREE.Box3(),b=new THREE.Box3(),v=new CZV3();if(z.sc)z.sc.updateMatrixWorld();objs=objs||czObjs(z);
+ for(const o of objs){if(o.isInstancedMesh){o.computeBoundingBox();b.copy(o.boundingBox)}else{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b.copy(o.geometry.boundingBox)}b.applyMatrix4(o.matrixWorld);
+  if(b.isEmpty()||!isFinite(b.min.x)||!isFinite(b.max.x))continue;if(objs.length>1&&b.getSize(v).length()>8000)continue;B.union(b)}
+ if(B.isEmpty()&&z.sc){z.sc.traverse(o=>{if(o.userData&&(o.userData.pin||o.userData.czx))return;if((o.isMesh)&&o.geometry&&o.visible){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);if(isFinite(b.min.x))B.union(b)}})}return B}
+function czFitD(z,B){const cam=z.cam,r=Math.max(1,B.getSize(new CZV3()).length()/2),v=cam.fov*Math.PI/360,h=Math.atan(Math.tan(v)*(cam.aspect||1));return r/Math.sin(Math.min(v,h))*1.05}
+function czTween(z,T,P,ms,done){const c=z.ctl&&z.ctl(),cam=z.cam;if(!c||!c.target||!cam)return false;const t0=c.target.clone(),p0=cam.position.clone(),s=performance.now();ms=ms||800;
+ const st=()=>{const k=Math.min(1,(performance.now()-s)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.target.lerpVectors(t0,T,e);cam.position.lerpVectors(p0,P,e);czNF(z);c.update();czKick(z);if(k<1)requestAnimationFrame(st);else done&&done()};st();return true}
+function czNF(z){const s=z.vs,cam=z.cam,c=z.ctl&&z.ctl();if(!s||s.proj!=='o'||!cam||!c||!s.f0)return;const L=cam.position.distanceTo(c.target);cam.near=Math.max(.1,L*.01);cam.far=Math.max(s.f0.far,L*3);cam.updateProjectionMatrix()}
+const CZSTD=[['top','Top (plan)',[0,1,1e-4]],['bottom','Bottom',[0,-1,1e-4]],['front','Front (from south)',[0,0,1]],['back','Back (from north)',[0,0,-1]],['left','Left (from west)',[-1,0,0]],['right','Right (from east)',[1,0,0]],['ne','Isometric NE',[1,1,-1]],['nw','Isometric NW',[-1,1,-1]],['se','Isometric SE',[1,1,1]],['sw','Isometric SW',[-1,1,1]]];
+function czStd(z,k){const c=z.ctl&&z.ctl(),s=czVS(z),S=CZSTD.find(q=>q[0]===k);if(!c||!z.cam)return'No orbit camera in this view.';if(!S)return'';if(s.nav==='walk')czWalk(z,false);
+ const B=czBox(z);if(B.isEmpty())return'Nothing to frame yet.';if(s.mp==null)s.mp=c.maxPolarAngle;c.maxPolarAngle=Math.PI;
+ const T=B.getCenter(new CZV3()),D=new CZV3(...S[2]).normalize();czTween(z,T,T.clone().addScaledVector(D,czFitD(z,B)),800,()=>{if(k!=='bottom'&&s.mp!=null){c.maxPolarAngle=s.mp;s.mp=null;c.update()}});return S[1]+' view'}
+function czZoom(z,sel){const c=z.ctl&&z.ctl(),cam=z.cam,s=czVS(z);if(!c||!cam)return'No orbit camera in this view.';let B;
+ if(sel){const o=s.sel;let ok=false;for(let q=o;q;q=q.parent)if(q===z.sc)ok=true;if(!o||!ok)return'Click an object in the 3D view first, then choose Zoom to selection.';B=new THREE.Box3().setFromObject(o)}else B=czBox(z);
+ if(B.isEmpty())return'Nothing to frame yet.';if(s.nav==='walk')czWalk(z,false);const T=B.getCenter(new CZV3()),D=cam.position.clone().sub(c.target);if(D.lengthSq()<1e-9)D.set(1,1,1);D.normalize();
+ czTween(z,T,T.clone().addScaledVector(D,czFitD(z,B)));return sel?'Zoomed to '+(o=>o.name||o.userData.name||o.type)(s.sel):'Zoomed to extents'}
+function czProj(z,o){const cam=z.cam,c=z.ctl&&z.ctl(),s=czVS(z);if(!cam||!c)return'No orbit camera in this view.';if((s.proj==='o')===o)return'';if(o&&s.nav==='walk')czWalk(z,false);
+ const off=cam.position.clone().sub(c.target);
+ if(o){s.f0={fov:cam.fov,near:cam.near,far:cam.far,md:c.maxDistance};const k=Math.tan(cam.fov*Math.PI/360)/Math.tan(Math.PI/180);cam.fov=2;c.maxDistance=Infinity;cam.position.copy(c.target).addScaledVector(off,k);s.proj='o';
+  if(!z.nfH){z.nfH=1;c.addEventListener('change',()=>czNF(z))}}
+ else{const f=s.f0||{fov:45,near:.5,far:20000,md:Infinity},k=Math.tan(cam.fov*Math.PI/360)/Math.tan(f.fov*Math.PI/360);cam.fov=f.fov;c.maxDistance=f.md;cam.near=f.near;cam.far=f.far;cam.position.copy(c.target).addScaledVector(off,k);s.proj='p'}
+ cam.updateProjectionMatrix();czNF(z);c.update();czKick(z);return o?'Orthographic (parallel) projection – the globe follows too':'Perspective projection'}
+function czStyle(z){const s=czVS(z),st=s.sty;for(const o of czObjs(z)){if(!o.isMesh)continue;
+ [].concat(o.material).forEach(m=>{if(!m)return;const u=m.userData;if(!u.czo)u.czo={w:!!m.wireframe,t:m.transparent,op:m.opacity,dw:m.depthWrite};if(u.czs===st)return;u.czs=st;const O=u.czo;
+  if('wireframe'in m)m.wireframe=st==='wire'?true:O.w;m.transparent=st==='xray'?true:O.t;m.opacity=st==='xray'?Math.min(O.op,.22):O.op;m.depthWrite=st==='xray'?false:O.dw;m.needsUpdate=true});
+ const E=o.userData.czE,pa=o.geometry.attributes&&o.geometry.attributes.position;
+ if(st==='edges'){if(!E&&!o.isInstancedMesh&&!o.isSkinnedMesh&&pa&&pa.count<120000){const L=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),new THREE.LineBasicMaterial({color:0x10141a}));L.userData.czx=true;L.raycast=()=>{};o.add(L);o.userData.czE=L}}
+ else if(E){o.remove(E);E.geometry.dispose();E.material.dispose();o.userData.czE=null}}czKick(z)}
+function czSec(z){const s=czVS(z),R=z.ren;if(s.secH){s.secH.parent&&s.secH.parent.remove(s.secH);s.secH=null}
+ if(s.sec==='off'){R.clippingPlanes=[];czKick(z);return'Section off'}
+ if(!s.B||s.B.isEmpty())s.B=czBox(z);const B=s.B;if(B.isEmpty()){s.sec='off';return'Nothing to section yet.'}
+ const c=B.getCenter(new CZV3()),h=B.getSize(new CZV3()).multiplyScalar(.5),P=THREE.Plane;let L=[];
+ if(s.sec==='box'){const e=new CZV3(h.x*s.sx/100,h.y*s.sy/100,h.z*s.sz/100),mn=c.clone().sub(e),mx=c.clone().add(e);
+  L=[new P(new CZV3(1,0,0),-mn.x),new P(new CZV3(-1,0,0),mx.x),new P(new CZV3(0,1,0),-mn.y),new P(new CZV3(0,-1,0),mx.y),new P(new CZV3(0,0,1),-mn.z),new P(new CZV3(0,0,-1),mx.z)];
+  const H=new THREE.Box3Helper(new THREE.Box3(mn,mx).expandByScalar(-Math.max(.02,h.length()*.002)),0x00e5ff);H.userData.czx=true;H.raycast=()=>{};z.sc&&z.sc.add(H);s.secH=H}
+ else{const a={cx:'x',cy:'y',cz:'z'}[s.sec],p=B.min[a]+(B.max[a]-B.min[a])*s.pp/100,n=new CZV3();n[a]=s.flip?1:-1;L=[new P(n,s.flip?-p:p)]}
+ R.clippingPlanes=L;czKick(z);return s.sec==='box'?'Section box on – drag the sliders':'Clipping plane at '+s.pp+'%'}
+function czPick(z,e){const el=z.ren.domElement,r=el.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),z.cam);
+ const cp=z.ren.clippingPlanes||[],h=rc.intersectObjects(czObjs(z).filter(o=>o.isMesh),false).find(i=>cp.every(p=>p.distanceToPoint(i.point)>=0));czVS(z).sel=h?h.object:null}
+function czWalk(z,on){const s=czVS(z),c=z.ctl&&z.ctl(),cam=z.cam;if(!c||!cam)return'No orbit camera in this view.';const dir=cam.getWorldDirection(new CZV3()),p=z.ren.domElement.parentElement;
+ if(s.hud){s.hud.remove();s.hud=null}
+ if(!on){if(s.nav==='walk'){s.nav='orbit';c.target.copy(cam.position).addScaledVector(dir,Math.max(20,(s.wv||10)*5));c.update();czKick(z)}return'Orbit navigation'}
+ if(s.proj==='o')czProj(z,false);const B=czBox(z);s.wv=Math.min(250,Math.max(3,B.isEmpty()?10:B.getSize(new CZV3()).length()*.08));s.nav='walk';
+ c.target.copy(cam.position).addScaledVector(dir,1);c.update();
+ if(p){const H=document.createElement('div');H.className='czwalk';H.innerHTML='🚶 <b>Walk</b> · W A S D / arrows move · Q E down / up · Shift ×4 · drag to look · Esc exit';p.appendChild(H);s.hud=H}
+ let t0=performance.now();const Lp=()=>{if(s.nav!=='walk')return;const t=performance.now(),dt=Math.min(.1,(t-t0)/1000);t0=t;
+  const f=(CZK.KeyW||CZK.ArrowUp?1:0)-(CZK.KeyS||CZK.ArrowDown?1:0),rr=(CZK.KeyD||CZK.ArrowRight?1:0)-(CZK.KeyA||CZK.ArrowLeft?1:0),u=(CZK.KeyE||CZK.PageUp?1:0)-(CZK.KeyQ||CZK.PageDown?1:0);
+  if(z.ren.domElement.offsetParent&&(f||rr||u)){const d=cam.getWorldDirection(new CZV3());d.y=0;if(d.lengthSq()<1e-6)d.set(0,0,-1);d.normalize();const rt=new CZV3().crossVectors(d,new CZV3(0,1,0));
+   const m=d.multiplyScalar(f).addScaledVector(rt,rr).add(new CZV3(0,u,0)).multiplyScalar(s.wv*dt*(CZK.Shift?4:1));cam.position.add(m);c.target.add(m);c.update();czKick(z)}
+  requestAnimationFrame(Lp)};Lp();return'Walk mode – W A S D to move, drag to look, Esc to exit'}
+const czWalkers=()=>CZV.filter(z=>z.vs&&z.vs.nav==='walk'&&z.ren.domElement.offsetParent);
+addEventListener('keydown',e=>{const W=czWalkers();if(!W.length)return;if(e.code==='Escape'){W.forEach(z=>czWalk(z,false));return}
+ const tg=e.target,tn=tg&&tg.tagName;if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||(tg&&tg.isContentEditable))return;CZK.Shift=e.shiftKey;
+ if(/^(Key[WASDQE]|Arrow(Up|Down|Left|Right)|Page(Up|Down))$/.test(e.code)){CZK[e.code]=true;e.preventDefault();e.stopPropagation()}},true);
+addEventListener('keyup',e=>{CZK.Shift=e.shiftKey;if(CZK[e.code]){delete CZK[e.code];if(czWalkers().length)e.stopPropagation()}},true);
+addEventListener('blur',()=>{for(const k in CZK)delete CZK[k]});setTimeout(()=>{try{(window.__bridge||(window.__bridge={})).CZV=CZV}catch(_){}},0);
+function czNV(){try{return JSON.parse(localStorage.pbViews||'{}')}catch(_){return{}}}
+function czViewPanel(btn,z){const old=document.querySelector('.czpop');if(old){old.remove();if(old._b===btn)return}
+ const s=czVS(z),P=document.createElement('div');P.className='czpop czview';P._b=btn;const x=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+ const o=(v,t,c)=>`<option value="${v}"${c===v?' selected':''}>${t}</option>`,rg=(k,t,mn)=>`<label>${t} <span>${s[k]}%</span><input type="range" min="${mn}" max="100" value="${s[k]}" data-v="${k}"></label>`;
+ const secUI=()=>s.sec==='box'?rg('sx','East–west size',5)+rg('sy','Height size',5)+rg('sz','North–south size',5):s.sec==='off'?'':rg('pp','Plane position',0)+`<label class="czck"><input type="checkbox" data-v="flip"${s.flip?' checked':''}> Flip – keep the other side</label>`;
+ const draw=(msg)=>{const nv=czNV()[z.name]||[];
+  P.innerHTML=`<h4>👁 View – ${x(z.name)}</h4>
+<label>Standard view<select data-v="std"><option value="">— choose a view —</option>${CZSTD.map(q=>o(q[0],q[1])).join('')}</select></label>
+<label>Projection<select data-v="proj">${o('p','Perspective',s.proj)}${o('o','Orthographic',s.proj)}</select></label>
+<label>Zoom<select data-v="zoom"><option value="">— choose —</option>${o('fit','Zoom to fit (extents)')}${o('sel','Zoom to selection')}</select></label>
+<label>Navigation<select data-v="nav">${o('orbit','Orbit',s.nav)}${o('walk','Walk / fly-through',s.nav)}</select></label>
+<label>Display style<select data-v="sty">${o('shaded','Shaded',s.sty)}${o('edges','Shaded with edges',s.sty)}${o('wire','Wireframe',s.sty)}${o('xray','X-ray / transparent',s.sty)}</select></label>
+<label>Section<select data-v="sec">${o('off','Off',s.sec)}${o('box','Section box',s.sec)}${o('cy','Clipping plane – horizontal',s.sec)}${o('cx','Clipping plane – east / west',s.sec)}${o('cz','Clipping plane – north / south',s.sec)}</select></label>
+<div class="czsec">${secUI()}</div>
+<label>Named views<select data-v="nv"><option value="">${nv.length?'— restore a saved view —':'(no saved views yet)'}</option>${nv.map((v,i)=>o(String(i),x(v.n))).join('')}</select></label>
+<div class="czlb2"><input data-v="nvn" placeholder="New view name" maxlength="40"><button data-v="nvs" title="Save the current camera as a named view">💾 Save</button><button data-v="nvd" title="Delete the view selected above">🗑</button></div>
+<p class="czm" data-v="st">${x(msg||(s.sel?'Selected: '+(s.sel.name||s.sel.userData.name||s.sel.type):'Tip: click an object in the 3D view to select it for “Zoom to selection”.'))}</p>`};
+ draw();document.body.appendChild(P);const pos=()=>{const r=btn.getBoundingClientRect();P.style.left=Math.max(6,Math.min(innerWidth-P.offsetWidth-6,r.left))+'px';P.style.top=Math.max(6,r.top-P.offsetHeight-6)+'px'};pos();
+ const say=t=>{const e=P.querySelector('[data-v=st]');if(e&&t)e.textContent=t;czPlace(z,true)};
+ P.addEventListener('input',e=>{const k=e.target.dataset.v;if(!/^(sx|sy|sz|pp)$/.test(k))return;s[k]=+e.target.value;const sp=e.target.parentElement.querySelector('span');if(sp)sp.textContent=s[k]+'%';czSec(z)});
+ P.addEventListener('change',e=>{const t=e.target,k=t.dataset.v,v=t.value;if(!k||k==='nvn'||/^(sx|sy|sz|pp)$/.test(k))return;let m='';
+  if(k==='std'){m=czStd(z,v);t.value=''}else if(k==='proj')m=czProj(z,v==='o');else if(k==='zoom'){m=czZoom(z,v==='sel');t.value=''}
+  else if(k==='nav')m=czWalk(z,v==='walk');else if(k==='sty'){s.sty=v;czStyle(z);m={shaded:'Shaded',edges:'Shaded with edges',wire:'Wireframe',xray:'X-ray / transparent'}[v]}
+  else if(k==='sec'){s.sec=v;s.B=null;m=czSec(z);const q=P.querySelector('.czsec');if(q)q.innerHTML=secUI();pos()}else if(k==='flip'){s.flip=t.checked;m=czSec(z)}
+  else if(k==='nv'&&v!==''){const w=(czNV()[z.name]||[])[+v];t.value='';if(w){if(s.nav==='walk')czWalk(z,false);czProj(z,!!w.o);czTween(z,new CZV3(...w.t),new CZV3(...w.p));m='Restored “'+w.n+'”'}}
+  const nv=P.querySelector('[data-v=nav]');if(nv)nv.value=s.nav;const pj=P.querySelector('[data-v=proj]');if(pj)pj.value=s.proj;say(m)});
+ P.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const A=czNV(),L=A[z.name]||(A[z.name]=[]);
+  if(b.dataset.v==='nvs'){const c=z.ctl&&z.ctl();if(!c||!z.cam){say('No orbit camera in this view.');return}const n=(P.querySelector('[data-v=nvn]').value||'').trim()||'View '+(L.length+1);
+   const i=L.findIndex(w=>w.n===n),w={n,p:z.cam.position.toArray(),t:c.target.toArray(),o:s.proj==='o'};if(i>=0)L[i]=w;else L.push(w);localStorage.pbViews=JSON.stringify(A);draw('Saved “'+n+'”');pos()}
+  else if(b.dataset.v==='nvd'){const i=P.querySelector('[data-v=nv]').selectedIndex-1;if(i<0||!L[i]){say('Choose a saved view in the list first.');return}const n=L[i].n;L.splice(i,1);localStorage.pbViews=JSON.stringify(A);draw('Deleted “'+n+'”');pos()}});
  setTimeout(()=>{const cl=e=>{if(!P.contains(e.target)&&e.target!==btn){P.remove();removeEventListener('pointerdown',cl,true)}};addEventListener('pointerdown',cl,true)})}
 // per-view georeference: lat/lon of the local origin (x east, y up, z south) and the local y of the ground there
 function czBr(){if(!O||!TER||!TER.pz.length)return null;return{lat:O.lat0,lon:O.lon0,y0:TER.pz[Math.min(GE,TER.pz.length-1)]-Z0}}
