@@ -356,7 +356,7 @@
 
   <div class="tab" id="tab-bridge" hidden>
   <h2>Bridge</h2>
-  <div class="sub" style="margin:4px 0 0">Design a bridge on the road: pick the chainage range, then send it to ParthaBridge
+  <div class="sub" style="margin:4px 0 0">Design a bridge on the road: pick the chainage range, then send it to Partha
     (alignment → foundation → pier → superstructure → deck → barrier → summary). The road centreline and its design profile are carried across.</div>
   <div class="row">
     <div><label>From chainage (m)</label><input id="brFrom" type="number" step="1"></div>
@@ -365,8 +365,8 @@
   <label>Suggest from fill depth over (m)</label><input id="brFill" type="number" value="6" step="0.5">
   <button id="brSuggest">Suggest from deepest fill / valley</button>
   <div id="brRoadInfo" class="sub" style="margin:6px 0 0"></div>
-  <button id="brSend" class="primary">Send road section to ParthaBridge ▶</button>
-  <button id="brOpen">Open ParthaBridge (blank)</button>
+  <button id="brSend" class="primary">Send road section to Partha ▶</button>
+  <button id="brOpen">Open Partha (blank)</button>
   </div>
 
   <div class="note">
@@ -2253,7 +2253,7 @@ window.__ms = MS;
 
 window.__drain = { get: () => ({ H, DG }), run: () => runHydro(), pick: (lat, lon) => dgClick(L.latLng(lat, lon)), road: () => designDrainage() }; // for testing
 
-/* ───────── Bridge tab: hand the road over to ParthaBridge ───────── */
+/* ───────── Bridge tab: hand the road over to Partha ───────── */
 const roadOK = () => typeof RD !== 'undefined' && RD && RD.st && RD.st.length > 1 && RD.st[0].zd != null;
 function brInfo() {
   if (!roadOK()) { $('brRoadInfo').innerHTML = '<span class="bad">No road yet – design one in the Road tab first (or open the designer blank).</span>'; return; }
@@ -2317,13 +2317,13 @@ async function brSend() {
   const ll = [], prof = [], n = Math.max(40, Math.ceil((b - a) / 2));
   for (let i = 0; i <= n; i++) { const s = a + (b - a) * i / n; ll.push(pt(s)); prof.push([s - a, zDesign(s)]); }
   const api = await brOverlay();
-  if (!api) return status('ParthaBridge did not load', true);
+  if (!api) return status('Partha did not load', true);
   const r = await api.importRoad({ ll, prof, name: 'Road', from: a, to: b });
   $('brOvT').textContent = `Road Ch ${a.toFixed(1)} – ${b.toFixed(1)} m imported (${(r && r.L ? r.L : b - a).toFixed(1)} m)`;
-  status(`Sent Ch ${a.toFixed(0)}–${b.toFixed(0)} to ParthaBridge`);
+  status(`Sent Ch ${a.toFixed(0)}–${b.toFixed(0)} to Partha`);
 }
 $('brSend').onclick = brSend;
-$('brOpen').onclick = async () => { await brOverlay(); $('brOvT').textContent = 'ParthaBridge'; };
+$('brOpen').onclick = async () => { await brOverlay(); $('brOvT').textContent = 'Partha'; };
 window.__brg = { send: brSend, open: brOverlay };
 </script>
 </body>

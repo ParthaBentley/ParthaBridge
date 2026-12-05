@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ParthaBridge – preliminary design workflow</title>
+<title>Partha – preliminary design workflow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232f81f7%27/%3E%3Ctext x=%2732%27 y=%2747%27 font-family=%27Segoe UI,Arial,sans-serif%27 font-size=%2744%27 font-weight=%27800%27 fill=%27white%27 text-anchor=%27middle%27%3EP%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script type="importmap">
@@ -17,7 +18,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.4 system-ui,"Segoe UI",sans-serif}
 header{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--bd);background:var(--pn)}
-header h1{font-size:15px;margin:0 10px 0 0;white-space:nowrap}
+header h1{font-size:15px;margin:0 10px 0 0;white-space:nowrap}header h1.pbbrand{display:flex;align-items:center;gap:7px;font-size:16px;letter-spacing:.2px}header h1.pbbrand i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#2f81f7,#a371f7);color:#fff;font:800 15px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 1px 3px #0006}
 #status{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp{flex:1}
 button{background:#21262d;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
@@ -655,7 +656,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 </head>
 <body>
 <header>
-  <h1>🌉 ParthaBridge</h1>
+  <h1 class="pbbrand"><i>P</i>Partha</h1>
   <span id="status">Step 0: draw an alignment on the map or load the example.</span>
   <span class="sp"></span>
   <button id="bNew" title="Start a new project">New</button>
@@ -1058,7 +1059,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 
 <div id="dwApp" hidden>
   <div class="dwtb">
-    <b class="ttl">✏️ ParthaBridge Drawings</b>
+    <b class="ttl">✏️ Partha Drawings</b>
     <select id="dwSh2" title="Sheet" style="max-width:260px"></select>
     <span class="tg" id="dwTools"></span>
     <span class="tg">
@@ -1128,7 +1129,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 
 <div id="psApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#e6edf3">⚙️ Partha Settings</b><div id="psTabs"><button data-p="home">🏠 All settings</button><button class="on" data-p="wf">🧭 Workflow</button><button data-p="us">👥 Users</button><button data-p="tb">📐 Title block</button><button data-p="iso">🔢 Doc numbering</button></div><span style="flex:1"></span><span class="pwbar" data-w="psApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="psClose" class="dwy">✕ Close</button></div>
-  <div class="pssc" id="psBody"><div id="psHM" hidden></div><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through ParthaBridge. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
+  <div class="pssc" id="psBody"><div id="psHM" hidden></div><div id="psWF"><p class="note" style="margin:0 0 4px"><b>Workflow</b> – configure the order in which you (or your team) work through Partha. Build it <b>1 · from the app tabs</b>, <b>2 · from a Miro board</b>, <b>3 · hand-draw it</b> on the drawing board, or <b>4 · upload a sketch / photo</b> (paper, whiteboard, scan) – the AI converts it. Once applied it appears as 🧭 at the top of the left panel and Back / Next follow it.</p>
   <div id="wfTabs"><button data-t="tab">1 · From app tabs</button><button data-t="miro">2 · From Miro board</button><button data-t="board">3 · Drawing board ✏️</button><button data-t="pic">4 · From sketch / photo 📷</button></div><div id="wfBody"></div><div id="wfOut"></div></div><div id="psUS" hidden></div><div id="psTB" hidden></div><div id="psIS" hidden></div></div>
 </div>
 <div id="caApp" hidden>
@@ -2159,7 +2160,7 @@ function czPanel(btn,z){const old=document.querySelector('.czpop');if(old){old.r
 <label>3D buildings<select data-c="b3">${o('off','Off',CZS.b3)}${o('osm','Cesium OSM Buildings (ion)',CZS.b3)}${o('google','Google Photorealistic 3D (ion)',CZS.b3)}</select></label>
 <label>Local terrain mesh<select data-c="loc">${o('ghost','Ghosted over the globe',CZS.loc)}${o('hide','Hidden – globe only',CZS.loc)}${o('show','Shown (opaque)',CZS.loc)}</select></label>
 ${tok?'':'<p class="czw">Without a token you get the ellipsoid + basemap imagery. Add a free ion token for World Terrain and 3D buildings.</p>'}
-<p class="czn">The ParthaBridge model stays fully editable on top; the globe follows the 3D camera in every view (Bridge, Geology, Drainage, 4D, Clash, Carbon, Forma).</p>`;
+<p class="czn">The Partha model stays fully editable on top; the globe follows the 3D camera in every view (Bridge, Geology, Drainage, 4D, Clash, Carbon, Forma).</p>`;
  document.body.appendChild(P);const r=btn.getBoundingClientRect();P.style.left=Math.max(6,Math.min(innerWidth-P.offsetWidth-6,r.left))+'px';P.style.top=Math.max(6,r.top-P.offsetHeight-6)+'px';
  P.addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;CZS[k]=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();czSave();
   if(k!=='on'&&k!=='loc')CZV.forEach(q=>czLayers(q));CZV.forEach(q=>{q.kick&&q.kick();q.bt&&q.bt.classList.toggle('on',CZS.on&&!!q.v)});setTimeout(()=>{const m=P.querySelector('.czm');if(m)m.textContent=czStat(z)},1500)});
@@ -2653,7 +2654,7 @@ function idTabs(){const net=idNet(),v=idV(),R=v.res,q=x=>`"${String(x??'').repla
   t.push(['CONNECTION RESULTS',['Name','Critical storm','Max flow (L/s)','Capacity (L/s)','Status'],R.links.map(r=>[r.nm,r.cs,fx(r.q,1),fx(r.qf,1),ID_SC[r.s][1]])])}
  return{t,csv:t.flatMap(([n,h,r])=>[n,h.map(q).join(','),...r.map(x=>x.map(q).join(',')),'']).join('\r\n')}}
 function idLandXml(){const net=idNet(),e=x=>String(x).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'}[c]));
- return`<?xml version="1.0" encoding="UTF-8"?>\n<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="${new Date().toISOString().slice(0,10)}">\n<Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" diameterUnit="millimeter"/></Units>\n<PipeNetworks><PipeNetwork name="ParthaBridge drainage" pipeNetType="storm">\n<Structs>\n${net.m.n.map(n=>`<Struct name="${e(n.nm)}" elevRim="${fx(n.zg,3)}" elevSump="${fx(n.zi,3)}"><Center>${fx(n.y,3)} ${fx(n.x,3)}</Center><CircStruct diameter="${Math.round((+n.dm||idN('mhD'))*1000)}"/></Struct>`).join('\n')}\n</Structs>\n<Pipes>\n${net.m.l.filter(l=>net.N.has(l.a)&&net.N.has(l.b)).map(l=>`<Pipe name="${e(l.nm)}" refStart="${e(net.N.get(l.a).nm)}" refEnd="${e(net.N.get(l.b).nm)}" length="${fx(l.L,3)}" slope="${fx(l.S,5)}"><CircPipe diameter="${Math.round((l.t==='pipe'?l.D:1)*1000)}"/></Pipe>`).join('\n')}\n</Pipes>\n</PipeNetwork></PipeNetworks>\n</LandXML>`}
+ return`<?xml version="1.0" encoding="UTF-8"?>\n<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="${new Date().toISOString().slice(0,10)}">\n<Units><Metric areaUnit="squareMeter" linearUnit="meter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" diameterUnit="millimeter"/></Units>\n<PipeNetworks><PipeNetwork name="Partha drainage" pipeNetType="storm">\n<Structs>\n${net.m.n.map(n=>`<Struct name="${e(n.nm)}" elevRim="${fx(n.zg,3)}" elevSump="${fx(n.zi,3)}"><Center>${fx(n.y,3)} ${fx(n.x,3)}</Center><CircStruct diameter="${Math.round((+n.dm||idN('mhD'))*1000)}"/></Struct>`).join('\n')}\n</Structs>\n<Pipes>\n${net.m.l.filter(l=>net.N.has(l.a)&&net.N.has(l.b)).map(l=>`<Pipe name="${e(l.nm)}" refStart="${e(net.N.get(l.a).nm)}" refEnd="${e(net.N.get(l.b).nm)}" length="${fx(l.L,3)}" slope="${fx(l.S,5)}"><CircPipe diameter="${Math.round((l.t==='pipe'?l.D:1)*1000)}"/></Pipe>`).join('\n')}\n</Pipes>\n</PipeNetwork></PipeNetworks>\n</LandXML>`}
 function idDxf(){const net=idNet(),o=['0','SECTION','2','ENTITIES'],T=(ly,x,y,t)=>o.push('0','TEXT','8',ly,'10',fx(x,3),'20',fx(y,3),'40','1.5','1',String(t).replace(/[^\x20-\x7e]/g,''));
  for(const n of net.m.n){o.push('0','CIRCLE','8','ID_JUNCTIONS','10',fx(n.x,3),'20',fx(n.y,3),'30',fx(n.zg,3),'40',fx((+n.dm||1.2)/2,3));T('ID_LABELS',n.x+1.5,n.y+1.5,n.nm)}
  for(const l of net.m.l){const a=net.N.get(l.a),b=net.N.get(l.b);if(!a||!b)continue;o.push('0','LINE','8','ID_PIPES','10',fx(a.x,3),'20',fx(a.y,3),'30',fx(l.za,3),'11',fx(b.x,3),'21',fx(b.y,3),'31',fx(l.zb,3));T('ID_LABELS',(a.x+b.x)/2,(a.y+b.y)/2,`${l.nm} ${l.t==='pipe'?Math.round(l.D*1000)+'mm':''}`)}
@@ -2674,7 +2675,7 @@ function idRepBody(){const v=idV(),r=v.rpt,net=idNet(),R=v.res,T=idTabs().t,tb=(
  if(r.gf&&+v.gArea){const G=idGf();b+='<h2>Limit of discharge – greenfield runoff (IH124)</h2>'+swTbl(['Area (ha)','SAAR','SOIL','QBAR (L/s)','Q1','Q30','Q100'],[[v.gArea,v.gSaar,G.S,fx(G.QBAR,2),fx(G.Q1,2),fx(G.Q30,2),fx(G.Q100,2)]])}
  if(r.prof&&v.fp.a)b+='<h2>Flow-path long section</h2>'+idProf();return b}
 function idReport(){const v=idV(),r=v.rpt;swPal=SWP_L;let b='';try{if(r.ph==='all'&&v.ph.length>1){idPhSync();const pa=v.pa;v.ph.forEach((p,k)=>{if(p.go===false)return;idPhGo(k);b+=`<h1 style="font-size:17px">${esc(p.nm)}</h1>`+idRepBody()});idPhGo(pa)}else b=idRepBody()}finally{swPal=SWP_D}
- return`<!doctype html><html><head><meta charset="utf-8"><title>Drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h3{font-size:12.5px;margin:8px 0 3px}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto}.swnote{color:#57606a;font-size:11px}</style></head><body><h1>Stormwater drainage design report</h1><div class="swnote">ParthaBridge · InfoDrainage workflow · ${new Date().toLocaleString()} · phase: ${esc((v.ph[v.pa]||{nm:'Phase 1'}).nm)}${v.res?' · critical storm: '+esc(v.res.crit):''}</div>${b}</body></html>`}
+ return`<!doctype html><html><head><meta charset="utf-8"><title>Drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h3{font-size:12.5px;margin:8px 0 3px}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto}.swnote{color:#57606a;font-size:11px}</style></head><body><h1>Stormwater drainage design report</h1><div class="swnote">Partha · InfoDrainage workflow · ${new Date().toLocaleString()} · phase: ${esc((v.ph[v.pa]||{nm:'Phase 1'}).nm)}${v.res?' · critical storm: '+esc(v.res.crit):''}</div>${b}</body></html>`}
 
 // ── event binding (delegated on #swC)
 function idFile(acc,cb){const i=document.createElement('input');i.type='file';i.accept=acc;i.onchange=()=>{if(i.files[0])cb(i.files[0])};i.click()}
@@ -3136,7 +3137,7 @@ $('rbAll').onclick=()=>{for(const e of EL.values())if(!REB[e.nm]){REB[e.nm]=rbAu
 $('rbNone').onclick=()=>{REB={};RB.sel=null;for(const e of EL.values())rbCage(e);rbAfter();hl3D();drawSec()};
 $('rbT').addEventListener('click',e=>{const r=e.target.closest('tr[data-nm]');if(r)rbSelect(r.dataset.nm,false)});
 $('rbCsv').onclick=()=>{if(!RB.info||!RB.info.size){status('No reinforcement to schedule yet.','wn');return}
- const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge bar schedule'],['Element','Type','Mark','Description','Bar','Grade','Dia (mm)','No.','Length each (m)','Total length (m)','Mass (kg)']];
+ const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['Partha bar schedule'],['Element','Type','Mark','Description','Bar','Grade','Dia (mm)','No.','Length each (m)','Total length (m)','Mass (kg)']];
  for(const[nm,i]of RB.info)for(const r of i.sch)rows.push([nm,RBK[EL.get(nm).kind].n,r.mk,r.ds,bl(r.d),r.g,r.d,r.n,fx(r.l,2),fx(r.n*r.l,1),fx(r.kg,1)]);
  rows.push(['Total','','','','','','','','','',fx(RB.tot,0)]);rows.splice(1,0,['Bar standard',BARS[RBS].n]);dl('bridge-bar-schedule.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');status('Bar schedule exported.','ok')};
 // ───────────────────────── bar bending schedule (Step 8) ─────────────────────────
@@ -3213,11 +3214,11 @@ function bbReport(D){
  for(const g of D.groups){g.rows.forEach((r,i)=>{body+=`<tr>${i===0?`<td rowspan="${g.rows.length}" class="m">${esc(bbNames(g.names))}<br><span class="s">${RBK[g.kind].n}</span></td><td rowspan="${g.rows.length}">${g.nm}</td>`:''}<td><b>${r.bm}</b></td><td>${bl(r.d)}</td><td>${r.g}</td><td>${r.each}</td><td>${r.tot}</td><td>${r.sh.code}</td><td class="sk">${bbSvg(r.sh,'#000',80,40)}</td>${dk.map(k=>`<td>${r.sh.dims[k]!=null?fm(r.sh.dims[k]):''}</td>`).join('')}<td>${fm(r.cut)}</td><td>${fx(r.L,1)}</td><td>${fx(r.kgm,3)}</td><td>${fx(r.kg,1)}</td><td class="m">${esc(bbRem(r,D))}</td></tr>`});
   body+=`<tr class="st"><td colspan="17">Sub-total – ${esc(bbNames(g.names))}</td><td>${fx(g.kg,1)}</td><td></td></tr>`}
  const sz=D.sz.map(z=>`<tr><td>${bl(z.d)}</td><td>${z.g}</td><td>${fx(z.kgm=kgm(z.d),3)}</td><td>${fm(z.n)}</td><td>${fx(z.L,1)}</td><td>${fx(z.kg,1)}</td><td>${fx(z.kg*(1+D.w),1)}</td></tr>`).join('');
- return`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge – Bar Bending Schedule</title><style>
+ return`<!doctype html><html><head><meta charset="utf-8"><title>Partha – Bar Bending Schedule</title><style>
 @page{size:A4 landscape;margin:10mm}body{font:10.5px Arial,sans-serif;color:#000;margin:0 6px}h1{font-size:17px;margin:4px 0}h2{font-size:13px;margin:14px 0 4px}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid #555;padding:2px 4px;text-align:center;vertical-align:middle}th{background:#e6e6e6}thead{display:table-header-group}tr{page-break-inside:avoid}
 td.m{text-align:left}.s{color:#555;font-size:9.5px}tr.st td{background:#f2f2f2;font-weight:bold;text-align:right}td.sk{padding:1px}.hd td{border:none;text-align:left;padding:1px 8px 1px 0}.sig td{height:34px;width:33%;text-align:left;vertical-align:top}
-</style></head><body><h1>🌉 ParthaBridge – Bar Bending Schedule</h1>
+</style></head><body><h1>Partha – Bar Bending Schedule</h1>
 <table class="hd"><tr><td><b>Date:</b> ${new Date().toLocaleDateString()}</td><td><b>Bar standard:</b> ${esc(BARS[RBS].n)}</td><td><b>Members:</b> ${D.F?esc(RBK[D.F].n):'All'} (${D.mem})</td><td><b>Bridge length:</b> ${fx(AL&&AL.L,1)} m</td></tr>
 <tr><td><b>Stock length:</b> ${D.stk} m</td><td><b>Lap length:</b> ${D.lapF}d</td><td><b>Cut lengths rounded up to:</b> ${D.rnd} mm</td><td><b>Wastage:</b> ${fx(D.w*100,1)} %</td></tr></table>
 <h2>Schedule</h2><table><thead><tr><th>Member</th><th>No. of mbrs</th><th>Bar mark</th><th>Size</th><th>Grade</th><th>No. in each</th><th>Total no.</th><th>Shape code</th><th>Shape</th>${dk.map(k=>`<th>${k}<br>(mm)</th>`).join('')}<th>Cut length (mm)</th><th>Total length (m)</th><th>Unit mass (kg/m)</th><th>Mass (kg)</th><th>Remarks</th></tr></thead><tbody>${body}
@@ -3235,7 +3236,7 @@ $('bbPrint').onclick=()=>{const D=bbGet();if(!D)return;let f=$('bbFrame');if(f)f
  document.body.appendChild(f);f.srcdoc=bbReport(D);status('Print dialog opened – choose "Save as PDF" for a PDF copy.','ok')};
 $('bbHtml').onclick=()=>{const D=bbGet();if(!D)return;dl('bridge-bar-bending-schedule.html',bbReport(D),'text/html');status('Bar bending schedule report downloaded.','ok')};
 $('bbCsv').onclick=()=>{const D=bbGet();if(!D)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`,dk=['A','B','C','D','E'];
- const rows=[['ParthaBridge bar bending schedule'],['Bar standard',BARS[RBS].n],['Stock length (m)',D.stk,'Lap (×d)',D.lapF,'Wastage (%)',fx(D.w*100,1)],
+ const rows=[['Partha bar bending schedule'],['Bar standard',BARS[RBS].n],['Stock length (m)',D.stk,'Lap (×d)',D.lapF,'Wastage (%)',fx(D.w*100,1)],
   ['Member','Type','No. of mbrs','Bar mark','Size','Grade','Dia (mm)','No. in each','Total no.','Shape code','Shape',...dk.map(k=>k+' (mm)'),'Cut length (mm)','Total length (m)','Unit mass (kg/m)','Mass (kg)','Remarks']];
  for(const g of D.groups)for(const r of g.rows)rows.push([bbNames(g.names),RBK[g.kind].n,g.nm,r.bm,bl(r.d),r.g,r.d,r.each,r.tot,r.sh.code,BBC[r.sh.code],...dk.map(k=>r.sh.dims[k]??''),r.cut,fx(r.L,2),fx(r.kgm,3),fx(r.kg,1),bbRem(r,D)]);
  rows.push([],['Size','Grade','No. of bars','Total length (m)','Net mass (kg)','Mass incl. wastage (kg)']);
@@ -3314,7 +3315,7 @@ function dwSegs(M){const D=RS.D,zt=0.9+D.br.h,segs=[D.br.w];if(D.sw>0)segs.push(
 function dwFrame0(W,H,title,no,scale){const x1=W-10,y1=H-10,tw=180,th=36,x0=x1-tw,y0=y1-th,t=DW.tb,dt=new Date().toISOString().slice(0,10);
  const cell=(x,y,w,h,lab,val,fs=2.8,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="0.25"/><text x="${x+1}" y="${y+2.2}" font-size="1.7" fill="#666">${lab}</text><text x="${x+1.5}" y="${f2(y+h-1.6)}" font-size="${fs}"${b?' font-weight="bold"':''}>${dwE(val)}</text>`;
  return`<rect x="20" y="10" width="${W-30}" height="${H-20}" fill="none" stroke="#000" stroke-width="0.5"/><rect x="${x0}" y="${y0}" width="${tw}" height="${th}" fill="#fff"/>`+
-  `<rect x="${x0}" y="${y0}" width="40" height="9" fill="#0b2545"/><text x="${x0+20}" y="${y0+6.2}" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">ParthaBridge</text>`+
+  `<rect x="${x0}" y="${y0}" width="40" height="9" fill="#0b2545"/><text x="${x0+20}" y="${y0+6.2}" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">Partha</text>`+
   cell(x0+40,y0,90,9,'PROJECT',t.prj)+cell(x0+130,y0,50,9,'CLIENT',t.cli)+cell(x0,y0+9,tw,13,'DRAWING TITLE',title.toUpperCase(),4.2,true)+
   cell(x0,y0+22,50,7,'DRAWING NO.',no,2.6,true)+cell(x0+50,y0+22,16,7,'REV',t.rev)+cell(x0+66,y0+22,64,7,'SCALE @ '+DW.paper,scale,2.2)+cell(x0+130,y0+22,50,7,'DATE',dt)+
   cell(x0,y0+29,45,7,'DRAWN',t.by)+cell(x0+45,y0+29,45,7,'CHECKED',t.chk)+cell(x0+90,y0+29,90,7,'STATUS','PRELIMINARY – NOT FOR CONSTRUCTION',2.2,true)}
@@ -3490,7 +3491,7 @@ const dwFn=k=>(dwSheet(k).no+'-'+dwSheet(k).title).replace(/[^\w\-]+/g,'_');
 $('dwSvgB').onclick=()=>{dl(dwFn(DW.key)+'.svg',dwSvgStr(DW.key),'image/svg+xml');status('SVG drawing downloaded.','ok')};
 $('dwPngB').onclick=()=>{const[W,H]=DW.P,k=6,img=new Image(),nm=dwFn(DW.key);img.onload=()=>{const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>dl(nm+'.png',b));status('PNG drawing downloaded.','ok')};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dwSvgStr(DW.key))};
-function dwPrint(keys){const[W,H]=PAPER[DW.paper],html=`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`;
+function dwPrint(keys){const[W,H]=PAPER[DW.paper],html=`<!doctype html><html><head><meta charset="utf-8"><title>Partha drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`;
  let f=$('dwFrame');if(f)f.remove();f=document.createElement('iframe');f.id='dwFrame';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){dl('bridge-drawings.html',html,'text/html')}};document.body.appendChild(f);f.srcdoc=html;
  status(`Print dialog opened for ${keys.length} sheet${keys.length>1?'s':''} – choose "Save as PDF" for a PDF.`,'ok')}
@@ -3528,7 +3529,7 @@ function rdTitle(k,n){if(k.startsWith('rb:')){const t=((DW.rd.L[k.slice(3)]||[])
 function rdKeys(){const R=DW.rd;return dwSheets().filter(q=>q[0]!=='blank'&&(q[0].startsWith('rb:')?R.sel[q[0]]!==false:R.inclG&&R.sel[q[0]]!==false)).map(q=>q[0])}
 function rdShow(t){$('rdApp').hidden=false;if(t)DW.rd.tab=t;rdRender()}
 function rdClose(){$('rdApp').hidden=true;rdRender()}
-function rdHtmlSet(keys){const[W,H]=PAPER[DW.paper];return`<!doctype html><html><head><meta charset="utf-8"><title>ParthaBridge reinforcement drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`}
+function rdHtmlSet(keys){const[W,H]=PAPER[DW.paper];return`<!doctype html><html><head><meta charset="utf-8"><title>Partha reinforcement drawings</title><style>@page{size:${W}mm ${H}mm;margin:0}html,body{margin:0}svg{display:block;width:${W}mm;height:${H}mm;break-after:page;page-break-after:always}svg:last-child{break-after:auto;page-break-after:auto}</style></head><body>${keys.map(dwSvgStr).join('')}</body></html>`}
 function rdRender(){if(typeof DW==='undefined'||!DW.rd||!$('rdBody'))return;const R=DW.rd,box=$('rdBody'),rb=rdRb(),E=dwE;
  $('rdTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===R.tab));
  document.querySelectorAll('#steps button[data-rd]').forEach(b=>b.classList.toggle('on',!$('rdApp').hidden&&b.dataset.rd===R.tab));
@@ -3614,7 +3615,7 @@ $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
 $('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};DW.rd=rdNorm(null);rdGridH='';dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;if(!$('fdApp').hidden)fdClose();FD=fdNorm(null);FDS={};FDW=null;fdStore();fdNav();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
- const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['ParthaBridge export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
+ const q=v=>`"${String(v).replace(/"/g,'""')}"`,rows=[['Partha export'],['Length (m)',fx(AL.L,2)],['Spans (m)',RS.SP.sp.map(v=>fx(v,2)).join(' + ')],['Deck width (m)',fx(RS.D.W)],[],
   ['CHECKS'],['Step','Check','Detail','Utilisation %','Result']];
  for(const c of RS.ck)rows.push([STEPS[c.s],c.n,c.d,fx(c.u*100,0),c.u<=1?'OK':'FAIL']);
  rows.push([],['SUPPORTS'],['Support','Chainage','Deck level','Ground','Foundation','Util. %','Pier','Pier util. %']);
@@ -3727,7 +3728,7 @@ function ifcText(){
  const ctx=e(`IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-05,${ax},$)`);
  const body=e(`IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Body','Model',*,*,*,*,${ctx},$,.MODEL_VIEW.,$)`);
  const axc=e(`IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Axis','Model',*,*,*,*,${ctx},$,.GRAPH_VIEW.,$)`);
- const proj=e(`IFCPROJECT(${ifcGuid()},$,${iS(nm)},'Exported from ParthaBridge',$,$,$,(${ctx}),${ua})`);
+ const proj=e(`IFCPROJECT(${ifcGuid()},$,${iS(nm)},'Exported from Partha',$,$,$,(${ctx}),${ua})`);
  const g=geoRef();
  const crs=e(`IFCPROJECTEDCRS('EPSG:${g.epsg}','WGS 84 / UTM zone ${g.zone}${g.south?'S':'N'}','WGS84',$,'UTM','${g.zone}${g.south?'S':'N'}',${u[0]})`);
  e(`IFCMAPCONVERSION(${ctx},${crs},${iF(g.E0)},${iF(g.N0)},0.,${iF(g.c)},${iF(g.s)},${iF(g.k)})`);
@@ -3771,7 +3772,7 @@ function ifcText(){
  for(const[mn,els]of mats)e(`IFCRELASSOCIATESMATERIAL(${ifcGuid()},$,$,$,(${els.join(',')}),${e(`IFCMATERIAL(${iS(mn)},$,$)`)})`);
  const ts=new Date().toISOString().slice(0,19);
  const hd=['ISO-10303-21;','HEADER;',"FILE_DESCRIPTION(('ViewDefinition [Reference View]'),'2;1');",
-  `FILE_NAME(${iS(fnBase()+'.ifc')},'${ts}',(''),(''),'ParthaBridge','ParthaBridge web app','');`,"FILE_SCHEMA(('IFC4X3_ADD2'));",'ENDSEC;','DATA;'];
+  `FILE_NAME(${iS(fnBase()+'.ifc')},'${ts}',(''),(''),'Partha','Partha web app','');`,"FILE_SCHEMA(('IFC4X3_ADD2'));",'ENDSEC;','DATA;'];
  return{text:hd.concat(L,['ENDSEC;','END-ISO-10303-21;']).join('\n'),elements:M.length};
 }
 
@@ -3836,7 +3837,7 @@ function stdText(){
  const box=G.t==='cBox'||G.t==='stBox',bb=G.bwid||G.Bt||1,A0=bb*G.h*0.9,tw=G.steel?0.016:0.25;
  const IX=box?4*A0*A0*tw/(2*(bb+G.h)):G.be*D.ts**3/3*n*0.5+0.002,IY=G.be**3*D.ts/12*n+(box?bb**3*G.h/24:0.01);
  const L=[],P=(...a)=>L.push(...a);
- P('STAAD SPACE',`* ParthaBridge export - ${IMP&&IMP.name?IMP.name+' - ':''}${fx(AL.L,2)} m, spans ${SP.sp.map(v=>fx(v,2)).join(' + ')}`,
+ P('STAAD SPACE',`* Partha export - ${IMP&&IMP.name?IMP.name+' - ':''}${fx(AL.L,2)} m, spans ${SP.sp.map(v=>fx(v,2)).join(' + ')}`,
   `* ${G.ng} x ${{pcI:'precast I-girder',cBox:'CIP box',stI:'steel I-girder',stBox:'steel box'}[G.t]}, deck ${fx(D.W)} m, ${SP.cont?'continuous':'simple spans'}`,
   '* Global axes: X = east, Y = up (level), Z = south. Origin = first PI.','INPUT WIDTH 79','UNIT METER KN','JOINT COORDINATES');
  J.forEach(j=>P(j+';'));
@@ -4477,7 +4478,7 @@ function siSampleAGS(){const L=AL?AL.L:400,q=v=>'"'+String(v).replace(/"/g,'""')
   for(let d=rs;d<D-0.01;d+=1.5){const e=Math.min(D,d+1.5);C.push([h.id,d.toFixed(2),e.toFixed(2),Math.round(88+10*Math.random()),Math.round(70+20*Math.random()),Math.round(45+35*Math.random())])}
   LD.push([h.id,((ts+cl)/2).toFixed(2),'1.86'],[h.id,((sd+rs)/2).toFixed(2),'2.02']);if(sd>cl)LD.push([h.id,((cl+sd)/2).toFixed(2),'1.97']);
   TR.push([h.id,((ts+cl)/2).toFixed(2),'4','24'],[h.id,((sd+rs)/2).toFixed(2),'9','33']);RU.push([h.id,(rs+2).toFixed(2),(48+8*k).toFixed(1)],[h.id,(rs+8).toFixed(2),(60+6*k).toFixed(1)])}
- grp('PROJ',['PROJ_ID','PROJ_NAME'],[['SI-01','ParthaBridge sample soil investigation']]);
+ grp('PROJ',['PROJ_ID','PROJ_NAME'],[['SI-01','Partha sample soil investigation']]);
  grp('LOCA',['LOCA_ID','LOCA_TYPE','LOCA_GL','LOCA_FDEP','LOCA_CNGE','LOCA_OFFS'],H.map(h=>[h.id,'CP+RC','',30,h.s,h.off]));
  grp('GEOL',['LOCA_ID','GEOL_TOP','GEOL_BASE','GEOL_DESC','GEOL_LEG','GEOL_GEOL'],G);
  grp('ISPT',['LOCA_ID','ISPT_TOP','ISPT_NVAL','ISPT_REP'],S);
@@ -4491,7 +4492,7 @@ async function siTemplate(){try{const XL=await siXL(),wb=XL.utils.book_new(),add
  add('SPT',[['BH','Depth (m)','N'],['BH-01',1.5,4],['BH-01',3,6],['BH-01',7.5,28],['BH-01',10.5,42],['BH-02',3,8],['BH-02',6,24]]);
  add('Lab',[['BH','Depth (m)','Gamma (kN/m3)',"c' (kPa)",'cu (kPa)','phi (deg)','UCS (MPa)'],['BH-01',3,18.2,4,35,24,''],['BH-01',16,'','','','',55]]);
  add('Core',[['BH','From (m)','To (m)','TCR (%)','SCR (%)','RQD (%)'],['BH-01',14,15.5,95,80,62],['BH-01',15.5,17,98,85,70]]);
- dl('ParthaBridge_SI_template.xlsx',new Blob([XL.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){status('Template needs internet (SheetJS): '+e.message,'er')}}
+ dl('Partha_SI_template.xlsx',new Blob([XL.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){status('Template needs internet (SheetJS): '+e.message,'er')}}
 function siOpen(){$('siApp').hidden=false;if(!AL)status('Tip: define the alignment (Step 0) so chainages can be placed.','wn');siRebuild()}
 $('siOpenB').onclick=siOpen;$('siClose').onclick=()=>$('siApp').hidden=true;
 $('siOpenF').onclick=$('siDrop').onclick=()=>$('siFile').click();
@@ -4928,7 +4929,7 @@ function swSheets(){const R=SWR;if(!R)return[];const S=[];
  const o=R.osd;if(o)S.push(['Detention',['Item','Value'],[['Area ha',+fx(o.A,3)],['PSD L/s',+fx(o.PSD*1000,1)],['Storage m3',Math.round(o.Smax)],['Critical duration min',o.dcrit],['Orifice mm',Math.round(o.dor*1000)],['Tank L x B x H m',`${fx(o.Lt,1)} x ${fx(o.B,1)} x ${fx(o.H,1)}`]]]);
  S.push(['Checks',['Item','Detail','Result'],R.ck.map(c=>[c.n,c.d,c.st])]);return S}
 function swCsv(){const S=swSheets();if(!S.length){status('Nothing to export – open the drainage tool first.','wn');return}const q=v=>`"${String(v).replace(/"/g,'""')}"`;
- dl('drainage-schedule.csv',['ParthaBridge stormwater drainage',`Standard,${q(SW_STD[SW.v.std].n)}`,''].concat(S.flatMap(([n,h,r])=>[n.toUpperCase(),h.map(q).join(','),...r.map(x=>x.map(q).join(',')),''])).join('\r\n'),'text/csv');status('Drainage CSV exported.','ok')}
+ dl('drainage-schedule.csv',['Partha stormwater drainage',`Standard,${q(SW_STD[SW.v.std].n)}`,''].concat(S.flatMap(([n,h,r])=>[n.toUpperCase(),h.map(q).join(','),...r.map(x=>x.map(q).join(',')),''])).join('\r\n'),'text/csv');status('Drainage CSV exported.','ok')}
 async function swXls(){const S=swSheets();if(!S.length)return;try{const X=await siXL(),wb=X.utils.book_new();for(const[n,h,r]of S)X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([h,...r]),n.slice(0,31));
  dl('drainage-schedule.xlsx',new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));status('Drainage Excel schedule exported.','ok')}catch(e){status('Excel export failed: '+e.message,'er')}}
 function swDxf(){const R=SWR;if(!R){status('Nothing to export yet.','wn');return}const o=['0','SECTION','2','ENTITIES'],D=RS?RS.D:null,full=!!(AL&&RS);
@@ -4950,7 +4951,7 @@ function swDxf(){const R=SWR;if(!R){status('Nothing to export yet.','wn');return
  o.push('0','ENDSEC','0','EOF');dl('drainage.dxf',o.join('\r\n'),'application/dxf');status('Drainage DXF exported (local metres: plan, streams, network and long sections).','ok')}
 function swReport(){const R=SWR;if(!R)return null;let b='';swPal=SWP_L;try{for(const[k,n]of SWTABS)if(SWTF[k])b+=`<h2>${n}</h2>`+SWTF[k](R,false);const nm=sw3Rep();if(nm)b+='<h2>Drainage network model (3D modeller)</h2>'+nm}finally{swPal=SWP_D}const st=SW_STD[SW.v.std];
  return`<!doctype html><html><head><meta charset="utf-8"><title>Stormwater drainage report</title><style>body{font:12px system-ui,Segoe UI,Arial;color:#24292f;margin:18px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #0969da;padding-bottom:3px;margin:18px 0 6px}h4{font-size:12.5px;margin:10px 0 4px}h4 small{color:#57606a;font-weight:400}table{border-collapse:collapse;width:100%;font-size:10px;margin:4px 0}th,td{border:1px solid #d0d7de;padding:2px 4px;text-align:left}th{background:#f6f8fa}svg{width:100%;height:auto;border:1px solid #d0d7de;margin:4px 0}img{max-width:100%;max-height:520px}.swok{color:#1a7f37}.swwn{color:#9a6700}.swer{color:#cf222e}.swnote{color:#57606a;font-size:11px;margin:4px 0}.swg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.swg div{border:1px solid #d0d7de;border-radius:4px;padding:4px 8px;min-width:120px}.swg b{display:block;font-size:13px}.swg span{font-size:10px;color:#57606a}h2{break-after:avoid}svg,img,tr{break-inside:avoid}</style></head><body>
-<h1>Stormwater drainage – design calculations</h1><div class="swnote">ParthaBridge · ${new Date().toLocaleString()} · ${esc(st.n)} · ${AL&&RS?`bridge ${fx(AL.L,1)} m × ${fx(RS.D.W,2)} m · approaches ${sv('appL')} m each end`:'stand-alone site design'}${SW.v.site?` · site ${SW.v.site.lat.toFixed(5)}, ${SW.v.site.lon.toFixed(5)}`:''}${(SW.v.pts||[]).length?` · ${SW.v.pts.length} design point(s)`:''}</div>${b}</body></html>`}
+<h1>Stormwater drainage – design calculations</h1><div class="swnote">Partha · ${new Date().toLocaleString()} · ${esc(st.n)} · ${AL&&RS?`bridge ${fx(AL.L,1)} m × ${fx(RS.D.W,2)} m · approaches ${sv('appL')} m each end`:'stand-alone site design'}${SW.v.site?` · site ${SW.v.site.lat.toFixed(5)}, ${SW.v.site.lon.toFixed(5)}`:''}${(SW.v.pts||[]).length?` · ${SW.v.pts.length} design point(s)`:''}</div>${b}</body></html>`}
 function swPrint(){const html=swReport();if(!html){status('Nothing to report yet.','wn');return}const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){dl('drainage-report.html',html,'text/html')}setTimeout(()=>f.remove(),60000)};document.body.appendChild(f);f.srcdoc=html;status('Print dialog opened – choose "Save as PDF" for a PDF report.','ok')}
 
@@ -5084,7 +5085,7 @@ function sw3El(){if(SW3)return SW3.el;
 ${Object.entries(SW3NT).map(([k,v])=>tb('n:'+k,v[1],'Place '+v[0]+' – click on the terrain')).join('')}<hr>
 ${Object.entries(SW3LT).map(([k,v])=>tb('l:'+k,v[1],'Draw '+v[0]+' – click nodes / terrain point by point in the flow direction; double-click, right-click or Esc to finish')).join('')}<hr>
 <button data-a="undo" title="Undo (Ctrl+Z)">↶</button><button data-a="del" title="Delete the selected element (Del)">🗑</button></div>
-<div class="sw3vp"><div class="sw3lb"></div><div class="sw3top"><button data-a="auto" title="Create culverts, headwalls, channels, outfalls, approach pipes and OSD from the drainage design">🤖 Auto-generate from design</button><label title="Vertical exaggeration">VE <select data-o="ve"><option>1</option><option>2</option><option>3</option><option>5</option></select></label><label><input type="checkbox" data-o="ov" checked> Catchments</label><label title="Show the ParthaBridge model (deck, girders, piers, abutments, foundations) in this view"><input type="checkbox" data-o="br" checked> 🌉 Bridge</label><label><input type="checkbox" data-o="lab" checked> Labels</label><label title="See-through ground – draws pipes and culverts at their invert levels"><input type="checkbox" data-o="xr"> X-ray / inverts</label><button data-a="png" title="Save the view as PNG">📷</button><button data-a="clr" title="Delete the whole network model">✕ Clear</button></div><div class="sw3hint"></div><div class="sw3empty" hidden></div></div>
+<div class="sw3vp"><div class="sw3lb"></div><div class="sw3top"><button data-a="auto" title="Create culverts, headwalls, channels, outfalls, approach pipes and OSD from the drainage design">🤖 Auto-generate from design</button><label title="Vertical exaggeration">VE <select data-o="ve"><option>1</option><option>2</option><option>3</option><option>5</option></select></label><label><input type="checkbox" data-o="ov" checked> Catchments</label><label title="Show the Partha model (deck, girders, piers, abutments, foundations) in this view"><input type="checkbox" data-o="br" checked> 🌉 Bridge</label><label><input type="checkbox" data-o="lab" checked> Labels</label><label title="See-through ground – draws pipes and culverts at their invert levels"><input type="checkbox" data-o="xr"> X-ray / inverts</label><button data-a="png" title="Save the view as PNG">📷</button><button data-a="clr" title="Delete the whole network model">✕ Clear</button></div><div class="sw3hint"></div><div class="sw3empty" hidden></div></div>
 <div class="sw3pp"></div>`;
  const vp=el.querySelector('.sw3vp'),ren=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));vp.prepend(ren.domElement);
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x0b1220);sc.add(new THREE.HemisphereLight(0xffffff,0x3a4a5a,1.7));const L1=new THREE.DirectionalLight(0xffffff,1.4);L1.position.set(-0.5,1,0.6);sc.add(L1);
@@ -5152,7 +5153,7 @@ function sw3Move(e){const S=SW3;if(S.drag){const n=sw3N(S.drag.id),p=sw3HitT(e);
 function sw3Del(){const s=SW3S.sel;if(!s){swMsg('Select an element first (👆).','wn');return}const m=sw3M();sw3Snap();
  if(s.k==='n'){m.n=m.n.filter(n=>n.id!==s.id);m.l=m.l.filter(l=>l.a!==s.id&&l.b!==s.id);if(SW3S.chain===s.id)SW3S.chain=null}else m.l=m.l.filter(l=>l.id!==s.id);SW3S.sel=null;sw3Changed(true)}
 function sw3Changed(save){sw3Calc();sw3Draw();sw3Props();if(save){swSave();try{swMap()}catch(_){}try{swRe3()}catch(_){}}}
-// ParthaBridge model shown inside the drainage modeller (shared geometry – never disposed here)
+// Partha model shown inside the drainage modeller (shared geometry – never disposed here)
 function sw3Br(force){const S=SW3;if(!S)return;const o=S.o,ve=SW3S.ve,key=[SW3S.br,ve,o&&o.xc,o&&o.yc,o&&o.zc].join();if(!force&&S.brR===root&&S.brK===key)return;
  S.gB.clear();S.brR=null;S.brK=key;S.dirty=true;if(!SW3S.br||!o||!RS||!AL)return;if(!root){try{build3D(false)}catch(e){console.warn(e)}}if(!root)return;S.brR=root;
  const w=new THREE.Group();w.position.set(-o.xc,(Z0-o.zc)*ve,o.yc);w.scale.set(1,ve,1);
@@ -5160,7 +5161,7 @@ function sw3Br(force){const S=SW3;if(!S)return;const o=S.o,ve=SW3S.ve,key=[SW3S.
   for(const c of g.children){if(c.userData.terrain||c.userData.rbCage)continue;const q=c.clone(true);q.traverse(x=>{x.visible=true});
    for(const x of[...q.children])if(x.userData&&x.userData.rbCage)q.remove(x);w.add(q)}}
  S.gB.add(w)}
-// 3D-modeller network shown inside the ParthaBridge 3D view
+// 3D-modeller network shown inside the Partha 3D view
 function sw3Main(root){const m=SW.v.m3;if(!m||!Array.isArray(m.n)||!m.n.length)return;if(SWD)sw3Calc();const g=new THREE.Group(),V3=THREE.Vector3,N=new Map(m.n.map(n=>[n.id,n]));
  const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.55,metalness:0.1}),P=(x,y,z)=>W3(x,y,z);
  for(const n of m.n){if(!isFinite(n.zg))continue;const c=SW3NT[n.t]?SW3NT[n.t][3]:0xd0d7de,top=P(n.x,n.y,n.zg);let ms;
@@ -5704,7 +5705,7 @@ function fdOverlay(x,W,H,t,R,ov,title){const k=H/1080,f=n=>`${Math.round(n*k)}px
   x.fillStyle='#e6edf3';x.font=f(21);A.forEach((a,i)=>x.fillText('▸ '+a.name.slice(0,44),X+14*k,P+(42+i*30)*k))}}
  if(ov.leg){const L=[['#f0883e','In progress'],['#b8bcc2','Complete'],['rgba(139,148,158,.6)','Not started']].concat(FD.opt.col==='var'?[['#f85149','Late'],['#3fb950','On time']]:[]);
   const w=(L.length*170+20)*k;box(P,H-P-46*k,w,46*k);x.font=f(20);L.forEach(([c,n],i)=>{const X=P+(14+i*170)*k;x.fillStyle=c;x.fillRect(X,H-P-33*k,22*k,20*k);x.fillStyle='#e6edf3';x.fillText(n,X+30*k,H-P-33*k)})}
- if(ov.wm){x.font='600 '+f(20);x.fillStyle='rgba(230,237,243,0.75)';x.textAlign='right';x.fillText('ParthaBridge 4D',W-P,H-P-26*k);x.textAlign='left'}}
+ if(ov.wm){x.font='600 '+f(20);x.fillStyle='rgba(230,237,243,0.75)';x.textAlign='right';x.fillText('Partha 4D',W-P,H-P-26*k);x.textAlign='left'}}
 const fdSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function fdRecord(o){if(FDrec)return null;const R0=fdRange();if(!R0){fdMsg('No schedule – generate or import one first.','er');return null}if(!root){fdMsg('No 3D model.','er');return null}
  const V={...FD.vid,...(o||{})};V.ov={...FD.vid.ov,...((o||{}).ov||{})};let[W,H]=V.res.split('x').map(Number);W&=~1;H&=~1;const fps=+V.fps||30,N=Math.max(2,Math.round((+V.sec||20)*fps));
@@ -5812,7 +5813,7 @@ function wfHide(){const act=WF.on&&WF.hide&&WF.items.length>0,ks=new Set(act?WF.
 $('wfNav').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;
  if(b.dataset.w==='hd'){$('wfNav').classList.toggle('closed');return}const i=+b.dataset.w;WF.pos=i;wfRun(WF.items[i]);WF.pos=i;wfGoHook()});
 
-// ── AI matching of free text to ParthaBridge tabs ──
+// ── AI matching of free text to Partha tabs ──
 function wfLev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function wfMatch(t){const s=' '+String(t).toLowerCase().replace(/[^a-z0-9& ]+/g,' ').replace(/\s+/g,' ').trim()+' ',ws=s.trim().split(' ').filter(Boolean);let best={k:'c',c:0};
  if(s.trim().length<2)return best;
@@ -5830,7 +5831,7 @@ function wfOrder(N,E,band){const id=new Map(N.map((n,i)=>[n.id,i])),ind=N.map(()
  return out.map(i=>N[i])}
 function wfBuild(labels,from){const L=labels.filter(l=>String(l||'').trim());if(!L.length){status('No workflow steps were found.','er');return 0}
  WF.draft=L.map(wfItemFrom);WF.from=from;wfStore();wfRender();
- const n=WF.draft.filter(q=>q.k!=='c').length;status(`AI workflow: ${L.length} step${L.length>1?'s':''} recognised – ${n} matched to ParthaBridge tabs, ${L.length-n} kept as custom steps. Review, then ✅ Apply.`,'ok');return L.length}
+ const n=WF.draft.filter(q=>q.k!=='c').length;status(`AI workflow: ${L.length} step${L.length>1?'s':''} recognised – ${n} matched to Partha tabs, ${L.length-n} kept as custom steps. Review, then ✅ Apply.`,'ok');return L.length}
 
 // ── Miro ──
 const wfStrip=h=>String(h||'').replace(/<br\s*\/?>|<\/p>|<\/div>/gi,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
@@ -5951,7 +5952,7 @@ async function wbAI(){const msg=t=>{const m=$('wbMsg');if(m)m.innerHTML=t};
 
 // ── Settings window UI ──
 function wfSel(i,k){return`<select data-m="${i}">${WFC.map(c=>`<option value="${c[0]}"${c[0]===k?' selected':''}>${wfE(c[1])}</option>`).join('')}<option value="c"${k==='c'?' selected':''}>☑ Custom step</option></select>`}
-function wfResTable(){const D=WF.draft;if(!D.length)return'';return`<table class="sc"><tr><th>#</th><th>Recognised</th><th>ParthaBridge tab</th><th>Match</th></tr>${D.map((q,i)=>`<tr><td>${i+1}</td><td>${wfE(q.src||q.t)}</td><td>${wfSel(i,q.k)}</td><td>${q.k==='c'?'<span style="color:#8b949e">custom</span>':q.conf?Math.round(q.conf*100)+'%':'manual'}</td></tr>`).join('')}</table>`}
+function wfResTable(){const D=WF.draft;if(!D.length)return'';return`<table class="sc"><tr><th>#</th><th>Recognised</th><th>Partha tab</th><th>Match</th></tr>${D.map((q,i)=>`<tr><td>${i+1}</td><td>${wfE(q.src||q.t)}</td><td>${wfSel(i,q.k)}</td><td>${q.k==='c'?'<span style="color:#8b949e">custom</span>':q.conf?Math.round(q.conf*100)+'%':'manual'}</td></tr>`).join('')}</table>`}
 function wfSvg(D){if(!D.length)return'<div class="msg" style="margin:8px">No steps yet.</div>';const C=Math.min(5,D.length),bw=176,bh=56,gx=40,gy=36,R=Math.ceil(D.length/C),W=C*bw+(C-1)*gx+24,H=R*bh+(R-1)*gy+24;
  const xy=i=>{const r=Math.floor(i/C),c=r%2?C-1-i%C:i%C;return[12+c*(bw+gx),12+r*(bh+gy)]};
  const col=q=>q.k==='c'?['#21262d','#8b949e']:q.k==='pd'?['#06302a','#2ea043']:q.k==='fd'?['#2a1650','#8957e5']:q.k.startsWith('rd')?['#3a2a05','#d29922']:['#0b2545','#2f81f7'];
@@ -5974,14 +5975,14 @@ function wfRender(){const box=$('wfBody');if(!box)return;$('wfTabs').querySelect
   <div><h4>Your workflow</h4><div class="wflist">${WF.draft.length?WF.draft.map((q,i)=>`<div class="wfit"><span class="n">${i+1}</span>${wfIcon(q)}<input type="text" data-r="${i}" value="${wfE(q.t)}" title="Step name">${wfSel(i,q.k)}<button data-a="up" data-v="${i}" title="Move up">▲</button><button data-a="dn" data-v="${i}" title="Move down">▼</button><button data-a="del" data-v="${i}" title="Remove">✕</button></div>`).join(''):'<div class="msg">Empty – add tabs from the left or pick a template.</div>'}</div>
   <div class="wfbar"><button data-a="clr">Clear</button></div></div></div>`}
  else if(WF.tab==='miro'){let tok='';try{tok=sessionStorage.pbMiroTok||''}catch(_){}
-  h=`<p class="note" style="margin-top:0">Bring in a workflow designed on a <b>Miro</b> board. Sticky notes, shapes, cards and text become steps; Miro connectors give the order (otherwise left→right, top→bottom). Every step is AI-matched to a ParthaBridge tab.</p>
+  h=`<p class="note" style="margin-top:0">Bring in a workflow designed on a <b>Miro</b> board. Sticky notes, shapes, cards and text become steps; Miro connectors give the order (otherwise left→right, top→bottom). Every step is AI-matched to a Partha tab.</p>
   <div class="g"><label class="full">Board URL or ID<input id="wfMid" value="${wfE(WF.miro.id)}" placeholder="https://miro.com/app/board/uXjVK…=/"></label>
   <label class="full">Access token (Miro REST API, scope boards:read)<input id="wfMtok" type="password" value="${wfE(tok)}" placeholder="kept for this browser session only" autocomplete="off"></label></div>
   <div class="wfbar"><button data-a="mfetch">☁ Fetch board via Miro API</button><button data-a="mprev">👁 Preview board</button><button data-a="mfile">📄 Import Miro export (CSV / JSON)</button><input type="file" id="wfMfile" accept=".csv,.json,.txt" hidden></div>
   <div class="note">No token? In Miro select the sticky notes → right-click → <b>Export to CSV</b> (one step per row, in order), or save the REST API JSON (<code>items</code> + <code>connectors</code>) and import the file.</div>
   <div id="wfMpv"></div>${WF.from==='miro'?wfResTable():''}`}
  else if(WF.tab==='pic'){
-  h=`<p class="note" style="margin-top:0">Upload a <b>photo, scan or screenshot</b> of a workflow sketched on paper, a whiteboard or a flipchart. The AI cleans up the image, reads the handwriting / text of each step, orders the steps and matches each one to a ParthaBridge tab.</p>
+  h=`<p class="note" style="margin-top:0">Upload a <b>photo, scan or screenshot</b> of a workflow sketched on paper, a whiteboard or a flipchart. The AI cleans up the image, reads the handwriting / text of each step, orders the steps and matches each one to a Partha tab.</p>
   <div class="wfbar"><button data-a="picUp">📁 Choose picture</button><button data-a="picCam">📷 Take photo</button><input type="file" id="picFile" accept="image/*" hidden><input type="file" id="picCamF" accept="image/*" capture="environment" hidden>
   <label>Step order <select id="picOrd"><option value="rows"${PIC.ord==='rows'?' selected':''}>Rows (left→right, top→bottom)</option><option value="cols"${PIC.ord==='cols'?' selected':''}>Columns (top→bottom, left→right)</option><option value="snake"${PIC.ord==='snake'?' selected':''}>Snake (zig-zag rows)</option></select></label>
   <label><input type="checkbox" id="picClean"${PIC.clean?' checked':''}> Clean-up (shadows / whiteboard glare)</label></div>
@@ -6151,7 +6152,7 @@ function usTable(){const q=usQ.toLowerCase(),L=usList().filter(x=>!q||JSON.strin
  return hd(['Group','Description','Members'])+L.map(g=>`<tr>${ck(g)}<td><b>${wfE(g.name)}</b></td><td>${wfE(g.desc||'')}</td><td>${g.members.map(id=>US.users.find(u=>u.id===id)).filter(Boolean).map(u=>`<span class="uschip">${wfE(u.name)}</span>`).join(' ')||'–'} <span class="note" style="margin:0">(${g.members.length})</span></td>${act(g,`<button data-u="addm" data-v="${g.id}" title="Add members">➕👤</button>`)}</tr>`).join('')+'</table>'}
 function usRender(){const el=$('psUS');if(!el)return;[...usSel].forEach(id=>{if(!usList().some(x=>x.id===id))usSel.delete(id)});
  const nm={users:'user',roles:'role',groups:'group'}[usT],addL={users:'📥 Add users (bulk)',roles:'📥 Add from templates',groups:'📥 Add members'}[usT],addT={users:'Add many users at once – paste a list or import a CSV',roles:'Add ready-made roles (Project Manager, Drafter, Planner…)',groups:'Add existing users to a group'}[usT];
- el.innerHTML=`<p class="note" style="margin:0 0 4px"><b>Users</b> – manage who works on ParthaBridge projects. <b>Roles</b> define permissions; <b>Groups</b> collect users into teams. Stored in this browser / ParthaBridge.exe; use ⬇ Export / ⬆ Import to share with your team.</p>
+ el.innerHTML=`<p class="note" style="margin:0 0 4px"><b>Users</b> – manage who works on Partha projects. <b>Roles</b> define permissions; <b>Groups</b> collect users into teams. Stored in this browser / Partha.exe; use ⬇ Export / ⬆ Import to share with your team.</p>
  <div id="usTabs">${[['users','👤 Users'],['roles','🛡 Roles'],['groups','👥 Groups']].map(([k,n],i)=>`<button data-ut="${k}"${usT===k?' class="on"':''}>${i+1} · ${n} <span class="usn">${US[k].length}</span></button>`).join('')}</div>
  <div class="wfbar"><button class="wfap" data-u="create">➕ Create ${nm}</button><button data-u="add" title="${addT}">${addL}</button><button data-u="del" class="usdel"${usSel.size?'':' disabled'}>🗑 Delete${usSel.size?` selected (${usSel.size})`:''}</button><span style="flex:1"></span><input id="usQ" placeholder="🔍 Search ${usT}…" value="${wfE(usQ)}" style="width:180px;margin:0"><button data-u="exp" title="Export users, roles and groups (JSON)">⬇ Export</button><button data-u="imp" title="Import users, roles and groups (JSON)">⬆ Import</button><input type="file" id="usFile" accept=".json" hidden><input type="file" id="usCsv" accept=".csv,.txt" hidden></div>
  ${usForm()}<div id="usTbl">${usTable()}</div>`}
@@ -6195,7 +6196,7 @@ $('psUS').addEventListener('click',e=>{const tb=e.target.closest('button[data-ut
  const b=e.target.closest('button[data-u]');if(!b)return;const a=b.dataset.u,id=b.dataset.v;
  if(a==='create')usF={mode:'create',t:usT};else if(a==='add')usF={mode:'add',t:usT};else if(a==='addm')usF={mode:'add',t:'groups',id};else if(a==='edit')usF={mode:'edit',t:usT,id};
  else if(a==='cancel')usF=null;else if(a==='save'){usSave();return}else if(a==='del'){usDelete([...usSel]);return}else if(a==='del1'){usDelete([id]);return}
- else if(a==='exp'){dl('ParthaBridge_users.json',JSON.stringify({type:'ParthaBridge users',version:1,...US},null,1),'application/json');return}
+ else if(a==='exp'){dl('Partha_users.json',JSON.stringify({type:'ParthaBridge users',version:1,...US},null,1),'application/json');return}
  else if(a==='imp'){$('usFile').click();return}else if(a==='csv'){$('usCsv').click();return}
  usRender();const fm=$('psUS').querySelector('.usform input:not([disabled]),.usform textarea');if(fm)fm.focus()});
 $('psUS').addEventListener('input',e=>{if(e.target.id!=='usQ')return;usQ=e.target.value;$('usTbl').innerHTML=usTable()});
@@ -6205,7 +6206,7 @@ $('psUS').addEventListener('change',async e=>{const t=e.target;
  if(t.id==='ufGrp'&&usF){usF.id=t.value;usRender();return}
  const f=t.files&&t.files[0];if(!f)return;const txt=await f.text();t.value='';
  if(t.id==='usCsv'){const R=wfCsv(txt).filter(r=>r.some(x=>x.trim()));if(R.length&&/^\s*(name|user)/i.test(R[0][0]))R.shift();const[n,sk]=usAddUsers(R,$('ufBRole')?$('ufBRole').value:'r_eng',$('ufBGrp')?$('ufBGrp').value:'');usF=null;usStore();usRender();status(`Imported ${n} user${n===1?'':'s'} from CSV${sk?` – ${sk} skipped (duplicate email)`:''}.`,'ok')}
- else if(t.id==='usFile'){try{const j=JSON.parse(txt);if(!Array.isArray(j.users)||!Array.isArray(j.roles)||!Array.isArray(j.groups))throw new Error('not a ParthaBridge users file');
+ else if(t.id==='usFile'){try{const j=JSON.parse(txt);if(!Array.isArray(j.users)||!Array.isArray(j.roles)||!Array.isArray(j.groups))throw new Error('not a Partha users file');
   if(!usW().confirm(`Replace the current users, roles and groups with the imported file?\n\n${j.users.length} users · ${j.roles.length} roles · ${j.groups.length} groups`))return;
   US={users:j.users,roles:j.roles,groups:j.groups};if(!US.roles.some(r=>r.sys))US.roles.unshift(usDef().roles[0]);usSel.clear();usF=null;usStore();usRender();status('Users, roles and groups imported.','ok')}catch(er){status('Import failed: '+er.message,'er')}}});
 $('usNavB').onclick=()=>usOpen();
@@ -6535,7 +6536,7 @@ const caAsk=(m,d)=>caW().prompt(m,d),caOk=m=>caW().confirm(m);
 function caReport(){const rows=CA.issues.map(i=>`<tr><td>${caE(i.stamp)}-${i.n}</td><td>${i.img?`<img src="${i.img}" width="200">`:''}</td><td><b>${caE(i.title)}</b><br>${caE(i.desc)}</td><td>${CAISN[i.st]}</td><td>${caE(i.pri)}</td><td>${caE(caUN(i.asg)||'—')}</td><td>${caE(i.due||'')}</td><td>${i.com.map(c=>caE(c.by+': '+c.t)).join('<br>')}</td></tr>`).join('');
  const T=CA.tests.filter(t=>!t.arch).map(t=>{const S=caStats(t);return`<tr><td>${caE(t.name)}</td><td>${caE((caSS(t.a)||{}).name)} vs ${caE((caSS(t.b)||{}).name)}</td><td>${S.n}</td><td>${S.g}</td><td>${S.ag}</td><td>${S.res}</td><td>${t.run?caDt(t.run.at):'—'}</td></tr>`}).join('');
  return`<!doctype html><meta charset="utf-8"><title>Clash report</title><style>body{font:13px Segoe UI,Arial;margin:20px}table{border-collapse:collapse;width:100%;margin-bottom:20px}td,th{border:1px solid #ccc;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eef}</style>
- <h2>ParthaBridge – Clash Automation report</h2><p>${new Date().toLocaleString()} · ${caE(caMeName())}</p><h3>Clash tests</h3><table><tr><th>Test</th><th>Selections</th><th>Active clashes</th><th>Groups</th><th>Active groups</th><th>Resolved</th><th>Last run</th></tr>${T}</table>
+ <h2>Partha – Clash Automation report</h2><p>${new Date().toLocaleString()} · ${caE(caMeName())}</p><h3>Clash tests</h3><table><tr><th>Test</th><th>Selections</th><th>Active clashes</th><th>Groups</th><th>Active groups</th><th>Resolved</th><th>Last run</th></tr>${T}</table>
  <h3>Issues</h3><table><tr><th>#</th><th>Snapshot</th><th>Issue</th><th>Status</th><th>Priority</th><th>Assignee</th><th>Deadline</th><th>Comments</th></tr>${rows}</table>`}
 async function caAct(a,el){const t=caT(),i=el.dataset.i,ix=+i;let g=t&&t.groups.find(x=>x.id===CA.gsel);const I=CA.issues.find(x=>x.id===CA.isel),s=caSS(CA.ssel);
  switch(a){
@@ -7210,7 +7211,7 @@ async function cmBudParse(file){const fn=file.name,ext=(fn.split('.').pop()||'')
   const key=cc+'|'+o.ct;if(!o.err&&seen[key])o.err='Duplicate cost code + cost type (row '+seen[key]+')';seen[key]=seen[key]||o.n;rows.push(o)});
  return rows.length?{fn,rows,mode:'rep'}:{fn,fatal:'The template has no line items under the header row.'}}
 async function cmBudTpl(){const ex=[['01-100','Labour','Site management & engineers','TRUE','','','',600000],['02-300','Equipment','Bulk earthworks','FALSE',18500,'m3',39.5,''],['03-500','Material','Reinforcement supply','FALSE',486,'t',2300,''],['03-400','Subcontract','Deck slab','TRUE','','','',1500000]];
- const ins=[['ParthaBridge – budget import template'],[''],['1. One row per WBS line: Cost Code + Cost Type (must be unique).'],['2. Cost Type – name or code: '+CM.cts.map(x=>x.n+' ('+x.c+')').join(', ')],['3. Manual Calculation TRUE  = lump sum → fill Original Budget Amount.'],['4. Manual Calculation FALSE = unit of measure → fill Quantity, UOM and Unit Cost (amount = qty × unit cost).'],['5. Do not change the header row. Do not upload a budget exported from the Budget tool.']];
+ const ins=[['Partha – budget import template'],[''],['1. One row per WBS line: Cost Code + Cost Type (must be unique).'],['2. Cost Type – name or code: '+CM.cts.map(x=>x.n+' ('+x.c+')').join(', ')],['3. Manual Calculation TRUE  = lump sum → fill Original Budget Amount.'],['4. Manual Calculation FALSE = unit of measure → fill Quantity, UOM and Unit Cost (amount = qty × unit cost).'],['5. Do not change the header row. Do not upload a budget exported from the Budget tool.']];
  try{const XL=await siXL(),wb=XL.utils.book_new();const ws=XL.utils.aoa_to_sheet([CMBH,...ex]);ws['!cols']=[10,12,34,18,10,8,12,22].map(w=>({wch:w}));XL.utils.book_append_sheet(wb,ws,'Budget');XL.utils.book_append_sheet(wb,XL.utils.aoa_to_sheet(ins),'Instructions');XL.utils.book_append_sheet(wb,XL.utils.aoa_to_sheet([['Cost Code','Description'],...CM.bud.filter((b,i,A)=>A.findIndex(y=>y.cc===b.cc)===i).map(b=>[b.cc,b.d])]),'Cost codes');
   dl('budget-import-template.xlsx',new Blob([XL.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));status('Budget import template downloaded.','ok')}
  catch(e){dl('budget-import-template.csv',new Blob([[CMBH,...ex].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv'}));status('Excel needs internet – downloaded the CSV template instead.','wn')}}
@@ -7687,7 +7688,7 @@ function cmChange(t){const d=t.dataset,ck=t.type==='checkbox';let v=t.type==='nu
 
 // ===== Partha Settings → Title block integration =====
 const TBKST=['PRELIMINARY – NOT FOR CONSTRUCTION','FOR INFORMATION','FOR TENDER','FOR APPROVAL','FOR CONSTRUCTION','AS-BUILT','S0 – WORK IN PROGRESS','S1 – SUITABLE FOR COORDINATION','S2 – SUITABLE FOR INFORMATION','S3 – FOR REVIEW & COMMENT','S4 – FOR STAGE APPROVAL','A1 – AUTHORISED FOR CONSTRUCTION','CR – AS CONSTRUCTED RECORD'];
-const TBK0={org:'ParthaBridge',logo:'',showLogo:true,hdr:'#0b2545',hdrTx:'#f2c94c',st:TBKST[0],stC:'',showAppr:false,dateF:'iso',size:'std',num:'pref',pad:3,isoPad:4,iso:{prj:'PB01',org:'PAR',vol:'ZZ',lvl:'XX',typ:'DR',rol:'S'},showRevs:false,revRows:3,useSvg:false,svg:'',svgName:'',svgW:180};
+const TBK0={org:'Partha',logo:'',showLogo:true,hdr:'#0b2545',hdrTx:'#f2c94c',st:TBKST[0],stC:'',showAppr:false,dateF:'iso',size:'std',num:'pref',pad:3,isoPad:4,iso:{prj:'PB01',org:'PAR',vol:'ZZ',lvl:'XX',typ:'DR',rol:'S'},showRevs:false,revRows:3,useSvg:false,svg:'',svgName:'',svgW:180};
 const TBKPH=['ORG','LOGO','PROJECT','CLIENT','TITLE','NUMBER','REV','SCALE','PAPER','DATE','DRAWN','CHECKED','APPROVED','STATUS','REV1','REV1_DATE','REV1_DESC','REV1_BY'];
 let TBK=(()=>{const d=()=>JSON.parse(JSON.stringify(TBK0));try{const j=JSON.parse(localStorage.pbTB||'null');return j?Object.assign(d(),j,{iso:Object.assign(d().iso,j.iso||{})}):d()}catch(_){return d()}})();
 function tbkSave(){try{localStorage.pbTB=JSON.stringify(TBK)}catch(e){status('Title block settings are too large to save – use a smaller logo / template file.','er')}}
@@ -7725,7 +7726,7 @@ function dwFrame(W,H,title,no,scale){const t=DW.tb,tw=tbkW(W),th=tbkTH(W),x1=W-1
   :cell(x0,y0+29,L(45),7,'DRAWN',t.by)+cell(X(45),y0+29,L(45),7,'CHECKED',t.chk)+cell(X(90),y0+29,L(90),7,'STATUS',st,2.2,true);
  return o}
 function tbkStarter(){const c=(x,y,w,h,lab,ph,fs=2.8,b)=>`  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="0.25"/><text x="${x+1}" y="${y+2.2}" font-size="1.7" fill="#666">${lab}</text><text x="${x+1.5}" y="${f2(y+h-1.6)}" font-size="${fs}"${b?' font-weight="bold"':''}>{{${ph}}}</text>\n`;
- return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ParthaBridge title block template. Units = mm (viewBox 0 0 180 36).\n Placeholders: ${TBKPH.map(p=>'{{'+p+'}}').join(' ')}\n Use <image href="{{LOGO}}" .../> for your company logo. -->\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 36" width="180mm" height="36mm" font-family="Arial">\n  <rect x="0" y="0" width="40" height="9" fill="#0b2545"/><text x="20" y="6.2" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">{{ORG}}</text>\n`+
+ return`<?xml version="1.0" encoding="UTF-8"?>\n<!-- Partha title block template. Units = mm (viewBox 0 0 180 36).\n Placeholders: ${TBKPH.map(p=>'{{'+p+'}}').join(' ')}\n Use <image href="{{LOGO}}" .../> for your company logo. -->\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 36" width="180mm" height="36mm" font-family="Arial">\n  <rect x="0" y="0" width="40" height="9" fill="#0b2545"/><text x="20" y="6.2" font-size="3.8" font-weight="bold" fill="#f2c94c" text-anchor="middle">{{ORG}}</text>\n`+
   c(40,0,90,9,'PROJECT','PROJECT')+c(130,0,50,9,'CLIENT','CLIENT')+c(0,9,180,13,'DRAWING TITLE','TITLE',4.2,true)+c(0,22,50,7,'DRAWING NO.','NUMBER',2.6,true)+c(50,22,16,7,'REV','REV')+c(66,22,64,7,'SCALE','SCALE',2.2)+c(130,22,50,7,'DATE','DATE')+
   c(0,29,30,7,'DRAWN','DRAWN')+c(30,29,30,7,'CHECKED','CHECKED')+c(60,29,30,7,'APPROVED','APPROVED')+c(90,29,90,7,'STATUS','STATUS',2.2,true)+`</svg>\n`}
 function tbkPv(){const el=$('tbkPv');if(!el)return;const[W,H]=PAPER[DW.paper]||PAPER.A3,tw=tbkW(W),h=tbkH(W),fr=dwFrame(W,H,'General arrangement – sample sheet',tbkNo(1),'1:200');
@@ -8951,7 +8952,7 @@ async function pwPop(id){const el=$(id);if(!el)return;if(PWP&&PWP.id===id){PWP.w
  if(!window.documentPictureInPicture){pwSet(id,'fl');status('Pop-out needs Microsoft Edge / Chrome 116 or newer – opened as a floating window instead (drag its title bar).','wn');return}
  if(PWP)PWP.w.close();const r=el.getBoundingClientRect();let w;
  try{w=await documentPictureInPicture.requestWindow({width:Math.round(Math.max(720,r.width)),height:Math.round(Math.max(480,r.height))})}catch(e){status('Pop-out was blocked: '+e.message,'er');return}
- const d=w.document;d.title=PWT[id]||'ParthaBridge';[...document.querySelectorAll('style,link[rel=stylesheet]')].forEach(s=>d.head.appendChild(s.cloneNode(true)));
+ const d=w.document;d.title=PWT[id]||'Partha';[...document.querySelectorAll('style,link[rel=stylesheet]')].forEach(s=>d.head.appendChild(s.cloneNode(true)));
  d.body.style.cssText='margin:0;background:#0d1117;color:#c9d1d9;font-family:system-ui,Segoe UI,sans-serif';
  const ph=document.createComment('pw:'+id);el.before(ph);PWP={id,w,ph,next:null};window.__pwDoc=d;el.style.cssText='';el.classList.remove('pw-fl','pw-l','pw-r','pw-t','pw-b');d.body.append(el);pwApply(id);
  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|SELECT|TEXTAREA/.test((d.activeElement||{}).tagName||''))w.close()});
