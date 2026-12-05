@@ -564,9 +564,10 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 
 .czv{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .czv .cesium-viewer,.czv .cesium-widget,.czv .cesium-widget canvas{width:100%!important;height:100%!important}
-.czcr{position:absolute;left:44px;bottom:2px;max-width:60%;font-size:9px;opacity:.7;pointer-events:auto}
+.czcr{position:absolute;left:84px;bottom:2px;max-width:60%;font-size:9px;opacity:.7;pointer-events:auto}
 .czcr .cesium-credit-logoContainer img{height:14px}.czcr *{color:#e6edf3!important}
 .czbt{position:absolute;left:8px;bottom:8px;z-index:6;width:32px;height:32px;border-radius:50%;border:1px solid #30363d;background:#161b22e6;color:#e6edf3;font-size:17px;line-height:1;cursor:pointer;padding:0;box-shadow:0 2px 8px #0008}
+.czbt.czlb{left:46px}#sw3 .sw3hint{left:84px}.czbt.czlb.on{border-color:#ff3b30;box-shadow:0 0 0 2px #ff3b3055}.czloc .czlr{display:flex;align-items:center;gap:6px;margin-top:4px}.czloc code{flex:1;color:#e6edf3;font:12px ui-monospace,monospace}.czloc .czlr button,.czloc .czlr a{background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:2px 7px;cursor:pointer;text-decoration:none}.czlb2{display:flex;gap:6px;margin-top:8px}.czlb2 button{flex:1;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:6px;cursor:pointer;font:inherit}.czlb2 button:hover,.czloc .czlr button:hover{background:#1f6feb}
 .czbt:hover{background:#1f6feb}.czbt.on{border-color:#3fb950;box-shadow:0 0 0 2px #3fb95055}
 .czpop{position:fixed;z-index:100001;width:330px;max-height:80vh;overflow:auto;background:#161b22f7;border:1px solid #30363d;border-radius:10px;box-shadow:0 10px 30px #000a;padding:10px 12px;color:#e6edf3;font:12.5px system-ui,sans-serif}
 .czpop h4{margin:0 0 8px;font-size:14px}.czpop label{display:block;margin:7px 0 0;color:#8b949e}
@@ -2027,8 +2028,8 @@ function czTok(){if(CZS.tok)return CZS.tok;try{return(typeof FM!=='undefined'&&F
 function czLoad(){if(window.Cesium)return Promise.resolve(window.Cesium);if(CZP)return CZP;
  CZP=new Promise((res,rej)=>{window.CESIUM_BASE_URL=CZB;const l=document.createElement('link');l.rel='stylesheet';l.href=CZB+'Widgets/widgets.css';document.head.appendChild(l);
   const s=document.createElement('script');s.src=CZB+'Cesium.js';s.onload=()=>res(window.Cesium);s.onerror=()=>{CZP=null;rej(new Error('Cannot load CesiumJS – check the internet connection'))};document.head.appendChild(s)});return CZP}
-function czAttach(ren,name,cfg,kick){const z={ren,name,cfg,kick,v:null,div:null,bt:null,last:0,hk:'',hg:0,ek:'',f:0,tl:[],msg:''};CZV.push(z);const r0=ren.render.bind(ren);
- ren.render=(sc,cam)=>{let C=null;try{C=cfg()}catch(_){}czPlace(z,!!C);
+function czAttach(ren,name,cfg,kick,ctl){const z={ren,name,cfg,kick,ctl,v:null,div:null,bt:null,lb:null,cam:null,pin:null,last:0,hk:'',hg:0,ek:'',f:0,tl:[],msg:''};CZV.push(z);const r0=ren.render.bind(ren);
+ ren.render=(sc,cam)=>{let C=null;try{C=cfg()}catch(_){}czPlace(z,!!C);if(cam&&cam.isPerspectiveCamera)z.cam=cam;try{czPin(z,sc,cam,C)}catch(_){}
   if(!C||!CZS.on||!cam||!cam.isPerspectiveCamera){if(z.div)z.div.style.display='none';return r0(sc,cam)}
   z.last=performance.now();z.f++;if(!z.v){czMake(z);return r0(sc,cam)}
   z.div.style.display='';let ok=true;try{czSync(z,C,cam);z.v.resize();z.v.render()}catch(e){ok=false;z.msg='Cesium: '+e.message}
@@ -2046,7 +2047,8 @@ function czPlace(z,show){const c=z.ren.domElement,p=c.parentElement;if(!p)return
  if(getComputedStyle(p).position==='static')p.style.position='relative';
  if(getComputedStyle(c).position==='static')c.style.position='relative';
  if(z.div&&z.div.nextSibling!==c)p.insertBefore(z.div,c);
- if(z.bt.parentElement!==p)p.appendChild(z.bt);z.bt.style.display=show?'':'none';z.bt.classList.toggle('on',CZS.on&&!!z.v)}
+ if(!z.lb){const b=document.createElement('button');b.className='czbt czlb';b.type='button';b.title='Location – site coordinates, recentre, find my location (GPS)';b.textContent='📍';b.onclick=e=>{e.stopPropagation();czLocPanel(b,z)};z.lb=b}
+ if(z.bt.parentElement!==p)p.appendChild(z.bt);if(z.lb.parentElement!==p)p.appendChild(z.lb);z.bt.style.display=z.lb.style.display=show?'':'none';z.bt.classList.toggle('on',CZS.on&&!!z.v);z.lb.classList.toggle('on',!!CZME)}
 function czMake(z){if(z.busy)return;z.busy=true;z.msg='Loading CesiumJS…';
  czLoad().then(Cs=>{const tok=czTok();if(tok)Cs.Ion.defaultAccessToken=tok;
   const live=CZV.filter(q=>q.v).sort((a,b)=>a.last-b.last);while(live.length>=4)czKill(live.shift());
@@ -2091,6 +2093,44 @@ ${tok?'':'<p class="czw">Without a token you get the ellipsoid + basemap imagery
  document.body.appendChild(P);const r=btn.getBoundingClientRect();P.style.left=Math.max(6,Math.min(innerWidth-P.offsetWidth-6,r.left))+'px';P.style.top=Math.max(6,r.top-P.offsetHeight-6)+'px';
  P.addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;CZS[k]=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();czSave();
   if(k!=='on'&&k!=='loc')CZV.forEach(q=>czLayers(q));CZV.forEach(q=>{q.kick&&q.kick();q.bt&&q.bt.classList.toggle('on',CZS.on&&!!q.v)});setTimeout(()=>{const m=P.querySelector('.czm');if(m)m.textContent=czStat(z)},1500)});
+ setTimeout(()=>{const cl=e=>{if(!P.contains(e.target)&&e.target!==btn){P.remove();removeEventListener('pointerdown',cl,true)}};addEventListener('pointerdown',cl,true)})}
+// ───── 📍 Location button: site coordinates, recentre, GPS "my location" pin + fly-to (every 3D view) ─────
+let CZME=null;
+function czLocal(z,C,la,lo){const Cs=window.Cesium,y0=C.y0||0;
+ if(Cs&&z.v&&z.E){const q=Cs.Matrix4.multiplyByPoint(Cs.Matrix4.inverseTransformation(z.E,new Cs.Matrix4()),Cs.Cartesian3.fromDegrees(lo,la,z.hg),new Cs.Cartesian3());return new THREE.Vector3(q.x,y0+q.z,-q.y)}
+ return new THREE.Vector3((lo-C.lon)*111320*Math.cos(C.lat*Math.PI/180),y0,-(la-C.lat)*110574)}
+function czDist(a,b,c,d){const R=6371008.8,r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r,h=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2;
+ const m=2*R*Math.asin(Math.sqrt(h)),br=(Math.atan2(Math.sin(dn)*Math.cos(c*r),Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos(dn))/r+360)%360;
+ return{m,txt:(m<1000?m.toFixed(0)+' m':(m/1000).toFixed(m<1e4?2:0)+' km')+' '+['N','NE','E','SE','S','SW','W','NW'][Math.round(br/45)%8]}}
+function czPin(z,sc,cam,C){if(!sc||!sc.isScene)return;
+ if(!CZME||!C){if(z.pin&&z.pin.parent)z.pin.parent.remove(z.pin);return}
+ if(!z.pin){const g=new THREE.Group(),M=c=>new THREE.MeshBasicMaterial({color:c,depthTest:false,transparent:true});
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(0.55,20,14),M(0xff3b30)),cn=new THREE.Mesh(new THREE.ConeGeometry(0.42,1.3,20),M(0xff3b30)),dot=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,8),M(0xffffff));
+  cn.rotation.x=Math.PI;cn.position.y=0.65;hd.position.y=1.55;dot.position.y=1.55;dot.position.z=0.42;g.add(cn,hd,dot);  g.traverse(m=>{m.renderOrder=1003;m.raycast=()=>{}});g.userData.pin=true;z.pin=g}
+ if(z.pin.parent!==sc)sc.add(z.pin);const P=czLocal(z,C,CZME.lat,CZME.lon);z.pin.position.copy(P);
+   if(cam){z.pin.scale.setScalar(Math.max(0.5,cam.position.distanceTo(P)*0.03));z.pin.rotation.set(0,Math.atan2(cam.position.x-P.x,cam.position.z-P.z),0)}}
+function czFly(z,T){const c=z.ctl&&z.ctl(),cam=z.cam;if(!c||!c.target||!cam)return false;const t0=c.target.clone(),off=cam.position.clone().sub(t0),s=performance.now();
+ const st=()=>{const k=Math.min(1,(performance.now()-s)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.target.lerpVectors(t0,T,e);cam.position.copy(c.target).add(off);c.update();try{c.dispatchEvent({type:'change'})}catch(_){}z.kick&&z.kick();if(k<1)requestAnimationFrame(st)};st();return true}
+function czLocPanel(btn,z){const old=document.querySelector('.czpop');if(old){old.remove();if(old._b===btn)return}
+ let C=null;try{C=z.cfg()}catch(_){}if(!C)return;const P=document.createElement('div');P.className='czpop czloc';P._b=btn;const f=x=>x.toFixed(6);
+ const draw=()=>{const me=CZME,d=me&&czDist(C.lat,C.lon,me.lat,me.lon);
+  P.innerHTML=`<h4>📍 Location – ${z.name}</h4>
+<div class="czlr"><b>Site</b><code>${f(C.lat)}, ${f(C.lon)}</code><button data-l="cp" title="Copy lat, lon">⧉</button><a href="https://www.google.com/maps?q=${f(C.lat)},${f(C.lon)}" target="_blank" rel="noopener" title="Open in Google Maps">↗</a></div>
+<div class="czlb2"><button data-l="site">🎯 Recentre on site</button><button data-l="me">📡 ${me?'Update':'Find'} my location</button></div>
+<p class="czm" data-l="st">${me?`You: <code>${f(me.lat)}, ${f(me.lon)}</code> ±${Math.round(me.acc)} m<br>${d.txt} of the site`:'Uses your device GPS / network location (the browser will ask for permission).'}</p>
+${me?`<div class="czlb2"><button data-l="go">✈ Fly to my location</button><button data-l="clr">✕ Clear pin</button></div>`:''}
+<p class="czn">The red pin is shown in every 3D view.${me&&d.m>20000?' You are far from the site – the model will be out of view after flying.':''}</p>`};
+ draw();document.body.appendChild(P);const pos=()=>{const r=btn.getBoundingClientRect();P.style.left=Math.max(6,Math.min(innerWidth-P.offsetWidth-6,r.left))+'px';P.style.top=Math.max(6,r.top-P.offsetHeight-6)+'px'};pos();
+ const say=(t,c)=>{const e=P.querySelector('[data-l=st]');if(e){e.innerHTML=t;e.className=c||'czm'}};
+ const kickAll=()=>CZV.forEach(q=>{q.kick&&q.kick();q.lb&&q.lb.classList.toggle('on',!!CZME)});
+ P.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||b.tagName==='P')return;const k=b.dataset.l;
+  if(k==='cp'){const t=f(C.lat)+', '+f(C.lon);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say('Copied '+t),()=>say('Site: '+t))}
+  else if(k==='site'){if(!czFly(z,new THREE.Vector3(0,C.y0||0,0)))say('This view has no orbit camera to move.','czw')}
+  else if(k==='go'&&CZME){if(!czFly(z,czLocal(z,C,CZME.lat,CZME.lon)))say('This view has no orbit camera to move.','czw')}
+  else if(k==='clr'){CZME=null;kickAll();draw();pos()}
+  else if(k==='me'){if(!navigator.geolocation){say('Location is not available in this browser.','czw');return}say('Locating…');
+   navigator.geolocation.getCurrentPosition(p=>{CZME={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy||0,t:Date.now()};kickAll();if(!P.isConnected)return;draw();pos();czFly(z,czLocal(z,C,CZME.lat,CZME.lon))},
+    er=>say(er.code===1?'Location permission denied – allow location access for this site and try again.':'Could not get your location ('+(er.message||'timeout')+').','czw'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}});
  setTimeout(()=>{const cl=e=>{if(!P.contains(e.target)&&e.target!==btn){P.remove();removeEventListener('pointerdown',cl,true)}};addEventListener('pointerdown',cl,true)})}
 // per-view georeference: lat/lon of the local origin (x east, y up, z south) and the local y of the ground there
 function czBr(){if(!O||!TER||!TER.pz.length)return null;return{lat:O.lat0,lon:O.lon0,y0:TER.pz[Math.min(GE,TER.pz.length-1)]-Z0}}
@@ -2535,7 +2575,7 @@ setTimeout(()=>{try{Object.assign(window.__bridge||(window.__bridge={}),{idV,idS
 
 const SEC={};
 const V3=$('v3d'),ren=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
-ren.setPixelRatio(devicePixelRatio||1);ren.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';V3.appendChild(ren.domElement);czAttach(ren,'Bridge 3D',czBr);
+ren.setPixelRatio(devicePixelRatio||1);ren.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';V3.appendChild(ren.domElement);czAttach(ren,'Bridge 3D',czBr,null,()=>ctl);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0f14);
 const cam=new THREE.PerspectiveCamera(45,1,0.5,20000);cam.position.set(150,80,150);
 const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
@@ -3906,7 +3946,7 @@ function geoInit(){const r=new THREE.WebGLRenderer({alpha:true,antialias:true,pr
  const rs=()=>{const W=r.domElement.parentElement;if(!W)return;const w=W.clientWidth,h=W.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};
  new ResizeObserver(rs).observe($('geoWrap'));new ResizeObserver(rs).observe($('vGeo'));
  r.setAnimationLoop(()=>{if($('geoApp').hidden&&!geoPanelOn())return;if(GV.dirty){GV.dirty=false;try{geoBuild3D()}catch(e){console.error(e)}}ct.update();if(SEC.geo)SEC.geo();r.render(sc,cm)});
- czAttach(r,'Geology 3D',czGeo);Object.assign(GV,{ren:r,scene:sc,cam:cm,ctl:ct,rs});geoMount()}
+ czAttach(r,'Geology 3D',czGeo,null,()=>ct);Object.assign(GV,{ren:r,scene:sc,cam:cm,ctl:ct,rs});geoMount()}
 function geoPanelOn(){const e=$('vGeo');return !!e&&e.clientWidth>0&&e.clientHeight>0}
 function geoMount(){if(!GV.ren)return;const W=$('geoApp').hidden?$('vGeo'):$('geoWrap'),c=GV.ren.domElement,lg=$('geoLeg');
  if(c.parentElement!==W)W.appendChild(c);if(lg.parentElement!==W)W.appendChild(lg);
@@ -4890,7 +4930,7 @@ ${Object.entries(SW3LT).map(([k,v])=>tb('l:'+k,v[1],'Draw '+v[0]+' – click nod
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x0b1220);sc.add(new THREE.HemisphereLight(0xffffff,0x3a4a5a,1.7));const L1=new THREE.DirectionalLight(0xffffff,1.4);L1.position.set(-0.5,1,0.6);sc.add(L1);
  const cam=new THREE.PerspectiveCamera(45,1,0.5,100000),ct=new OrbitControls(cam,ren.domElement);ct.enableDamping=true;ct.dampingFactor=0.2;ct.screenSpacePanning=true;ct.maxPolarAngle=Math.PI*0.495;ct.zoomToCursor=true;
  const gT=new THREE.Group(),gE=new THREE.Group(),gH=new THREE.Group(),gB=new THREE.Group();sc.add(gT,gB,gE,gH);
- SW3={el,vp,ren,sc,cam,ct,gT,gE,gH,gB,rc:new THREE.Raycaster(),lab:[],dirty:true,w:0,h:0,o:null,ext:1000,r:3};czAttach(ren,'Drainage 3D',czSw,()=>{if(SW3)SW3.dirty=true});
+ SW3={el,vp,ren,sc,cam,ct,gT,gE,gH,gB,rc:new THREE.Raycaster(),lab:[],dirty:true,w:0,h:0,o:null,ext:1000,r:3};czAttach(ren,'Drainage 3D',czSw,()=>{if(SW3)SW3.dirty=true},()=>ct);
  ct.addEventListener('change',()=>{SW3.dirty=true});
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;if(b.dataset.k){sw3Tool(b.dataset.k);return}const a=b.dataset.a;if(!a)return;
   if(a==='zin')sw3Zoom(0.7);else if(a==='zout')sw3Zoom(1/0.7);else if(a==='fit'||a==='top'||a==='iso')sw3View(a);else if(a==='undo')sw3Undo();else if(a==='del')sw3Del();
@@ -5384,7 +5424,7 @@ function fdGantt(force){const g=$('fdGantt');if(!g||g.hidden)return;const now=pe
   if(x>LW){FD.t=fdCl(R[0]+(x-LW)/(W-LW-8)*(R[1]-R[0]),R[0],R[1]);fdSyncT()}else if(row){FDact=row.dataset.a===FDact?null:row.dataset.a;fdGantt(true)}}}
 function fdSyncT(){const R=fdRange(),s=$('fdT');if(R&&s){s.min=0;s.max=Math.max(1,Math.round((R[1]-R[0])/36e5));s.value=Math.round((FD.t-R[0])/36e5)}const d=$('fdTd');if(d)d.textContent=R?fdNice(FD.t):'';fdApply();fdHud();fdGantt()}
 function fdView(){const V=$('fdV');if(!V)return;
- if(!FDR){FDR=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});FDR.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';czAttach(FDR,'4D simulation',czBr);
+ if(!FDR){FDR=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});FDR.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';czAttach(FDR,'4D simulation',czBr,null,()=>FDctl);
   FDcam=new THREE.PerspectiveCamera(45,1,0.5,20000);FDctl=new OrbitControls(FDcam,FDR.domElement);FDctl.enableDamping=true;
   let dn=null;FDR.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
   FDR.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return;fdPick(e)})}
@@ -6431,7 +6471,7 @@ function ca3Init(){if(CA3)return CA3;const R=new THREE.WebGLRenderer({alpha:true
  const cm=new THREE.PerspectiveCamera(40,1,0.1,20000),ct=new OrbitControls(cm,R.domElement);ct.enableDamping=true;
  const mg=new THREE.Group();scn.add(mg);
  const snap=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:0x00e5ff,depthTest:false,transparent:true}));snap.renderOrder=1002;snap.visible=false;snap.userData.k=0.7;scn.add(snap);
- czAttach(R,'Clash 3D',czBr);CA3={R,scn,cm,ct,g:null,mg,snap,sig:'',mk:[],L:[],el:new Map(),fit:false,fly:null,lb:[],mlb:[],fr:0,muOn:null};
+ czAttach(R,'Clash 3D',czBr,null,()=>ct);CA3={R,scn,cm,ct,g:null,mg,snap,sig:'',mk:[],L:[],el:new Map(),fit:false,fly:null,lb:[],mlb:[],fr:0,muOn:null};
  const el=R.domElement;let dn=null;
  el.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY,e.button];if(CA3S.tool==='select'&&e.button===0)ca3BoxStart(e)});
  el.addEventListener('pointermove',e=>{if(CA3.box)ca3BoxMove(e);else if(CA3S.tool==='measure')ca3Hover(e)});
@@ -7832,7 +7872,7 @@ function co3Init(){if(CO3)return CO3;
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x0d1117);const cam=new THREE.PerspectiveCamera(45,1,0.1,20000);const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
  sc.add(new THREE.HemisphereLight(0xdfe8f5,0x3a2f24,1.1));const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(300,500,200);sc.add(sun);
  const tip=document.createElement('div');tip.className='co3tip';tip.hidden=true;el.appendChild(tip);
- CO3={el,ren,sc,cam,ctl,tip,grp:null,src:null,fit:true};czAttach(ren,'Carbon 3D',czBr);
+ CO3={el,ren,sc,cam,ctl,tip,grp:null,src:null,fit:true};czAttach(ren,'Carbon 3D',czBr,null,()=>ctl);
  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
  ren.setAnimationLoop(()=>{if(!el.isConnected||$('coApp').hidden)return;ctl.update();ren.render(sc,cam)});
  const rc=new THREE.Raycaster(),mv=new THREE.Vector2();
@@ -7987,7 +8027,7 @@ function fmInit(){if(FV)return FV;
  const ui=document.createElement('div');ui.className='fmtools';ui.innerHTML=[['nav','🖐','Select / move building (drag)'],['site','⬠','Draw site boundary'],['poly','⬛','Draw building footprint (polygon)'],['rect','▭','Draw rectangular building'],['road','🛣','Draw road (noise source)']].map(([k,i,t])=>`<button data-tool="${k}" title="${t}">${i}</button>`).join('')
   +'<span></span><button data-v="srch" title="Search a place, address or lat, lon">🔍</button><button data-v="bm" title="Basemap – choose a global map">🗺</button><button data-v="fit" title="Zoom to site">⌖</button><button data-v="top" title="Plan view">⊤</button>';
  const hint=document.createElement('div');hint.className='fmhint';hint.hidden=true;el.append(ui,hint);
- czAttach(ren,'Forma',()=>FM.lat==null?null:{lat:FM.lat,lon:FM.lon,y0:0,hide:[gnd,G.sat]});FV={el,ren,sc,cam,ctl,sun,hemi,gnd,G,ui,hint,tool:'nav',pts:[],mv:null,satK:null,ctxK:null,drag:null};
+ czAttach(ren,'Forma',()=>FM.lat==null?null:{lat:FM.lat,lon:FM.lon,y0:0,hide:[gnd,G.sat]},null,()=>ctl);FV={el,ren,sc,cam,ctl,sun,hemi,gnd,G,ui,hint,tool:'nav',pts:[],mv:null,satK:null,ctxK:null,drag:null};
  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(el);
  ren.setAnimationLoop(()=>{if(!el.isConnected||$('fmApp').hidden)return;ctl.update();fmT3Tick();fmWTick();ren.render(sc,cam)});
  const rc=new THREE.Raycaster(),m2=new THREE.Vector2(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
