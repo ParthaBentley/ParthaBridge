@@ -682,7 +682,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
   <p class="d">Define the bridge centreline from abutment A1 to A2. Click <b>Draw</b> and click points on the map (drag to edit), or load the example.</p>
   <div class="g">
     <button id="alDraw">✎ Draw on map</button><button id="alEx">Load example</button>
-    <button id="alUndo">Undo last point</button><button id="alClear">Clear</button>
+    <button id="alUndo">Undo last point</button><button id="alClear">Clear</button><button id="bdClrAll" title="Empty every Bridge input: alignment points, location search and all parameters in every step">🧹 Clear all inputs</button>
     <label class="full">Go to place or “lat, lon”<span class="row"><input id="alQ" placeholder="e.g. Henderson Waves, Singapore"><button id="alGo">Go</button></span></label>
     <label>Curve radius at bends (m)<input id="alR" type="number" value="400" min="0"></label>
     <label>Design speed (km/h)<input id="vSpd" type="number" value="80"></label>
@@ -8123,7 +8123,7 @@ $('mhX').addEventListener('click',()=>{$('mhApp').hidden=true;setTimeout(ribRend
 let CBL=[];
 function cbItems(g){const L=cbItems0(g);return DBOVM.includes(g)?[['ov','📊','Overview','Dashboard overview of this module',()=>dbOpen(g),!$('dbApp').hidden&&DBS===g],...L]:L}
 function cbItems0(g){const ic=(n,d)=>{const m=n.match(/^([^\w(]+?)\s+(.+)$/);return m?[m[1],m[2]]:[d||'•',n]};
- if(g==='bd')return[['home','🏠','All design steps','Overview of all steps as tiles',()=>mhOpen('bd'),!$('mhApp').hidden&&MHG==='bd'],...STEPS.map((n,i)=>{const d=(MHD.bd||{})[i]||[];return[String(i),d[0]||'•',n,d[1]||'',()=>{const b=document.querySelector(`#bdList button[data-i="${i}"]`);if(b)b.click()},$('mhApp').hidden&&cur===i,String(i),(($('st'+i)||{}).textContent||'').trim()]})];
+ if(g==='bd')return[['home','🏠','All design steps','Overview of all steps as tiles',()=>mhOpen('bd'),!$('mhApp').hidden&&MHG==='bd'],...STEPS.map((n,i)=>{const d=(MHD.bd||{})[i]||[];return[String(i),d[0]||'•',n,d[1]||'',()=>{const b=document.querySelector(`#bdList button[data-i="${i}"]`);if(b)b.click()},$('mhApp').hidden&&cur===i,String(i),(($('st'+i)||{}).textContent||'').trim()]}),['clr','🧹','Clear all inputs','Empty every Bridge input and the alignment',bdClrAll,false]];
  if(g==='wf'){if(!WF||!WF.items||!WF.items.length)return[];const p=wfSync();return WF.items.map((q,i)=>[String(i),'',q.t,q.k==='c'?'Custom step – click to tick off':'',()=>{const b=document.querySelector(`#wfNav button[data-w="${i}"]`);if(b)b.click()},i===p,String(i+1),q.k==='c'&&q.done?'✓ done':'',wfIcon(q)])}
  if(g==='dc'){if(DC.mode)return[];const out=[],walk=(p,dp)=>DCD.f.filter(f=>f.p===p).forEach(f=>{const nd=DCD.d.filter(d=>d.p===f.id).length;out.push([f.id,dp?'📁':'🗂',f.n,'',()=>{DC.q='';DC.sel=f.id;let x=f;while(x){DC.open[x.id]=true;x=DCD.f.find(y=>y.id===x.p)}dcRender()},DC.sel===f.id&&!DC.q,'',nd+' file'+(nd===1?'':'s'),'',dp]);walk(f.id,dp+1)});walk(null,0);return out}
  const D=MHD[g]||{},pt=g==='ps'&&!$('psApp').hidden?((document.querySelector('#psTabs button.on')||{dataset:{}}).dataset.p||''):'';
@@ -9196,6 +9196,13 @@ window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,
 $('alDraw').onclick=()=>setDraw(!drawMode);
 $('alUndo').onclick=()=>{PIs.pop();onPIedit()};
 $('alClear').onclick=()=>{PIs=[];onPIedit()};
+function bdClrAll(){if(!confirm('Clear ALL Bridge inputs?\n\nThis empties the alignment points, the location search and every parameter in all design steps.'))return;
+ document.querySelectorAll('#panel section.step input,#panel section.step textarea,#panel section.step select').forEach(e=>{const t=(e.type||'').toLowerCase();
+  if(['hidden','button','submit','reset','file','range','color'].includes(t))return;
+  if(t==='checkbox'||t==='radio')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=e.options.length?0:-1;else e.value=''});
+ IMP=null;const v=$('vSrcL');if(v)v.style.display='none';levelsAuto=true;setDraw(false);PIs=[];onPIedit();recompute(true);
+ status('All Bridge inputs cleared – draw a new alignment or enter values to start.')}
+$('bdClrAll').onclick=bdClrAll;
 $('alEx').onclick=()=>{IMP=null;$('vSrcL').style.display='none';PIs=[[56.87603,-5.43474],[56.87663,-5.43135],[56.87671,-5.42780]];$('alR').value=300;levelsAuto=true;setDraw(false);drawPIs();rebuild();status('Example: valley crossing – loading terrain…')};
 $('ldWsT').value=$('dkWs').value;
 $('ldWsT').addEventListener('input',()=>{$('dkWs').value=$('ldWsT').value},true);
