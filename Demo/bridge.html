@@ -713,6 +713,20 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #lwApp .lwvph{display:flex;align-items:center;gap:4px;padding:5px 6px;border-bottom:1px solid #30363d}#lwApp .lwvph b{margin-right:auto;color:#e6edf3}#lwApp .lwvph button{padding:2px 7px;font-size:11.5px;border:1px solid #30363d;border-radius:5px;background:#21262d;color:#c9d1d9;cursor:pointer;width:auto!important}#lwApp .lwvph button.on{border-color:#ec4899;background:#3b1530;color:#fff}
 #lwApp .lwvpb{overflow:auto;padding:4px 10px 10px}#lwApp .lwvpb h4{margin:10px 0 4px;color:#e6edf3;font-size:12.5px}#lwApp .lwvpb label{display:block;margin:4px 0}#lwApp .lwvpb .fmrow label{display:inline-block}#lwApp .lwvpb input[type=range]{width:100%}#lwApp .lwvpb select,#lwApp .lwvpb input:not([type=checkbox]):not([type=range]):not([type=color]){max-width:100%}
 #lwView[data-attr]::after{content:attr(data-attr);position:absolute;left:6px;bottom:4px;font-size:10px;color:#8b949e;pointer-events:none}
+
+.fmw{position:relative}#sw3{position:relative}
+.dkg{cursor:move;user-select:none;touch-action:none;color:#8b949e;text-align:center;font-size:11px;line-height:12px;letter-spacing:1px}
+.dkg:hover{color:#f472b6}
+.dkg-t{flex:none;height:12px;width:100%;min-width:24px;background:#161b22e6;border:1px solid #30363d;border-radius:5px;box-sizing:border-box}
+.dkg-r,.dkg-f{position:sticky;top:0;z-index:20;height:14px;background:#21262d;border-bottom:1px solid #30363d;border-radius:6px 6px 0 0}
+.dkg-r{margin:-10px -14px 6px}
+.sw3pp>.dkg-r{margin:-8px -8px 6px}
+.dkfl{box-shadow:0 8px 26px #000c!important;outline:1px solid #ec489966}
+.dkfl.dkrs{resize:both;overflow:auto!important;border:1px solid #30363d;border-radius:8px}
+.dkdrag{opacity:.88}
+#sw3[data-dkf~=r]{grid-template-columns:42px minmax(0,1fr)}
+#sw3[data-dkf~=t]{grid-template-columns:minmax(0,1fr) auto}
+#sw3[data-dkf~=t][data-dkf~=r]{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -10069,6 +10083,47 @@ $('alEx').addEventListener('click',()=>{if(!GEO.bh.length)GEO_AUTO=true});
 geoTables();
 if(qs.has('example'))$('alEx').click();
 
+</script>
+<script>
+(()=>{
+const ROLES=[['t','.fmtools,#bdTools,.ca3tb,.sw3tb'],['f','.lwvp,.scleg,#geoLeg'],['r','.fmp,.sw3pp']];
+const KEY='pDocks';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const SEEN=new WeakSet(),ORIG=new WeakMap();let Z=1100;
+const role=el=>{for(const[r,s]of ROLES)if(el.matches(s))return r};
+const key=el=>el.id||((el.className||'').split(' ').find(c=>c&&!c.startsWith('dk'))+'@'+((el.parentElement&&el.parentElement.closest('[id]'))||{}).id);
+const vis=el=>!!(el.offsetParent||el.getClientRects().length);
+const kick=()=>{requestAnimationFrame(()=>dispatchEvent(new Event('resize')))};
+function mark(p){if(!p)return;const s=[...p.children].filter(c=>c.classList.contains('dkfl')).map(role).filter(Boolean);if(s.length)p.dataset.dkf=[...new Set(s)].join(' ');else delete p.dataset.dkf}
+function grip(el){const r=role(el);if(!r||el.querySelector(':scope>.dkg'))return;const g=document.createElement('div');g.className='dkg dkg-'+r;g.textContent='⠿⠿';g.title='Drag to move this dock · double-click to dock it back';el.prepend(g)}
+function place(el,s){if(!ORIG.has(el))ORIG.set(el,el.style.cssText);const r=role(el);el.classList.add('dkfl');if(r!=='t')el.classList.add('dkrs');
+  Object.assign(el.style,{position:'absolute',left:s.x+'px',top:s.y+'px',right:'auto',bottom:'auto',margin:'0',flex:'none',maxWidth:'none',zIndex:String(++Z)});
+  if(s.w)el.style.width=s.w+'px';if(s.h)el.style.height=s.h+'px';if(r==='r'){el.style.maxHeight='none';el.style.minHeight='120px'}mark(el.parentElement)}
+function dock(el){if(!el.classList.contains('dkfl'))return;el.style.cssText=ORIG.has(el)?ORIG.get(el):'';ORIG.delete(el);el.classList.remove('dkfl','dkrs');delete ST[key(el)];save();mark(el.parentElement);kick()}
+function clamp(el){const op=el.offsetParent;if(!op)return;const W=op.clientWidth,H=op.clientHeight;let x=el.offsetLeft,y=el.offsetTop;
+  if(el.offsetWidth>W)el.style.width=Math.max(80,W-8)+'px';if(el.offsetHeight>H&&role(el)!=='t')el.style.height=Math.max(80,H-8)+'px';
+  const nx=Math.max(0,Math.min(x,W-el.offsetWidth)),ny=Math.max(0,Math.min(y,H-Math.min(el.offsetHeight,40)));if(nx!==x||ny!==y){el.style.left=nx+'px';el.style.top=ny+'px'}}
+function adopt(el){if(SEEN.has(el))return;SEEN.add(el);grip(el);new MutationObserver(()=>grip(el)).observe(el,{childList:true});
+  const s=ST[key(el)];if(s)place(el,s);
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!el.classList.contains('dkfl')||el.classList.contains('dkdrag'))return;const s=ST[key(el)];if(!s)return;const w=el.offsetWidth,h=el.offsetHeight;if(w&&h&&(Math.abs(w-(s.w||0))>2||Math.abs(h-(s.h||0))>2)&&role(el)!=='t'){s.w=w;s.h=h;save()}}).observe(el)}
+function scan(){const all=ROLES.map(r=>r[1]).join(',');document.querySelectorAll(all).forEach(el=>{adopt(el);if(el.classList.contains('dkfl')&&vis(el))clamp(el)})}
+let D=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.dkg');if(!g||e.button!==0)return;const el=g.parentElement;e.preventDefault();e.stopPropagation();
+  const r0=el.getBoundingClientRect();const was=el.classList.contains('dkfl');
+  if(!was){const rl=role(el);if(!ORIG.has(el))ORIG.set(el,el.style.cssText);el.style.position='absolute';const op=el.offsetParent||el.parentElement;const o=op.getBoundingClientRect();
+    const h=rl==='t'?0:Math.min(r0.height,Math.max(160,op.clientHeight*.7));place(el,{x:r0.left-o.left,y:r0.top-o.top,w:r0.width,h});kick()}
+  el.style.zIndex=String(++Z);el.classList.add('dkdrag');g.setPointerCapture(e.pointerId);
+  D={el,g,sx:e.clientX,sy:e.clientY,x:el.offsetLeft,y:el.offsetTop}},true);
+document.addEventListener('pointermove',e=>{if(!D)return;const{el}=D,op=el.offsetParent;if(!op)return;
+  const x=Math.max(0,Math.min(D.x+e.clientX-D.sx,op.clientWidth-el.offsetWidth)),y=Math.max(0,Math.min(D.y+e.clientY-D.sy,op.clientHeight-Math.min(el.offsetHeight,40)));
+  el.style.left=x+'px';el.style.top=y+'px'},true);
+const up=()=>{if(!D)return;const{el}=D;el.classList.remove('dkdrag');const s={x:el.offsetLeft,y:el.offsetTop};if(role(el)!=='t'){s.w=el.offsetWidth;s.h=el.offsetHeight}ST[key(el)]=s;save();D=null};
+document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+document.addEventListener('dblclick',e=>{const g=e.target.closest&&e.target.closest('.dkg');if(!g)return;e.preventDefault();e.stopPropagation();dock(g.parentElement)},true);
+addEventListener('resize',()=>document.querySelectorAll('.dkfl').forEach(el=>vis(el)&&clamp(el)));
+window.pDock={scan,dock,state:()=>ST,reset(){document.querySelectorAll('.dkfl').forEach(dock);ST={};save()}};
+scan();setInterval(scan,800);
+})();
 </script>
 </body>
 </html>
