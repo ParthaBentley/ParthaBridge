@@ -1274,7 +1274,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
   <div class="pssc" id="fmBody"><div class="fmw"><div class="fmhost" id="fmHost"></div><div class="fmp" id="fmP"></div></div></div>
 </div>
 <div id="scApp" hidden>
-  <div class="dwtb"><b class="ttl" style="color:#d29922">🚚 Partha Supply Chain</b><div id="scTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="scApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="scClose" class="dwy">✕ Close</button></div>
+  <div class="dwtb"><b class="ttl" style="color:#d29922">🚚 Partha SCM</b><div id="scTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="scApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="scClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="scBody"><div class="fmw"><div class="fmhost" id="scHost"><div id="scMap"></div><div class="fmtools" id="scTools"><button data-v="nav" title="Pan / select a supplier">🖐</button><button data-v="add" title="Add a supplier – click on the map">🏭</button><span></span><button data-v="srch" title="Search a place, address or lat, lon">🔍</button><button data-v="bm" title="Basemap – choose a global map">🗺</button><button data-v="fit" title="Zoom to the whole supply network">⌖</button><button data-v="site" title="Zoom to the bridge site">🏗</button><button data-v="lanes" title="Show / hide all supplier lanes">🛣</button><button data-v="wide" title="Wider data panel">⇔</button></div><div class="fmhint" id="scHint" hidden></div><div class="scsrch" id="scSrch" hidden><input id="scQ" placeholder="Search place / address / lat, lon…"><button data-v="go">Go</button></div><div class="scleg"><span>🏗 Site</span><span>🏭 Supplier</span><span style="color:#d29922">━ In transit</span><span style="color:#58a6ff">┅ Ordered</span><span>🚚🚆🚢 Shipment</span></div></div><div class="fmp" id="scP"></div></div></div>
 </div>
 <div id="lwApp" hidden>
@@ -7030,7 +7030,7 @@ const RIB=[
  ['cm','📑','Contracts','Partha Contract Management (Procore-style)'],
  ['co','🌱','Carbon','Partha Carbon – embodied / capital carbon (A1–A5, PAS 2080)'],
  ['fm','🏙','Forma','Partha Forma – site massing, rapid optioneering & environmental analysis (Autodesk Forma-style)'],
- ['sc','🚚','Supply','Partha Supply Chain – demand, procurement, inventory, logistics & 4D (SAP SCM-style)'],
+ ['sc','🚚','SCM','Partha SCM – demand, procurement, inventory, logistics & 4D (SAP SCM-style)'],
  ['lw','🪨','Geology','Partha Geology – boreholes, 3D geological model & BIM/CAD import (Leapfrog Works-style)'],
  ['dc','📁','Documents','Project documents – folders and files'],
  ['ps','⚙️','Settings','Partha Settings']];
@@ -9152,7 +9152,7 @@ function dbRender(){const B=$('dbB');if(!B||$('dbApp').hidden||dbDrag)return;con
  dbOrder();B.scrollTop=sc;dbMapRender();$('dbAt').textContent='Updated '+new Date().toLocaleTimeString()}
 // map view: every geolocated item in the project on one map
 let DBM=null,DBBL=null,DBsig='',DBfit=false;const DBL={};
-const DBLY=[['home','🏢','Bentley Singapore','#ec4899'],['bd','🌉','Bridge','#f0883e'],['sw','💧','Drainage','#58a6ff'],['fm','🏙','Forma','#39c5cf'],['sc','🚚','Supply','#3fb950']];
+const DBLY=[['home','🏢','Bentley Singapore','#ec4899'],['bd','🌉','Bridge','#f0883e'],['sw','💧','Drainage','#58a6ff'],['fm','🏙','Forma','#39c5cf'],['sc','🚚','SCM','#3fb950']];
 const DBON=(()=>{try{return JSON.parse(localStorage.pbDBon)||{}}catch(_){return{}}})();
 const dbPin=(c,i)=>LF.divIcon({className:'',html:`<div class="dbpin" style="background:${c}"><span>${i}</span></div>`,iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]});
 const dbPop=(t,s,g)=>`<div class="dbpop"><b>${dwE(t)}</b>${s?dwE(s):''}${g?`<br><button data-dbg="${g}">Open ▸</button>`:''}</div>`;
@@ -9812,7 +9812,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTa
 $('app').classList.toggle('nopn',localStorage.pbNoPn==='1');ribRender();
 
 const PWS=(()=>{try{return JSON.parse(localStorage.pbWin||'{}')}catch(_){return{}}})();let PWP=null,PWZ=5001;
-const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation',cmApp:'📑 Partha Contract Management',coApp:'🌱 Partha Carbon',fmApp:'🏙 Partha Forma',scApp:'🚚 Partha Supply Chain',lwApp:'🪨 Partha Geology'};
+const PWT={swApp:'💧 Partha Drainage',fdApp:'🎬 Partha 4D Simulation',rdApp:'📐 Reinforcement drawings',psApp:'⚙️ Partha Settings',caApp:'💥 Partha Clash Automation',cmApp:'📑 Partha Contract Management',coApp:'🌱 Partha Carbon',fmApp:'🏙 Partha Forma',scApp:'🚚 Partha SCM',lwApp:'🪨 Partha Geology'};
 function pwS(id){const s=PWS[id]||(PWS[id]={});if(!s.m)s.m='full';if(!(s.dw>0))s.dw=.5;if(!(s.dh>0))s.dh=.5;return s}
 const PWL={swApp:1,fdApp:1,rdApp:1,psApp:1,caApp:1,cmApp:1,coApp:1,fmApp:1,scApp:1,lwApp:1};
 function pwLx(){const W=innerWidth,r=$('cmdBar')&&$('cmdBar').offsetWidth?$('cmdBar'):$('rib'),a=document.querySelector('#app aside'),rr=r&&r.offsetWidth?r.getBoundingClientRect().right:0,ar=a&&a.offsetWidth?a.getBoundingClientRect().right:0;return W-rr>=360?Math.round(rr):0}
