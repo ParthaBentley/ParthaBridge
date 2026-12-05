@@ -506,7 +506,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 :is(#coBody,#mhB) .pshmt i{font-style:normal;font-size:50px;line-height:1}:is(#coBody,#mhB) .pshmt b{font-size:19px}:is(#coBody,#mhB) .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}:is(#coBody,#mhB) .pshmt em{font-style:normal;font-size:12px;font-weight:600;color:var(--c);background:#0d1117;border-radius:10px;padding:2px 10px}
 #psHM .pshmt i{font-style:normal;font-size:54px;line-height:1}#psHM .pshmt b{font-size:19px}#psHM .pshmt span{font-size:12.5px;color:#8b949e;line-height:1.35}
 
-#mhApp{position:fixed;top:0;right:0;bottom:0;left:74px;z-index:8000;background:#0d1117;display:flex;flex-direction:column}#mhApp[hidden]{display:none}
+#dbApp{position:fixed;top:0;right:0;bottom:0;left:74px;z-index:8000;background:#0d1117;display:flex;flex-direction:column}#dbApp[hidden]{display:none}#dbApp .pssc{flex:1;overflow:auto;padding:12px 16px;font-size:13px}#dbAt{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px}.dbau{font-size:12px;color:#8b949e;margin-right:8px;display:flex!important;flex-direction:row!important;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}.dbau input{margin:0}.dbtop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}.dbtop div{background:linear-gradient(135deg,#2a1020,#161b22);border:1px solid #db277755;border-radius:10px;padding:10px 12px}.dbtop b{display:block;font-size:22px;color:#f472b6}.dbtop span{font-size:11.5px;color:#8b949e;text-transform:uppercase;letter-spacing:.4px}.dbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}.dbc{background:#161b22;border:1px solid #30363d;border-top:3px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;min-height:170px}.dbc header{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin:0;height:auto}.dbc header i{font-style:normal;font-size:22px}.dbc header b{font-size:15px;flex:1}.dbs{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid;white-space:nowrap}.dbs.ok{color:#3fb950;border-color:#3fb95066;background:#3fb95014}.dbs.warn{color:#d29922;border-color:#d2992266;background:#d2992214}.dbs.bad{color:#f85149;border-color:#f8514966;background:#f8514914}.dbs.idle{color:#8b949e;border-color:#30363d}.dbk{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.dbk div{display:flex;flex-direction:column;min-width:0}.dbk span{font-size:11px;color:#8b949e}.dbk b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbch{display:flex;flex-wrap:wrap;gap:4px}.dbch button{font-size:11px;padding:2px 7px;border-radius:9px;background:#0d1117;border:1px solid #30363d;color:#c9d1d9;cursor:pointer}.dbch button.ok{border-color:#3fb95088}.dbch button.er{border-color:#f8514988;color:#ffa198}.dbn{font-size:12px;color:#8b949e;line-height:1.4;margin:0;padding-left:16px}.dbn li.high{color:#ffa198}.dbn li.med{color:#e3b341}.dbc footer{margin-top:auto;display:flex;justify-content:flex-end;gap:6px}.dbc footer button{font-size:12px}.dbbar{height:6px;background:#30363d;border-radius:3px;overflow:hidden}.dbbar i{display:block;height:100%;background:var(--c)}#mhApp{position:fixed;top:0;right:0;bottom:0;left:74px;z-index:8000;background:#0d1117;display:flex;flex-direction:column}#mhApp[hidden]{display:none}
 #mhApp .pssc{flex:1;overflow:auto;padding:10px 14px;font-size:13px}#mhT small{font-size:12px;color:#8b949e;font-weight:normal;margin-left:10px;text-transform:uppercase;letter-spacing:.5px}
 #mhB .pshmt .mhn{position:absolute;top:10px;left:12px;font-size:12px;color:#8b949e;font-weight:700}#mhB .pshmt{position:relative}
 #app:has(#steps[data-g=dc]):not(.ribx) aside{flex:1;width:auto;max-width:none}#app:has(#steps[data-g=dc]):not(.ribx) #vMain{display:none}
@@ -1140,7 +1140,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
   <div class="dwtb"><b class="ttl" style="color:#56d364">📑 Partha Contract Management</b><div id="cmTabs"></div><span style="flex:1"></span><label class="cack" title="Approval workflows route each document to a role – switch role to approve as that person">👤 Acting as <select id="cmMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="cmApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="cmClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="cmBody"></div>
 </div>
-<div id="mhApp" hidden><div class="dwtb"><b class="ttl" id="mhT"></b><span style="flex:1"></span><button id="mhX" title="Close the tools page">✕ Close</button></div><div class="pssc" id="mhB"></div></div>
+<div id="dbApp" hidden><div class="dwtb"><b class="ttl">📊 Dashboard <small id="dbAt"></small></b><span style="flex:1"></span><label class="dbau" title="Refresh the summaries automatically every few seconds"><input type="checkbox" id="dbAuto" checked> Live</label><button id="dbR" title="Refresh all summaries now">🔄 Refresh</button><button id="dbX" title="Close the dashboard">✕ Close</button></div><div class="pssc" id="dbB"></div></div><div id="mhApp" hidden><div class="dwtb"><b class="ttl" id="mhT"></b><span style="flex:1"></span><button id="mhX" title="Close the tools page">✕ Close</button></div><div class="pssc" id="mhB"></div></div>
 <div id="coApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#56d364">🌱 Partha Carbon</b><div id="coTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="coApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="coClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="coBody"></div>
@@ -6885,6 +6885,7 @@ function ca3Act(a){const o=ca3O(),L=CA3?CA3.L:ca3List(),i=L.findIndex(x=>x.id===
 // ───── Ribbon bar: top-level modules on the left, sub-tabs open to its right
 const RIB=[
  ['wf','🧭','Workflow','My workflow (Partha Settings › Workflow)'],
+ ['db','📊','Dashboard','Partha Dashboard – live summary of every module'],
  ['bd','🌉','Bridge','Partha Bridge Design – design steps'],
  ['sw','💧','Drainage','Partha Drainage'],
  ['fd','🎬','4D','Partha 4D Simulation'],
@@ -6898,6 +6899,7 @@ const RIB=[
 let RIBG=localStorage.pbRib||'bd';
 function ribSubs(g){const S=ribSubs0(g);return MHM[g]?[['home',g==='bd'?'🏠 All design steps':'🏠 All tools',()=>mhOpen(g),!$('mhApp').hidden&&MHG===g],...S]:S}
 function ribSubs0(g){switch(g){
+ case'db':return RIB.filter(r=>!['db','wf'].includes(r[0])).map(r=>[r[0],r[1]+' '+r[2],()=>ribGo(r[0]),false]);
  case'sw':return SWTABS.map(([k,n])=>[k,n,()=>{swOpen();swTab=k;swRender()},!$('swApp').hidden&&swTab===k]);
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
@@ -8911,9 +8913,70 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
  $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','fm','sc','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  cbRender();const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
-function ribGo(g){const A=$('app');if(g!=='_col'&&g!==RIBG){mhHideOthers(g);if(MHM[g]&&!(PWP&&PWP.id===MHM[g]))setTimeout(()=>mhOpen(g),0)}else if(g===RIBG&&MHM[g]&&MHM[g]!=='-'&&$(MHM[g]).hidden&&$('mhApp').hidden)setTimeout(()=>mhOpen(g),0);if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
+function ribGo(g){const A=$('app');if(g==='db'){dbOpen();return}if(g!=='_col'&&g!==RIBG){mhHideOthers(g);if(MHM[g]&&!(PWP&&PWP.id===MHM[g]))setTimeout(()=>mhOpen(g),0)}else if(g===RIBG&&MHM[g]&&MHM[g]!=='-'&&$(MHM[g]).hidden&&$('mhApp').hidden)setTimeout(()=>mhOpen(g),0);if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b)ribGo(b.dataset.rg)});
+// ───── Dashboard: live summary of every module (refreshes while visible)
+MHW.db=['dbApp'];let dbTm=0;
+const dbTry=f=>{try{return f()}catch(e){return{st:['idle','Not available'],k:[],note:[String(e&&e.message||e)]}}};
+const dbD=ms=>ms?new Date(ms).toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'}):'—';
+function dbData(){const C=[];
+ C.push(['bd',dbTry(()=>{const f=RS?RS.ck.filter(c=>c.u>1).length:0,sp=RS&&RS.SP?RS.SP.sp:[];
+  return{st:!AL?['idle','Not started']:!RS?['warn','Alignment only']:f?['bad',f+' check(s) failing']:['ok','All checks pass'],
+   k:[['Bridge length',AL?fx(AL.L,1)+' m':'—'],['Spans',sp.length?sp.length+' × '+sp.map(v=>fx(v,1)).join(' + ')+' m':'—'],['Deck width',RS&&RS.D?fx(RS.D.W,2)+' m':'—'],['Current step',typeof cur==='number'&&STEPS[cur]?cur+' · '+STEPS[cur]:'—']],
+   steps:STEPS.map((n,i)=>{const e=$('st'+i);return[i,n,e?e.textContent.trim():'',e?e.className:'']})}})]);
+ C.push(['sw',dbTry(()=>{const v=SW.v||{},R=SWR,m3=v.m3||{n:[],l:[]},ck=R&&R.ck?R.ck:[],w=ck.filter(c=>c.st&&c.st!=='ok').length;
+  return{st:!SW.on&&!(m3.n||[]).length?['idle','Not started']:!R?['warn','Not calculated']:w?['warn',w+' warning(s)']:['ok','Design OK'],
+   k:[['Design standard',v.std||'—'],['Catchments',R&&R.X?R.X.length:'—'],['Network nodes',(m3.n||[]).length],['Network links',(m3.l||[]).length]],
+   note:ck.filter(c=>c.st&&c.st!=='ok').slice(0,3).map(c=>['med',c.n+': '+c.d])}})]);
+ C.push(['fd',dbTry(()=>{const A=FD.acts||[],r=fdRange(),lk=Object.keys(FD.map||{}).length,now=Date.now(),done=A.filter(x=>x.f<=now).length;
+  return{st:!A.length?['idle','No schedule']:lk?['ok',lk+' linked']:['warn','Not linked to 3D'],
+   k:[['Schedule',FD.name||'—'],['Activities',A.length],['Start',r?dbD(r[0]):'—'],['Finish',r?dbD(r[1]):'—'],['Linked to 3D',lk],['Complete (by date)',A.length?Math.round(done/A.length*100)+' %':'—']],
+   bar:A.length?done/A.length:null}})]);
+ C.push(['ca',dbTry(()=>{if(!CA)return{st:['idle','Not opened'],k:[['Clash tests','—'],['Active clashes','—']]};
+  const S=(CA.tests||[]).map(caStats),t=k=>S.reduce((a,s)=>a+(s[k]||0),0),op=(CA.issues||[]).filter(i=>i.st!=='closed'&&i.st!=='solved').length;
+  return{st:!S.length?['idle','No tests']:t('n')?['bad',t('n')+' active clash(es)']:['ok','Clash-free'],
+   k:[['Clash tests',S.length],['Active clashes',t('n')],['New',t('nw')],['Groups',t('g')],['Resolved groups',t('res')],['Open issues',op]]}})]);
+ C.push(['cm',dbTry(()=>{const T=cmTot(),np=(CM.prime||[]).length,nc=(CM.com||[]).length;
+  return{st:!np&&!nc?['idle','No contracts']:T.margin<0?['bad','Negative margin']:T.pendCO?['warn','Pending changes']:['ok','On track'],
+   k:[['Original contract',cmM(T.orig)],['Revised contract',cmM(T.rev)],['Approved COs',cmM(T.apCO)],['Pending COs',cmM(T.pendCO)],['Committed',cmM(T.committed)],['Projected margin',cmM(T.margin)]]}})]);
+ C.push(['co',dbTry(()=>{const R=coCalc(),b=+CO.bud||0;
+  return{st:!CO.lines.length?['idle','No lines']:b&&R.tot>b?['bad','Over carbon budget']:['ok','Within budget'],
+   k:[['Total',coN(R.tot)+' tCO₂e'],['A1–A3 materials',coN(R.a13)+' tCO₂e'],['A4 transport',coN(R.a4)+' tCO₂e'],['A5 site',coN(R.a5w+R.a5e)+' tCO₂e'],['Lines',CO.lines.length],['Budget',b?coN(b)+' tCO₂e':'—']],
+   bar:b?Math.min(1,R.tot/b):null}})]);
+ C.push(['fm',dbTry(()=>{const B=FM.b||[],M=fmMetrics(B,FM.site),S=fmStats();
+  return{st:!B.length?['idle','No buildings']:M.bad?['bad',M.bad+' non-compliant']:['ok','Compliant'],
+   k:[['Buildings',B.length],['GFA',fx(M.gfa||0,0)+' m²'],['FAR',fx(M.far||0,2)],['Site coverage',fx((M.cov||0)*100,1)+' %'],['Dwellings',M.units||0],['Max height',fx(M.hm||0,1)+' m']],
+   note:S&&S.lbl?[['low','Last analysis: '+S.lbl]]:[]}})]);
+ C.push(['sc',dbTry(()=>{const P=SC.po||[],c=s=>P.filter(p=>p.st===s).length,R=scRisks(),T=scCost().T,hi=R.filter(r=>r[0]==='high').length;
+  return{st:!P.length&&!(SC.sup||[]).length?['idle','Not started']:hi?['bad',hi+' high risk(s)']:R.length?['warn',R.length+' risk(s)']:['ok','No risks'],
+   k:[['Suppliers',(SC.sup||[]).length],['Purchase orders',P.length],['Pending approval',c('pending')],['In transit',c('ordered')+c('shipped')],['Committed',sc$(T.com)],['Budget',sc$(T.bud)]],
+   bar:T.bud?Math.min(1,T.com/T.bud):null,note:R.slice(0,3).map(r=>[r[0],r[1]+' – '+r[2]])}})]);
+ C.push(['dc',dbTry(()=>{const n=DCD.d.length,sz=DCD.d.reduce((a,d)=>a+(+d.s||0),0),last=DCD.d.reduce((a,d)=>Math.max(a,d.at||0),0);
+  return{st:n?['ok',n+' file(s)']:['idle','Empty'],k:[['Folders',Math.max(0,DCD.f.length-1)],['Files',n],['Size',fx(sz/1048576,1)+' MB'],['Last upload',dbD(last)]]}})]);
+ C.push(['ps',dbTry(()=>({st:['ok','Configured'],k:[['Users',US.users.length],['Roles',US.roles.length],['Groups',US.groups.length],['Workflow',!$('wfNav').hidden?'On':'Off']]}))]);
+ return C}
+function dbRender(){const B=$('dbB');if(!B||$('dbApp').hidden)return;const E=dwE,D=dbData(),sc=B.scrollTop;
+ const cnt=s=>D.filter(([,d])=>d.st&&d.st[0]===s).length;
+ B.innerHTML=`<div class="dbtop"><div><b>${D.length}</b><span>Modules</span></div><div><b style="color:#3fb950">${cnt('ok')}</b><span>On track</span></div><div><b style="color:#d29922">${cnt('warn')}</b><span>Need attention</span></div><div><b style="color:#f85149">${cnt('bad')}</b><span>Issues</span></div><div><b style="color:#8b949e">${cnt('idle')}</b><span>Not started</span></div></div>
+ <div class="dbg">${D.map(([g,d],i)=>{const r=RIB.find(x=>x[0]===g)||[g,'📄',g,''];
+  return`<section class="dbc" style="--c:${MHC[i%MHC.length]}"><header><i>${r[1]}</i><b>${E(r[2])}</b><span class="dbs ${d.st[0]}">${E(d.st[1])}</span></header>
+  <div class="dbk">${(d.k||[]).map(([a,b])=>`<div><span>${E(a)}</span><b title="${E(String(b))}">${E(String(b))}</b></div>`).join('')}</div>
+  ${d.bar!=null?`<div class="dbbar"><i style="width:${Math.round(d.bar*100)}%"></i></div>`:''}
+  ${d.steps?`<div class="dbch">${d.steps.map(([k,n,t,c])=>`<button data-dbs="${k}" class="${/✗/.test(t)?'er':t?'ok':''}" title="${E(n)}">${k} ${E(n.replace(/^[^\w(]+\s/,'').split(' ')[0])}${t?' '+E(t):''}</button>`).join('')}</div>`:''}
+  ${d.note&&d.note.length?`<ul class="dbn">${d.note.map(([l,t])=>`<li class="${l}">${E(t)}</li>`).join('')}</ul>`:''}
+  <footer><button data-dbg="${g}">Open ▸</button></footer></section>`}).join('')}</div>`;
+ B.scrollTop=sc;$('dbAt').textContent='Updated '+new Date().toLocaleTimeString()}
+function dbOpen(){mhHideOthers('db');const A=$('app'),a=$('dbApp'),rb=$('cmdBar')&&$('cmdBar').offsetWidth?$('cmdBar'):$('rib');A.classList.remove('ribx');RIBG='db';localStorage.pbRib='db';
+ a.hidden=false;ribRender();a.style.left=(rb&&rb.offsetWidth?Math.round(rb.getBoundingClientRect().right):0)+'px';dbRender();clearInterval(dbTm);dbTm=setInterval(()=>{if($('dbApp').hidden){clearInterval(dbTm);return}if($('dbAuto').checked)dbRender()},3000)}
+function dbGo(g,f){$('dbApp').hidden=true;clearInterval(dbTm);ribGo(g);if(f)setTimeout(f,80)}
+$('dbB').addEventListener('click',e=>{const o=e.target.closest('[data-dbg]');if(o){dbGo(o.dataset.dbg);return}
+ const s=e.target.closest('[data-dbs]');if(s){const k=s.dataset.dbs;dbGo('bd',()=>{$('mhApp').hidden=true;const b=document.querySelector(`#bdList button[data-i="${k}"]`);if(b)b.click();setTimeout(ribRender,60)})}});
+$('dbR').addEventListener('click',dbRender);
+$('dbX').addEventListener('click',()=>dbGo('bd'));
+addEventListener('storage',()=>dbRender());addEventListener('focus',()=>dbRender());
+if(RIBG==='db')setTimeout(dbOpen,300);
+
 $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-rs]');if(b){const S=ribSubs(RIBG)[+b.dataset.rs];if(S){S[2]();setTimeout(ribRender,60)}return}
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
  if(e.target.closest('#bdList button')){RIBDD=false;localStorage.pbRibDD='0';setTimeout(ribRender,0);return}
