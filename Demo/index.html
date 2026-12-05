@@ -595,20 +595,53 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #scApp h4{margin:12px 0 5px;color:#e6edf3;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#scApp h4 button,#scApp h4 select{padding:2px 8px;font-size:12px;width:auto!important}
 #scApp table.sc{margin-top:0;width:100%}#scApp table.sc td,#scApp table.sc th{text-align:left;vertical-align:middle;padding:3px 6px}#scApp table.sc th{background:#161b22}#scApp table.sc .n{text-align:right;white-space:nowrap}#scApp table.sc td button{padding:1px 6px;font-size:12px}
 #scApp table.sc td input,#scApp table.sc td select{width:100%!important;min-width:70px;padding:2px 4px;font-size:12.5px;display:inline-block!important}#scApp table.sc td input[type=checkbox]{width:auto!important;min-width:0}#scApp input.n{text-align:right}
+#scApp{position:fixed;inset:0;z-index:5000;background:#0d1117;display:flex;flex-direction:column}#scApp[hidden]{display:none}#scApp .pssc{flex:1;overflow:auto;padding:8px 12px;font-size:13px}
+#scApp .usn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#30363d;color:#c9d1d9;font-size:11px;text-align:center}#scTabs .on .usn{background:#fff;color:#c000c0}
+#scApp input,#scApp select{margin:0}#scApp button.cago{background:#238636;border-color:#2ea043;color:#fff}#scApp button.cadel{background:#5a1e1e;border-color:#f85149;color:#fff}#scApp button:disabled{opacity:.45}#scApp a[data-a]{color:#58a6ff;cursor:pointer}
+#scApp h4{margin:12px 0 5px;color:#e6edf3;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#scApp h4 button,#scApp h4 select{padding:2px 8px;font-size:12px;width:auto!important}
+#scApp table.sc{margin-top:0;width:100%}#scApp table.sc td,#scApp table.sc th{text-align:left;vertical-align:middle;padding:3px 6px}#scApp table.sc th{background:#161b22}#scApp table.sc .n{text-align:right;white-space:nowrap}#scApp table.sc td button{padding:1px 6px;font-size:12px}
+#scApp table.sc td input,#scApp table.sc td select{width:100%!important;min-width:70px;padding:2px 4px;font-size:12.5px;display:inline-block!important}#scApp table.sc td input[type=checkbox]{width:auto!important;min-width:0}#scApp input.n{text-align:right}
+#scApp .pssc{padding:0!important;overflow:hidden!important}#scApp .fmw{display:flex;height:100%;min-height:0}
+#scApp .fmhost{flex:1 1 auto;min-width:300px;position:relative;background:#0d1117}#scApp .fmv{position:absolute;inset:0}#scApp .fmv canvas{width:100%!important;height:100%!important;display:block}
+#scApp .fmp{flex:0 0 430px;max-width:46%;overflow:auto;padding:10px 14px;border-left:1px solid #30363d;background:#0d1117;color:#c9d1d9;font-size:13px}
+#scApp .fmp h3{font-size:14px;margin:14px 0 6px;color:#e6edf3}#scApp .fmp h3:first-child{margin-top:4px}#scApp .fmmut{color:#8b949e;font-size:12px;margin:4px 0}
+#scApp .fmrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;align-items:flex-end}#scApp .fmrow label,#scApp .fmp>label{display:flex;flex-direction:column;font-size:11.5px;color:#8b949e;gap:2px}
+#scApp .fmrow input:not([type=checkbox]),#scApp .fmrow select{width:108px;padding:3px 6px}#scApp .fmp>label{margin:8px 0}#scApp .fmp input[type=range]{width:100%}#scApp label.cack{flex-direction:row!important;align-items:center}
+#scApp .tbkr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}#scApp .co3sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#scApp .co3leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:6px 0}
+#scApp .fmkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0}#scApp .fmkpi>div{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:6px 8px}
+#scApp .fmkpi b{display:block;font-size:16px;color:#e6edf3}#scApp .fmkpi span{font-size:11px;color:#8b949e}#scApp .fmkpi .ok{border-color:#2ea043}#scApp .fmkpi .ok b{color:#56d364}#scApp .fmkpi .bad{border-color:#f85149}#scApp .fmkpi .bad b{color:#ff7b72}
+#scApp table.fmt{width:100%;border-collapse:collapse;font-size:12px}#scApp .fmt th,#scApp .fmt td{padding:3px 6px;border-bottom:1px solid #21262d;text-align:left}#scApp .fmt th{background:#161b22}#scApp .fmt tr[data-sel]{cursor:pointer}#scApp .fmt tr.on td{background:#1f6feb33}
+#scApp .fmtools{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;z-index:2}#scApp .fmtools button{width:36px;height:34px;font-size:17px;padding:0;background:#161b22e6;border:1px solid #30363d;border-radius:6px;color:#e6edf3}
+#scApp .fmtools button.on{background:#1f6feb;border-color:#58a6ff}#scApp .fmtools span{height:6px}
+#scApp .fmsrch{position:absolute;left:56px;top:10px;width:min(380px,70%);background:#161b22f2;border:1px solid #30363d;border-radius:8px;z-index:4;box-shadow:0 8px 24px #0008;color:#e6edf3}#scApp .fmsrr{display:flex;gap:4px;padding:6px}#scApp .fmsrr input{flex:1;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e6edf3;padding:6px 8px;font-size:13px}#scApp .fmsrr button{background:none;border:0;color:#8b949e;cursor:pointer}#scApp .fmsrl{max-height:300px;overflow-y:auto;overflow-x:hidden}#scApp .fmsrl button>span:last-child{min-width:0;flex:1}#scApp .fmsrl button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #21262d;color:#e6edf3;padding:6px 10px;cursor:pointer;font-size:12.5px}#scApp .fmsrl button:hover,#scApp .fmsrl button.on{background:#1f6feb33}#scApp .fmsrl small{display:block;color:#8b949e;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scApp .fmsrm{padding:6px 10px;color:#8b949e;font-size:11.5px;border-top:1px solid #21262d}
+#scApp .fmhint{position:absolute;left:56px;top:10px;background:#161b22ee;border:1px solid #30363d;border-radius:6px;padding:6px 10px;color:#e6edf3;font-size:12.5px;z-index:2;max-width:60%}
+#scApp .fmopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}#scApp .fmopt{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:2px;font-size:11.5px}
+#scApp .fmopt svg{width:100%;height:130px;background:#0d1117;border-radius:4px}#scApp .fmopt b{color:#e6edf3;font-size:12.5px}#scApp .fmopt span{color:#8b949e}
+#scApp .fmwr{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:6px 0}#scApp .fmrose{width:230px;flex:none;background:#0d1117;border:1px solid #30363d;border-radius:8px}#scApp .fmrose path:hover{opacity:.75}
+@media(max-width:900px){#scApp .fmw{flex-direction:column}#scApp .fmhost{min-height:55vh}#scApp .fmp{max-width:none;flex:1 1 auto;border-left:0}}
+#scApp .fmv::after{content:attr(data-attr);position:absolute;right:6px;bottom:4px;font-size:10px;color:#e6edf3;background:#0d1117aa;padding:1px 5px;border-radius:3px;pointer-events:none}
+#scApp .fmv[data-attr=""]::after{display:none}
 #scApp .schd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 8px}#scApp .schd h3{margin:0;font-size:18px}#scApp .schd>span{color:#8b949e;font-size:12px}
 #scApp .scclk{display:inline-flex;align-items:center;gap:4px;color:#c9d1d9!important;font-size:12px}#scApp .scclk button{padding:2px 7px;font-size:11px}
 #scApp .istip{background:#1c2a3a;border-left:3px solid #d29922;padding:6px 10px;border-radius:4px;margin:8px 0;color:#c9d1d9}#scApp .tbkmut{color:#8b949e;font-size:12px}
 #scApp .tbkr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}#scApp .scsm{display:block;color:#8b949e;font-size:10px;font-weight:normal}
-#scApp table.sc input{width:80px}#scApp table.sc td,#scApp table.sc th{white-space:nowrap}#scApp .pssc{overflow:auto}
+#scApp table.sc input{width:72px}#scApp table.sc td,#scApp table.sc th{white-space:nowrap}
 #scApp .scbar{display:inline-block;width:70px;height:8px;background:#21262d;border-radius:4px;overflow:hidden;vertical-align:middle}#scApp .scbar i{display:block;height:100%}
 #scApp .sc3b{display:flex;flex-direction:column;gap:2px}#scApp .sc3b .scbar{width:100%}
 #scApp .scflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 16px}#scApp .scflow span{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:4px 10px;font-size:12px}#scApp .scflow b{color:#d29922}
-#scApp .scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:1300px}#scApp .scgrid .pshmt{width:auto;margin:0}#scApp .pshmt{aspect-ratio:auto;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center}
+#scApp .scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}#scApp .scgrid .pshmt{width:auto;margin:0}#scApp .pshmt{aspect-ratio:auto;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:2px solid #30363d;border-top:6px solid var(--c);background:#161b22;color:#e6edf3;cursor:pointer;text-align:center}
 #scApp .pshmt:hover{border-color:var(--c);transform:translateY(-2px)}#scApp .pshmt i{font-style:normal;font-size:30px}#scApp .pshmt span{font-size:12px;color:#8b949e}
 #scApp .sclog{max-height:200px;overflow:auto;font-size:12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:6px 10px}#scApp .sclog small{color:#8b949e;margin-right:6px}
 #scApp .scw{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#c9d1d9;margin:6px 0}#scApp .scw input{width:56px}
-#scApp .scmapw{position:relative;margin:6px 0 10px}#scMap{height:420px;border:1px solid #30363d;border-radius:8px}
-#scApp .scleg{position:absolute;right:10px;bottom:10px;z-index:500;background:#161b22e0;border:1px solid #30363d;border-radius:6px;padding:4px 8px;font-size:11px;display:flex;gap:10px}
+#scMap{position:absolute;inset:0;background:#0d1117}#scApp .fmtools{z-index:1001}#scApp .fmhint{z-index:1001}#scApp .fmp{flex:0 0 600px;max-width:62%}#scApp.scwide .fmp{flex-basis:78%;max-width:85%}
+#scApp .fmp h3{text-transform:uppercase;letter-spacing:.4px;font-size:12.5px;color:#e6edf3;border-bottom:1px solid #21262d;padding-bottom:4px}#scApp table.sc{display:block;overflow-x:auto;max-width:100%}
+#scApp .scdate{position:sticky;top:-10px;z-index:5;display:flex;align-items:center;gap:6px;margin:-10px -14px 6px;padding:7px 14px;background:#161b22;border-bottom:1px solid #30363d;font-size:12px}#scApp .scdate button{padding:2px 8px;font-size:11px}#scApp .scdemo{border-left:3px solid #d29922;padding-left:8px}
+#scApp .fmkpi .hl{border-color:#d29922}#scApp .fmkpi .hl b{color:#e3b341}#scApp .fmkpi .pe{border-color:#d29922}#scApp tr[data-sid],#scApp tr[data-loc]{cursor:pointer}#scApp tr.on td{background:#1f6feb33}
+#scApp .scsrch{position:absolute;left:56px;top:10px;z-index:1001;display:flex;gap:4px;background:#161b22ee;border:1px solid #30363d;border-radius:6px;padding:4px}#scApp .scsrch input{width:260px}#scApp .scsrch[hidden]{display:none}
+.scmk.on span{box-shadow:0 0 0 4px #58a6ff66,0 2px 6px #000a;transform:scale(1.15)}#scApp .leaflet-popup-content button{margin-top:6px;padding:2px 8px;font-size:11px}
+@media(max-width:900px){#scApp .fmp{max-width:none}}
+#scApp .scleg{position:absolute;left:10px;bottom:10px;z-index:1000;background:#161b22e0;border:1px solid #30363d;border-radius:6px;padding:4px 8px;font-size:11px;display:flex;gap:10px}
 .scmk span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#161b22;border:2px solid;font-size:14px;box-shadow:0 2px 6px #000a}
 #scApp .scgantt{position:relative;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:8px 10px 4px 190px;margin:6px 0}
 #scApp .scgin{position:relative}#scApp .scgr{position:relative;display:flex;align-items:center;height:22px;border-bottom:1px dashed #21262d}#scApp .scgl{position:absolute;left:-180px;width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
@@ -1117,7 +1150,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 </div>
 <div id="scApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#d29922">🚚 Partha Supply Chain</b><div id="scTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="scApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="scClose" class="dwy">✕ Close</button></div>
-  <div class="pssc" id="scBody"></div>
+  <div class="pssc" id="scBody"><div class="fmw"><div class="fmhost" id="scHost"><div id="scMap"></div><div class="fmtools" id="scTools"><button data-v="nav" title="Pan / select a supplier">🖐</button><button data-v="add" title="Add a supplier – click on the map">🏭</button><span></span><button data-v="srch" title="Search a place, address or lat, lon">🔍</button><button data-v="bm" title="Basemap – choose a global map">🗺</button><button data-v="fit" title="Zoom to the whole supply network">⌖</button><button data-v="site" title="Zoom to the bridge site">🏗</button><button data-v="lanes" title="Show / hide all supplier lanes">🛣</button><button data-v="wide" title="Wider data panel">⇔</button></div><div class="fmhint" id="scHint" hidden></div><div class="scsrch" id="scSrch" hidden><input id="scQ" placeholder="Search place / address / lat, lon…"><button data-v="go">Go</button></div><div class="scleg"><span>🏗 Site</span><span>🏭 Supplier</span><span style="color:#d29922">━ In transit</span><span style="color:#58a6ff">┅ Ordered</span><span>🚚🚆🚢 Shipment</span></div></div><div class="fmp" id="scP"></div></div></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -8062,9 +8095,10 @@ function psHome(){$('psApp').hidden=false;try{pwFront('psApp')}catch(_){}psTab('
 $('psHM').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;const k=t.dataset.go;if(k==='users'||k==='roles'||k==='groups')usOpen(k);else psTab(k)});
 
 
-const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp',fm:'fmApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],fm:['fmApp'],sc:['scApp'],ps:['psApp'],dc:[]};let MHG=null;
+const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp',fm:'fmApp',sc:'scApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],fm:['fmApp'],sc:['scApp'],ps:['psApp'],dc:[]};let MHG=null;
 const MHC=['#2f81f7','#a371f7','#db6d28','#3fb950','#d29922','#ff00ff','#39c5cf','#f85149','#2ea043','#bc8cff','#e3b341','#58a6ff'];
 const MHD={
+ sc:{dash:['📊','KPIs, end-to-end flow, top risks and activity log'],dem:['📈','Bridge BOQ → MRP net requirements, need dates from 4D'],sup:['🏭','Vendor master on the map with weighted scorecards'],po:['🧾','Draft → approval → release → shipment → goods receipt'],inv:['📦','Stock on hand, safety stock, reorder point and EOQ'],log:['🚚','Live truck / rail / sea tracking from supplier to site'],fd:['🎬','Available-to-promise: delivery ETA vs. 4D activity start'],cost:['💰','Budget vs. committed vs. actual by material'],risk:['⚠','Late, single-source, stock-out and budget alerts'],co2:['🌱','A1–A3 materials + A4 transport by supplier choice'],rep:['📤','Excel workbook, CSV, printable report and backup']},
  fm:{design:['🏗','Site boundary, building massing, zoning and location'],gen:['✨','Generate and rank many massing options in seconds'],ctx:['🌍','Load surrounding buildings and roads from OpenStreetMap'],sun:['☀','Real-time sun position and shadows for any date and time'],hrs:['🌤','Direct sun hours on the ground (BRE 2 h test)'],sky:['🔆','Sky view factor / daylight potential'],wind:['🌬','Wind rose, rapid & detailed (CFD) wind, comfort criteria and streamlines'],noise:['🔊','Road traffic noise map'],area:['📐','GFA, FAR, coverage, dwellings and compliance'],prop:['🗂','Save, open and compare design proposals']},
  bd:{0:['🛣','Draw the road alignment on the map and terrain'],1:['🏗','Soil data, boreholes, piles and footings'],2:['🗼','Pier type, size and layout'],3:['🌉','Spans, girders and superstructure section'],4:['🟫','Deck slab, surfacing and cross-fall'],5:['🚧','Traffic barriers and parapets'],6:['⚖','Design loads and load combinations'],7:['🔩','Reinforcement design and drawings'],8:['📏','Bar bending schedule from the reinforcement'],9:['📐','General arrangement and detail drawings'],10:['📋','Design summary and quantities'],11:['📤','Export model, IFC and reports']},
  sw:{m3:['🧊','Model pipes, pits and channels in 3D on the terrain'],catch:['🗺','Catchment areas and runoff coefficients'],rain:['🌧','Design rainfall intensity and storm events'],deck:['🌉','Deck drainage – scuppers and gutter flow'],pipe:['🚰','Pipe sizing, capacity and hydraulic grade line'],chan:['〰','Open channels and culvert hydraulics'],river:['🌊','Waterway area, afflux and pier scour'],osd:['🛢','On-site detention storage sizing'],sum:['📋','Drainage results summary and report']},
@@ -8610,7 +8644,7 @@ function fmProp(n,bs,site){FM.props.push({n:n||'Proposal '+(FM.props.length+1),a
 })();
 
 // ===== Partha Supply Chain (SAP SCM / APO / IBP-style) =====
-const SCTABS=[['home','🏠 Overview'],['dem','📈 Demand / MRP'],['sup','🏭 Suppliers'],['po','🧾 Purchase orders'],['inv','📦 Inventory'],['log','🚚 Logistics'],['fd','🎬 4D / ATP'],['cost','💰 Cost'],['risk','⚠ Risk alerts'],['co2','🌱 Carbon'],['rep','📤 Reports']];
+const SCTABS=[['dash','📊 Dashboard'],['dem','📈 Demand / MRP'],['sup','🏭 Suppliers'],['po','🧾 Purchase orders'],['inv','📦 Inventory'],['log','🚚 Logistics'],['fd','🎬 4D / ATP'],['cost','💰 Cost'],['risk','⚠ Risk alerts'],['co2','🌱 Carbon'],['rep','📤 Reports']];
 // BOQ key -> procurement category, lead time (days), carbon factor, 4D activity regex, fallback offset (days from start)
 const SCK={pile:{c:'Piling',lt:21,f:'c32',re:/piling/i,o:0},fdn:{c:'Concrete',lt:3,f:'c32',re:/footing|pile cap/i,o:10},rebar:{c:'Reinforcement',lt:14,f:'rebar',re:/piling|footing|pile cap/i,o:0},
  sub:{c:'Concrete',lt:3,f:'c40',re:/abutment stem|pier column|wing|backwall|pier cap/i,o:20},brg:{c:'Bearings & joints',lt:56,f:'bearing',re:/bearings/i,o:40},
@@ -8620,9 +8654,10 @@ const SCDEMO=[{k:'pile',n:'Bored piles',q:480,u:'m',r:1200},{k:'fdn',n:'Foundati
  {k:'brg',n:'Bearings',q:16,u:'no.',r:6000},{k:'pcg',n:'Precast girders',q:380,u:'m³',r:1400},{k:'pt',n:'Prestressing',q:18,u:'t',r:7000},{k:'deck',n:'Deck slab concrete',q:720,u:'m³',r:900},
  {k:'bar',n:'Barriers',q:240,u:'m',r:600},{k:'jnt',n:'Expansion joints',q:24,u:'m',r:4000},{k:'ws',n:'Wearing surface',q:1440,u:'m²',r:40}];
 const SCST=[['draft','Draft','dr'],['pending','Pending approval','pen'],['approved','Approved','ok'],['ordered','Ordered','open'],['shipped','In transit','pen'],['delivered','Delivered','ok'],['rejected','Rejected','bad']];
-const SCLIM=250000;let SCMAP=null;
+const SCLIM=250000;let SCMAP=null,SCL=null,SCBL=null,SCTOOL='nav',SCFIT=1,SCFND=null;
 let SC=(()=>{try{return JSON.parse(localStorage.pbSC||'null')}catch(_){return null}})()||{};
-SC=Object.assign({tab:'home',sup:[],po:[],inv:{},ovr:{},w:{q:25,otif:25,price:25,co2:15,lt:10},dd:0,seq:4500000,log:[]},SC);
+SC=Object.assign({tab:'dash',sup:[],po:[],inv:{},ovr:{},w:{q:25,otif:25,price:25,co2:15,lt:10},dd:0,seq:4500000,log:[]},SC);
+if(SC.tab==='home')SC.tab='dash';
 function scSave(){try{localStorage.pbSC=JSON.stringify(SC)}catch(_){}}
 const scNow=()=>Date.now()+SC.dd*864e5,scD=t=>t?new Date(t).toISOString().slice(0,10):'–',sc$=v=>'$'+fm(v),scE=v=>dwE(String(v??''));
 function scSite(){try{if(typeof O!=='undefined'&&O&&isFinite(O.lat0)&&isFinite(O.lon0))return[O.lat0,O.lon0]}catch(_){}return[51.5074,-0.1278]}
@@ -8681,39 +8716,39 @@ function scRisks(){const R=[],t=scNow(),M=scMRP();
 function scCost(){const rows=scMRP().map(l=>{const P=SC.po.filter(p=>p.k===l.k&&p.st!=='rejected'),com=P.filter(p=>!['draft','pending'].includes(p.st)).reduce((a,p)=>a+p.q*p.price,0),act=P.filter(p=>p.st==='delivered').reduce((a,p)=>a+p.q*p.price,0);
  return{k:l.k,n:l.n,bud:l.bud,com,act,rem:l.bud-com}});const T=rows.reduce((a,r)=>({bud:a.bud+r.bud,com:a.com+r.com,act:a.act+r.act}),{bud:0,com:0,act:0});return{rows,T}}
 // ---- UI ----
-function scOpen(tab){scSeed();$('scApp').hidden=false;if(tab)SC.tab=tab;try{pwFront('scApp')}catch(_){}scRender()}
+function scOpen(tab){scSeed();$('scApp').hidden=false;if(tab&&tab!=='home')SC.tab=tab;$('scApp').classList.toggle('scwide',!!SC.wide);try{pwFront('scApp')}catch(_){}scMapInit();scRender();
+ setTimeout(()=>{if(!SCMAP)return;SCMAP.invalidateSize();if(SCFIT){SCFIT=0;scFit()}},80)}
 function scClose(){$('scApp').hidden=true}
 function scSt(st){const x=SCST.find(y=>y[0]===st)||[st,st,'dr'];return`<span class="cmst ${x[2]}">${x[1]}</span>`}
 function scBar(v,max,c){return`<span class="scbar"><i style="width:${Math.max(0,Math.min(100,max?v/max*100:0))}%;background:${c||'#2f81f7'}"></i></span>`}
 function scKPI(){const M=scMRP(),C=scCost(),R=scRisks(),P=SC.po.filter(p=>p.st!=='rejected'),dl=P.filter(p=>p.st==='delivered'),ot=dl.filter(p=>(scLate(p)||0)<=0).length,co=M.reduce((a,l)=>{const c=scCO2(l.k,l.q,l.sup);return a+c.a13+c.a4},0);
- return`<div class="cmkpis"><div class="cmk hl"><b>${M.length}</b><span>Materials planned</span></div><div class="cmk"><b>${P.length}</b><span>Purchase orders</span></div><div class="cmk ${P.filter(p=>p.st==='pending').length?'pe':''}"><b>${P.filter(p=>p.st==='pending').length}</b><span>Awaiting approval</span></div>
- <div class="cmk"><b>${P.filter(p=>p.st==='shipped').length}</b><span>In transit</span></div><div class="cmk ${dl.length&&ot<dl.length?'bad':'ok'}"><b>${dl.length?Math.round(ot/dl.length*100)+'%':'–'}</b><span>On-time delivery</span></div>
- <div class="cmk"><b>${sc$(C.T.com)}</b><span>Committed of ${sc$(C.T.bud)}</span></div><div class="cmk ${R.filter(r=>r[0]==='high').length?'bad':'ok'}"><b>${R.length}</b><span>Risk alerts (${R.filter(r=>r[0]==='high').length} high)</span></div><div class="cmk"><b>${fx(co,0)}</b><span>tCO₂e A1–A4</span></div></div>`}
-function scHead(t,sub){return`<div class="schd"><h3>${t}</h3><span>${sub||''}</span><span style="flex:1"></span><span class="scclk">📅 Plan date <b>${scD(scNow())}</b> <button data-a="day" data-v="-1">−1 d</button><button data-a="day" data-v="1">+1 d</button><button data-a="day" data-v="7">+1 wk</button>${SC.dd?'<button data-a="day" data-v="0">Today</button>':''}</span></div>${scDemo()?'<div class="istip">ℹ Using <b>sample bridge demand</b> – complete Bridge steps 0–5 to plan from your own BOQ. Build the 🎬 4D schedule to drive need dates.</div>':''}`}
-function scRender(){if(SCMAP){try{SCMAP.remove()}catch(_){}SCMAP=null}scTick();
+ return`<div class="fmkpi"><div class="hl"><b>${M.length}</b><span>Materials planned</span></div><div class=""><b>${P.length}</b><span>Purchase orders</span></div><div class="${P.filter(p=>p.st==='pending').length?'pe':''}"><b>${P.filter(p=>p.st==='pending').length}</b><span>Awaiting approval</span></div>
+ <div class=""><b>${P.filter(p=>p.st==='shipped').length}</b><span>In transit</span></div><div class="${dl.length&&ot<dl.length?'bad':'ok'}"><b>${dl.length?Math.round(ot/dl.length*100)+'%':'–'}</b><span>On-time delivery</span></div>
+ <div class=""><b>${sc$(C.T.com)}</b><span>Committed of ${sc$(C.T.bud)}</span></div><div class="${R.filter(r=>r[0]==='high').length?'bad':'ok'}"><b>${R.length}</b><span>Risk alerts (${R.filter(r=>r[0]==='high').length} high)</span></div><div class=""><b>${fx(co,0)}</b><span>tCO₂e A1–A4</span></div></div>`}
+function scHead(t,sub){return`<h3>${t}</h3>${sub?`<p class="fmmut">${sub}</p>`:''}`}
+function scTop(){return`<div class="scdate">📅 Plan date <b>${scD(scNow())}</b><span style="flex:1"></span><button data-a="day" data-v="-1">−1 d</button><button data-a="day" data-v="1">+1 d</button><button data-a="day" data-v="7">+1 wk</button>${SC.dd?'<button data-a="day" data-v="0">Today</button>':''}</div>${scDemo()?'<p class="fmmut scdemo">ℹ Using <b>sample bridge demand</b> – complete Bridge steps 0–5 to plan from your own BOQ, and build the 🎬 4D schedule to drive need dates.</p>':''}`}
+function scRender(){scTick();
  $('scTabs').innerHTML=SCTABS.map(([k,n])=>`<button data-t="${k}" class="${SC.tab===k?'on':''}">${n}</button>`).join('');
- const B=$('scBody'),f={home:scHome,dem:scDem,sup:scSup,po:scPO,inv:scInvT,log:scLogT,fd:scFD,cost:scCostT,risk:scRiskT,co2:scCO2T,rep:scRep}[SC.tab]||scHome;B.innerHTML=f();if(SC.tab==='log')scMap();scSave()}
-function scHome(){const T=[['dem','📈','Demand planning / MRP','Bridge BOQ → material requirements, need dates from 4D, lead-time offset','#2f81f7'],['sup','🏭','Suppliers & vendor scoring','Vendor master, weighted scorecards (quality, OTIF, price, carbon, lead time)','#a371f7'],
- ['po','🧾','Purchase orders & approvals','Draft → approval → release → shipment → goods receipt','#db6d28'],['inv','📦','Inventory & reorder','Stock on hand, safety stock, reorder point, EOQ','#3fb950'],['log','🚚','Deliveries & logistics map','Live truck/rail/sea tracking from supplier to site','#d29922'],
- ['fd','🎬','4D schedule link / ATP','Available-to-promise: delivery ETA vs. activity start','#ff00ff'],['cost','💰','Cost & budget','Budget vs. committed vs. actual by material','#39c5cf'],['risk','⚠','Supply risk alerts','Late, single-source, stock-out and budget risks','#f85149'],
- ['co2','🌱','Carbon of supply','A1–A3 materials + A4 transport by supplier choice','#2ea043'],['rep','📤','Reports & Excel','Workbook export, CSV and printable report','#bc8cff']];
- return scHead('🚚 Partha Supply Chain','Integrated planning – demand → supply → procurement → logistics → site')+scKPI()+
+ const B=$('scP'),f={dash:scHome,dem:scDem,sup:scSup,po:scPO,inv:scInvT,log:scLogT,fd:scFD,cost:scCostT,risk:scRiskT,co2:scCO2T,rep:scRep}[SC.tab]||scHome;const k=SC.tab+'|'+SC.dd;if(B._k!==SC.tab)B.scrollTop=0;B._k=SC.tab;B.innerHTML=scTop()+f();scMapUpd();scTB();scSave();try{setTimeout(ribRender,60)}catch(_){}}
+function scHome(){const R=scRisks(),c={high:'#f85149',med:'#d29922',low:'#58a6ff'};
+ return scHead('📊 Supply chain dashboard','Integrated planning – demand → supply network → procurement → logistics → site. The map shows the site, suppliers, active lanes and shipments in transit.')+scKPI()+
  `<div class="scflow">${['Demand plan','Supply network','Procure (PO)','Transport','Goods receipt','4D install'].map((x,i)=>`<span>${i+1}. ${x}</span>`).join('<b>➜</b>')}</div>
- <div class="scgrid">${T.map(([k,i,n,d,c])=>`<button class="pshmt" data-go="${k}" style="--c:${c}"><i>${i}</i><b>${n}</b><span>${d}</span></button>`).join('')}</div>
- <h4>Activity log</h4><div class="sclog">${SC.log.slice(0,12).map(([t,x])=>`<div><small>${scD(t)}</small> ${scE(x)}</div>`).join('')||'<i>No activity yet</i>'}</div>`}
+ <div class="tbkr"><button class="dwy" data-a="mrp">▶ Run MRP</button><button data-a="hub">🏠 All tools</button><button data-go="log">🚚 Shipments</button><button data-go="rep">📤 Export</button></div>
+ <h3>⚠ Top risks (${R.length})</h3><div class="scrisks">${R.slice(0,5).map(r=>`<div class="scrisk" style="border-left-color:${c[r[0]]}"><b style="color:${c[r[0]]}">${r[0].toUpperCase()}</b><span><b>${r[1]}</b> – ${scE(r[2])}</span><button data-go="${r[3]}">▸</button></div>`).join('')||'<p class="fmmut">✔ No supply risks detected.</p>'}${R.length>5?`<button data-go="risk">All ${R.length} alerts ▸</button>`:''}</div>
+ <h3>🕘 Activity log</h3><div class="sclog">${SC.log.slice(0,12).map(([t,x])=>`<div><small>${scD(t)}</small> ${scE(x)}</div>`).join('')||'<i>No activity yet</i>'}</div>`}
 function scDem(){const M=scMRP(),t=scNow();
  return scHead('📈 Demand planning / MRP','Gross requirement + safety stock − on hand − open orders = net requirement')+
- `<div class="tbkr"><button class="cago" data-a="mrp">▶ Run MRP – create draft POs</button><button data-a="ovr0">↺ Reset quantities to BOQ</button>${scActs().length?'':'<button data-a="fd4">🎬 Build 4D schedule</button>'}</div>
- <table class="sc"><tr><th>Material</th><th>Category</th><th>Gross req.</th><th>Safety</th><th>On hand</th><th>Open PO</th><th>Net req.</th><th>Need date (4D)</th><th>Lead time</th><th>Order by</th><th>Pref. supplier</th><th></th></tr>
+ `<div class="tbkr"><button class="dwy" data-a="mrp">▶ Run MRP – create draft POs</button><button data-a="ovr0">↺ Reset quantities to BOQ</button>${scActs().length?'':'<button data-a="fd4">🎬 Build 4D schedule</button>'}</div>
+ <table class="sc fmt"><tr><th>Material</th><th>Category</th><th>Gross req.</th><th>Safety</th><th>On hand</th><th>Open PO</th><th>Net req.</th><th>Need date (4D)</th><th>Lead time</th><th>Order by</th><th>Pref. supplier</th><th></th></tr>
  ${M.map(l=>`<tr><td><b>${scE(l.n)}</b><small class="scsm">${scE(l.act)}</small></td><td>${l.cat}</td><td><input type="number" data-f="ovr" data-k="${l.k}" value="${fx(l.q,1)}" step="any"> ${l.u}</td><td>${fx(l.ss,1)}</td><td>${fx(l.oh,1)}</td><td>${fx(l.open,1)}</td>
  <td><b style="color:${l.net>0?'#ffa657':'#56d364'}">${fx(l.net,1)}</b></td><td>${scD(l.need)}</td><td>${l.lt} d</td><td style="color:${l.net>0&&l.rel<t?'#f85149':''}">${l.net>0?scD(l.rel):'–'}</td><td>${l.sup?scE(l.sup.n):'<i>none</i>'}</td>
  <td>${l.net>0?`<button data-a="po1" data-k="${l.k}">+ PO</button>`:'✔'}</td></tr>`).join('')}</table>`}
 function scSup(){const W=SC.w,ks=Object.keys(SCK);
  return scHead('🏭 Suppliers & vendor scoring','Weighted scorecard – edit any value')+
  `<div class="scw">Weights: ${[['q','Quality'],['otif','OTIF'],['price','Price'],['co2','Carbon'],['lt','Lead time']].map(([k,n])=>`<label>${n} <input type="number" data-f="w" data-k="${k}" value="${W[k]}" min="0" max="100"></label>`).join('')}</div>
- <div class="tbkr"><button data-a="supadd">+ Add supplier</button><button data-a="supseed">↺ Re-seed around site</button></div>
- <table class="sc"><tr><th>ID</th><th>Supplier</th><th>Category</th><th>Lat</th><th>Lon</th><th>km to site</th><th>Mode</th><th>Quality</th><th>OTIF %</th><th>Price ×</th><th>Carbon ×</th><th>LT ± d</th><th>Score</th><th></th></tr>
- ${SC.sup.map((s,i)=>{const sc=scScore(s),km=scKm([s.lat,s.lon],scSite());return`<tr><td>${s.id}</td><td><input data-f="sup" data-i="${i}" data-k="n" value="${scE(s.n)}" style="min-width:160px"></td>
+ <div class="tbkr"><button data-a="supadd">+ Add supplier</button><button data-a="supmap">🏭 Click on map to add</button><button data-a="supseed">↺ Re-seed around site</button></div>
+ <table class="sc fmt"><tr><th>ID</th><th>Supplier</th><th>Category</th><th>Lat</th><th>Lon</th><th>km to site</th><th>Mode</th><th>Quality</th><th>OTIF %</th><th>Price ×</th><th>Carbon ×</th><th>LT ± d</th><th>Score</th><th></th></tr>
+ ${SC.sup.map((s,i)=>{const sc=scScore(s),km=scKm([s.lat,s.lon],scSite());return`<tr data-sid="${s.id}" class="${SC.selS===s.id?'on':''}"><td><a href="#" data-a="zs" data-id="${s.id}" title="Zoom to on map">${s.id}</a></td><td><input data-f="sup" data-i="${i}" data-k="n" value="${scE(s.n)}" style="min-width:160px"></td>
  <td><select data-f="sup" data-i="${i}" data-k="c">${[...new Set(ks.map(k=>SCK[k].c))].map(c=>`<option ${c===s.c?'selected':''}>${c}</option>`).join('')}</select></td>
  ${['lat','lon'].map(k=>`<td><input type="number" step="any" data-f="sup" data-i="${i}" data-k="${k}" value="${s[k]}" style="width:82px"></td>`).join('')}<td>${fm(km)}</td>
  <td><select data-f="sup" data-i="${i}" data-k="mode">${['road','rail','sea'].map(m=>`<option ${m===s.mode?'selected':''}>${m}</option>`).join('')}</select></td>
@@ -8723,15 +8758,15 @@ function scSup(){const W=SC.w,ks=Object.keys(SCK);
 function scPO(){const P=SC.po.slice().reverse(),nx={draft:[['pending','Submit']],pending:[['approved','✔ Approve'],['rejected','✕ Reject']],approved:[['ordered','📨 Release to vendor']],ordered:[['shipped','🚚 Ship']],shipped:[['delivered','📥 Goods receipt']]};
  const F=SC.pof||'all';
  return scHead('🧾 Purchase orders & approvals',`Release strategy: ≤ $${fm(SCLIM)} buyer, above → project manager`)+
- `<div class="tbkr"><button class="cago" data-a="mrp">▶ Run MRP</button><button data-a="poall" data-v="pending">Submit all drafts</button><button data-a="poall" data-v="approved">Approve all pending</button><button data-a="poall" data-v="ordered">Release all approved</button>
+ `<div class="tbkr"><button class="dwy" data-a="mrp">▶ Run MRP</button><button data-a="poall" data-v="pending">Submit all drafts</button><button data-a="poall" data-v="approved">Approve all pending</button><button data-a="poall" data-v="ordered">Release all approved</button>
  <select data-f="pof">${['all',...SCST.map(x=>x[0])].map(s=>`<option ${s===F?'selected':''} value="${s}">${s==='all'?'All statuses':SCST.find(x=>x[0]===s)[1]}</option>`).join('')}</select></div>
- <table class="sc"><tr><th>PO</th><th>Material</th><th>Supplier</th><th>Qty</th><th>Price</th><th>Value</th><th>Status</th><th>Need</th><th>ETA</th><th>Δ days</th><th>Approved by</th><th>Actions</th></tr>
+ <table class="sc fmt"><tr><th>PO</th><th>Material</th><th>Supplier</th><th>Qty</th><th>Price</th><th>Value</th><th>Status</th><th>Need</th><th>ETA</th><th>Δ days</th><th>Approved by</th><th>Actions</th></tr>
  ${P.filter(p=>F==='all'||p.st===F).map(p=>{const s=scSupOf(p.sup),d=scLate(p);return`<tr><td>${p.id}</td><td>${scE(p.n)}</td><td>${p.st==='draft'?`<select data-f="posup" data-id="${p.id}">${SC.sup.filter(x=>x.c===SCK[p.k].c).map(x=>`<option value="${x.id}" ${x.id===p.sup?'selected':''}>${scE(x.n)}</option>`).join('')}</select>`:scE(s?s.n:p.sup)}</td>
  <td>${p.st==='draft'?`<input type="number" step="any" data-f="poq" data-id="${p.id}" value="${p.q}" style="width:80px">`:fx(p.q,1)} ${p.u}</td><td>${fm(p.price)}</td><td>${sc$(p.q*p.price)}</td><td>${scSt(p.st)}</td><td>${scD(p.need)}</td><td>${scD(p.dlv||p.eta)}</td>
  <td style="color:${d>0?'#f85149':d!=null?'#56d364':''}">${d==null?'–':(d>0?'+':'')+d}</td><td>${scE(p.appr)}</td><td>${(nx[p.st]||[]).map(([to,n])=>`<button data-a="adv" data-id="${p.id}" data-v="${to}">${n}</button>`).join('')}${['draft','rejected'].includes(p.st)?`<button class="cadel" data-a="podel" data-id="${p.id}">✕</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="12"><i>No purchase orders – run MRP on the Demand tab.</i></td></tr>'}</table>`}
 function scInvT(){const M=scMRP(),S=150;
  return scHead('📦 Inventory & reorder','ROP = daily usage × lead time + safety stock · EOQ = √(2·D·S / H), S = $150/order, H = 20%/yr of unit price')+
- `<table class="sc"><tr><th>Material</th><th>On hand</th><th>Issued to site</th><th>Safety stock</th><th>Daily usage</th><th>Reorder point</th><th>EOQ</th><th>Open PO</th><th>Status</th><th>Issue</th></tr>
+ `<table class="sc fmt"><tr><th>Material</th><th>On hand</th><th>Issued to site</th><th>Safety stock</th><th>Daily usage</th><th>Reorder point</th><th>EOQ</th><th>Open PO</th><th>Status</th><th>Issue</th></tr>
  ${M.map(l=>{const inv=scInv(l.k),A=scActs().filter(a=>SCK[l.k].re.test(a.name)),days=A.reduce((a,x)=>a+(x.dur||0),0)||30,u=l.q/days,rop=u*l.lt+l.ss,eoq=Math.sqrt(2*l.q*S/(0.2*l.r||1)),pos=inv.oh+l.open,
  st=inv.iss>=l.q?['Complete','ok']:pos<rop&&l.net>0?['Reorder','bad']:inv.oh<l.ss&&inv.oh>0?['Below SS','pen']:['OK','ok'];
  return`<tr><td><b>${scE(l.n)}</b></td><td><input type="number" step="any" data-f="inv" data-k="${l.k}" data-p="oh" value="${fx(inv.oh,1)}" style="width:80px"> ${l.u}</td><td>${fx(inv.iss,1)} ${scBar(inv.iss,l.q,'#3fb950')}</td>
@@ -8739,19 +8774,45 @@ function scInvT(){const M=scMRP(),S=150;
  <td>${inv.oh>0?`<button data-a="iss" data-k="${l.k}">Issue all</button>`:''}</td></tr>`}).join('')}</table>`}
 function scLogT(){const P=SC.po.filter(p=>['ordered','shipped','delivered'].includes(p.st)),t=scNow();
  return scHead('🚚 Deliveries & logistics','Track shipments from vendor to site (Transportation Management)')+
- `<div class="scmapw"><div id="scMap"></div><div class="scleg"><span>🏗 Site</span><span>🏭 Supplier</span><span>🚚 In transit</span><span>Lines = active lanes</span></div></div>
- <table class="sc"><tr><th>PO</th><th>Material</th><th>From</th><th>Mode</th><th>km</th><th>Shipped</th><th>ETA</th><th>Progress</th><th>Status</th><th></th></tr>
+ `<p class="fmmut">◀ Shipments move live on the map – use “+1 d / +1 wk” above to simulate transit. Click a row to locate it.</p>
+ <table class="sc fmt"><tr><th>PO</th><th>Material</th><th>From</th><th>Mode</th><th>km</th><th>Shipped</th><th>ETA</th><th>Progress</th><th>Status</th><th></th></tr>
  ${P.map(p=>{const s=scSupOf(p.sup),km=s?scKm([s.lat,s.lon],scSite()):0,pr=p.st==='delivered'?1:p.st==='shipped'?Math.max(0,Math.min(1,(t-p.ship)/((p.eta-p.ship)||1))):0;
- return`<tr><td>${p.id}</td><td>${scE(p.n)}</td><td>${scE(s?s.n:'')}</td><td>${s?s.mode:''}</td><td>${fm(km)}</td><td>${scD(p.ship)}</td><td>${scD(p.dlv||p.eta)}</td><td>${scBar(pr*100,100,'#d29922')} ${Math.round(pr*100)}%</td><td>${scSt(p.st)}</td>
+ return`<tr data-loc="${p.id}"><td>${p.id}</td><td>${scE(p.n)}</td><td>${scE(s?s.n:'')}</td><td>${s?s.mode:''}</td><td>${fm(km)}</td><td>${scD(p.ship)}</td><td>${scD(p.dlv||p.eta)}</td><td>${scBar(pr*100,100,'#d29922')} ${Math.round(pr*100)}%</td><td>${scSt(p.st)}</td>
  <td>${p.st==='ordered'?`<button data-a="adv" data-id="${p.id}" data-v="shipped">🚚 Ship</button>`:p.st==='shipped'?`<button data-a="adv" data-id="${p.id}" data-v="delivered">📥 Receive</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="10"><i>No released POs yet. Release POs, then use “+1 d / +1 wk” to simulate transit.</i></td></tr>'}</table>`}
-function scMap(){const el=$('scMap');if(!el||typeof L==='undefined')return;const site=scSite(),t=scNow();
- SCMAP=L.map(el,{zoomControl:true}).setView(site,8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(SCMAP);
- const ic=(e,c)=>L.divIcon({className:'scmk',html:`<span style="border-color:${c}">${e}</span>`,iconSize:[28,28],iconAnchor:[14,14]}),B=[site];
- L.marker(site,{icon:ic('🏗','#f85149')}).addTo(SCMAP).bindPopup('<b>Bridge site</b>');
- SC.sup.forEach(s=>{const p=[s.lat,s.lon];B.push(p);L.marker(p,{icon:ic('🏭','#a371f7')}).addTo(SCMAP).bindPopup(`<b>${scE(s.n)}</b><br>${s.c}<br>Score ${scScore(s)}/100 · ${fm(scKm(p,site))} km by ${s.mode}`)});
- SC.po.filter(p=>['ordered','shipped'].includes(p.st)).forEach(p=>{const s=scSupOf(p.sup);if(!s)return;const a=[s.lat,s.lon];L.polyline([a,site],{color:p.st==='shipped'?'#d29922':'#58a6ff',weight:2,dashArray:p.st==='ordered'?'4 6':null}).addTo(SCMAP);
-  if(p.st==='shipped'){const f=Math.max(0,Math.min(1,(t-p.ship)/((p.eta-p.ship)||1)));L.marker([a[0]+(site[0]-a[0])*f,a[1]+(site[1]-a[1])*f],{icon:ic(s.mode==='sea'?'🚢':s.mode==='rail'?'🚆':'🚚','#d29922')}).addTo(SCMAP).bindPopup(`<b>${p.id}</b> ${scE(p.n)}<br>${fx(p.q,1)} ${p.u} · ETA ${scD(p.eta)}`)}});
- try{SCMAP.fitBounds(L.latLngBounds(B).pad(0.15))}catch(_){}setTimeout(()=>SCMAP&&SCMAP.invalidateSize(),120)}
+function scIc(e,c,on){return L.divIcon({className:'scmk'+(on?' on':''),html:`<span style="border-color:${c}">${e}</span>`,iconSize:[28,28],iconAnchor:[14,14]})}
+function scBase(){if(!SCMAP)return;const b=pbMap(SC.bm||'osm');if(SCBL)SCMAP.removeLayer(SCBL);SCBL=L.layerGroup();if(b.u)L.tileLayer(b.u,{maxZoom:19,maxNativeZoom:b.mz||19,attribution:b.a}).addTo(SCBL);if(b.ov)L.tileLayer(b.ov,{maxZoom:19,maxNativeZoom:b.mz||19}).addTo(SCBL);SCBL.addTo(SCMAP)}
+function scMapInit(){if(SCMAP||typeof L==='undefined')return;const el=$('scMap');if(!el)return;
+ SCMAP=L.map(el,{zoomControl:false}).setView(scSite(),8);L.control.zoom({position:'topright'}).addTo(SCMAP);L.control.scale({position:'bottomright'}).addTo(SCMAP);scBase();SCL=L.layerGroup().addTo(SCMAP);
+ SCMAP.on('click',e=>{if(SCTOOL!=='add')return;const n=SC.sup.reduce((m,x)=>Math.max(m,+String(x.id).slice(1)||0),1000)+1,id='V'+n;
+  SC.sup.push({id,n:'New supplier '+id,c:'Concrete',lat:+e.latlng.lat.toFixed(5),lon:+e.latlng.lng.toFixed(5),q:85,otif:85,pf:1,cf:1,mode:'road',ltd:0});SC.selS=id;scLog(`Added supplier ${id} from the map`);scTool('nav');SC.tab='sup';scSave();scRender();
+  setTimeout(()=>{const r=document.querySelector(`#scP tr[data-sid="${id}"]`);if(r){r.scrollIntoView({block:'center'});const i=r.querySelector('input[data-k=n]');if(i)i.select()}},50)});
+ $('scTools').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;
+  if(v==='nav'||v==='add')scTool(v);else if(v==='fit')scFit();else if(v==='site')SCMAP.flyTo(scSite(),13,{duration:.6});
+  else if(v==='bm')pbBmMenu($('scHost'),b,()=>pbMap(SC.bm||'osm').k,k=>{SC.bm=k;scSave();scBase()},()=>{const c=SCMAP.getCenter();return[c.lat,c.lng]},false);
+  else if(v==='lanes'){SC.lanes=!SC.lanes;scSave();scMapUpd()}else if(v==='wide'){SC.wide=!SC.wide;scSave();$('scApp').classList.toggle('scwide',SC.wide);setTimeout(()=>SCMAP.invalidateSize(),60)}
+  else if(v==='srch'){const f=$('scSrch');f.hidden=!f.hidden;if(!f.hidden)$('scQ').focus()}scTB()});
+ const go=async()=>{const q=$('scQ').value.trim();if(!q)return;let m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/),r=null;
+  if(m)r=[+m[1],+m[2],q];else try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();if(j[0])r=[+j[0].lat,+j[0].lon,j[0].display_name]}catch(_){}
+  if(!r){status('Place not found','err');return}if(SCFND)SCMAP.removeLayer(SCFND);SCFND=L.marker([r[0],r[1]],{icon:scIc('📍','#58a6ff')}).addTo(SCMAP).bindPopup(scE(r[2])).openPopup();SCMAP.flyTo([r[0],r[1]],11,{duration:.6})};
+ $('scSrch').addEventListener('click',e=>{if(e.target.closest('[data-v=go]'))go()});$('scQ').addEventListener('keydown',e=>{if(e.key==='Enter')go();else if(e.key==='Escape')$('scSrch').hidden=true});
+ ['pointerdown','wheel','dblclick','click'].forEach(ev=>{$('scTools').addEventListener(ev,e=>e.stopPropagation());$('scSrch').addEventListener(ev,e=>e.stopPropagation())});
+ new ResizeObserver(()=>SCMAP&&SCMAP.invalidateSize()).observe(el)}
+function scTool(t){SCTOOL=t;const h=$('scHint');if(h){h.hidden=t!=='add';h.textContent='🏭 Click on the map to place a new supplier · Esc to cancel'}if(SCMAP)SCMAP.getContainer().style.cursor=t==='add'?'crosshair':'';scTB()}
+function scTB(){const T=$('scTools');if(!T)return;T.querySelectorAll('button[data-v]').forEach(b=>{const v=b.dataset.v;b.classList.toggle('on',v===SCTOOL||(v==='lanes'&&!!SC.lanes)||(v==='wide'&&!!SC.wide)||(v==='srch'&&!$('scSrch').hidden))})}
+function scFit(){if(!SCMAP)return;const B=[scSite(),...SC.sup.map(s=>[s.lat,s.lon])];try{SCMAP.fitBounds(L.latLngBounds(B).pad(0.12))}catch(_){}}
+function scSelS(id,pan){SC.selS=id;scSave();document.querySelectorAll('#scP tr[data-sid]').forEach(r=>r.classList.toggle('on',r.dataset.sid===id));const r=document.querySelector(`#scP tr[data-sid="${id}"]`);if(r)r.scrollIntoView({block:'nearest'});
+ const s=scSupOf(id);if(s&&pan&&SCMAP)SCMAP.flyTo([s.lat,s.lon],Math.max(SCMAP.getZoom(),9),{duration:.5});scMapUpd(id)}
+function scMapUpd(pop){if(!SCMAP||!SCL)return;SCL.clearLayers();const site=scSite(),t=scNow(),cats=SC.tab==='dem'||SC.tab==='po'?null:null;
+ L.marker(site,{icon:scIc('🏗','#f85149'),zIndexOffset:1000}).addTo(SCL).bindPopup('<b>Bridge site</b><br>'+site.map(v=>v.toFixed(5)).join(', '));
+ const act=new Set(SC.po.filter(p=>['ordered','shipped'].includes(p.st)).map(p=>p.sup));
+ if(SC.lanes)SC.sup.forEach(s=>{if(!act.has(s.id))L.polyline([[s.lat,s.lon],site],{color:'#8b949e',weight:1,opacity:.55,dashArray:'2 6'}).addTo(SCL)});
+ SC.po.filter(p=>['ordered','shipped'].includes(p.st)).forEach(p=>{const s=scSupOf(p.sup);if(!s)return;const a=[s.lat,s.lon];L.polyline([a,site],{color:p.st==='shipped'?'#d29922':'#58a6ff',weight:p.st==='shipped'?3:2,dashArray:p.st==='ordered'?'4 6':null}).addTo(SCL);
+  if(p.st==='shipped'){const f=Math.max(0,Math.min(1,(t-p.ship)/((p.eta-p.ship)||1))),m=L.marker([a[0]+(site[0]-a[0])*f,a[1]+(site[1]-a[1])*f],{icon:scIc(s.mode==='sea'?'🚢':s.mode==='rail'?'🚆':'🚚','#d29922'),zIndexOffset:500}).addTo(SCL)
+   .bindPopup(`<b>${p.id}</b> ${scE(p.n)}<br>${fx(p.q,1)} ${p.u} from ${scE(s.n)}<br>ETA ${scD(p.eta)} · ${Math.round(f*100)}% en route<br><button data-go="log">Open shipments ▸</button>`);m._scpo=p.id}});
+ SC.sup.forEach(s=>{const p=[s.lat,s.lon],on=s.id===SC.selS,m=L.marker(p,{icon:scIc('🏭',on?'#58a6ff':act.has(s.id)?'#d29922':'#a371f7',on)}).addTo(SCL)
+  .bindPopup(`<b>${scE(s.n)}</b> <small>${s.id}</small><br>${s.c} · ${s.mode}<br>Score <b>${scScore(s)}</b>/100 · ${fm(scKm(p,site))} km to site<br>Open POs ${SC.po.filter(x=>x.sup===s.id&&!['delivered','rejected'].includes(x.st)).length}<br><button data-go="sup">Open in Suppliers ▸</button>`);
+  m.on('click',()=>{SC.selS=s.id;scSave();document.querySelectorAll('#scP tr[data-sid]').forEach(r=>r.classList.toggle('on',r.dataset.sid===s.id));const r=document.querySelector(`#scP tr[data-sid="${s.id}"]`);if(r)r.scrollIntoView({block:'nearest'})});
+  if(pop===s.id)setTimeout(()=>m.openPopup(),550)})}
 function scFD(){const M=scMRP(),A=scActs(),t=scNow();
  const rows=M.map(l=>{const P=SC.po.filter(p=>p.k===l.k&&p.st!=='rejected'),eta=P.length?Math.max(...P.map(p=>p.dlv||p.eta||0)):0,qc=P.filter(p=>!['draft','pending','delivered'].includes(p.st)).reduce((a,p)=>a+p.q,0)+l.oh+l.iss,
   d=eta?Math.round((eta-l.need)/864e5):null,st=qc+1e-6<l.q?(l.rel<t?['Not covered – late','bad']:['Not yet ordered','pen']):d>0?['Late +'+d+' d','bad']:['Confirmed (ATP)','ok'];return Object.assign({},l,{eta,qc,d,st})});
@@ -8761,12 +8822,12 @@ function scFD(){const M=scMRP(),A=scActs(),t=scNow();
  <div class="scgantt"><div class="scgin"><div class="scnow" style="left:${X(t)}" title="Plan date"></div>${rows.map(r=>`<div class="scgr"><span class="scgl">${scE(r.n)}</span><div class="scgt">
   ${r.net>0||r.qc<r.q?`<i class="screl" style="left:${X(r.rel)}" title="Order-by ${scD(r.rel)}">◆</i>`:''}<i class="scneed" style="left:${X(r.need)}" title="Need ${scD(r.need)}">▼</i>${r.eta?`<i class="sceta ${r.d>0?'late':''}" style="left:${X(r.eta)}" title="ETA ${scD(r.eta)}">●</i>`:''}</div></div>`).join('')}
   </div><div class="scgax"><span>${scD(t0)}</span><span>${scD(t1)}</span></div></div><p class="tbkmut">◆ order-by (need − lead time) · ▼ 4D need date · ● delivery ETA (red = late) · │ plan date</p>
- <table class="sc"><tr><th>Material</th><th>4D activity</th><th>Need</th><th>Required</th><th>Confirmed</th><th>ETA</th><th>ATP result</th></tr>
+ <table class="sc fmt"><tr><th>Material</th><th>4D activity</th><th>Need</th><th>Required</th><th>Confirmed</th><th>ETA</th><th>ATP result</th></tr>
  ${rows.map(r=>`<tr><td>${scE(r.n)}</td><td>${scE(r.act)}</td><td>${scD(r.need)}</td><td>${fx(r.q,1)} ${r.u}</td><td>${fx(r.qc,1)}</td><td>${scD(r.eta)}</td><td><span class="cmst ${r.st[1]}">${r.st[0]}</span></td></tr>`).join('')}</table>`}
 function scCostT(){const C=scCost(),mx=Math.max(1,...C.rows.map(r=>Math.max(r.bud,r.com)));
  return scHead('💰 Cost & budget','Budget = BOQ qty × rate · Committed = approved+ POs · Actual = goods received')+
- `<div class="cmkpis"><div class="cmk hl"><b>${sc$(C.T.bud)}</b><span>Budget</span></div><div class="cmk"><b>${sc$(C.T.com)}</b><span>Committed (${fx(C.T.com/(C.T.bud||1)*100,0)}%)</span></div><div class="cmk"><b>${sc$(C.T.act)}</b><span>Actual</span></div><div class="cmk ${C.T.com>C.T.bud?'bad':'ok'}"><b>${sc$(C.T.bud-C.T.com)}</b><span>Uncommitted</span></div></div>
- <table class="sc"><tr><th>Material</th><th>Budget</th><th>Committed</th><th>Actual</th><th>Remaining</th><th>Variance</th><th style="width:30%">Budget ▮ committed ▮ actual</th></tr>
+ `<div class="fmkpi"><div class="hl"><b>${sc$(C.T.bud)}</b><span>Budget</span></div><div class=""><b>${sc$(C.T.com)}</b><span>Committed (${fx(C.T.com/(C.T.bud||1)*100,0)}%)</span></div><div class=""><b>${sc$(C.T.act)}</b><span>Actual</span></div><div class="${C.T.com>C.T.bud?'bad':'ok'}"><b>${sc$(C.T.bud-C.T.com)}</b><span>Uncommitted</span></div></div>
+ <table class="sc fmt"><tr><th>Material</th><th>Budget</th><th>Committed</th><th>Actual</th><th>Remaining</th><th>Variance</th><th style="width:30%">Budget ▮ committed ▮ actual</th></tr>
  ${C.rows.map(r=>`<tr><td>${scE(r.n)}</td><td>${sc$(r.bud)}</td><td>${sc$(r.com)}</td><td>${sc$(r.act)}</td><td>${sc$(r.rem)}</td><td style="color:${r.com>r.bud?'#f85149':'#56d364'}">${r.com?fx((r.com/r.bud-1)*100,1)+'%':'–'}</td>
  <td><div class="sc3b">${scBar(r.bud,mx,'#30363d')}${scBar(r.com,mx,'#2f81f7')}${scBar(r.act,mx,'#3fb950')}</div></td></tr>`).join('')}</table>`}
 function scRiskT(){const R=scRisks(),c={high:'#f85149',med:'#d29922',low:'#58a6ff'};
@@ -8775,8 +8836,8 @@ function scRiskT(){const R=scRisks(),c={high:'#f85149',med:'#d29922',low:'#58a6f
 function scCO2T(){const M=scMRP();let T13=0,T4=0;
  const rows=M.map(l=>{const c=scCO2(l.k,l.q,l.sup),alt=SC.sup.filter(s=>s.c===l.cat).map(s=>({s,c:scCO2(l.k,l.q,s)})).sort((a,b)=>(a.c.a13+a.c.a4)-(b.c.a13+b.c.a4))[0];T13+=c.a13;T4+=c.a4;return{l,c,alt}});
  return scHead('🌱 Carbon of supply','A1–A3 product stage (factor × supplier carbon index) + A4 transport (t·km × mode factor)')+
- `<div class="cmkpis"><div class="cmk hl"><b>${fx(T13+T4,1)}</b><span>tCO₂e total</span></div><div class="cmk"><b>${fx(T13,1)}</b><span>A1–A3 materials</span></div><div class="cmk"><b>${fx(T4,2)}</b><span>A4 transport</span></div></div>
- <table class="sc"><tr><th>Material</th><th>Qty</th><th>Supplier</th><th>km / mode</th><th>A1–A3 t</th><th>A4 t</th><th>Total t</th><th>Lowest-carbon option</th></tr>
+ `<div class="fmkpi"><div class="hl"><b>${fx(T13+T4,1)}</b><span>tCO₂e total</span></div><div class=""><b>${fx(T13,1)}</b><span>A1–A3 materials</span></div><div class=""><b>${fx(T4,2)}</b><span>A4 transport</span></div></div>
+ <table class="sc fmt"><tr><th>Material</th><th>Qty</th><th>Supplier</th><th>km / mode</th><th>A1–A3 t</th><th>A4 t</th><th>Total t</th><th>Lowest-carbon option</th></tr>
  ${rows.map(({l,c,alt})=>{const tot=c.a13+c.a4,sv=alt?tot-(alt.c.a13+alt.c.a4):0;return`<tr><td>${scE(l.n)}</td><td>${fx(l.q,1)} ${l.u}</td><td>${scE(l.sup?l.sup.n:'–')}</td><td>${fm(c.km)} / ${l.sup?l.sup.mode:'road'}</td><td>${fx(c.a13,2)}</td><td>${fx(c.a4,3)}</td><td><b>${fx(tot,2)}</b></td>
  <td>${alt&&sv>0.01?`${scE(alt.s.n)} <span style="color:#56d364">−${fx(sv,2)} t</span>`:'<span style="color:#56d364">✔ current</span>'}</td></tr>`}).join('')}</table>
  <div class="tbkr"><button data-a="co">🌱 Open Partha Carbon</button></div>`}
@@ -8802,7 +8863,12 @@ function scPrint(){const S=scSheets(),w=open('','_blank');if(!w)return;w.documen
 $('scTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){SC.tab=b.dataset.t;scRender()}});
 $('scClose').onclick=scClose;
 $('scBody').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){SC.tab=g.dataset.go;scRender();return}
+ const tr=e.target.closest('#scP tr[data-sid]');if(tr&&!e.target.closest('input,select,button,a')){scSelS(tr.dataset.sid,true);return}
+ const lo=e.target.closest('#scP tr[data-loc]');if(lo&&!e.target.closest('button')){const p=SC.po.find(x=>x.id===lo.dataset.loc),s=p&&scSupOf(p.sup);if(s&&SCMAP){const st=scSite(),f=p.st==='shipped'?Math.max(0,Math.min(1,(scNow()-p.ship)/((p.eta-p.ship)||1))):p.st==='delivered'?1:0;SCMAP.flyTo([s.lat+(st[0]-s.lat)*f,s.lon+(st[1]-s.lon)*f],9,{duration:.5})}return}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,P=SC.po.find(p=>p.id===b.dataset.id);
+ if(a==='zs'){e.preventDefault();scSelS(b.dataset.id,true);return}
+ if(a==='hub'){try{mhOpen('sc')}catch(_){}return}
+ if(a==='supmap'){scTool('add');return}
  if(a==='day'){SC.dd=+v===0?0:SC.dd+ +v}
  else if(a==='mrp'){const n=scRun();status(n?`MRP created ${n} draft PO(s)`:'MRP: no net requirements','ok');SC.tab='po'}
  else if(a==='ovr0')SC.ovr={};
@@ -8810,9 +8876,9 @@ $('scBody').addEventListener('click',e=>{const g=e.target.closest('[data-go]');i
  else if(a==='adv'&&P)scAdv(P,v);
  else if(a==='podel'&&P)SC.po=SC.po.filter(p=>p!==P);
  else if(a==='poall'){const from={pending:'draft',approved:'pending',ordered:'approved'}[v];SC.po.filter(p=>p.st===from).forEach(p=>scAdv(p,v))}
- else if(a==='supadd'){const[la,lo]=scSite();SC.sup.push({id:'V'+(1001+SC.sup.length+Math.floor(Math.random()*900)),n:'New supplier',c:'Concrete',lat:+(la+.2).toFixed(5),lon:+(lo+.2).toFixed(5),q:85,otif:85,pf:1,cf:1,mode:'road',ltd:0})}
+ else if(a==='supadd'){const[la,lo]=scSite();SC.sup.push({id:'V'+(SC.sup.reduce((m,x)=>Math.max(m,+String(x.id).slice(1)||0),1000)+1),n:'New supplier',c:'Concrete',lat:+(la+.2).toFixed(5),lon:+(lo+.2).toFixed(5),q:85,otif:85,pf:1,cf:1,mode:'road',ltd:0})}
  else if(a==='supdel'){SC.sup.splice(+b.dataset.i,1)}
- else if(a==='supseed'){if(!confirm('Replace suppliers with fresh samples around the site?'))return;SC.sup=[];scSeed()}
+ else if(a==='supseed'){if(!confirm('Replace suppliers with fresh samples around the site?'))return;SC.sup=[];scSeed();SCFIT=1;setTimeout(()=>{SCFIT=0;scFit()},50)}
  else if(a==='iss'){const i=scInv(b.dataset.k);i.iss+=i.oh;scLog(`Issued ${fx(i.oh,1)} to site (${b.dataset.k})`);i.oh=0}
  else if(a==='fd4'){try{if(!scActs().length&&typeof RS!=='undefined'&&RS)fdGen();fdOpen('sch')}catch(_){try{fdOpen()}catch(__){}}return}
  else if(a==='co'){try{coOpen('home')}catch(_){}return}
@@ -8830,6 +8896,8 @@ $('scBody').addEventListener('change',e=>{const t=e.target,f=t.dataset.f;if(!f)r
  else if(f==='pof')SC.pof=t.value;
  scSave();scRender()});
 
+addEventListener('keydown',e=>{if(SCTOOL==='add'&&e.key==='Escape'&&!$('scApp').hidden)scTool('nav')});
+
 let RIBDD=localStorage.pbRibDD!=='0';
 function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$('wfNav').hidden;
  if(RIBG==='wf'&&!wfOn)RIBG='bd';
@@ -8846,7 +8914,7 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
  if(e.target.closest('#bdList button')){RIBDD=false;localStorage.pbRibDD='0';setTimeout(ribRender,0);return}
  if(e.target.closest('#ribH [data-rp]')){const o=$('app').classList.toggle('nopn');localStorage.pbNoPn=o?'1':'0';ribRender();return}
- if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen('home'),fm:()=>mhOpen('fm'),sc:()=>scOpen('home'),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
+ if(e.target.closest('#ribH [data-ro]')){({sw:()=>swOpen(),fd:()=>fdOpen(),ca:()=>caOpen(),cm:()=>cmOpen(),co:()=>coOpen('home'),fm:()=>mhOpen('fm'),sc:()=>mhOpen('sc'),ps:()=>psHome()})[RIBG]();setTimeout(ribRender,60)}});
 new MutationObserver(()=>ribRender()).observe($('wfNav'),{attributes:true,attributeFilter:['hidden']});
 ['swApp','fdApp','caApp','cmApp','coApp','fmApp','scApp','psApp'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>ribRender()).observe(el,{attributes:true,attributeFilter:['hidden']})});
 document.addEventListener('click',e=>{if(e.target.closest('#swTabs,#fdTabs,#caTabs,#cmTabs,#coTabs,#fmTabs,#scTabs,#psTabs,#usTabs'))setTimeout(ribRender,60)});
