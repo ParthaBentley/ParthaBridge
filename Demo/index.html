@@ -5948,10 +5948,10 @@ const WFT={full:['Full bridge design',['s0','se','s1','geo','si','s2','s3','s4',
  c4d:['Construction 4D',['s0','s1','s2','s3','s4','s5','fd','s11']]};
 function wfNorm(j){j=j&&typeof j==='object'?j:{};
  const it=a=>(Array.isArray(a)?a:[]).filter(q=>q&&(WFK[q.k]||q.k==='c')).map(q=>({k:q.k,t:String(q.t||(WFK[q.k]||[])[1]||'Step'),src:String(q.src||''),conf:+q.conf||0,done:!!q.done}));
- return{tab:['tab','miro','board','pic'].includes(j.tab)?j.tab:'tab',name:String(j.name||'My workflow'),draft:it(j.draft),items:it(j.items),on:!!j.on,hide:j.hide!==false,nav:j.nav!==false,pos:-1,miro:{id:String((j.miro&&j.miro.id)||'')},from:String(j.from||'')}}
+ return{tab:['tab','miro','board','pic'].includes(j.tab)?j.tab:'tab',name:String(j.name||'My workflow'),draft:it(j.draft),items:it(j.items),on:!!j.on,hide:j.hide!==false,nav:j.nav!==false,pos:-1,miro:{id:String((j.miro&&j.miro.id)||'')},from:String(j.from||''),clr:!!j.clr}}
 var WF=wfNorm((()=>{try{return JSON.parse(localStorage.pbWF||'null')}catch(_){return null}})());
-if(!WF.draft.length)WF.draft=(WF.items.length?WF.items:WFT.full[1].map(k=>({k,t:WFK[k][1]}))).map(q=>({...q}));
-function wfStore(){try{const{pos,...o}=WF;localStorage.pbWF=JSON.stringify(o)}catch(_){}}
+if(!WF.draft.length&&!WF.clr)WF.draft=(WF.items.length?WF.items:WFT.full[1].map(k=>({k,t:WFK[k][1]}))).map(q=>({...q}));
+function wfStore(){WF.clr=!WF.draft.length;try{const{pos,...o}=WF;localStorage.pbWF=JSON.stringify(o)}catch(_){}}
 const wfE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wfStp=q=>q.k==='c'?null:WFK[q.k][4];
 const wfIcon=q=>q.k==='c'?'☑':q.k==='pd'?'💧':q.k==='fd'?'🎬':q.k.startsWith('rd')?'📐':'🌉';
@@ -6132,7 +6132,7 @@ function wfOutRender(){const o=$('wfOut');if(!o)return;const D=WF.draft,F={tab:'
  o.innerHTML=`<h4 style="margin:0 0 4px">🧭 Digital workflow <span class="note" style="font-weight:400">· ${D.length} step${D.length===1?'':'s'}${WF.from?' · from '+(F[WF.from]||WF.from):''}</span></h4>
  <div class="wfbar"><label>Name <input id="wfName" value="${wfE(WF.name)}" style="width:200px"></label><label><input type="checkbox" id="wfHideO"${WF.hide?' checked':''}> Hide tabs not in the workflow</label><label><input type="checkbox" id="wfNavO"${WF.nav?' checked':''}> Back / Next follow the workflow</label></div>
  <div class="wfsvg">${wfSvg(D)}</div>
- <div class="wfbar"><button class="wfap" data-a="apply">✅ Apply workflow</button>${WF.on?'<button data-a="off">⏸ Turn workflow off</button>':''}<button data-a="jexp">⬇ Export JSON</button><button data-a="jimp">⬆ Import JSON</button><input type="file" id="wfJfile" accept=".json,application/json" hidden>
+ <div class="wfbar"><button class="wfap" data-a="apply">✅ Apply workflow</button>${WF.on?'<button data-a="off">⏸ Turn workflow off</button>':''}<button data-a="jexp">⬇ Export JSON</button><button data-a="jimp">⬆ Import JSON</button><button data-a="wfdel" id="wfDel" style="border-color:#f8514988;color:#ffa198" title="Remove all steps and turn the workflow off">🗑 Delete workflow</button><input type="file" id="wfJfile" accept=".json,application/json" hidden>
  <span class="note" style="margin:0">${WF.on?`Active: <b>${wfE(WF.name)}</b> · ${WF.items.length} steps – see 🧭 in the left panel.`:'No workflow active – the standard tabs are used.'}</span></div>`}
 function wfRender(){const box=$('wfBody');if(!box)return;$('wfTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===WF.tab));let h='';
  if(WF.tab==='tab'){const G={};WFC.forEach(c=>(G[c[2]]=G[c[2]]||[]).push(c));
@@ -6188,6 +6188,7 @@ $('psBody').addEventListener('click',e=>{const t=e.target.closest('button[data-t
  else if(a==='picUp'){$('picFile').click();return}else if(a==='picCam'){$('picCamF').click();return}
  else if(a==='picAI'){picAI();return}else if(a==='picClr'){PIC.src=null;PIC.img=null;PIC.nodes=null;PIC.msg='';wfRender();return}
  else if(a==='apply'){if(!D.length){status('The workflow is empty.','er');return}WF.items=D.map(q=>({...q,done:false}));WF.on=true;WF.pos=-1;wfStore();go(cur);$('wfNav').classList.remove('closed');status(`Workflow “${WF.name}” applied – ${WF.items.length} steps in 🧭 on the left${WF.nav?'; Back / Next follow it':''}.`,'ok');wfOutRender();return}
+ else if(a==='wfdel'){if(!D.length&&!WF.on){status('No workflow to delete.','er');return}if(!confirm(`Delete workflow “${WF.name}”? All its steps are removed and the standard tabs are restored.`))return;D.length=0;WF.items=[];WF.on=false;WF.pos=-1;WF.from='';WF.name='My workflow';wfStore();go(cur);wfRender();wfOutRender();status('Workflow deleted – standard tabs restored.','ok');return}
  else if(a==='off'){WF.on=false;wfStore();go(cur);status('Workflow turned off – standard tabs restored.','ok');wfOutRender();return}
  else if(a==='jexp'){dl(`${(WF.name||'workflow').replace(/[^\w-]+/g,'_')}.pbworkflow.json`,JSON.stringify({type:'ParthaBridge workflow',version:1,name:WF.name,steps:D.map(({k,t,src})=>({k,t,src}))},null,1),'application/json');return}
  else if(a==='jimp'){$('wfJfile').click();return}
