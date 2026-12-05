@@ -9016,7 +9016,7 @@ $('dbB').addEventListener('click',e=>{const o=e.target.closest('[data-dbg]');if(
 $('dbR').addEventListener('click',dbRender);
 $('dbX').addEventListener('click',()=>dbGo('bd'));
 addEventListener('storage',()=>dbRender());addEventListener('focus',()=>dbRender());
-if(RIBG==='db')setTimeout(dbOpen,300);
+setTimeout(dbOpen,300);
 
 $('steps').addEventListener('click',e=>{const b=e.target.closest('#ribSub [data-rs]');if(b){const S=ribSubs(RIBG)[+b.dataset.rs];if(S){S[2]();setTimeout(ribRender,60)}return}
  if(e.target.closest('#ribH [data-rd]')){RIBDD=!RIBDD;localStorage.pbRibDD=RIBDD?'1':'0';ribRender();return}
