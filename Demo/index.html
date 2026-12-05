@@ -709,6 +709,9 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 #lwApp .lwerr{max-height:180px;overflow:auto;font-size:12px;border:1px solid #30363d;border-radius:6px;padding:4px 8px}#lwApp .lwerr .er{color:#ff7b72}#lwApp .lwerr .wa{color:#d29922}
 #lwApp .scbar{display:inline-block;width:110px;height:7px;background:#21262d;border-radius:4px;overflow:hidden;vertical-align:middle}#lwApp .scbar i{display:block;height:100%}
 .leaflet-tooltip.lwtt{background:#0d1117cc;color:#fff;border:0;box-shadow:none;font-size:11px;padding:0 4px}
+#lwApp .lwvp{position:absolute;left:56px;top:10px;z-index:1000;width:310px;max-height:calc(100% - 60px);display:flex;flex-direction:column;background:#161b22f2;border:1px solid #30363d;border-radius:8px;box-shadow:0 6px 20px #000a;font-size:12.5px}#lwApp .lwvp[hidden]{display:none}
+#lwApp .lwvph{display:flex;align-items:center;gap:4px;padding:5px 6px;border-bottom:1px solid #30363d}#lwApp .lwvph b{margin-right:auto;color:#e6edf3}#lwApp .lwvph button{padding:2px 7px;font-size:11.5px;border:1px solid #30363d;border-radius:5px;background:#21262d;color:#c9d1d9;cursor:pointer;width:auto!important}#lwApp .lwvph button.on{border-color:#ec4899;background:#3b1530;color:#fff}
+#lwApp .lwvpb{overflow:auto;padding:4px 10px 10px}#lwApp .lwvpb h4{margin:10px 0 4px;color:#e6edf3;font-size:12.5px}#lwApp .lwvpb label{display:block;margin:4px 0}#lwApp .lwvpb .fmrow label{display:inline-block}#lwApp .lwvpb input[type=range]{width:100%}#lwApp .lwvpb select,#lwApp .lwvpb input:not([type=checkbox]):not([type=range]):not([type=color]){max-width:100%}
 #lwView[data-attr]::after{content:attr(data-attr);position:absolute;left:6px;bottom:4px;font-size:10px;color:#8b949e;pointer-events:none}
 </style>
 </head>
@@ -1213,7 +1216,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 </div>
 <div id="lwApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#c9a27a">🪨 Partha Geology</b><div id="lwTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="lwApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="lwClose" class="dwy">✕ Close</button></div>
-  <div class="pssc" id="lwBody"><div class="fmw"><div class="fmhost" id="lwHost"><div class="fmv" id="lwView"></div><div id="lwMap" hidden></div><div class="fmtools" id="lwTools"><button data-v="fit" title="Zoom to all (F)">⌖</button><button data-v="plan" title="Plan view (P)">⬇</button><button data-v="n" title="Look north – section view">N</button><button data-v="e" title="Look east – section view">E</button><span></span><button data-v="slice" title="Slicer – cut the scene with a moving plane (S)">🔪</button><button data-v="split" title="Split view – 3D + plan">◫</button><button data-v="map" title="Map overlay – boreholes on a global basemap">🗺</button><button data-v="bm" title="Basemap">🌐</button><button data-v="shot" title="Screenshot (.png)">📷</button><button data-v="wide" title="Wider data panel">⇔</button></div><div class="fmhint" id="lwHint" hidden></div></div><div class="fmp" id="lwP"></div></div></div>
+  <div class="pssc" id="lwBody"><div class="fmw"><div class="fmhost" id="lwHost"><div class="fmv" id="lwView"></div><div id="lwMap" hidden></div><div id="lwVP" class="lwvp"></div><div class="fmtools" id="lwTools"><button data-v="fit" title="Zoom to all (F)">⌖</button><button data-v="plan" title="Plan view (P)">⬇</button><button data-v="n" title="Look north – section view">N</button><button data-v="e" title="Look east – section view">E</button><span></span><button data-v="slice" title="Slicer – cut the scene with a moving plane (S)">🔪</button><button data-v="split" title="Split view – 3D + plan">◫</button><button data-v="map" title="Map overlay – boreholes on a global basemap">🗺</button><button data-v="bm" title="Basemap">🌐</button><button data-v="disp" title="Display &amp; layers panel in the 3D viewer">🎨</button><button data-v="shot" title="Screenshot (.png)">📷</button><button data-v="wide" title="Wider data panel">⇔</button></div><div class="fmhint" id="lwHint" hidden></div></div><div class="fmp" id="lwP"></div></div></div>
 </div>
 <div id="rdApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#79c0ff">📐 Reinforcement drawings</b><div id="rdTabs"><button data-t="lab">🏷 AI Labelling</button><button data-t="sn">🔢 AI Sheet Nos</button><button data-t="gen">📄 Generate drawings</button></div><span style="flex:1"></span><span class="pwbar" data-w="rdApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="rdClose" class="dwy">✕ Close</button></div>
@@ -8166,7 +8169,7 @@ $('psHM').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(
 const MHM={bd:'-',sw:'swApp',fd:'fdApp',ca:'caApp',cm:'cmApp',fm:'fmApp',sc:'scApp',lw:'lwApp'},MHW={bd:['rdApp'],sw:['swApp'],fd:['fdApp'],ca:['caApp'],cm:['cmApp'],co:['coApp'],fm:['fmApp'],sc:['scApp'],lw:['lwApp'],ps:['psApp'],dc:[]};let MHG=null;
 const MHC=['#2f81f7','#a371f7','#db6d28','#3fb950','#d29922','#ff00ff','#39c5cf','#f85149','#2ea043','#bc8cff','#e3b341','#58a6ff'];
 const MHD={
- lw:{proj:['🌳','Project tree, coordinate system, visibility and backups'],bh:['🧪','Import collar / survey / interval CSV or AGS4 with validation'],viz:['🎨','Colour boreholes by any column, legend, slicer and section views'],mdl:['🪨','Build 3D stratigraphic surfaces and unit volumes from contacts'],imp:['📥','Bring IFC, Revit, Civil 3D (DWG), DGN, DXF and glTF into the scene']},
+ lw:{proj:['🌳','Project tree, coordinate system, visibility and backups'],bh:['🧪','Import collar / survey / interval CSV or AGS4 with validation'],mdl:['🪨','Build 3D stratigraphic surfaces and unit volumes from contacts'],imp:['📥','Bring IFC, Revit, Civil 3D (DWG), DGN, DXF and glTF into the scene']},
  sc:{dash:['📊','KPIs, end-to-end flow, top risks and activity log'],dem:['📈','Bridge BOQ → MRP net requirements, need dates from 4D'],sup:['🏭','Vendor master on the map with weighted scorecards'],po:['🧾','Draft → approval → release → shipment → goods receipt'],inv:['📦','Stock on hand, safety stock, reorder point and EOQ'],log:['🚚','Live truck / rail / sea tracking from supplier to site'],fd:['🎬','Available-to-promise: delivery ETA vs. 4D activity start'],cost:['💰','Budget vs. committed vs. actual by material'],risk:['⚠','Late, single-source, stock-out and budget alerts'],co2:['🌱','A1–A3 materials + A4 transport by supplier choice'],rep:['📤','Excel workbook, CSV, printable report and backup']},
  fm:{design:['🏗','Site boundary, building massing, zoning and location'],gen:['✨','Generate and rank many massing options in seconds'],ctx:['🌍','Load surrounding buildings and roads from OpenStreetMap'],sun:['☀','Real-time sun position and shadows for any date and time'],hrs:['🌤','Direct sun hours on the ground (BRE 2 h test)'],sky:['🔆','Sky view factor / daylight potential'],wind:['🌬','Wind rose, rapid & detailed (CFD) wind, comfort criteria and streamlines'],noise:['🔊','Road traffic noise map'],area:['📐','GFA, FAR, coverage, dwellings and compliance'],prop:['🗂','Save, open and compare design proposals']},
  bd:{0:['🛣','Draw the road alignment on the map and terrain'],1:['🏗','Soil data, boreholes, piles and footings'],2:['🗼','Pier type, size and layout'],3:['🌉','Spans, girders and superstructure section'],4:['🟫','Deck slab, surfacing and cross-fall'],5:['🚧','Traffic barriers and parapets'],6:['⚖','Design loads and load combinations'],7:['🔩','Reinforcement design and drawings'],8:['📏','Bar bending schedule from the reinforcement'],9:['📐','General arrangement and detail drawings'],10:['📋','Design summary and quantities'],11:['📤','Export model, IFC and reports']},
@@ -9185,12 +9188,12 @@ $('dbX').addEventListener('click',()=>dbGo(DBS||'bd'));$('dbOT').addEventListene
 addEventListener('storage',()=>dbRender());addEventListener('focus',()=>dbRender());
 setTimeout(dbOpen,300);
 // ═════════ Partha Geology – boreholes, 3D geological model & BIM/CAD import (Leapfrog Works-style) ═════════
-const LWTABS=[['proj','🌳 Project tree'],['bh','🧪 Boreholes'],['viz','🎨 Display'],['mdl','🪨 Geological model'],['imp','📥 Import BIM/CAD']];
+const LWTABS=[['proj','🌳 Project tree'],['bh','🧪 Boreholes'],['mdl','🪨 Geological model'],['imp','📥 Import BIM/CAD']];
 const LWD0=()=>({tab:'proj',crs:'svy21',zone:48,south:false,o:null,ds:[],cb:'',cm:{},rad:1.2,lab:true,dm:{on:false,step:5},ve:1,
- vis:{bh:true,topo:true,mdl:true,imp:true,map:false,grid:true},op:{mdl:.85,topo:.55},sl:{on:false,ax:'x',p:.5,flip:false},split:'',wide:false,bm:'',
+ vis:{bh:true,topo:true,mdl:true,imp:true,map:false,grid:true,t3:true},vp:{open:true,t:'lay'},cz:{on:false,dz:0},t3:{src:'off',aid:'',url:'',op:1,dy:0,auto:true,err:12},op:{mdl:.85,topo:.55},sl:{on:false,ax:'x',p:.5,flip:false},split:'',wide:false,bm:'',
  mdl:{tab:'',col:'',order:[],n:40,pow:2,mar:30,surf:true,vol:true},ion:{tok:'',route:'ion',ifc:'local'},imp:[]});
 let LW;try{LW=Object.assign(LWD0(),JSON.parse(localStorage.pbLW||'{}'))}catch(_){LW=LWD0()}
-['vis','op','sl','mdl','ion','dm'].forEach(k=>LW[k]=Object.assign(LWD0()[k],LW[k]||{}));
+['vis','op','sl','mdl','ion','dm','vp','cz','t3'].forEach(k=>LW[k]=Object.assign(LWD0()[k],LW[k]||{}));
 let LWM=null,LWSEL=null,LWWZ=null;const LWOBJ=new Map();
 function lwSave(){try{const c=Object.assign({},LW,{imp:LW.imp.filter(m=>m.ion).map(m=>Object.assign({},m,{status:m.status==='ready'?'ready':m.status}))});localStorage.pbLW=JSON.stringify(c)}catch(e){console.warn('lwSave',e);status('Geology: project too large for browser storage – export a backup','er')}}
 const lwE=v=>dwE(v==null?'':String(v)),lwF=(v,d=1)=>v==null||!isFinite(v)?'–':(+v).toFixed(d);
@@ -9282,12 +9285,12 @@ function lwMat(c,o=1){const k=c+'|'+o;if(!LWMAT.has(k))LWMAT.set(k,new THREE.Mes
 function lwTxt(t,c='#ffffff',h=3){const cv=document.createElement('canvas'),x=cv.getContext('2d'),f=44,F=`bold ${f}px Segoe UI,Arial`;x.font=F;const w=Math.ceil(x.measureText(t).width)+18;cv.width=w;cv.height=f+14;
  x.font=F;x.fillStyle='#0d1117c0';x.fillRect(0,0,w,f+14);x.fillStyle=c;x.textBaseline='middle';x.fillText(t,9,(f+14)/2+2);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));s.scale.set(h*w/(f+14),h/(LW.ve||1),1);s.renderOrder=10;s.userData.txt=1;return s}
-function lwInit(){if(LWV)return LWV;const host=$('lwView');const ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.localClippingEnabled=true;host.appendChild(ren.domElement);
+function lwInit(){if(LWV)return LWV;const host=$('lwView');const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.localClippingEnabled=true;host.appendChild(ren.domElement);
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x1b2330);const cam=new THREE.PerspectiveCamera(45,1,.5,60000);cam.position.set(-260,240,330);
  const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.screenSpacePanning=true;
  sc.add(new THREE.HemisphereLight(0xffffff,0x445060,1.15));const sun=new THREE.DirectionalLight(0xffffff,1.35);sun.position.set(300,700,250);sc.add(sun);const sun2=new THREE.DirectionalLight(0xbfd4ff,.45);sun2.position.set(-300,200,-300);sc.add(sun2);
- const root=new THREE.Group();sc.add(root);const G={};['bh','lab','dm','topo','mdl','pts','grid','sel','imp'].forEach(k=>{G[k]=new THREE.Group();root.add(G[k])});
- const oc=new THREE.OrthographicCamera(-1,1,1,-1,-1e5,1e5);LWV={ren,sc,cam,ctl,root,G,oc,host,box:new THREE.Box3(),tiles:[]};
+ const root=new THREE.Group();sc.add(root);const G={};['bh','lab','dm','topo','mdl','pts','grid','sel','imp','t3'].forEach(k=>{G[k]=new THREE.Group();root.add(G[k])});
+ const oc=new THREE.OrthographicCamera(-1,1,1,-1,-1e5,1e5);LWV={ren,sc,cam,ctl,root,G,oc,host,box:new THREE.Box3(),tiles:[]};try{lwCzAttach()}catch(e){console.warn(e)}
  new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;ren.setSize(w,h,false)}).observe(host);
  ren.setAnimationLoop(()=>{if($('lwApp').hidden)return;ctl.update();lwTilesTick();lwDraw()});
  let dn=null;ren.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);ren.domElement.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<4)lwPick(e);dn=null});
@@ -9305,7 +9308,7 @@ function lwClear(g){for(const o of[...g.children]){g.remove(o);o.traverse(x=>{if
 function lwIDW(P,x,z,pw){let sw=0,sv=0;for(const p of P){const d2=(p.x-x)**2+(p.z-z)**2;if(d2<1e-6)return p.y;const w=1/Math.pow(d2,pw/2);sw+=w;sv+=w*p.y}return sw?sv/sw:NaN}
 function lwBuild(){if(!LWV)return;const{G,root}=LWV;['bh','lab','dm','topo','mdl','pts','grid','sel'].forEach(k=>lwClear(G[k]));root.scale.y=LW.ve||1;
  const H=lwHoles(),key=LW.cb,[tn,cn]=(key||'::').split('::'),r=LW.rad,up=new THREE.Vector3(0,1,0);
- G.bh.visible=G.lab.visible=G.dm.visible=LW.vis.bh;G.topo.visible=LW.vis.topo;G.mdl.visible=G.pts.visible=LW.vis.mdl;G.imp.visible=LW.vis.imp;G.grid.visible=LW.vis.grid;
+ G.bh.visible=G.lab.visible=G.dm.visible=LW.vis.bh;G.topo.visible=LW.vis.topo;G.mdl.visible=G.pts.visible=LW.vis.mdl;G.imp.visible=LW.vis.imp;G.grid.visible=LW.vis.grid;G.t3.visible=LW.vis.t3!==false;
  H.forEach(h=>{const td=lwTD(h),P=[];for(let d=0;d<=td+1e-6;d+=Math.max(1,td/40))P.push(new THREE.Vector3(...lwXYZ(...lwAt(h,d))));P.push(new THREE.Vector3(...lwXYZ(...lwAt(h,td))));
   const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineBasicMaterial({color:0x8b949e}));ln.userData.info={hole:h.c.id,ds:h.d.name,td};G.bh.add(ln);
   const cl=new THREE.Mesh(LWSPH,lwMat('#e6edf3'));cl.position.copy(P[0]);cl.scale.set(r*1.6,r*1.6/(LW.ve||1),r*1.6);cl.userData.info={hole:h.c.id,ds:h.d.name,E:h.c.E,N:h.c.N,RL:h.c.Z,td,az:h.c.az,dip:h.c.dip};G.bh.add(cl);
@@ -9368,16 +9371,16 @@ function lwSelShow(){if(!LWV)return;lwClear(LWV.G.sel);if(!LWSEL||!LWSEL._p)retu
 
 // ── UI ──
 let LWLF=null,LWML=null,LWBL=null;
-function lwOpen(tab){$('lwApp').hidden=false;if(tab&&tab!=='home')LW.tab=tab;$('lwApp').classList.toggle('lwwide',!!LW.wide);try{pwFront('lwApp')}catch(_){}
+function lwOpen(tab){$('lwApp').hidden=false;if(tab&&tab!=='home')LW.tab=tab;if(LW.tab==='viz')LW.tab='proj';$('lwApp').classList.toggle('lwwide',!!LW.wide);try{pwFront('lwApp')}catch(_){}
  if(!LW.ds.length&&!LW.seeded){LW.seeded=1;LW.ds.push(lwDemo());LW.cb='geology::lith';LW.mdl.tab='geology';LW.mdl.col='lith';try{lwModel()}catch(_){}}
  if(LW.ds.length&&!LWM&&LW.mdl.auto!==false){try{lwModel()}catch(_){}}
- const first=!LWV;lwInit();lwBuild();lwRender();lwIonRestore();if(first)setTimeout(()=>lwFit(),60);if(LW.vis.map)setTimeout(lwMapInit,80)}
+ const first=!LWV;lwInit();lwBuild();lwRender();lwIonRestore();if(LW.t3.src!=='off')lwT3();if(first)setTimeout(()=>lwFit(),60);if(LW.vis.map)setTimeout(lwMapInit,80)}
 function lwClose(){$('lwApp').hidden=true}
 function lwSet(path,v){const p=path.split('.');let o=LW;while(p.length>1)o=o[p.shift()];o[p[0]]=v}
 function lwGet(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],LW)}
 function lwRender(){lwSave();$('lwTabs').innerHTML=LWTABS.map(([k,n])=>`<button data-t="${k}" class="${LW.tab===k?'on':''}">${n}</button>`).join('');
- $('lwTools').querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='slice'&&LW.sl.on)||(b.dataset.v==='split'&&!!LW.split)||(b.dataset.v==='map'&&LW.vis.map)||(b.dataset.v==='wide'&&LW.wide)));
- const f={proj:lwPProj,bh:lwPBh,viz:lwPViz,mdl:lwPMdl,imp:lwPImp}[LW.tab]||lwPProj;$('lwP').innerHTML=f()+lwPSel();
+ $('lwTools').querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='slice'&&LW.sl.on)||(b.dataset.v==='split'&&!!LW.split)||(b.dataset.v==='map'&&LW.vis.map)||(b.dataset.v==='wide'&&LW.wide)||(b.dataset.v==='disp'&&LW.vp.open)));
+ lwVPR();const f={proj:lwPProj,bh:lwPBh,mdl:lwPMdl,imp:lwPImp}[LW.tab]||lwPProj;$('lwP').innerHTML=f()+lwPSel();
  const v=$('lwView');if(v)v.dataset.attr=LW.ve!==1?`VE ×${LW.ve}`:''}
 function lwKPI(){const H=lwHoles(),n=LW.ds.reduce((a,d)=>a+d.tables.reduce((b,t)=>b+t.rows.length,0),0),m=H.reduce((a,h)=>a+lwTD(h),0);
  return`<div class="fmkpi"><div class="hl"><b>${H.length}</b><span>Boreholes</span></div><div><b>${fx(m,0)} m</b><span>Drilled length</span></div><div><b>${n}</b><span>Interval rows</span></div><div class="${LWM?'ok':''}"><b>${LWM?LWM.units.length:'–'}</b><span>Model units</span></div><div><b>${LW.imp.length}</b><span>BIM / CAD models</span></div></div>`}
@@ -9396,7 +9399,7 @@ function lwPProj(){const P=lwPrj(),o=lwOrg(),cols=lwCols();
  ${LWM?LWM.units.map(u=>`<div class="lwn l2"><span class="co3sw" style="background:${lwColor(LWM.key,u.v)||u.c}"></span>${lwE(u.v)} <small>${fx(u.vol/1e3,1)}k m³</small></div>`).join(''):''}
  <div class="lwn">${lwEye('vis.imp',LW.vis.imp)}<b>🏗 BIM / CAD models</b> <span class="usn">${LW.imp.length}</span> <button data-a="tab" data-t="imp">Import…</button></div>
  ${LW.imp.map(m=>`<div class="lwn l2">${m.vis===false?'◌':'👁'} ${lwE(m.name)} <small>${lwE(m.fmt)} · ${lwE(m.status||'')}</small></div>`).join('')}
- <div class="lwn"><b>🎨 Colourmaps</b> <span class="usn">${Object.keys(LW.cm).length}</span> <button data-a="tab" data-t="viz">Edit…</button></div>
+ <div class="lwn"><b>🎨 Colourmaps</b> <span class="usn">${Object.keys(LW.cm).length}</span> <button data-a="vp" data-t="col">Edit…</button></div>
  <div class="lwn">${lwEye('vis.grid',LW.vis.grid)}<b>▦ Grid &amp; extents</b></div></div>
  <h3>Navigation</h3><p class="fmmut">Left-drag rotate · right-drag / Shift pan · wheel zoom · click to select. Keys: <b>Z</b> zoom all, <b>D</b> plan (look down), <b>N</b>/<b>S</b>/<b>E</b>/<b>W</b> look from that side, <b>X</b> slicer, <b>V</b> split view, <b>+</b>/<b>−</b> vertical exaggeration.</p>
  <div class="tbkr"><button data-a="backup">💾 Backup project (.json)</button><label class="lwbtn">📂 Restore<input type="file" accept=".json" data-a="restore" hidden></label><button class="cadel" data-a="reset">🗑 New empty project</button></div>`}
@@ -9407,24 +9410,12 @@ function lwLegend(){const k=LW.cb,m=lwCM(k);if(!m)return'<p class="fmmut">Pick a
  const V=lwVals(k);return`<table class="fmt lwleg"><tr><th></th><th>Value</th><th>Colour</th><th>Rows</th><th>Order</th></tr>${m.items.map((it,i)=>`<tr><td><input type="checkbox" data-li="${i}" data-lf="on"${it.on?' checked':''}></td><td>${lwE(it.v)}</td>
   <td><input type="color" data-li="${i}" data-lf="c" value="${it.c}"></td><td>${V.filter(v=>v===it.v).length}</td><td><button data-a="mv" data-i="${i}" data-d="-1"${i?'':' disabled'}>▲</button><button data-a="mv" data-i="${i}" data-d="1"${i<m.items.length-1?'':' disabled'}>▼</button></td></tr>`).join('')}</table>
   <div class="tbkr"><button data-a="cmsort">A→Z</button><button data-a="cmall">Show all</button><button data-a="cmreset">Reset colours</button></div><p class="fmmut">Legend order (top → bottom) is used as the stratigraphic sequence for the geological model.</p>`}
-function lwPViz(){const cols=lwCols(),s=LW.sl;
- return`<h3>Colour boreholes by</h3><div class="fmrow"><label>Column<select data-k="cb"><option value="">– trace only –</option>${cols.map(c=>`<option value="${lwE(c.k)}"${LW.cb===c.k?' selected':''}>${lwE(c.t)} › ${lwE(c.c)} (${c.ty})</option>`).join('')}</select></label></div>
- <h3>Legend / colourmap</h3>${lwLegend()}${LW.cb?`<div class="tbkr"><button data-a="cmexp">⬇ Export colourmap</button><label class="lwbtn">⬆ Import colourmap<input type="file" accept=".json,.csv,.lyr" data-a="cmimp" hidden></label></div>`:''}
- <h3>Boreholes</h3><div class="fmrow"><label>Radius (m)<input type="number" step=".1" min=".1" data-k="rad" value="${LW.rad}"></label><label class="cack"><input type="checkbox" data-k="lab"${LW.lab?' checked':''}> Collar labels</label>
- <label class="cack"><input type="checkbox" data-k="dm.on"${LW.dm.on?' checked':''}> Depth markers</label><label>every (m)<input type="number" min="1" data-k="dm.step" value="${LW.dm.step}"></label></div>
- <h3>Scene</h3><label>Vertical exaggeration ×<b>${LW.ve}</b><input type="range" min="1" max="10" step=".5" data-k="ve" value="${LW.ve}"></label>
- <label>Model opacity <b>${Math.round(LW.op.mdl*100)}%</b><input type="range" min=".1" max="1" step=".05" data-k="op.mdl" value="${LW.op.mdl}"></label>
- <label>Topography opacity <b>${Math.round(LW.op.topo*100)}%</b><input type="range" min=".05" max="1" step=".05" data-k="op.topo" value="${LW.op.topo}"></label>
- <h3>Slicer</h3><div class="fmrow"><label class="cack"><input type="checkbox" data-k="sl.on"${s.on?' checked':''}> Slice</label><label>Axis<select data-k="sl.ax"><option value="x"${s.ax==='x'?' selected':''}>East (X)</option><option value="y"${s.ax==='y'?' selected':''}>North (Y)</option><option value="z"${s.ax==='z'?' selected':''}>Elevation (RL)</option></select></label><label class="cack"><input type="checkbox" data-k="sl.flip"${s.flip?' checked':''}> Flip</label></div>
- <label>Position <b>${Math.round(s.p*100)}%</b><input type="range" min="0" max="1" step=".01" data-k="sl.p" data-nb="1" value="${s.p}"></label>
- <h3>Views</h3><div class="fmrow"><label>Split view<select data-k="split"><option value="">Single scene</option><option value="plan"${LW.split==='plan'?' selected':''}>+ Plan (ortho)</option><option value="sec"${LW.split==='sec'?' selected':''}>+ Section looking N (ortho)</option></select></label></div>
- <div class="tbkr">${[['iso','Iso'],['plan','Plan'],['n','From S'],['s','From N'],['e','From W'],['w','From E']].map(([k,n])=>`<button data-a="view" data-d="${k}">${n}</button>`).join('')}<button data-a="shot">📷 Screenshot</button></div>`}
 function lwPMdl(){const cats=lwCols().filter(c=>c.ty==='cat'),M=LWM,k=LW.mdl.tab+'::'+LW.mdl.col,m=lwCM(k);
  return`<h3>Geological model (implicit, IDW contact surfaces)</h3><p class="fmmut">Contacts are picked at the top of each lower unit in every borehole, interpolated by inverse-distance weighting and clipped so younger surfaces never cut below older ones (Leapfrog "deposit" style).</p>
  <div class="fmrow"><label>Lithology column<select data-k="mdlcol">${cats.map(c=>`<option value="${lwE(c.k)}"${c.k===k?' selected':''}>${lwE(c.t)} › ${lwE(c.c)}</option>`).join('')}</select></label>
  <label>Grid cells<input type="number" min="8" max="120" data-k="mdl.n" data-nb="1" value="${LW.mdl.n}"></label><label>IDW power<input type="number" min="1" max="6" step=".5" data-k="mdl.pow" data-nb="1" value="${LW.mdl.pow}"></label><label>Margin (m)<input type="number" min="0" data-k="mdl.mar" data-nb="1" value="${LW.mdl.mar}"></label></div>
  <div class="fmrow"><label class="cack"><input type="checkbox" data-k="mdl.vol"${LW.mdl.vol?' checked':''}> Output volumes</label><label class="cack"><input type="checkbox" data-k="mdl.surf"${LW.mdl.surf?' checked':''}> Contact surfaces</label></div>
- ${m&&m.ty==='cat'?`<p class="fmmut">Sequence (top → bottom): ${m.items.filter(i=>i.on).map(i=>`<span class="lwchip" style="border-color:${i.c}">${lwE(i.v)}</span>`).join(' → ')} <button data-a="tab" data-t="viz">Reorder…</button></p>`:''}
+ ${m&&m.ty==='cat'?`<p class="fmmut">Sequence (top → bottom): ${m.items.filter(i=>i.on).map(i=>`<span class="lwchip" style="border-color:${i.c}">${lwE(i.v)}</span>`).join(' → ')} <button data-a="vp" data-t="col">Reorder…</button></p>`:''}
  <div class="tbkr"><button class="cago" data-a="build">⚙ Build / update model</button>${M?'<button data-a="mexp">⬇ Volumes (OBJ)</button><button data-a="pexp">⬇ Contact points (CSV)</button><button data-a="sexp">⬇ Surfaces grid (CSV)</button>':''}</div>
  ${M?`<table class="fmt"><tr><th>Unit</th><th>Volume m³</th><th>Mean t (m)</th><th>Max t (m)</th><th>Area m²</th><th>Contacts</th></tr>${M.units.map(u=>`<tr><td><span class="co3sw" style="background:${lwColor(M.key,u.v)||u.c}"></span>${lwE(u.v)}</td><td>${fm(Math.round(u.vol))}</td><td>${fx(u.tAvg,2)}</td><td>${fx(u.tMax,2)}</td><td>${fm(Math.round(u.area))}</td><td>${u.pts||'–'}</td></tr>`).join('')}
  <tr><th>Total</th><th>${fm(Math.round(M.units.reduce((a,u)=>a+u.vol,0)))}</th><th colspan="4">Base RL ${fx(M.base,1)} · grid ${M.g.n}×${M.g.n} · ${fx(M.g.dx,1)} m cells</th></tr></table>
@@ -9569,10 +9560,10 @@ async function lwIonLoad(m){lwInit();const[TL,TP,{DRACOLoader:DL}]=await Promise
  const t=new TL.TilesRenderer();t.registerPlugin(new TL.CesiumIonAuthPlugin({apiToken:lwTok(),assetId:String(m.ion),autoRefreshToken:true}));try{t.registerPlugin(new TP.GLTFExtensionsPlugin({dracoLoader:new DL().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/')}))}catch(_){}
  const g=new THREE.Group();g.add(t.group);LWOBJ.set(m.id,g);LWV.G.imp.add(g);LWV.tiles.push({t,m});m.status='streaming';lwRender();
  t.addEventListener('load-tile-set',()=>{const S=new THREE.Sphere();t.getBoundingSphere(S);const r=Math.PI/180,o=lwOrg(),[la,lo]=lwInv(o.E,o.N),E=t.ellipsoid,c={};E.getPositionToCartographic(S.center,c);
-  const far=E.getCartographicToPosition(la*r,lo*r,0,new THREE.Vector3()).distanceTo(S.center)>5e4;m.geo=!far;const M=new THREE.Matrix4();if(far)E.getEastNorthUpFrame(c.lat,c.lon,c.height||0,M);else E.getEastNorthUpFrame(la*r,lo*r,0,M);
+  const far=E.getCartographicToPosition(la*r,lo*r,0,new THREE.Vector3()).distanceTo(S.center)>5e4;m.geo=!far;const M=new THREE.Matrix4();if(far)E.getEastNorthUpFrame(c.lat,c.lon,M);else E.getEastNorthUpFrame(la*r,lo*r,M);
   M.multiply(new THREE.Matrix4().set(1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1)).invert().decompose(t.group.position,t.group.quaternion,t.group.scale);if(!far&&!m.moved)m.off={E:0,N:0,Z:0};m.status='ready';m.pct=100;m.msg=far?'not georeferenced – placed at site':'georeferenced';lwPlace(m);lwSave();lwRender()});
  t.addEventListener('load-model',()=>lwPlace(m))}
-function lwTilesTick(){if(!LWV||!LWV.tiles.length)return;const{cam,ren}=LWV;cam.updateMatrixWorld();LWV.tiles.forEach(({t})=>{t.setCamera(cam);t.setResolutionFromRenderer(cam,ren);t.update()})}
+function lwTilesTick(){if(!LWV)return;if(LWT3)lwT3Tick();if(!LWV.tiles.length)return;const{cam,ren}=LWV;cam.updateMatrixWorld();LWV.tiles.forEach(({t})=>{t.setCamera(cam);t.setResolutionFromRenderer(cam,ren);t.update()})}
 let LWRS=0;function lwIonRestore(){if(LWRS++)return;LW.imp=LW.imp.filter(m=>m.ion);LW.imp.forEach(m=>{if(m.ion&&!LWOBJ.has(m.id)){if(m.status==='ready'||m.status==='streaming')lwIonLoad(m).catch(e=>{m.status='error';m.msg=e.message;lwRender()});else if(!/error/.test(m.status))lwPoll(m)}})}
 function lwImpRow(m){const e=document.querySelector(`#lwP [data-st="${m.id}"]`);if(e)e.innerHTML=lwStat(m);else lwRender()}
 function lwStat(m){return`${lwE(m.status)}${m.status!=='ready'&&m.status!=='error'?` <span class="scbar"><i style="width:${m.pct||0}%;background:#ec4899"></i></span> ${m.pct||0}%`:''}${m.msg?`<br><small class="fmmut">${lwE(m.msg)}</small>`:''}`}
@@ -9589,11 +9580,79 @@ function lwPImp(){const tk=lwTok();
   <div data-st="${m.id}">${lwStat(m)}</div><div class="fmrow"><label>ΔE (m)<input type="number" step=".5" data-m="${i}" data-mf="off.E" value="${m.off.E}"></label><label>ΔN (m)<input type="number" step=".5" data-m="${i}" data-mf="off.N" value="${m.off.N}"></label><label>RL / ΔZ (m)<input type="number" step=".5" data-m="${i}" data-mf="off.Z" value="${m.off.Z}"></label>
   <label>Rotation °<input type="number" step="1" data-m="${i}" data-mf="rot" value="${m.rot}"></label><label>Scale<input type="number" step=".1" min=".001" data-m="${i}" data-mf="sc" value="${m.sc}"></label><label>Opacity<input type="range" min=".1" max="1" step=".05" data-m="${i}" data-mf="op" value="${m.op}"></label></div></div>`).join('')}`:'<p class="fmmut">No models imported yet.</p>'}`}
 
+// ── in-viewer Display panel + Cesium layer + 3D Tiles layer ──
+const LWT3S=[['off','Off',0],['osm','Cesium OSM Buildings',96188],['google','Google Photorealistic 3D Tiles',2275207],['ion','My Cesium ion asset (ID)',0],['url','Custom tileset.json URL',0]];
+let LWT3=null,LWT3M='',LWT3E=false,LWCZ=null;
+function lwCzCfg(){if(!LW.cz.on||$('lwApp').hidden||LW.split)return null;const o=lwOrg(),[la,lo]=lwInv(o.E,o.N),ve=LW.ve||1,c=lwCentre();
+ return{lat:la,lon:lo,y0:(c.Z+(+LW.cz.dz||0))*ve,ve,ter:LWV?[LWV.G.topo]:[]}}
+function lwCzAttach(){if(LWCZ||typeof czAttach!=='function')return;LWCZ=czAttach(LWV.ren,'Geology 3D',lwCzCfg,null,()=>LWV.ctl)}
+function lwCzStat(){if(!LW.cz.on)return'Off – plain background.';if(LW.split)return'Hidden while the split view is on.';if(!CZS.on)return'The Cesium globe platform is switched off for all views (🌍 button).';
+ if(!LWCZ)return'Starting…';try{return czStat(LWCZ)}catch(_){return''}}
+function lwT3Msg(m,er){LWT3M=m;LWT3E=!!er;const e=$('lwT3M');if(e){e.textContent=m;e.style.color=er?'#f85149':'#8b949e'}}
+function lwT3K(){const c=LW.t3,d=LWT3S.find(x=>x[0]===c.src)||LWT3S[0],id=c.src==='ion'?(+c.aid||0):d[2],o=lwOrg();return{c,id,tok:lwTok(),k:[c.src,lwTok(),id,c.url,o.E,o.N].join('|')}}
+async function lwT3(){if(!LWV)return;const{c,id,tok,k}=lwT3K();if(LWT3&&LWT3.k===k)return;
+ if(LWT3){LWT3.wrap.parent&&LWT3.wrap.parent.remove(LWT3.wrap);try{LWT3.t.dispose()}catch(_){}LWT3=null}
+ if(c.src==='off')return lwT3Msg('');
+ if(c.src==='url'?!/^https?:\/\//.test(c.url||''):!tok)return lwT3Msg(c.src==='url'?'Enter a tileset.json URL.':'Enter your Cesium ion access token above (ion.cesium.com → Access Tokens).',1);
+ if(c.src==='ion'&&!id)return lwT3Msg('Enter a Cesium ion asset ID.',1);
+ if(c.src!=='url'){lwT3Msg('Checking Cesium ion access…');try{const r=await fetch(`https://api.cesium.com/v1/assets/${id}/endpoint?access_token=${encodeURIComponent(tok)}`);
+  if(!r.ok){const j=await r.json().catch(()=>({}));return lwT3Msg(`Cesium ion: ${j.message||('HTTP '+r.status)}`+(r.status===401?' – check the access token.':r.status===404||r.status===403?` – add asset ${id} to My Assets in ion and allow it for this token.`:''),1)}}catch(e){return lwT3Msg('Cannot reach Cesium ion: '+e.message,1)}}
+ lwT3Msg('Loading 3D Tiles library…');let TL,TP,DL;
+ try{[TL,TP,{DRACOLoader:DL}]=await Promise.all([import('3d-tiles-renderer'),import('3d-tiles-renderer/plugins'),import('three/addons/loaders/DRACOLoader.js')])}catch(e){return lwT3Msg('Could not load 3D Tiles library: '+e.message,1)}
+ if(lwT3K().k!==k||LWT3)return;
+ const t=new TL.TilesRenderer(c.src==='url'?c.url:undefined);if(c.src!=='url')t.registerPlugin(new TL.CesiumIonAuthPlugin({apiToken:tok,assetId:String(id),autoRefreshToken:true}));
+ try{t.registerPlugin(new TP.GLTFExtensionsPlugin({dracoLoader:new DL().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/')}))}catch(_){}
+ t.errorTarget=+c.err||12;const o=lwOrg(),[la,lo]=lwInv(o.E,o.N),r=Math.PI/180,M=new THREE.Matrix4();t.ellipsoid.getEastNorthUpFrame(la*r,lo*r,M);
+ M.multiply(new THREE.Matrix4().set(1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1)).invert().decompose(t.group.position,t.group.quaternion,t.group.scale);
+ const wrap=new THREE.Group();wrap.name='3D Tiles';wrap.add(t.group);LWV.G.t3.add(wrap);LWT3={k,t,wrap,g0:null,n:0};lwT3Pos();
+ t.addEventListener('load-tile-set',()=>lwT3Msg('Tileset loaded – streaming tiles…'));
+ t.addEventListener('load-model',({scene})=>{if(!LWT3||LWT3.t!==t)return;lwT3Op(scene);LWT3.n++;if(LWT3.g0==null||LWT3.n%25===0){clearTimeout(LWT3.gt);LWT3.gt=setTimeout(lwT3Ground,400)}
+  lwT3Msg(`${(LWT3S.find(x=>x[0]===c.src)||[])[1]||'3D Tiles'}: ${LWT3.n} tiles loaded`)});
+ lwT3Msg('Connecting to '+(c.src==='url'?'tileset':'Cesium ion asset '+id)+'…')}
+function lwT3Tick(){if(!LWT3)return;const{cam,ren}=LWV;LWT3.t.setCamera(cam);LWT3.t.setResolutionFromRenderer(cam,ren);LWT3.t.update()}
+function lwT3Op(sc){const op=+LW.t3.op;(sc||LWT3&&LWT3.t.group).traverse(m=>{if(!m.material)return;[].concat(m.material).forEach(t=>{t.transparent=op<1;t.opacity=op;t.depthWrite=op>=1})})}
+function lwT3Ground(){if(!LWT3)return;const c=lwCentre(),o=lwOrg(),x=c.E-o.E,z=-(c.N-o.N),rc=new THREE.Raycaster(),hs=[],root=LWV.root;root.updateMatrixWorld(true);
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const p=root.localToWorld(new THREE.Vector3(x+i*25,9000,z+j*25));rc.set(p,new THREE.Vector3(0,-1,0));const h=rc.intersectObject(LWT3.t.group,true)[0];if(h)hs.push(root.worldToLocal(h.point.clone()).y-LWT3.wrap.position.y)}
+ if(hs.length<3)return;hs.sort((a,b)=>a-b);LWT3.g0=hs[Math.floor(hs.length*.1)];lwT3Pos()}
+function lwT3Pos(){if(!LWT3)return;LWT3.wrap.position.y=(LW.t3.auto&&LWT3.g0!=null?lwCentre().Z-LWT3.g0:0)+(+LW.t3.dy||0)}
+function lwVPLay(){const o=(v,t,c)=>`<option value="${v}"${c===v?' selected':''}>${t}</option>`,e=(k,n,x='')=>`<div class="lwn">${lwEye(k,!!lwGet(k))}${n}${x}</div>`,t=LW.t3,tok=lwTok();
+ return`<h4>Scene layers</h4><div class="lwtree">${e('vis.bh','🧪 Boreholes',` <small>${lwHoles().length}</small>`)}${e('vis.topo','⛰ Topography')}${e('vis.mdl','🪨 Geological model',LWM?` <small>${LWM.units.length} units</small>`:'')}
+ ${e('vis.imp','🏗 BIM / CAD',` <small>${LW.imp.length}</small>`)}${e('vis.grid','▦ Grid &amp; extents')}${e('vis.map','🗺 2D map overlay')}${e('cz.on','🌍 Cesium layer')}${e('vis.t3','🧊 3D Tiles layer',t.src!=='off'?` <small>${lwE((LWT3S.find(x=>x[0]===t.src)||[])[1]||'')}</small>`:'')}</div>
+ <label>Cesium ion access token<input type="password" data-k="tok" value="${lwE(LW.ion.tok||'')}" placeholder="${tok?'(using the app token)':'eyJhbGciOi… – ion.cesium.com/tokens'}" autocomplete="off"></label>
+ <h4>🌍 Cesium layer</h4><p class="fmmut">CesiumJS globe under the geology scene – World Terrain and imagery, camera-synced and georeferenced at the project origin.</p>
+ <div class="fmrow"><label>Terrain<select data-cz="ter">${o('world','Cesium World Terrain',CZS.ter)}${o('ell','Flat WGS84 ellipsoid',CZS.ter)}</select></label>
+ <label>Imagery<select data-cz="img">${o('','App basemap',CZS.img)}${o('ion','Bing aerial (ion)',CZS.img)}${PBMAPS.filter(m=>m.u).map(m=>o(m.k,m.n,CZS.img)).join('')}</select></label></div>
+ <div class="fmrow"><label>Local topography<select data-cz="loc">${o('ghost','Ghosted',CZS.loc)}${o('hide','Hidden',CZS.loc)}${o('show','Opaque',CZS.loc)}</select></label><label>Globe height offset (m)<input type="number" step=".5" data-k="cz.dz" value="${+LW.cz.dz||0}"></label></div>
+ <p class="fmmut" id="lwCzM">${lwE(lwCzStat())}</p>
+ <h4>🧊 3D Tiles layer</h4><label>Source<select data-k="t3.src">${LWT3S.map(([k,n])=>o(k,n,t.src)).join('')}</select></label>
+ ${t.src==='ion'?`<label>ion asset ID<input type="number" data-k="t3.aid" value="${lwE(t.aid||'')}"></label>`:''}${t.src==='url'?`<label>tileset.json URL<input data-k="t3.url" value="${lwE(t.url||'')}" placeholder="https://…/tileset.json"></label>`:''}
+ ${t.src!=='off'?`<label>Opacity <b>${Math.round(t.op*100)}%</b><input type="range" min=".1" max="1" step=".05" data-k="t3.op" value="${t.op}"></label>
+ <label>Detail (screen-space error) <b>${t.err}</b><input type="range" min="2" max="40" step="1" data-k="t3.err" value="${t.err}"></label>
+ <div class="fmrow"><label class="cack"><input type="checkbox" data-k="t3.auto"${t.auto?' checked':''}> Snap ground to collar RL</label><label>Height offset (m)<input type="number" step=".5" data-k="t3.dy" value="${+t.dy||0}"></label></div>`:''}
+ <p class="fmmut" id="lwT3M" style="color:${LWT3E?'#f85149':'#8b949e'}">${lwE(LWT3M)}</p>${t.src==='google'?'<p class="fmmut">Google Photorealistic 3D Tiles: add asset 2275207 to <i>My Assets</i> in ion first.</p>':''}`}
+function lwVPCol(){const cols=lwCols();
+ return`<h4>Colour boreholes by</h4><label>Column<select data-k="cb"><option value="">– trace only –</option>${cols.map(c=>`<option value="${lwE(c.k)}"${LW.cb===c.k?' selected':''}>${lwE(c.t)} › ${lwE(c.c)} (${c.ty})</option>`).join('')}</select></label>
+ <h4>Legend / colourmap</h4>${lwLegend()}${LW.cb?`<div class="tbkr"><button data-a="cmexp">⬇ Export</button><label class="lwbtn">⬆ Import<input type="file" accept=".json,.csv,.lyr" data-a="cmimp" hidden></label></div>`:''}
+ <h4>Borehole style</h4><div class="fmrow"><label>Radius (m)<input type="number" step=".1" min=".1" data-k="rad" value="${LW.rad}"></label><label class="cack"><input type="checkbox" data-k="lab"${LW.lab?' checked':''}> Collar labels</label></div>
+ <div class="fmrow"><label class="cack"><input type="checkbox" data-k="dm.on"${LW.dm.on?' checked':''}> Depth markers</label><label>every (m)<input type="number" min="1" data-k="dm.step" value="${LW.dm.step}"></label></div>`}
+function lwVPSce(){const s=LW.sl;
+ return`<h4>Scene</h4><label>Vertical exaggeration ×<b>${LW.ve}</b><input type="range" min="1" max="10" step=".5" data-k="ve" value="${LW.ve}"></label>
+ <label>Model opacity <b>${Math.round(LW.op.mdl*100)}%</b><input type="range" min=".1" max="1" step=".05" data-k="op.mdl" value="${LW.op.mdl}"></label>
+ <label>Topography opacity <b>${Math.round(LW.op.topo*100)}%</b><input type="range" min=".05" max="1" step=".05" data-k="op.topo" value="${LW.op.topo}"></label>
+ <h4>Slicer</h4><div class="fmrow"><label class="cack"><input type="checkbox" data-k="sl.on"${s.on?' checked':''}> Slice</label><label>Axis<select data-k="sl.ax"><option value="x"${s.ax==='x'?' selected':''}>East (X)</option><option value="y"${s.ax==='y'?' selected':''}>North (Y)</option><option value="z"${s.ax==='z'?' selected':''}>Elevation (RL)</option></select></label><label class="cack"><input type="checkbox" data-k="sl.flip"${s.flip?' checked':''}> Flip</label></div>
+ <label>Position <b>${Math.round(s.p*100)}%</b><input type="range" min="0" max="1" step=".01" data-k="sl.p" data-nb="1" value="${s.p}"></label>
+ <h4>Views</h4><label>Split view<select data-k="split"><option value="">Single scene</option><option value="plan"${LW.split==='plan'?' selected':''}>+ Plan (ortho)</option><option value="sec"${LW.split==='sec'?' selected':''}>+ Section looking N (ortho)</option></select></label>
+ <div class="tbkr">${[['iso','Iso'],['plan','Plan'],['n','From S'],['s','From N'],['e','From W'],['w','From E']].map(([k,n])=>`<button data-a="view" data-d="${k}">${n}</button>`).join('')}<button data-a="shot">📷</button></div>`}
+function lwVPR(){const el=$('lwVP');if(!el)return;el.hidden=!LW.vp.open;if(!LW.vp.open)return;const b0=el.querySelector('.lwvpb'),sc=b0?b0.scrollTop:0,T=[['lay','🗂 Layers'],['col','🎨 Colour'],['sce','🔪 Scene']];
+ el.innerHTML=`<div class="lwvph"><b>Display</b>${T.map(([k,n])=>`<button data-a="vpt" data-t="${k}" class="${LW.vp.t===k?'on':''}">${n}</button>`).join('')}<button data-a="vpx" title="Hide panel (🎨 in the toolbar)">✕</button></div>
+ <div class="lwvpb">${({lay:lwVPLay,col:lwVPCol,sce:lwVPSce}[LW.vp.t]||lwVPLay)()}</div>`;el.querySelector('.lwvpb').scrollTop=sc}
+setInterval(()=>{const m=$('lwCzM');if(m&&!$('lwApp').hidden)m.textContent=lwCzStat()},2000);
+
 // ── events ──
 $('lwTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){LW.tab=b.dataset.t;lwRender()}});
 $('lwClose').addEventListener('click',lwClose);
 $('lwTools').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;
- if(v==='fit')lwFit();else if(v==='plan')lwFit('plan');else if(v==='n')lwFit('n');else if(v==='e')lwFit('e');else if(v==='slice'){LW.sl.on=!LW.sl.on;if(LW.sl.on)LW.tab='viz'}else if(v==='split')LW.split=LW.split?'':'plan';
+ if(v==='fit')lwFit();else if(v==='plan')lwFit('plan');else if(v==='n')lwFit('n');else if(v==='e')lwFit('e');else if(v==='slice'){LW.sl.on=!LW.sl.on;if(LW.sl.on){LW.vp.open=true;LW.vp.t='sce'}}else if(v==='disp')LW.vp.open=!LW.vp.open;else if(v==='split')LW.split=LW.split?'':'plan';
  else if(v==='map'){LW.vis.map=!LW.vis.map;lwMapInit()}else if(v==='bm'){if(!LW.vis.map){LW.vis.map=true;lwMapInit()}pbBmMenu($('lwHost'),b,()=>pbMap(LW.bm||'osm').k,k=>{LW.bm=k;lwSave();lwBase()},()=>{const c=LWLF?LWLF.getCenter():{lat:PBHOME[0],lng:PBHOME[1]};return[c.lat,c.lng]},false)}
  else if(v==='shot')lwShot();else if(v==='wide'){LW.wide=!LW.wide;$('lwApp').classList.toggle('lwwide',LW.wide)}
  lwRender()});
@@ -9604,7 +9663,8 @@ function lwDsCSV(d){const q=v=>v==null?'':/[",\n]/.test(String(v))?`"${String(v)
  if(d.survey.length)lwDl(b+'_survey.csv','HOLE_ID,DEPTH,AZIMUTH,DIP\n'+d.survey.map(s=>[s.id,s.d,s.az,s.dip].join(',')).join('\n'));
  d.tables.forEach(t=>lwDl(`${b}_${t.name}.csv`,['HOLE_ID','FROM','TO',...t.cols.map(c=>c.n)].join(',')+'\n'+t.rows.map(r=>[r.id,r.f,r.t,...t.cols.map(c=>q(r.v[c.n]))].join(',')).join('\n')))}
 async function lwAct(a,b,e){const i=+b.dataset.i;
- switch(a){case'tab':LW.tab=b.dataset.t;break;case'eye':lwSet(b.dataset.k,!lwGet(b.dataset.k));lwBuild();break;case'dshide':LW.ds[i].hide=!LW.ds[i].hide;lwBuild();lwMapPts();break;
+ switch(a){case'tab':LW.tab=b.dataset.t;break;case'eye':{const k=b.dataset.k;lwSet(k,!lwGet(k));lwBuild();if(k==='vis.map')lwMapInit();if(k==='cz.on'&&LW.cz.on&&LW.split){LW.split='';status('Geology: split view closed – the Cesium layer needs the single 3D view','ok')}break}
+ case'vp':LW.vp.open=true;if(b.dataset.t)LW.vp.t=b.dataset.t;break;case'vpt':LW.vp.t=b.dataset.t;break;case'vpx':LW.vp.open=false;break;case'dshide':LW.ds[i].hide=!LW.ds[i].hide;lwBuild();lwMapPts();break;
  case'cb':LW.cb=b.dataset.k;lwBuild();break;case'unsel':LWSEL=null;lwSelShow();break;case'view':lwFit(b.dataset.d);return;case'shot':lwShot();return;
  case'mv':{const m=lwCM(LW.cb),j=i+ +b.dataset.d;[m.items[i],m.items[j]]=[m.items[j],m.items[i]];lwBuild();break}
  case'cmsort':lwCM(LW.cb).items.sort((x,y)=>String(x.v).localeCompare(String(y.v),undefined,{numeric:true}));lwBuild();break;case'cmall':lwCM(LW.cb).items.forEach(x=>x.on=true);lwBuild();break;
@@ -9630,15 +9690,21 @@ async function lwAct(a,b,e){const i=+b.dataset.i;
  case'ifcdemo':try{status('Downloading sample IFC…');const r=await fetch('https://raw.githubusercontent.com/ThatOpen/engine_web-ifc/main/tests/ifcfiles/public/AC20-FZK-Haus.ifc');if(!r.ok)throw Error('download '+r.status);
   await lwIFC(new File([await r.blob()],'AC20-FZK-Haus.ifc'))}catch(x){status('Geology: '+x.message,'er')}return}
  lwRender()}
-$('lwP').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;lwAct(b.dataset.a,b,e)});
-$('lwP').addEventListener('change',async e=>{const t=e.target,a=t.dataset.a;
+['lwP','lwVP'].forEach(id=>{const P=$(id);
+P.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;lwAct(b.dataset.a,b,e)});
+P.addEventListener('change',async e=>{const t=e.target,a=t.dataset.a;
  if(t.type==='file'){const F=[...t.files];t.value='';if(a==='files')return lwFiles(F);if(a==='bim')return lwImpFiles(F);
   if(a==='restore'){try{const j=JSON.parse(await F[0].text());LW=Object.assign(LWD0(),j);LWM=null;try{lwModel()}catch(_){}lwBuild();lwFit();lwRender();lwIonRestore();status('Geology project restored','ok')}catch(x){status('Restore failed: '+x.message,'er')}return}
   if(a==='cmimp'){try{const x=await F[0].text();let j;if(/^\s*\{/.test(x))j=JSON.parse(x);else{const R=lwCSV(x).slice(1);j={ty:'cat',items:R.map(r=>({v:r[0],c:/^#/.test(r[1])?r[1]:'#'+r[1],on:true}))}}
    const cur=lwCM(LW.cb);if(cur.ty==='cat'&&j.items){const it=j.items.map(n=>({v:n.v,c:n.c,on:n.on!==false}));cur.items.forEach(o=>{if(!it.some(n=>n.v===o.v))it.push(o)});cur.items=it}else if(cur.ty==='num')Object.assign(cur,{min:j.min??cur.min,max:j.max??cur.max,ramp:j.ramp||cur.ramp});lwBuild();lwRender();status('Colourmap imported','ok')}catch(x){status('Colourmap import failed: '+x.message,'er')}return}}
  lwInput(e,true)});
-$('lwP').addEventListener('input',e=>{if(e.target.type==='range')lwInput(e,false)});
+P.addEventListener('input',e=>{if(e.target.type==='range')lwInput(e,false)})});
 function lwInput(e,full){const t=e.target,d=t.dataset,val=t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?+t.value:t.value;
+ if(t.type==='range'&&d.k){const l=t.closest('label'),bb=l&&l.querySelector('b');if(bb)bb.textContent=/^(op\.|sl\.p|t3\.op)/.test(d.k)?Math.round(val*100)+'%':val}
+ if(d.cz){CZS[d.cz]=t.value;czSave();if(d.cz!=='loc')CZV.forEach(q=>czLayers(q));return}
+ if(d.k==='tok'){LW.ion.tok=String(val).trim();CZS.tok=LW.ion.tok;czSave();CZV.forEach(q=>czLayers(q));lwSave();lwT3();return lwRender()}
+ if(d.k&&/^(t3|cz)\./.test(d.k)){lwSet(d.k,val);lwSave();if(d.k==='t3.op')lwT3Op();else if(d.k==='t3.err'){if(LWT3)LWT3.t.errorTarget=val}else if(d.k==='t3.dy'||d.k==='t3.auto')lwT3Pos();else if(d.k!=='cz.dz')lwT3();if(full&&d.k==='t3.src')lwRender();return}
+ if(t.type==='range'&&!full&&d.k){lwSet(d.k,val);if(!d.nb)lwBuild();lwSave();return}
  if(d.k){if(d.k==='mdlcol'){const[a,b]=t.value.split('::');LW.mdl.tab=a;LW.mdl.col=b}else{lwSet(d.k,val);if(d.k==='crs'||d.k==='zone'||d.k==='south'){LW.o=null;status('Geology: project CRS changed – collars keep their stored coordinates','ok')}}
   if(d.k==='cb'&&t.value){const[a,b]=t.value.split('::');if(lwCM(t.value).ty==='cat'){LW.mdl.tab=a;LW.mdl.col=b}}
   if(!d.nb)lwBuild();if(full||!d.nb)lwRender();else lwSave();if(d.k==='sl.p'){const l=t.closest('label').querySelector('b');if(l)l.textContent=Math.round(val*100)+'%'}return}
