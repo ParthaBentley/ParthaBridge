@@ -6,6 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23ec4899%27/%3E%3Ctext x=%2732%27 y=%2747%27 font-family=%27Segoe UI,Arial,sans-serif%27 font-size=%2744%27 font-weight=%27800%27 fill=%27white%27 text-anchor=%27middle%27%3EP%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>try{const n=localStorage.pbPjNext;if(n){const o=JSON.parse(n);['pbGEO','pbDW','pbFD','pbSW','pSSI','pbCA','pbCM','pbCO','pbFM','pbSC','pbLW','pbWF','pbWB','pbTB','pbISO','pbViews'].forEach(k=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(k,o[k]);localStorage.removeItem('pbPjNext')}}catch(_){}</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
 "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
@@ -776,6 +777,26 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
 .dwtb .c3go{margin-right:6px;background:#3b1830;border-color:#ec4899;color:#f9a8d4}
 #c3App label{flex-direction:row!important;align-items:center;text-align:left}#c3L .c3ly label{display:flex;width:100%}#c3App label{white-space:nowrap;gap:5px;justify-content:flex-start;width:auto;margin:0}#c3L .c3ly label{width:100%}#c3App input[type=checkbox]{width:auto;flex:none;margin:0}#c3Tb select,#c3Tb input{width:auto}#c3Tb select{max-width:190px}
 @media(max-width:1100px){#c3Main{grid-template-columns:200px 1fr 230px}}
+
+#pjSw{display:inline-flex;align-items:center;gap:6px;max-width:300px;background:#10233f;border-color:#1f6feb;color:#cfe3ff}#pjSw i{font-style:normal}#pjSw b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}#pjSw small{color:#7d8590;font-size:10.5px}
+#pjDd{position:fixed;z-index:9600;min-width:280px;max-width:360px;background:#161b22;border:1px solid #30363d;border-radius:8px;box-shadow:0 10px 30px #000a;padding:6px;font-size:13px}#pjDd[hidden]{display:none}
+#pjDd h5{margin:4px 8px;color:#8b949e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#pjDd button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;color:#e6edf3;cursor:pointer}#pjDd button:hover{background:#1f6feb33}#pjDd button small{margin-left:auto;color:#7d8590;font-size:11px}#pjDd button.cur b::after{content:' ✓';color:#3fb950}#pjDd hr{border:0;border-top:1px solid #30363d;margin:5px 0}
+#pjApp{position:fixed;top:0;right:0;bottom:0;left:74px;z-index:8100;background:#0d1117;display:flex;flex-direction:column}#pjApp[hidden]{display:none}#pjApp .pssc{flex:1;overflow:auto;padding:12px 16px;font-size:13px;color:#c9d1d9}
+.pjtb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.pjtb input[type=search]{width:240px;flex:none}.pjtb select{width:auto}.pjtb label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;width:auto;margin:0}.pjtb label input{width:auto}
+.pjp{background:#238636;border-color:#2ea043;color:#fff;font-weight:600}
+#pjGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.pjc{background:#161b22;border:1px solid #30363d;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.pjc.cur{border-color:#1f6feb;box-shadow:0 0 0 1px #1f6feb}.pjc.arch{opacity:.6}
+.pjth{position:relative;height:150px;overflow:hidden;background:#1b2330;cursor:pointer}.pjth img{position:absolute;width:256px;height:256px;max-width:none}.pjth svg{position:absolute;inset:0}.pjth.emp{display:flex;align-items:center;justify-content:center;color:#7d8590;font-size:12px}
+.pjth .pjll{position:absolute;right:4px;bottom:3px;font-size:9.5px;color:#fff;background:#0008;padding:0 4px;border-radius:3px}
+.pjb{padding:9px 12px;display:flex;flex-direction:column;gap:3px;flex:1}.pjb b{font-size:14.5px;color:#e6edf3}.pjtag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:9px;margin-left:6px;vertical-align:2px}.pjtag.c{background:#1f6feb;color:#fff}.pjtag.a{background:#6e7681;color:#fff}
+.pjst{font-size:12px;font-weight:600}.pjst.ok{color:#3fb950}.pjst.bad{color:#f85149}.pjst.warn{color:#d29922}.pjst.idle{color:#7d8590}.pjk{font-size:12px;color:#c9d1d9}.pjd{font-size:11px;color:#7d8590;margin-top:auto;padding-top:4px}
+.pja{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-top:1px solid #21262d}.pja button{padding:3px 8px;font-size:11.5px}.pja button[data-a=open]{background:#1f6feb;border-color:#388bfd;color:#fff}.pja button[data-a=del]{color:#ff7b72}
+.pjnote{color:#7d8590;font-size:12px;margin-top:16px}
+#pjDlg{position:fixed;inset:0;z-index:9700;background:#0009;display:flex;align-items:center;justify-content:center}#pjDlg[hidden]{display:none}
+#pjDlg>div{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 18px;width:min(440px,92vw);color:#c9d1d9;font-size:13px}#pjDlg h3{margin:0 0 10px;color:#e6edf3}
+#pjDlg .pjtpl{display:flex;flex-direction:column;gap:6px;margin:10px 0}#pjDlg .pjtpl label{display:flex!important;flex-direction:row!important;gap:8px;align-items:flex-start;border:1px solid #30363d;border-radius:7px;padding:7px 9px;cursor:pointer;width:auto;margin:0}#pjDlg .pjtpl label input{width:auto;margin-top:2px}#pjDlg .pjtpl small{display:block;color:#7d8590}
+#pjDlg .pjbt{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -783,7 +804,7 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
   <h1 class="pbbrand"><i>P</i>Partha</h1><a href="terrain.html" style="color:#79b8ff;font-size:12px;margin-left:6px">Terrain &amp; road app ↗</a>
   <span id="status">Step 0: draw an alignment on the map or load the example.</span>
   <span class="sp"></span>
-  <button id="bNew" title="Start a new project">New</button>
+  <button id="pjSw" title="Current project – click to switch, create or manage projects"><i>🗂</i><b id="pjNm">Projects</b><small id="pjSv"></small> ▾</button><button id="bNew" title="Create a new project (blank, example or copy of the current one)">New</button>
   <button id="bOpen" title="Open a saved project (.json)">Open…</button><input type="file" id="fOpen" accept=".json,application/json" hidden>
   <button id="bSave" title="Save project as JSON">Save</button>
   <button id="bCsv" title="Schedules, checks and quantities">CSV</button>
@@ -1264,6 +1285,13 @@ label.cmf textarea{width:100%;padding:3px 6px;resize:vertical;font:inherit;backg
   <div class="dwtb"><b class="ttl" style="color:#56d364">📑 Partha Contract Management</b><div id="cmTabs"></div><span style="flex:1"></span><label class="cack" title="Approval workflows route each document to a role – switch role to approve as that person">👤 Acting as <select id="cmMe" style="width:auto;margin:0"></select></label><span class="pwbar" data-w="cmApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="cmClose" class="dwy">✕ Close</button></div>
   <div class="pssc" id="cmBody"></div>
 </div>
+<div id="pjApp" hidden><div class="dwtb"><b class="ttl" style="color:#58a6ff">🗂 Partha Projects</b><small id="pjCnt" style="color:#8b949e;font-size:12px;margin-left:10px"></small><span style="flex:1"></span><button id="pjClose" class="dwy">✕ Close</button></div>
+<div class="pssc"><div class="pjtb"><button id="pjAdd" class="pjp">＋ New project</button><button id="pjImp" title="Create a project from a saved Partha .json file">⤒ Import .json</button><input type="file" id="pjImpF" accept=".json,application/json" hidden><input type="search" id="pjQ" placeholder="Search projects…"><select id="pjSort"><option value="u">Last modified</option><option value="n">Name</option><option value="c">Created</option></select><label><input type="checkbox" id="pjArc"> Show archived</label></div>
+<div id="pjGrid"></div><p class="pjnote">Projects are stored in this browser on this PC and auto-save every few seconds. Every module (Bridge, Drainage, 4D, Clash, Contracts, Carbon, Forma, SCM, Geology, SSI, drawings) is kept per project. Use ⤓ Export to back up or share a project as a .json file. Documents and app settings are shared by all projects.</p></div></div>
+<div id="pjDd" hidden></div>
+<div id="pjDlg" hidden><div><h3>New project</h3><label>Project name<input id="pjNmI" placeholder="e.g. River Tay crossing"></label>
+<div class="pjtpl"><label><input type="radio" name="pjT" value="" checked><span><b>Blank</b><small>Empty project – draw an alignment on the map</small></span></label><label><input type="radio" name="pjT" value="ex"><span><b>Example – valley crossing</b><small>433 m, 11-span bridge in the Scottish Highlands with terrain and geology</small></span></label><label><input type="radio" name="pjT" value="dup"><span><b>Copy of current project</b><small>Duplicate everything in the open project</small></span></label></div>
+<div class="pjbt"><button id="pjDlgX">Cancel</button><button id="pjDlgOk" class="pjp">Create &amp; open</button></div></div></div>
 <div id="dbApp" hidden><div class="dwtb"><b class="ttl"><span id="dbTt">📊 Dashboard</span> <small id="dbAt"></small></b><span style="flex:1"></span><label class="dbau" title="Refresh the summaries automatically every few seconds"><input type="checkbox" id="dbAuto" checked> Live</label><button id="dbBk" hidden title="Back to the whole-project dashboard">📊 Dashboard</button><button id="dbOT" hidden title="Open the full tool for this module"></button><button id="dbRL" title="Put the cards back in their original order">↺ Reset layout</button><button id="dbR" title="Refresh all summaries now">🔄 Refresh</button><button id="dbX" title="Close the dashboard">✕ Close</button></div><div class="pssc" id="dbB"><div id="dbTop"></div><div id="dbG" class="dbg"><section class="dbmap" data-dbk="map"><header><span class="dbgrip" title="Drag to move this card">⠿</span><i>🗺</i><b id="dbMT">Map view</b><span id="dbML" class="dbml"></span><span style="flex:1"></span><select id="dbVw" title="Map type – 2D map, Cesium 3D globe or Google Photorealistic 3D Tiles"><option value="2d">🗺 2D map</option><option value="cz">🌍 Cesium 3D – World Terrain + OSM Buildings</option><option value="gg">🏙 Google Photorealistic 3D Tiles</option></select><select id="dbBM" title="Basemap / imagery"></select><button id="dbFit" title="Zoom to everything in the project">⤢ Fit all</button><button id="dbHome" title="Bentley Systems Singapore">🏢 Home</button></header><div id="dbMap"></div><div id="dbCz" hidden></div><div id="dbTk" class="dbtk" hidden>🔑 3D tiles stream from <b>Cesium ion</b> – paste your access token: <input type="password" id="dbTkI" placeholder="eyJhbGciOi…" autocomplete="off"><button id="dbTkS">Save</button> <a href="https://ion.cesium.com/tokens" target="_blank" rel="noopener">Get a free token ↗</a></div><p id="dbCzM" class="dbczm"></p></section></div></div></div><div id="mhApp" hidden><div class="dwtb"><b class="ttl" id="mhT"></b><span style="flex:1"></span><button id="mhX" title="Close the tools page">✕ Close</button></div><div class="pssc" id="mhB"></div></div>
 <div id="coApp" hidden>
   <div class="dwtb"><b class="ttl" style="color:#56d364">🌱 Partha Carbon</b><div id="coTabs"></div><span style="flex:1"></span><span class="pwbar" data-w="coApp" title="Window: float, dock or pop out"><button data-m="fl" title="Float – drag the title bar anywhere, resize from any edge/corner">⧉</button><button data-m="l" title="Dock left (drag the right edge to resize)">◧</button><button data-m="r" title="Dock right (drag the left edge to resize)">◨</button><button data-m="t" title="Dock top">⬒</button><button data-m="b" title="Dock bottom">⬓</button><button data-m="full" title="Full screen (double-click the title bar to toggle)">⛶</button><button data-pop title="Pop out into its own window – move it anywhere on your monitor(s)">⇱ Pop out</button></span><button id="coClose" class="dwy">✕ Close</button></div>
@@ -3742,13 +3770,15 @@ const inputs=()=>[...document.querySelectorAll('#panel input[id],#panel select[i
 function snapshot(){const o={};for(const e of inputs())o[e.id]=e.type==='checkbox'?e.checked:e.value;return o}
 function restore(o){for(const e of inputs())if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]}}
 const DEF={},DEFR={...RATES};
-$('bSave').onclick=()=>{dl('bridge-project.json',JSON.stringify({app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO,SW:{...SW.v,on:SW.on},FD:fdJson()},null,1),'application/json');status('Project saved.','ok')};
+function pjCoreJson(){return{app:'bridge-designer',v:1,inputs:snapshot(),PIs,RATES,IMP,levelsAuto,REB,RBS,RBG,DW:dwJson(),GEO,SW:{...SW.v,on:SW.on},FD:fdJson()}}
+$('bSave').onclick=()=>{dl(pjFile(),JSON.stringify(pjCoreJson(),null,1),'application/json');status('Project saved.','ok')};
 $('bOpen').onclick=()=>$('fOpen').click();
 $('fOpen').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};DW.rd=rdNorm(j.DW.rd);rdGridH='';Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
-  GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);if(j.SW){swSetV(j.SW);swSave()}SWD=null;if(!$('fdApp').hidden)fdClose();FD=fdNorm(j.FD);FDS={};FDW=null;fdStore();fdNav();
-  $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild();status(`Opened ${f.name}.`,'ok')}
+ try{const j=JSON.parse(await f.text());await pjCore(j);status(`Opened ${f.name}.`,'ok')}
  catch(err){status('Could not open the file: '+err.message,'er')}e.target.value=''};
+async function pjCore(j){restore(j.inputs||{});Object.assign(RATES,j.RATES||{});PIs=j.PIs||[];IMP=j.IMP||null;levelsAuto=!!j.levelsAuto;REB=j.REB||{};RB.sel=null;RBS=BARS[j.RBS]?j.RBS:'metric';RBG=j.RBG||BARS[RBS].dg;rbOpts();rbSnap();if(j.DW){DW.ann=j.DW.ann||{};DW.rd=rdNorm(j.DW.rd);rdGridH='';Object.assign(DW.tb,j.DW.tb||{});if(PAPER[j.DW.paper])DW.paper=j.DW.paper;dwStore()}
+  GEO=j.GEO?geoNorm(j.GEO):geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);if(j.SW){swSetV(j.SW);swSave()}SWD=null;if(!$('fdApp').hidden)fdClose();FD=fdNorm(j.FD);FDS={};FDW=null;fdStore();fdNav();
+  $('vSrcL').style.display=IMP?'':'none';selS=-1;syncCards();drawPIs();await rebuild()}
 $('bNew').onclick=()=>{restore(DEF);Object.assign(RATES,DEFR);PIs=[];IMP=null;levelsAuto=true;selS=-1;REB={};DW.ann={};DW.rd=rdNorm(null);rdGridH='';dwStore();RB.sel=null;RBS='metric';RBG='B420';rbOpts();GEO=geoNorm({lith:GEO_DEF_LITH()});geoChanged(true);swSetV(null);swSave();SWD=null;$('swApp').hidden=true;if(!$('fdApp').hidden)fdClose();FD=fdNorm(null);FDS={};FDW=null;fdStore();fdNav();$('vSrcL').style.display='none';syncCards();drawPIs();rebuild();go(0);status('New project – draw an alignment or load the example.')};
 $('bCsv').onclick=()=>{
  if(!RS){status('Nothing to export yet.','wn');return}
@@ -7023,6 +7053,7 @@ function ca3Act(a){const o=ca3O(),L=CA3?CA3.L:ca3List(),i=L.findIndex(x=>x.id===
 const RIB=[
  ['wf','🧭','Workflow','My workflow (Partha Settings › Workflow)'],
  ['db','📊','Dashboard','Partha Dashboard – live summary of every module'],
+ ['pj','🗂','Projects','Partha Projects – create, open, duplicate and manage projects'],
  ['bd','🌉','Bridge','Partha Bridge Design – design steps'],
  ['sw','💧','Drainage','Partha Drainage'],
  ['fd','🎬','4D','Partha 4D Simulation'],
@@ -7037,7 +7068,7 @@ const RIB=[
 let RIBG=localStorage.pbRib||'bd';
 function ribSubs(g){const S=ribSubs0(g);return MHM[g]?[['home',g==='bd'?'🏠 All design steps':'🏠 All tools',()=>mhOpen(g),!$('mhApp').hidden&&MHG===g],...S]:S}
 function ribSubs0(g){switch(g){
- case'db':return RIB.filter(r=>!['db','wf'].includes(r[0])).map(r=>[r[0],r[1]+' '+r[2],()=>dbOpen(r[0]),false]);
+ case'db':return RIB.filter(r=>!['db','wf','pj'].includes(r[0])).map(r=>[r[0],r[1]+' '+r[2],()=>dbOpen(r[0]),false]);
  case'sw':return SWTABS.map(([k,n])=>[k,n,()=>{swOpen();swTab=k;swRender()},!$('swApp').hidden&&swTab===k]);
  case'fd':return[['sch','📅 Schedule (P6 / MS Project XML)'],['map','🔗 Link to 3D (manual / auto / AI)'],['sim','▶ 4D Simulation'],['vid','🎥 4D Video (.MP4)']].map(([k,n])=>[k,n,()=>fdOpen(k),!$('fdApp').hidden&&FDtab===k]);
  case'ca':return[['tests','🧪 Clash tests'],['res','📊 Results + 3D'],['3d','🧊 3D viewer'],['mx','🧮 Matrix'],['sets','🎯 Search sets'],['util','🔧 Models & utilities'],['iss','🎫 Issue tracker']].map(([k,n])=>[k,n,()=>caOpen(k),!$('caApp').hidden&&CA.tab===k]);
@@ -9054,7 +9085,7 @@ function ribRender(){const R=$('rib');if(!R)return;const nav=$('steps'),wfOn=!$(
  $('ribH').innerHTML=RIBG==='bd'?`<button data-rd class="ribdd" aria-expanded="${RIBDD}" title="Show / hide the design steps"><i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}<small>${typeof cur==='number'&&STEPS[cur]?' · '+cur+' '+STEPS[cur]:''}</small></span><b>${RIBDD?'▾':'▸'}</b></button>`:`<i style="font-style:normal">${r[1]}</i><span>${r[3].split(' – ')[0].split(' (')[0]}</span>${['sw','fd','ca','cm','co','fm','sc','lw','ps'].includes(RIBG)?'<button data-ro title="Open this module">Open ▸</button>':''}`;
  if(RIBG==='bd'||RIBG==='wf')$('ribH').insertAdjacentHTML('beforeend',`<button data-rp class="${$('app').classList.contains('nopn')?'':'on'}" title="Show / hide the step details panel">📄 Details</button>`);
  cbRender();const S=ribSubs(RIBG);$('ribSub').innerHTML=S.map(([k,n,,on],i)=>`<button class="sub${on?' on':''}" data-rs="${i}">${n}</button>`).join('')}
-function ribGo(g){const A=$('app');if(g==='c3'){c3Open(RIBG);return}try{c3Tab(g)}catch(_){}if(g==='db'){dbOpen();return}if(g!=='_col'&&g!==RIBG){mhHideOthers(g);if(MHM[g]&&!(PWP&&PWP.id===MHM[g]))setTimeout(()=>mhOpen(g),0)}else if(g===RIBG&&MHM[g]&&MHM[g]!=='-'&&$(MHM[g]).hidden&&$('mhApp').hidden)setTimeout(()=>mhOpen(g),0);if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
+function ribGo(g){const A=$('app');if(g==='pj'){pjOpen();return}if(g==='c3'){c3Open(RIBG);return}try{c3Tab(g)}catch(_){}if(g==='db'){dbOpen();return}if(g!=='_col'&&g!==RIBG){mhHideOthers(g);if(MHM[g]&&!(PWP&&PWP.id===MHM[g]))setTimeout(()=>mhOpen(g),0)}else if(g===RIBG&&MHM[g]&&MHM[g]!=='-'&&$(MHM[g]).hidden&&$('mhApp').hidden)setTimeout(()=>mhOpen(g),0);if(g==='ps'&&(g!==RIBG||$('psApp').hidden))setTimeout(psHome,0);if(g==='co'&&(g!==RIBG||$('coApp').hidden))setTimeout(()=>coOpen('home'),0);if(g==='_col'){A.classList.toggle('ribx');}else if(g===RIBG&&!A.classList.contains('ribx')){A.classList.add('ribx')}else{A.classList.remove('ribx');RIBG=g;localStorage.pbRib=g}
  ribRender();setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b){const g=b.dataset.rg;if(DBOVM.includes(g))dbOpen(g);else ribGo(g)}});
 // ───── Dashboard: live summary of every module (refreshes while visible)
@@ -9877,7 +9908,87 @@ function pwInit(id){const el=$(id);if(!el||el.classList.contains('pwin'))return;
  new MutationObserver(()=>{if(el.hidden){if(PWP&&PWP.id===id)PWP.w.close()}else{pwApply(id);pwFront(id)}}).observe(el,{attributes:true,attributeFilter:['hidden']});
  pwApply(id)}
 if(!PWS.caApp)PWS.caApp={m:'r',dw:.5};['swApp','fdApp','rdApp','psApp','caApp','cmApp','coApp','fmApp','scApp','lwApp'].forEach(pwInit);addEventListener('resize',()=>['swApp','fdApp','rdApp','psApp','caApp','cmApp','coApp','fmApp','scApp','lwApp'].forEach(id=>{const e=$(id);if(e&&!e.hidden)pwApply(id)}));
-window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,usOpen,get US(){return US},caOpen,caRun,caSync,caCollect,caGo,caGenUtil,ca3Build,get CA3S(){return CA3S},ca3View,get CA3(){return CA3},caInv,caPair,get CA(){return CA},picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
+
+// ───── Partha Projects: multi-project library (IndexedDB 'pbProj'), auto-save, templates, switcher
+const PJK=['pbGEO','pbDW','pbFD','pbSW','pSSI','pbCA','pbCM','pbCO','pbFM','pbSC','pbLW','pbWF','pbWB','pbTB','pbISO','pbViews'];let PJ=null,PJL=[],pjLast='',pjLeaving=false,pjT0=0;
+const pjX=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function pjDB(){return new Promise((ok,no)=>{const r=indexedDB.open('pbProj',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('p'))r.result.createObjectStore('p',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function pjTx(m,f){const db=await pjDB();return new Promise((ok,no)=>{const t=db.transaction('p',m);let q=f(t.objectStore('p'));t.oncomplete=()=>{db.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{db.close();no(t.error)}})}
+const pjAll=()=>pjTx('readonly',s=>s.getAll()),pjGet=id=>pjTx('readonly',s=>s.get(id)),pjPut=p=>pjTx('readwrite',s=>s.put(p)),pjDelI=id=>pjTx('readwrite',s=>s.delete(id));
+function pjFile(){return(PJ?PJ.name.replace(/[^\w\- ]+/g,'_').trim()||'project':'bridge-project')+'.json'}
+function pjMk(name,tpl){const t=Date.now();return{id:'p'+t.toString(36)+Math.random().toString(36).slice(2,6),name:name||'Untitled project',tpl:tpl||'',created:t,updated:t,arch:false,core:null,ls:{},sum:null}}
+function pjLs(){const o={};PJK.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o[k]=v});return o}
+function pjSum(){const sp=RS&&RS.SP?RS.SP.sp:[],f=RS&&RS.ck?RS.ck.filter(c=>c.u>1).length:0;
+ return{len:AL?+AL.L.toFixed(1):0,sp:sp.length?(sp.every(v=>Math.abs(v-sp[0])<0.05)?sp.length+' × '+fx(sp[0],1)+' m':sp.length+' spans'):'',
+  st:!AL?'idle':!RS?'warn':f?'bad':'ok',stt:!AL?'Not started':!RS?'Alignment only':f?f+' check(s) failing':'All checks pass',
+  pis:(PIs||[]).map(p=>[+(+p[0]).toFixed(6),+(+p[1]).toFixed(6)]),bh:GEO&&GEO.bh?GEO.bh.length:0}}
+async function pjSave(force){if(!PJ||pjLeaving)return;let core,ls;try{core=pjCoreJson();ls=pjLs()}catch(e){return}const str=JSON.stringify([core,ls,PJ.name]);if(!force&&str===pjLast)return;pjLast=str;
+ Object.assign(PJ,{core,ls,sum:pjSum(),updated:Date.now()});try{await pjPut(PJ);pjBar('saved')}catch(e){console.warn('project save',e);pjBar('not saved')}}
+function pjBar(st){const n=$('pjNm');if(n)n.textContent=PJ?PJ.name:'Projects';const v=$('pjSv');if(v)v.textContent=st==='saved'?'· saved':st?'· '+st:'';
+ const b=$('pjSw');if(b)b.title=PJ?`Project: ${PJ.name} – auto-saved in this browser. Click to switch, create or manage projects.`:'Projects'}
+function pjGo(p){pjLeaving=true;try{localStorage.pbPjNext=JSON.stringify(p.ls||{});localStorage.pbCur=p.id;localStorage.pbNoEx='1'}catch(e){pjLeaving=false;status('Could not switch project: '+e.message,'er');return}
+ status('Opening project “'+p.name+'”…');const u=new URL(location.href);u.searchParams.delete('example');u.searchParams.delete('blank');location.replace(u.toString())}
+async function pjSwitch(id){if(PJ&&id===PJ.id){pjClose();return}await pjSave(true);const p=await pjGet(id);if(p)pjGo(p)}
+async function pjCreate(name,tpl){await pjSave(true);const p=pjMk(name,tpl);if(tpl==='dup'&&PJ){p.core=JSON.parse(JSON.stringify(PJ.core));p.ls={...PJ.ls};p.sum=PJ.sum;p.tpl=''}await pjPut(p);pjGo(p)}
+function pjNewDlg(){const d=$('pjDlg');d.hidden=false;$('pjDd').hidden=true;const n=$('pjNmI');n.value='Project '+(PJL.length+1);n.focus();n.select();d.querySelector('input[name=pjT][value=""]').checked=true}
+function pjThumb(p){const pis=p.sum&&p.sum.pis||[];if(!pis.length)return`<div class="pjth emp" data-a="open">🗺 No alignment yet</div>`;const W=300,H=150;
+ const mx=l=>(l+180)/360,my=a=>{const s=Math.sin(a*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};const xs=pis.map(q=>mx(q[1])),ys=pis.map(q=>my(q[0]));
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2;let z=17;while(z>3&&((x1-x0)*256*2**z>W*.6||(y1-y0)*256*2**z>H*.6))z--;
+ const S=256*2**z,px=cx*S-W/2,py=cy*S-H/2,n=2**z;let im='';for(let tx=Math.floor(px/256);tx<=Math.floor((px+W)/256);tx++)for(let ty=Math.floor(py/256);ty<=Math.floor((py+H)/256);ty++){if(ty<0||ty>=n)continue;const xx=((tx%n)+n)%n;
+  im+=`<img loading="lazy" alt="" src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${xx}" style="left:${Math.round(tx*256-px)}px;top:${Math.round(ty*256-py)}px">`}
+ const pt=pis.map((q,i)=>(xs[i]*S-px).toFixed(1)+','+(ys[i]*S-py).toFixed(1)).join(' ');
+ return`<div class="pjth" data-a="open" title="Open project">${im}<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><polyline points="${pt}" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><polyline points="${pt}" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${pis.map((q,i)=>`<circle cx="${(xs[i]*S-px).toFixed(1)}" cy="${(ys[i]*S-py).toFixed(1)}" r="3.5" fill="#fff" stroke="#ec4899" stroke-width="2"/>`).join('')}</svg><span class="pjll">${pis[0][0].toFixed(4)}, ${pis[0][1].toFixed(4)}</span></div>`}
+const pjDt=t=>t?new Date(t).toLocaleString(undefined,{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+async function pjRender(){PJL=await pjAll().catch(()=>[]);const q=($('pjQ').value||'').toLowerCase(),arc=$('pjArc').checked,so=$('pjSort').value;
+ let L=PJL.filter(p=>(arc||!p.arch)&&(!q||p.name.toLowerCase().includes(q)));L.sort(so==='n'?(a,b)=>a.name.localeCompare(b.name):so==='c'?(a,b)=>b.created-a.created:(a,b)=>b.updated-a.updated);
+ $('pjCnt').textContent=`${PJL.filter(p=>!p.arch).length} project(s)`+(PJL.some(p=>p.arch)?` · ${PJL.filter(p=>p.arch).length} archived`:'');
+ $('pjGrid').innerHTML=L.map(p=>{const s=p.sum||{},cur=PJ&&p.id===PJ.id;return`<div class="pjc${cur?' cur':''}${p.arch?' arch':''}" data-id="${p.id}">${pjThumb(p)}<div class="pjb"><div><b>${pjX(p.name)}</b>${cur?'<span class="pjtag c">Open</span>':''}${p.arch?'<span class="pjtag a">Archived</span>':''}</div>
+  <div class="pjst ${s.st||'idle'}">● ${pjX(s.stt||(p.tpl==='ex'?'Example – not opened yet':'Not started'))}</div><div class="pjk">${s.len?`Bridge ${fx(s.len,1)} m${s.sp?' · '+pjX(s.sp):''}`:'No bridge yet'}${s.bh?` · ${s.bh} borehole(s)`:''}</div>
+  <div class="pjd">Modified ${pjDt(p.updated)}<br>Created ${pjDt(p.created)}</div></div>
+  <div class="pja">${cur?'':'<button data-a="open">Open</button>'}<button data-a="ren">✎ Rename</button><button data-a="dup">⧉ Duplicate</button><button data-a="exp">⤓ Export</button><button data-a="arc">${p.arch?'↩ Restore':'🗄 Archive'}</button><button data-a="del">🗑 Delete</button></div></div>`}).join('')||'<p class="pjnote">No projects match.</p>'}
+async function pjOpen(){$('pjDd').hidden=true;try{mhHideOthers('pj')}catch(_){}$('pjApp').hidden=false;const rb=$('cmdBar')&&$('cmdBar').offsetWidth?$('cmdBar'):$('rib');if(rb&&rb.offsetWidth)$('pjApp').style.left=Math.round(rb.getBoundingClientRect().right)+'px';await pjSave(true);pjRender()}
+function pjClose(){$('pjApp').hidden=true;$('pjDd').hidden=true}
+async function pjAct(a,id){const p=PJL.find(x=>x.id===id)||await pjGet(id);if(!p)return;const cur=PJ&&p.id===PJ.id;
+ if(a==='open')return pjSwitch(id);
+ if(a==='ren'){const n=prompt('Rename project',p.name);if(!n||!n.trim())return;p.name=n.trim();if(cur){PJ.name=p.name;pjBar()}await pjPut(cur?PJ:p);return pjRender()}
+ if(a==='dup'){if(cur)await pjSave(true);const src=cur?PJ:p,c=pjMk(src.name+' (copy)','');c.core=src.core?JSON.parse(JSON.stringify(src.core)):null;c.ls={...(src.ls||{})};c.sum=src.sum;c.tpl=src.tpl;await pjPut(c);status('Duplicated as “'+c.name+'”.','ok');return pjRender()}
+ if(a==='exp'){if(cur)await pjSave(true);const src=cur?PJ:p;dl(src.name.replace(/[^\w\- ]+/g,'_').trim()+'.json',JSON.stringify(Object.assign({},src.core||{app:'bridge-designer',v:1},{pbProject:{name:src.name,ls:src.ls||{}}}),null,1),'application/json');return}
+ if(a==='arc'){if(cur&&!p.arch){status('The open project cannot be archived – open another project first.','wn');return}p.arch=!p.arch;await pjPut(p);return pjRender()}
+ if(a==='del'){if(!confirm(`Delete project “${p.name}”?\n\nThis permanently removes it from this browser. Export it first if you want a backup.`))return;await pjDelI(id);
+  if(cur){PJ=null;const L=(await pjAll()).filter(x=>!x.arch).sort((a,b)=>b.updated-a.updated);if(L.length)pjGo(L[0]);else{const n=pjMk('Project 1','');await pjPut(n);pjGo(n)}return}return pjRender()}}
+async function pjImport(f){try{const j=JSON.parse(await f.text());if(!j||j.app!=='bridge-designer'&&!j.inputs)throw new Error('not a Partha project file');const m=j.pbProject||{};delete j.pbProject;
+ const p=pjMk(m.name||f.name.replace(/\.json$/i,''),'');p.core=j;p.ls=m.ls||{};p.sum={len:0,st:'idle',stt:'Imported – open to calculate',pis:(j.PIs||[]).map(q=>[+q[0],+q[1]])};await pjPut(p);status('Imported “'+p.name+'”.','ok');pjRender()}catch(e){status('Could not import: '+e.message,'er')}}
+async function pjDdShow(){const d=$('pjDd');if(!d.hidden){d.hidden=true;return}await pjSave(true);PJL=await pjAll().catch(()=>[]);const L=PJL.filter(p=>!p.arch).sort((a,b)=>b.updated-a.updated).slice(0,8);
+ d.innerHTML='<h5>Switch project</h5>'+L.map(p=>`<button data-id="${p.id}" class="${PJ&&p.id===PJ.id?'cur':''}"><span>🗂</span><b>${pjX(p.name)}</b><small>${pjDt(p.updated).split(',')[0]}</small></button>`).join('')+'<hr><button data-a="new"><span>＋</span>New project…</button><button data-a="all"><span>📋</span>All projects…</button>';
+ const r=$('pjSw').getBoundingClientRect();d.style.left=Math.max(4,Math.min(r.left,innerWidth-370))+'px';d.style.top=(r.bottom+4)+'px';d.hidden=false}
+$('pjSw').onclick=e=>{e.stopPropagation();pjDdShow()};
+$('pjDd').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='new')pjNewDlg();else if(b.dataset.a==='all')pjOpen();else if(b.dataset.id)pjSwitch(b.dataset.id)};
+document.addEventListener('click',()=>{const d=$('pjDd');if(d)d.hidden=true});
+const pjHome=$('bNew');let pjPq=0;
+function pjPlace(){pjPq=0;const sw=$('pjSw');if(!sw)return;let tb=null;const el=document.elementFromPoint(Math.round(innerWidth*0.6),14);if(el&&sw.contains(el))return;if(el)tb=el.closest('.dwtb');
+ if(tb){if(sw.parentNode!==tb){const t=tb.querySelector('.ttl')||tb.firstElementChild;sw.style.margin='0 10px';sw.style.flex='none';sw.style.width='auto';t&&t.nextSibling?tb.insertBefore(sw,t.nextSibling):tb.appendChild(sw)}}
+ else if(sw.nextElementSibling!==pjHome&&pjHome){sw.style.margin='';sw.style.flex='';sw.style.width='';pjHome.parentNode.insertBefore(sw,pjHome)}}
+function pjPlaceQ(){if(!pjPq){pjPq=1;requestAnimationFrame(()=>setTimeout(pjPlace,30))}}
+new MutationObserver(m=>{for(const r of m){if(r.target&&r.target.id!=='pjSw'&&!(r.target.closest&&r.target.closest('#pjSw,#pjDd'))){pjPlaceQ();return}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});
+addEventListener('resize',pjPlaceQ);setTimeout(pjPlace,600);
+$('bNew').onclick=pjNewDlg;$('pjAdd').onclick=pjNewDlg;$('pjClose').onclick=pjClose;$('pjDlgX').onclick=()=>$('pjDlg').hidden=true;
+$('pjDlgOk').onclick=()=>{const t=($('pjDlg').querySelector('input[name=pjT]:checked')||{}).value||'';$('pjDlg').hidden=true;pjCreate($('pjNmI').value.trim()||'Untitled project',t)};
+$('pjNmI').addEventListener('keydown',e=>{if(e.key==='Enter')$('pjDlgOk').click();if(e.key==='Escape')$('pjDlg').hidden=true});
+$('pjImp').onclick=()=>$('pjImpF').click();$('pjImpF').onchange=e=>{const f=e.target.files[0];if(f)pjImport(f);e.target.value=''};
+['pjQ','pjSort','pjArc'].forEach(k=>$(k).addEventListener('input',pjRender));
+$('pjGrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]'),c=e.target.closest('.pjc');if(b&&c)pjAct(b.dataset.a,c.dataset.id)});
+$('rib').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(b&&b.dataset.rg!=='pj')$('pjApp').hidden=true},true);
+setInterval(()=>pjSave(),8000);document.addEventListener('visibilitychange',()=>{if(document.hidden)pjSave()});
+async function pjBoot(){let L=[];try{L=await pjAll()}catch(e){console.warn('projects unavailable',e);return}const id=localStorage.pbCur;
+ if(!L.length){PJ=pjMk('My first project','');localStorage.pbCur=PJ.id;await pjSave(true);pjBar('saved');return}
+ PJ=L.find(p=>p.id===id)||null;if(!PJ){const p=L.filter(x=>!x.arch).sort((a,b)=>b.updated-a.updated)[0]||L[0];pjGo(p);return}
+ if(PJ.arch){PJ.arch=false}
+ if(qs.has('example')||(!qs.has('blank')&&window.top===window&&!localStorage.pbNoEx&&!localStorage.pbCur)){if(PJ.core&&PJ.core.PIs&&PJ.core.PIs.length){pjCreate('Example – valley crossing','ex');return}PJ.tpl='';pjBar();return}
+ if(PJ.core){try{await pjCore(PJ.core);status('Project “'+PJ.name+'” opened.','ok')}catch(e){status('Could not restore project: '+e.message,'er')}}
+ else if(PJ.tpl==='ex'){PJ.tpl='';$('alEx').click()}else{PJ.tpl='';status('Project “'+PJ.name+'” – draw an alignment on the map or load the example.')}
+ pjBar();setTimeout(()=>pjSave(true),1500)}
+setTimeout(pjBoot,300);
+window.__pj={pjSave,pjSwitch,pjCreate,pjAll,pjOpen,pjAct,get PJ(){return PJ}};window.__bridge={get WF(){return WF},get WB(){return WB},wfMatch,wbAI,wbAnalyse,psOpen,usOpen,get US(){return US},caOpen,caRun,caSync,caCollect,caGo,caGenUtil,ca3Build,get CA3S(){return CA3S},ca3View,get CA3(){return CA3},caInv,caPair,get CA(){return CA},picLoad,picAI,get PIC(){return PIC},psClose,wfMiroFile,wfFromMiro,wfStepGo,pwSet,pwPop,get PWS(){return PWS},get PWP(){return PWP},get FD(){return FD},fdOpen,fdClose,fdGen,fdAuto,fdAI,fdEls,fdExpMSP,fdExpP6,fdParseMSP,fdParseP6,fdImportText,fdRecord,fdTabGo,fdApply,SW,swCalc,swAnalyse,swOpen,swSheets,swReport,get SWR(){return SWR},get SWD(){return SWD},SI,siLoad,siAGS,siText,siTable,siRebuild,siSampleAGS,get GEO(){return GEO},geoPrep,geoCol,geoExample,geoChanged,geoOpenApp,GV,geoProj,geoPickAt,get DW(){return DW},dwSheet,dwSvgStr,dwRender,dwOpenApp,importRoad,get RS(){return RS},get AL(){return AL},go,recompute,rdShow,rdClose,autoSize,get REB(){return REB},EL,RB,rbSelect,exp:{xMeshes,dxf3D,ifcText,dgnBytes,stdText,geoRef,vaxD}};
 
 // ───────────────────────── listeners & init ─────────────────────────
 $('alDraw').onclick=()=>setDraw(!drawMode);
@@ -10145,7 +10256,7 @@ syncCards();go(0);recompute();
 const qs=new URLSearchParams(location.search);
 $('alEx').addEventListener('click',()=>{if(!GEO.bh.length)GEO_AUTO=true});
 geoTables();
-if(qs.has('example')||(!qs.has('blank')&&window.top===window&&!localStorage.pbNoEx))$('alEx').click();
+if(qs.has('example'))$('alEx').click();
 
 
 // ── Soil–Structure Interaction (SSI) – connected workflow: Geology/Foundation → soil → springs → modal + RS → compare → Pier design → export
