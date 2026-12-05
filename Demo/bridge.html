@@ -9064,7 +9064,7 @@ const dbD=ms=>ms?new Date(ms).toLocaleDateString(undefined,{day:'2-digit',month:
 function dbData(){const C=[];
  C.push(['bd',dbTry(()=>{const f=RS?RS.ck.filter(c=>c.u>1).length:0,sp=RS&&RS.SP?RS.SP.sp:[];
   return{st:!AL?['idle','Not started']:!RS?['warn','Alignment only']:f?['bad',f+' check(s) failing']:['ok','All checks pass'],
-   k:[['Bridge length',AL?fx(AL.L,1)+' m':'—'],['Spans',sp.length?sp.length+' × '+sp.map(v=>fx(v,1)).join(' + ')+' m':'—'],['Deck width',RS&&RS.D?fx(RS.D.W,2)+' m':'—'],['Current step',typeof cur==='number'&&STEPS[cur]?cur+' · '+STEPS[cur]:'—']],
+   k:[['Bridge length',AL?fx(AL.L,1)+' m':'—'],['Spans',sp.length?(sp.every(v=>Math.abs(v-sp[0])<0.05)?sp.length+' × '+fx(sp[0],1)+' m':sp.length+' spans: '+sp.map(v=>fx(v,1)).join(' + ')+' m'):'—'],['Deck width',RS&&RS.D?fx(RS.D.W,2)+' m':'—'],['Current step',typeof cur==='number'&&STEPS[cur]?cur+' · '+STEPS[cur]:'—']],
    steps:STEPS.map((n,i)=>{const e=$('st'+i);return[i,n,e?e.textContent.trim():'',e?e.className:'']})}})]);
  C.push(['sw',dbTry(()=>{const v=SW.v||{},R=SWR,m3=v.m3||{n:[],l:[]},ck=R&&R.ck?R.ck:[],w=ck.filter(c=>c.st&&c.st!=='ok').length;
   return{st:!SW.on&&!(m3.n||[]).length?['idle','Not started']:!R?['warn','Not calculated']:w?['warn',w+' warning(s)']:['ok','Design OK'],
@@ -9881,9 +9881,9 @@ function bdClrAll(){if(!confirm('Clear ALL Bridge inputs?\n\nThis empties the al
  document.querySelectorAll('#panel section.step input,#panel section.step textarea,#panel section.step select').forEach(e=>{const t=(e.type||'').toLowerCase();
   if(['hidden','button','submit','reset','file','range','color'].includes(t))return;
   if(t==='checkbox'||t==='radio')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=e.options.length?0:-1;else e.value=''});
- IMP=null;const v=$('vSrcL');if(v)v.style.display='none';levelsAuto=true;setDraw(false);PIs=[];onPIedit();recompute(true);
+ IMP=null;const v=$('vSrcL');if(v)v.style.display='none';levelsAuto=true;setDraw(false);PIs=[];onPIedit();recompute(true);try{localStorage.pbNoEx='1';if(window.SSI)SSI.R=null}catch(_){}
  status('All Bridge inputs cleared – draw a new alignment or enter values to start.')}
-$('bdClrAll').onclick=bdClrAll;
+$('bdClrAll').onclick=bdClrAll;$('alEx').addEventListener('click',()=>{try{localStorage.removeItem('pbNoEx')}catch(_){}});
 {const M=map.getContainer(),T=document.createElement('div');T.id='bdTools';
  T.innerHTML='<button data-v="sel" title="Select / pan (Esc) – exit drawing and measuring"><svg viewBox="0 0 16 16"><path d="M3 1.5v12l3.2-3.1 2.2 4.8 2-.9-2.2-4.7H12.5z" fill="currentColor"/></svg></button><button data-v="draw" title="Draw the alignment – click points on the map">✎</button><button data-v="ms" title="Measure – distance, area, coordinates, elevation">📐</button><span></span><button data-v="srch" title="Search a place, address or lat, lon">🔍</button><button data-v="bm" title="Basemap – choose a global map">🗺</button><button data-v="fit" title="Zoom to the bridge alignment">⌖</button><button data-v="home" title="Bentley Systems Singapore">🏢</button>';
  const S=document.createElement('div');S.id='bdSrch';S.hidden=true;S.innerHTML='<input placeholder="Search place / address / lat, lon…"><button>Go</button>';
