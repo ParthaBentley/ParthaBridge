@@ -2042,7 +2042,8 @@ window.pbBmMenu=(host,btn,cur,pick,ll,up,ext)=>{let m=document.querySelector('bo
  setTimeout(()=>{const off=e=>{if(!m.contains(e.target)&&e.target!==btn&&!btn.contains(e.target)){m.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)};
 
 const LF=window.L;
-const map=LF.map('map',{zoomControl:true}).setView([56.8768,-5.4318],15);
+const PBHOME=[1.29545,103.85925],PBHOME_N='Bentley Systems Singapore';
+const map=LF.map('map',{zoomControl:true}).setView(PBHOME,16);
 let pbBL=null,pbBO=null;
 function pbBase(k){const b=pbMap(k);try{localStorage.pbBase=b.k}catch(_){}if(pbBL)map.removeLayer(pbBL);if(pbBO)map.removeLayer(pbBO);pbBL=pbBO=null;
  const o=z=>({maxZoom:20,maxNativeZoom:b.mz,subdomains:'abc',attribution:b.a,zIndex:z});
@@ -8139,7 +8140,8 @@ const FMHW={motorway:[78,14],trunk:[75,12],primary:[72,10],secondary:[70,9],tert
 const FM=(()=>{let d={};try{d=JSON.parse(localStorage.pbFM||'{}')}catch(_){}
  const o=Object.assign({tab:'design',lat:null,lon:null,tz:null,site:[],b:[],roads:[],ctx:[],croads:[],sat:true,grid:4,props:[],sel:null,nid:1,ctxR:250,hideIn:true,fh:3.2,fl:6,use:'res',rdb:70,hrsD:80,last:{},opts:[]},d);
  o.zone=Object.assign({far:2.5,hmax:45,cov:45,set:5,eff:.82,unit:75,ppl:2.3,pr:1},d.zone||{});o.sun=Object.assign({d:172,t:12},d.sun||{});o.wind=Object.assign({dir:225,v:5},d.wind||{});
- o.gen=Object.assign({typ:'slab',n:8,w:14,d:12,gap:14,f0:4,f1:12,use:'res',seed:1},d.gen||{});o.res=null;if(o.bm==null)o.bm=o.sat===false?'none':'esri_img';return o})();
+ o.gen=Object.assign({typ:'slab',n:8,w:14,d:12,gap:14,f0:4,f1:12,use:'res',seed:1},d.gen||{});o.res=null;if(o.bm==null)o.bm=o.sat===false?'none':'esri_img';
+ if(o.lat!=null&&!o.site.length&&!o.b.length&&((Math.abs(o.lat-56.8768)<.002&&Math.abs(o.lon+5.4318)<.002)||(Math.abs(o.lat-51.5074)<.002&&Math.abs(o.lon+.1278)<.002))){o.lat=o.lon=o.tz=null;o.ctx=[];o.croads=[]}return o})();
 function fmSave(){const{res,opts,...o}=FM;try{localStorage.pbFM=JSON.stringify(o)}catch(_){try{o.ctx=[];o.croads=[];localStorage.pbFM=JSON.stringify(o)}catch(__){}}}
 const fmN=(v,d=0)=>(+v||0).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
 // local metric coordinates: x east, z south (north = −z), origin at FM.lat/lon
@@ -8558,7 +8560,7 @@ function fmWindP(kp,inp){const W=FM.wind,R=FM.res&&FM.res.kind==='wind'&&FM.res.
  return h}
 
 // ----- Partha Forma UI -----
-function fmLoc(){if(FM.lat!=null)return;let c=null;try{c=map.getCenter()}catch(_){}FM.lat=c?+c.lat.toFixed(6):51.5074;FM.lon=c?+c.lng.toFixed(6):-.1278;fmSave()}
+function fmLoc(){if(FM.lat!=null)return;let c=null;try{c=map.getCenter()}catch(_){}FM.lat=c?+c.lat.toFixed(6):PBHOME[0];FM.lon=c?+c.lng.toFixed(6):PBHOME[1];fmSave()}
 function fmOpen(tab){fmLoc();$('fmApp').hidden=false;if(tab&&tab!=='home')FM.tab=tab;const V=fmInit(),h=$('fmHost');if(h&&V.el.parentNode!==h){h.appendChild(V.el);fmBuild();setTimeout(()=>fmFit(),30)}
  try{pwFront('fmApp')}catch(_){}fmRender()}
 function fmClose(){$('fmApp').hidden=true}
@@ -8658,9 +8660,10 @@ const SCLIM=250000;let SCMAP=null,SCL=null,SCBL=null,SCTOOL='nav',SCFIT=1,SCFND=
 let SC=(()=>{try{return JSON.parse(localStorage.pbSC||'null')}catch(_){return null}})()||{};
 SC=Object.assign({tab:'dash',sup:[],po:[],inv:{},ovr:{},w:{q:25,otif:25,price:25,co2:15,lt:10},dd:0,seq:4500000,log:[]},SC);
 if(SC.tab==='home')SC.tab='dash';
+if(SC.seedAt&&Math.abs(SC.seedAt[0]-51.5074)<.002&&Math.abs(SC.seedAt[1]+.1278)<.002){const dy=PBHOME[0]-SC.seedAt[0],dx=PBHOME[1]-SC.seedAt[1];SC.sup.forEach(s=>{s.lat=+(s.lat+dy).toFixed(5);s.lon=+(s.lon+dx).toFixed(5)});SC.seedAt=PBHOME.slice()}
 function scSave(){try{localStorage.pbSC=JSON.stringify(SC)}catch(_){}}
 const scNow=()=>Date.now()+SC.dd*864e5,scD=t=>t?new Date(t).toISOString().slice(0,10):'–',sc$=v=>'$'+fm(v),scE=v=>dwE(String(v??''));
-function scSite(){try{if(typeof O!=='undefined'&&O&&isFinite(O.lat0)&&isFinite(O.lon0))return[O.lat0,O.lon0]}catch(_){}return[51.5074,-0.1278]}
+function scSite(){try{if(typeof O!=='undefined'&&O&&isFinite(O.lat0)&&isFinite(O.lon0))return[O.lat0,O.lon0]}catch(_){}return PBHOME.slice()}
 function scKm(a,b){const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))*1.25}
 function scLog(t){SC.log.unshift([scNow(),t]);SC.log=SC.log.slice(0,80)}
 function scSeed(){if(SC.sup.length)return;const[la,lo]=scSite(),P=(km,deg)=>[la+km/111*Math.cos(deg*Math.PI/180),lo+km/(111*Math.cos(la*Math.PI/180))*Math.sin(deg*Math.PI/180)];
